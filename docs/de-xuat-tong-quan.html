@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BITEX Journal – Đề xuất tổng quan</title>
+<meta name="claude:search" content="Tài liệu đề xuất tổng quan cho một trang tạp chí trực tuyến nơi giáo viên viết và đăng bài về học tập. Gồm các phân hệ, quy trình duyệt, tích hợp máy tính giả lập, phân tích giao diện tham khảo, bộ font và bốn bộ màu có thể bấm để xem thử. Dạng tài liệu đặc tả sơ bộ, có bảng và bản phác giao diện.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  tài liệu đề xuất để xem xét: kết luận trước, bảng rõ, giọng điềm tĩnh
+   IDEA   một bản "đặc tả tòa soạn" in ra: lề rộng, bảng kẻ mảnh, bản phác giao diện như bản bông
+   PICTURE sơ đồ hành trình bài viết từ giáo viên tới người đọc, các phân hệ là các trạm
+   COLOUR nền trắng, mực gần đen, một màu nhấn xanh cobalt (bộ màu khuyến nghị)
+   TYPE   Arial cho thân tài liệu (quy ước tài liệu); mẫu font đề xuất hiển thị đúng font
+   LAYOUT tiêu đề + kết luận trên cùng, sơ đồ toàn chiều rộng; điện thoại xếp dọc */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#14171f,#e9ebf0);--mute:light-dark(#596070,#a3aab8);--line:light-dark(#dde1e8,#2b303a);--soft:light-dark(#f3f5f9,#191c23);--acc:light-dark(#1f4fd1,#7fa3ff);--accsoft:light-dark(#e8eeff,#1a2547);--warn:light-dark(#9a3412,#ffb38a);--warnsoft:light-dark(#fff3ea,#2a1a10)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;max-width:70ch}
+.meta{color:var(--mute);font-size:14px;margin-bottom:22px}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--accsoft);color:var(--acc);font-weight:700;margin-right:6px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .in{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1260px;margin:0 auto}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--soft);outline:none}
+section{border-top:1px solid var(--line)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:18px}
+.sec-h p{color:var(--mute);margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:700;border-bottom:2px solid var(--ink)}
+td b{font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.note{background:var(--warnsoft);border-left:4px solid var(--warn);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;max-width:80ch}
+.note b{color:var(--warn)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:4px}
+code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:13.5px;line-height:1.5}
+/* Sơ đồ hành trình */
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:26px;position:relative}
+.stn{position:relative;padding:0 10px 0 0}
+.stn .dot{width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--acc);position:relative;z-index:2}
+.stn::before{content:"";position:absolute;top:8px;left:11px;right:0;height:6px;background:var(--acc);z-index:1}
+.stn:last-child::before{display:none}
+.stn .who{font-size:13px;color:var(--mute);margin:12px 0 2px}
+.stn .nm{font-weight:700;font-size:17px;line-height:1.25;margin-bottom:6px}
+.stn ul{font-size:14px;color:var(--ink);padding-left:16px}
+.under{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.under .card{padding:12px 14px;font-size:14px}
+.under .card b{display:block;font-size:15px;margin-bottom:2px}
+/* Trạng thái */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 6px}
+.st{border:2px solid var(--ink);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px;background:var(--bg)}
+.st.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.st.alt{border-style:dashed}
+.ar{color:var(--mute);font-size:18px}
+/* Font mẫu */
+.spec{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--bg)}
+.spec .lab{font-size:13px;color:var(--mute);margin-bottom:8px}
+.f-title{font-family:"Noto Serif Display",Georgia,serif;font-weight:700;font-size:34px;line-height:1.1}
+.f-body{font-family:Merriweather,Georgia,serif;font-size:16px;line-height:1.85}
+.f-ui{font-family:"Be Vietnam Pro",Arial,sans-serif}
+/* Bảng màu */
+.pals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pal{border:2px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:44px}
+.pal[aria-pressed=true]{border-color:var(--ink)}
+.pal:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sw{display:flex;height:40px;border-radius:6px;overflow:hidden;margin:8px 0}
+.sw span{flex:1}
+.pal .n{font-weight:700}
+.pal .d{font-size:13px;color:var(--mute)}
+.subj{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.subj div{border-radius:8px;padding:10px;color:#fff;font-size:13px;font-weight:700}
+.subj small{display:block;font-weight:400;opacity:.9}
+/* Bản phác giao diện */
+.mock{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;color:#1a1a1a;font-family:"Be Vietnam Pro",Arial,sans-serif}
+.mk-top{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid #e6e6e6;font-size:13px;flex-wrap:wrap}
+.mk-logo{font-weight:800;font-size:15px;color:var(--pa)}
+.mk-top span{color:#333}
+.mk-top .r{margin-left:auto;display:flex;gap:8px}
+.mk-btn{background:var(--pa);color:#fff;border-radius:6px;padding:4px 10px;font-weight:600}
+.mk-hero{height:120px;background:linear-gradient(120deg,var(--pa),var(--pd));position:relative}
+.mk-hero::after{content:"Ảnh bìa (mặc định theo môn nếu không tải ảnh)";position:absolute;right:12px;bottom:8px;color:#fff;font-size:12px;opacity:.85}
+.mk-art{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:20px;padding:18px 18px 22px}
+.kick{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--pa);border-bottom:2px solid var(--pa);display:inline-block;margin-bottom:6px}
+.mk-t{font-family:"Noto Serif Display",Georgia,serif;font-size:26px;line-height:1.12;font-weight:700;margin:0 0 8px}
+.mk-dek{font-family:Merriweather,Georgia,serif;font-style:italic;color:#555;font-size:14px;line-height:1.6}
+.mk-body{font-family:Merriweather,Georgia,serif;font-size:13.5px;line-height:1.85;color:#1a1a1a}
+.mk-side{font-size:12px;color:#555;line-height:1.5}
+.mk-side b{color:#1a1a1a;font-size:13px;display:block}
+.chip{display:inline-block;border:1px solid #ccc;border-radius:4px;padding:1px 6px;margin:2px 2px 0 0;font-size:11px}
+.casio{border:1px solid #d9d9d9;border-left:4px solid var(--pa);border-radius:8px;padding:10px 12px;margin:12px 0;background:#fafafa;font-family:"Be Vietnam Pro",Arial,sans-serif}
+.casio .h{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--pa);margin-bottom:6px}
+.keys{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.keys i{font-style:normal;font-size:11px;font-weight:700;border:1px solid #444;border-radius:4px;padding:2px 6px;background:#fff;box-shadow:0 2px 0 #444}
+.keys i.s{background:#f3d36b}
+.lcd{background:#c9d4c1;border-radius:4px;padding:6px 10px;font-family:"Courier New",monospace;font-size:13px;color:#1d2a1d;display:flex;justify-content:space-between;max-width:260px}
+.casio .act{font-size:12px;color:var(--pa);font-weight:700;margin-top:6px}
+.wf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.wfb{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--soft)}
+.wfb h4{margin:0 0 8px;font-size:15px}
+.box{background:var(--bg);border:1px dashed var(--mute);border-radius:6px;padding:6px 8px;font-size:12.5px;color:var(--mute);margin-bottom:6px}
+.row{display:grid;gap:6px}
+.r2{grid-template-columns:2fr 1fr}.r3{grid-template-columns:1fr 2fr 1fr}.r4{grid-template-columns:repeat(4,minmax(0,1fr))}.r12{grid-template-columns:1fr 2fr}
+.box.a{border-style:solid;border-color:var(--acc);color:var(--acc);font-weight:700}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:900px){.route{grid-template-columns:minmax(0,1fr);gap:18px}.stn{padding:0 0 0 36px}.stn .dot{position:absolute;left:0;top:0}.stn::before{top:11px;left:8px;width:6px;height:calc(100% + 18px);right:auto}.stn .who{margin-top:0}.pals{grid-template-columns:repeat(2,minmax(0,1fr))}.mk-art{grid-template-columns:minmax(0,1fr)}.mk-side{display:none}.subj{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.grid2,.grid3,.under,.wf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:700}.pals{grid-template-columns:minmax(0,1fr)}.f-title{font-size:28px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+  <div><span class="tag">Bản để xem xét</span><span class="tag">Phiên bản 1</span></div>
+  <h1>BITEX Journal: đề xuất tổng quan giao diện và phân hệ</h1>
+  <p class="meta">Ngày 10/12/2026 · Người nhận: An Yênnn · Tổng hợp từ yêu cầu ban đầu và hai lượt xác nhận</p>
+  <p class="lede"><b>Kết luận:</b> BITEX Journal là tạp chí trực tuyến cho giáo viên Toán, Lý, Hóa, Sinh, KHTN, gồm 9 phân hệ, 4 vai trò, hai lớp duyệt (tài khoản và bài viết). Giao diện theo phong cách Quanta Magazine: 3 font theo vai trò, một màu nhấn. Điểm khác biệt là <b>khối CASIO</b>: giáo viên bấm máy giả lập BITEX ngay trong trang soạn bài rồi chèn keylog vào bài. Bản giả lập đã có cổng kết nối và keylog; <b>còn thiếu lệnh lấy keylog qua cổng và chức năng chụp màn hình</b>, cần bổ sung trước khi làm khối CASIO.</p>
+
+  <div class="route" aria-label="Hành trình một bài viết qua các phân hệ">
+    <div class="stn"><div class="dot"></div><div class="who">Giáo viên</div><div class="nm">Đăng ký và xác minh</div><ul><li>Số điện thoại, trường, tỉnh, khối, môn</li><li>Admin duyệt tài khoản</li></ul></div>
+    <div class="stn"><div class="dot"></div><div class="who">Giáo viên</div><div class="nm">Studio soạn bài</div><ul><li>Công thức, ảnh, video 20MB, YouTube</li><li>Máy giả lập 580VN X, 880BTG PLUS</li></ul></div>
+    <div class="stn"><div class="dot"></div><div class="who">Biên tập viên, Admin</div><div class="nm">Hàng chờ duyệt</div><ul><li>Duyệt, trả về kèm góp ý, từ chối</li><li>Bài sửa sau khi đăng phải duyệt lại</li></ul></div>
+    <div class="stn"><div class="dot"></div><div class="who">Mọi người</div><div class="nm">Cổng đọc</div><ul><li>Lọc theo môn, lớp, chủ đề, chuyên đề</li><li>Khách chỉ xem, không cần tài khoản</li></ul></div>
+    <div class="stn"><div class="dot"></div><div class="who">Người đọc</div><div class="nm">Tương tác</div><ul><li>Bình luận, thích, lưu bài</li><li>Không bắt buộc đăng nhập</li></ul></div>
+  </div>
+  <div class="under">
+    <div class="card"><b>Admin Dashboard</b>Báo cáo, hàng chờ (tài khoản, bài, bình luận), người dùng, danh mục, nhật ký</div>
+    <div class="card"><b>Phân loại</b>Cấp học, lớp, môn, chủ đề, chuyên đề theo chương trình (Admin quản lý)</div>
+    <div class="card"><b>Thông báo</b>Báo kết quả duyệt tài khoản, duyệt bài, báo cáo bình luận</div>
+  </div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Mục lục"><div class="in">
+<a href="#chot">1. Đã chốt</a><a href="#phanhe">2. Phân hệ</a><a href="#vaitro">3. Vai trò</a><a href="#quytrinh">4. Quy trình</a><a href="#phanloai">5. Phân loại</a><a href="#gialap">6. Máy giả lập</a><a href="#quanta">7. Tham khảo Quanta</a><a href="#giaodien">8. Giao diện</a><a href="#font">9. Font</a><a href="#mau">10. Màu</a><a href="#binhluan">11. Bình luận</a><a href="#baocao">12. Báo cáo</a><a href="#hatang">13. Hạ tầng</a><a href="#mo">14. Câu hỏi mở</a>
+</div></nav>
+
+<main>
+<section id="chot" class="band"><div class="wrap">
+  <div class="sec-h"><h2>1. Các quyết định đã chốt</h2><p>Theo trả lời của An Yênnn ở hai lượt trao đổi.</p></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Nội dung</th><th>Quyết định</th><th>Ảnh hưởng thiết kế</th></tr></thead>
+    <tbody>
+    <tr><td>Máy tính giả lập</td><td>Bản riêng của BITEX: fx-580VN X và fx-880BTG PLUS, chạy ngay trong trang soạn bài</td><td>Nhúng giả lập vào khung bên cạnh trình soạn thảo, trao đổi dữ liệu qua cổng kết nối (mục 6)</td></tr>
+    <tr><td>Chụp màn hình giả lập</td><td>Giả lập chưa có</td><td>Cần đội giả lập bổ sung chức năng chụp màn hình LCD</td></tr>
+    <tr><td>Bản quyền hình phím CASIO</td><td>Không cần xử lý thêm</td><td>Dùng bộ hình phím có sẵn trong giả lập</td></tr>
+    <tr><td>Công thức toán</td><td>Thư viện miễn phí, thao tác tương tự MathType</td><td>MathLive để soạn, KaTeX để hiển thị (chưa kiểm chứng giấy phép)</td></tr>
+    <tr><td>Duyệt</td><td>Duyệt cả tài khoản và bài viết; bài sửa phải duyệt lại; có biên tập viên, duyệt chung mọi môn</td><td>Hai hàng chờ; một vai trò Biên tập viên không phân môn</td></tr>
+    <tr><td>Xác minh giáo viên</td><td>Bằng số điện thoại</td><td>Đăng nhập bằng số điện thoại; cách xác minh (mã OTP hay gọi xác nhận) xem mục 14</td></tr>
+    <tr><td>Phạm vi</td><td>Tiểu học, THCS, THPT (không có đại học); môn Toán, Lý, Hóa, Sinh, KHTN, Khác</td><td>Ràng buộc KHTN lớp 6–9 đã xác nhận đúng</td></tr>
+    <tr><td>Chuyên đề</td><td>Admin quản lý, phân loại theo chương trình; An Yênnn sẽ cung cấp danh sách</td><td>Cấu trúc danh mục dạng cây (mục 5)</td></tr>
+    <tr><td>Tương tác</td><td>Bình luận, thích, lưu bài; không bắt buộc đăng nhập; bình luận hiện ngay, không duyệt trước</td><td>Kiểm duyệt sau theo nội quy (mục 11)</td></tr>
+    <tr><td>Video</td><td>Tải trực tiếp tối đa 20MB và nhúng YouTube</td><td>Gợi ý dùng YouTube cho video dài</td></tr>
+    <tr><td>Nhận diện</td><td>Dùng nhận diện BITEX</td><td>Bộ màu chọn ở mục 10; cần logo BITEX</td></tr>
+    <tr><td>Font</td><td>Tiêu đề Noto Serif Display, thân bài Merriweather, giao diện và nhãn dùng Pangram; bản in/PDF giữ font như web</td><td>Pangram cần mua giấy phép, xem lưu ý mục 9</td></tr>
+    <tr><td>Hạ tầng</td><td>Khoảng 30 giáo viên ban đầu, máy chủ công ty, IT vận hành; tên miền và ngân sách để sau</td><td>Một máy chủ là đủ; cần HTTPS và sao lưu</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="phanhe" class="band"><div class="wrap">
+  <div class="sec-h"><h2>2. Chín phân hệ và yêu cầu tương ứng</h2><p>Cột cuối ghi số thứ tự yêu cầu ban đầu (1–8); "Thêm" là phần đề xuất bổ sung.</p></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>#</th><th>Phân hệ</th><th>Chức năng chính</th><th>Yêu cầu</th></tr></thead>
+    <tbody>
+    <tr><td>1</td><td><b>Cổng đọc</b></td><td>Trang chủ, trang môn, trang lớp, trang chuyên đề, trang bài viết, trang tác giả, tìm kiếm, lưu trữ theo tháng, chế độ In/PDF</td><td>8</td></tr>
+    <tr><td>2</td><td><b>Tài khoản</b></td><td>Đăng ký bằng số điện thoại, xác minh, chờ Admin duyệt, hồ sơ (họ tên, trường, tỉnh thành, khối dạy, môn), đổi mật khẩu</td><td>4, 7</td></tr>
+    <tr><td>3</td><td><b>Studio soạn bài</b></td><td>Trình soạn thảo theo khối, mẫu bài theo thể loại, công thức toán, ảnh, video 20MB, nhúng YouTube, lưu nháp tự động, xem trước, kiểm tra trước khi gửi</td><td>1, 3, 6</td></tr>
+    <tr><td>4</td><td><b>Khối CASIO</b></td><td>Mở giả lập 580VN X hoặc 880BTG PLUS bên cạnh trình soạn thảo, chèn keylog và ảnh màn hình, "Bấm thử" cho người đọc</td><td>2</td></tr>
+    <tr><td>5</td><td><b>Phân loại</b></td><td>Cấp học, lớp, môn, chủ đề, chuyên đề theo chương trình, thể loại, thẻ tự do</td><td>5</td></tr>
+    <tr><td>6</td><td><b>Duyệt bài</b></td><td>Hàng chờ, góp ý trên bài, trả về, từ chối kèm lý do, duyệt lại bài đã sửa, lịch sử phiên bản</td><td>7</td></tr>
+    <tr><td>7</td><td><b>Tương tác</b></td><td>Bình luận, thích, lưu bài, chia sẻ, báo cáo bình luận vi phạm</td><td>Thêm</td></tr>
+    <tr><td>8</td><td><b>Admin Dashboard</b></td><td>Báo cáo, ba hàng chờ, quản lý người dùng, quản lý danh mục, kiểm duyệt bình luận, nhật ký hoạt động</td><td>8</td></tr>
+    <tr><td>9</td><td><b>Thông báo</b></td><td>Thông báo trong web; có thể thêm SMS hoặc Zalo cho kết quả duyệt</td><td>Thêm</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="vaitro" class="band"><div class="wrap">
+  <div class="sec-h"><h2>3. Bốn vai trò và quyền hạn</h2><p>Biên tập viên duyệt chung mọi môn. Admin có mọi quyền của Biên tập viên.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Quyền</th><th>Khách</th><th>Giáo viên</th><th>Biên tập viên</th><th>Admin</th></tr></thead>
+    <tbody>
+    <tr><td>Đọc bài, tìm kiếm, lọc</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Bình luận, thích, lưu bài</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Viết bài, gửi duyệt, sửa bài của mình</td><td></td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Ẩn tạm bình luận trên bài của mình</td><td></td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Duyệt, trả về, từ chối bài</td><td></td><td></td><td>✓</td><td>✓</td></tr>
+    <tr><td>Kiểm duyệt bình luận, chặn thiết bị</td><td></td><td></td><td>✓</td><td>✓</td></tr>
+    <tr><td>Duyệt tài khoản giáo viên</td><td></td><td></td><td></td><td>✓</td></tr>
+    <tr><td>Quản lý danh mục, người dùng, vai trò</td><td></td><td></td><td></td><td>✓</td></tr>
+    <tr><td>Xem báo cáo</td><td></td><td></td><td>Một phần</td><td>✓</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="quytrinh" class="band"><div class="wrap">
+  <div class="sec-h"><h2>4. Quy trình tài khoản và bài viết</h2><p>Mọi lần chuyển trạng thái đều ghi lại người thao tác, thời điểm và nhận xét.</p></div>
+  <div class="grid2">
+    <div>
+      <h3>Tài khoản giáo viên</h3>
+      <div class="flow"><span class="st">Đăng ký</span><span class="ar">→</span><span class="st">Xác minh số điện thoại</span><span class="ar">→</span><span class="st">Chờ duyệt</span><span class="ar">→</span><span class="st on">Hoạt động</span></div>
+      <div class="flow"><span class="st alt">Từ chối (kèm lý do)</span><span class="st alt">Tạm khóa</span></div>
+      <p>Thông tin khi đăng ký: họ tên, số điện thoại, mật khẩu, trường, tỉnh thành, cấp học, khối dạy (chọn nhiều), môn (chọn nhiều). Tài khoản đang chờ duyệt vẫn đăng nhập được để soạn nháp, nhưng chưa gửi duyệt được.</p>
+    </div>
+    <div>
+      <h3>Bài viết</h3>
+      <div class="flow"><span class="st">Nháp</span><span class="ar">→</span><span class="st">Chờ duyệt</span><span class="ar">→</span><span class="st on">Đã xuất bản</span></div>
+      <div class="flow"><span class="st alt">Cần chỉnh sửa</span><span class="ar">↔</span><span class="st">Chờ duyệt</span><span class="ar">·</span><span class="st alt">Từ chối</span></div>
+      <div class="flow"><span class="st on">Đã xuất bản</span><span class="ar">→ sửa →</span><span class="st">Chờ duyệt lại</span><span class="ar">→</span><span class="st on">Xuất bản bản mới</span></div>
+      <p>Trong lúc bản sửa chờ duyệt, <b>bản cũ vẫn hiển thị</b>, nên bài không biến mất khỏi trang. Admin có thể gỡ bài đã đăng (chuyển sang Lưu trữ).</p>
+    </div>
+  </div>
+  <h3>Kiểm tra trước khi gửi duyệt (định dạng chuẩn, yêu cầu 6)</h3>
+  <p>Bắt buộc có: tiêu đề (tối đa 120 ký tự), sa-pô (tối đa 300 ký tự), cấp học, lớp, môn, ít nhất một chủ đề hoặc chuyên đề, thể loại. Ảnh bìa không bắt buộc; nếu thiếu, hệ thống dùng ảnh bìa mặc định theo môn. Giới hạn ký tự là con số đề xuất.</p>
+  <h3>Mẫu bài theo thể loại (đề xuất)</h3>
+  <div class="grid3">
+    <div class="card"><b>Hướng dẫn giải bằng CASIO</b><br>Đề bài, Hướng dẫn bấm máy (khối CASIO), Giải thích, Lưu ý sai lầm, Bài tập tương tự</div>
+    <div class="card"><b>Kinh nghiệm dạy học</b><br>Bối cảnh, Cách làm, Kết quả, Bài học rút ra</div>
+    <div class="card"><b>Đề và lời giải</b><br>Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết (có thể kèm khối CASIO)</div>
+  </div>
+</div></section>
+
+<section id="phanloai" class="band"><div class="wrap">
+  <div class="sec-h"><h2>5. Phân loại bài viết</h2><p>Admin quản lý toàn bộ danh mục. Chuyên đề chờ danh sách theo chương trình do An Yênnn cung cấp.</p></div>
+  <div class="grid2">
+    <div class="scroll"><table>
+      <thead><tr><th>Trường</th><th>Giá trị</th><th>Chọn</th></tr></thead>
+      <tbody>
+      <tr><td>Cấp học</td><td>Tiểu học, THCS, THPT</td><td>Một</td></tr>
+      <tr><td>Lớp</td><td>1–5, 6–9, 10–12 theo cấp học</td><td>Nhiều</td></tr>
+      <tr><td>Môn</td><td>Toán, Vật lý, Hóa học, Sinh học, KHTN, Khác</td><td>Một</td></tr>
+      <tr><td>Chủ đề</td><td>Theo môn, ví dụ Hàm số, Thống kê</td><td>Nhiều</td></tr>
+      <tr><td>Chuyên đề</td><td>Cây theo chương trình: Môn → Lớp → Chuyên đề</td><td>Nhiều</td></tr>
+      <tr><td>Thể loại</td><td>Hướng dẫn CASIO, Kinh nghiệm, Đề và lời giải, Ứng dụng phần mềm</td><td>Một</td></tr>
+      <tr><td>Thẻ</td><td>Tự do, giáo viên gõ</td><td>Nhiều</td></tr>
+      </tbody>
+    </table></div>
+    <div>
+      <h3 style="margin-top:0">Ràng buộc logic (đã xác nhận)</h3>
+      <ul>
+        <li><b>KHTN</b> chỉ chọn được lớp 6–9.</li>
+        <li><b>Vật lý, Hóa học, Sinh học</b> mặc định gắn THPT (lớp 10–12).</li>
+        <li><b>Tiểu học</b> chỉ có Toán và Khác.</li>
+        <li>Chuyên đề chỉ hiện những mục khớp với môn và lớp đã chọn.</li>
+      </ul>
+      <div class="note"><b>Cần xác nhận:</b> danh sách tỉnh thành dùng 34 đơn vị hành chính cấp tỉnh áp dụng từ 01/7/2025. Nhờ An Yênnn xác nhận trước khi nạp dữ liệu.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="gialap" class="band"><div class="wrap">
+  <div class="sec-h"><h2>6. Kết nối máy tính giả lập BITEX</h2><p>Kết quả đọc mã bản thử nghiệm của cả hai máy ngày 10/12/2026.</p></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Hạng mục</th><th>fx-580VN X</th><th>fx-880BTG PLUS</th><th>Cần cho BITEX Journal</th></tr></thead>
+    <tbody>
+    <tr><td>Cổng kết nối khi nhúng vào trang khác</td><td>Có, 3 lệnh: <code>hello</code>, <code>export</code>, <code>highlight</code></td><td>Có, cùng 3 lệnh</td><td>Dùng được ngay</td></tr>
+    <tr><td>Danh sách tên miền được phép</td><td>Đang trống</td><td>Đang trống</td><td>Thêm tên miền của tạp chí</td></tr>
+    <tr><td>Nhật ký phím (keylog)</td><td>Có: sao chép Word (font ES03), ký hiệu, PNG, JSON</td><td>Có: sao chép Word (font CW01), ký hiệu, PNG, JSON</td><td><b>Thiếu lệnh lấy keylog qua cổng</b></td></tr>
+    <tr><td>Chụp màn hình LCD</td><td>Chưa có</td><td>Chưa có</td><td><b>Thiếu, cần bổ sung</b></td></tr>
+    <tr><td>Tô sáng phím hướng dẫn</td><td>Có (<code>highlight</code>)</td><td>Có</td><td>Dùng cho nút "Bấm thử" của người đọc</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2" style="margin-top:20px">
+    <div>
+      <h3 style="margin-top:0">Cách hoạt động trong Studio</h3>
+      <ol>
+        <li>Giáo viên bấm nút <b>Máy tính</b> trên thanh công cụ và chọn đời máy.</li>
+        <li>Giả lập mở trong khung bên phải trình soạn thảo. Keylog cập nhật trực tiếp bên dưới máy.</li>
+        <li>Bấm <b>Chèn keylog</b>, <b>Chèn ảnh màn hình</b> hoặc <b>Chèn khối CASIO</b> (cả hai) vào vị trí con trỏ.</li>
+        <li>Khối đã chèn vẫn sửa được: thêm chú thích, kết quả, hoặc lấy lại keylog mới.</li>
+      </ol>
+      <p><b>Keylog lưu dạng dữ liệu JSON, không lưu dạng ảnh.</b> Khi hiển thị, trang vẽ chuỗi phím bằng bộ hình phím có sẵn của giả lập. Nhờ vậy chữ sắc nét, tìm kiếm được, sửa được sau khi chèn và dùng được cho chức năng "Bấm thử".</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Đề xuất bổ sung cổng (cho đội giả lập)</h3>
+<pre>trang → máy:  { bitex: 'keylog', id }
+máy → trang:  { bitex: 'keylog', id, ok: true,
+                data: { model, exportedAt,
+                        keys: [{ step, key, label,
+                                 mode, modifier }] } }
+
+trang → máy:  { bitex: 'screenshot', id }
+máy → trang:  { bitex: 'screenshot', id, ok: true,
+                data: { mime: 'image/png',
+                        width, height, dataUrl } }
+
+máy → trang:  { bitex: 'keylog-changed', count }
+              (máy tự báo khi có phím mới)</pre>
+      <p>Dữ liệu trả về của <code>keylog</code> trùng định dạng nút "Tải JSON" hiện có, nên đội giả lập chỉ cần nối hàm sẵn có vào cổng. Lệnh <code>screenshot</code> cần viết mới.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="quanta" class="band"><div class="wrap">
+  <div class="sec-h"><h2>7. Tham khảo Quanta Magazine: học gì, bỏ gì</h2><p>Đo trực tiếp trên quantamagazine.org ngày 10/12/2026.</p></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Thành phần</th><th>Quanta làm thế nào</th><th>BITEX Journal áp dụng</th></tr></thead>
+    <tbody>
+    <tr><td>Font</td><td>Noe Display cho tiêu đề (40px), Merriweather cho thân bài (16px, giãn dòng 30px, cột 560px), Pangram cho menu và nhãn</td><td>Giữ nguyên cấu trúc 3 font; đổi font tiêu đề sang Noto Serif Display có tiếng Việt</td></tr>
+    <tr><td>Màu</td><td>Chữ #1A1A1A, một màu nhấn cam #FF8600, thang xám, chân trang đen</td><td>Một màu nhấn theo bộ màu chọn ở mục 10; màu phụ chỉ dùng cho nhãn môn</td></tr>
+    <tr><td>Nhãn chuyên mục</td><td>10px, đậm 800, viết hoa, giãn chữ, gạch chân màu nhấn</td><td>Áp dụng cho nhãn Môn · Chuyên đề</td></tr>
+    <tr><td>Trang chủ</td><td>Ảnh tràn màn hình, bài nổi bật, lưới bài, Most Read, video, podcast, bản tin</td><td>Bài nổi bật, lưới bài mới, dải theo môn, Đọc nhiều, chuỗi chuyên đề, tác giả tiêu biểu</td></tr>
+    <tr><td>Trang chuyên mục</td><td>Tên chuyên mục cỡ lớn, danh sách hàng ngang, bộ lọc chủ đề có tìm kiếm ở cột phải</td><td>Trang môn, lớp, chuyên đề với bộ lọc nhiều tiêu chí</td></tr>
+    <tr><td>Trang bài viết</td><td>3 cột: tác giả và thẻ ở trái, thân bài giữa, chia sẻ và trích dẫn nổi ở phải; bài liên quan, bình luận, bài tiếp theo ở cuối</td><td>Giữ bố cục; cột trái thêm trường, tỉnh, môn, khối dạy; cột phải thêm mục lục</td></tr>
+    <tr><td>Công thức</td><td>MathJax</td><td>KaTeX (nhẹ và nhanh hơn)</td></tr>
+    <tr><td>Bình luận</td><td>Disqus, có kiểm duyệt, thu gọn mặc định, lời nhắc quy tắc ở đầu</td><td>Hệ bình luận riêng, kiểm duyệt sau (mục 11)</td></tr>
+    <tr><td>Không áp dụng</td><td>Ảnh minh họa vẽ riêng cho từng bài; thanh đầu trong suốt đè lên ảnh</td><td>Giáo viên không có họa sĩ; ảnh tải lên có thể làm chữ khó đọc</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="giaodien" class="band"><div class="wrap">
+  <div class="sec-h"><h2>8. Giao diện chính</h2><p>Bản phác trang bài viết dùng đúng font đề xuất và đổi màu theo bộ màu chọn ở mục 10. Nội dung bài là ví dụ.</p></div>
+  <div class="mock" id="mock">
+    <div class="mk-top"><span class="mk-logo">BITEX Journal</span><span>Toán</span><span>Vật lý</span><span>Hóa học</span><span>Sinh học</span><span>KHTN</span><span>Chuyên đề</span><span class="r"><span>Tìm kiếm</span><span class="mk-btn">Đăng nhập</span></span></div>
+    <div class="mk-hero"></div>
+    <div class="mk-art">
+      <div class="mk-side"><b>Nguyễn Thị Lan</b>THPT Lê Quý Đôn<br>TP. Đà Nẵng<br>Toán · Khối 10, 11<br><br>Đăng 08/12/2026<br>Đọc trong 6 phút<br><br><span class="chip">Hàm số</span><span class="chip">Lớp 10</span><span class="chip">CASIO</span><br><br><b>In / PDF</b></div>
+      <div>
+        <span class="kick">TOÁN · HÀM SỐ BẬC HAI</span>
+        <h3 class="mk-t">Tìm đỉnh parabol nhanh bằng chức năng Table của máy tính</h3>
+        <p class="mk-dek">Ba bước giúp học sinh lớp 10 kiểm tra tọa độ đỉnh, đồng thời hiểu vì sao bảng giá trị đối xứng quanh đỉnh.</p>
+        <p class="mk-body">Với hàm số y = x² − 4x + 3, hoành độ đỉnh là x = −b/2a = 2. Ta lập bảng giá trị trong đoạn [0; 4] với bước nhảy 1 để quan sát tính đối xứng.</p>
+        <div class="casio"><div class="h">KHỐI CASIO · fx-580VN X</div>
+          <div class="keys"><i>MENU</i><i>8</i><i>ALPHA</i><i>)</i><i>x²</i><i>−</i><i>4</i><i>ALPHA</i><i>)</i><i>+</i><i>3</i><i>=</i><i>0</i><i>=</i><i>4</i><i>=</i><i>1</i><i>=</i></div>
+          <div class="lcd"><span>x = 2</span><span>f(x) = −1</span></div>
+          <div class="act">▶ Bấm thử trên giả lập</div>
+        </div>
+      </div>
+      <div class="mk-side"><b>Mục lục</b>1. Đặt vấn đề<br>2. Lập bảng giá trị<br>3. Nhận xét<br><br><b>Cùng chuyên đề</b>Khảo sát hàm bậc hai bằng bảng giá trị<br><br>Bất phương trình bậc hai với máy 880BTG PLUS</div>
+    </div>
+  </div>
+  <p style="margin-top:8px;font-size:13px;color:var(--mute)">Tên giáo viên, trường, chuỗi phím trong bản phác là ví dụ minh họa; chuỗi phím chưa đối chiếu với máy.</p>
+
+  <div class="wf">
+    <div class="wfb"><h4>Trang chủ</h4>
+      <div class="row"><div class="box">Thanh đầu: logo · Môn · Chuyên đề · Tìm kiếm · Đăng nhập</div></div>
+      <div class="row r2"><div class="box a">Bài nổi bật: ảnh lớn, nhãn, tiêu đề, sa-pô, tác giả</div><div class="box">3 bài mới</div></div>
+      <div class="row r4"><div class="box">Toán</div><div class="box">Vật lý</div><div class="box">Hóa học</div><div class="box">Sinh, KHTN</div></div>
+      <div class="row r2"><div class="box">Lưới bài mới nhất</div><div class="box">Đọc nhiều tuần này</div></div>
+      <div class="row"><div class="box">Chuỗi chuyên đề · Tác giả tiêu biểu · Giới thiệu BITEX Journal · Chân trang</div></div>
+    </div>
+    <div class="wfb"><h4>Studio soạn bài</h4>
+      <div class="row"><div class="box">Thanh công cụ: Đoạn · Tiêu đề · Công thức · <b>Máy tính</b> · Ảnh · Video · Bảng · Hộp ghi nhớ</div></div>
+      <div class="row r3"><div class="box">Bài của tôi theo trạng thái</div><div class="box a">Trình soạn thảo theo khối</div><div class="box a">Máy giả lập + keylog + nút Chèn</div></div>
+      <div class="row"><div class="box">Bảng thông tin bài: phân loại bắt buộc, sa-pô, ảnh bìa · Xem trước · Gửi duyệt</div></div>
+      <div class="row"><div class="box">Góp ý của biên tập viên hiển thị ngay cạnh đoạn được góp ý</div></div>
+    </div>
+    <div class="wfb"><h4>Hàng chờ duyệt</h4>
+      <div class="row r12"><div class="box">Danh sách: bài mới, bài sửa lại, bài quá hạn duyệt</div><div class="box a">Xem trước bài như người đọc, so sánh với bản cũ (bài sửa lại)</div></div>
+      <div class="row"><div class="box">Góp ý trên từng đoạn · Duyệt · Trả về · Từ chối kèm lý do</div></div>
+    </div>
+    <div class="wfb"><h4>Admin Dashboard</h4>
+      <div class="row r4"><div class="box a">Bài chờ duyệt</div><div class="box a">Tài khoản chờ</div><div class="box a">Bình luận bị báo cáo</div><div class="box a">Lượt xem tháng</div></div>
+      <div class="row r2"><div class="box">Biểu đồ bài theo tháng, môn, tỉnh</div><div class="box">Giáo viên hoạt động</div></div>
+      <div class="row"><div class="box">Người dùng · Danh mục · Bình luận · Nhật ký · Cài đặt</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="font" class="band"><div class="wrap">
+  <div class="sec-h"><h2>9. Bộ font</h2><p>Dùng cho cả web và bản In/PDF. Cỡ chữ lấy theo số đo của Quanta, chỉnh lại cho tiếng Việt có dấu.</p></div>
+  <div class="grid3">
+    <div class="spec"><div class="lab">Tiêu đề · Noto Serif Display 700 · 40px / giãn dòng 1,15</div><div class="f-title">Phương trình bậc hai và những điều thú vị</div></div>
+    <div class="spec"><div class="lab">Thân bài · Merriweather 400 · 17px / giãn dòng 1,85 · cột 640px</div><div class="f-body">Học sinh thường quên điều kiện của biệt thức. Hãy cùng kiểm tra lại bằng máy tính cầm tay, từng bước một.</div></div>
+    <div class="spec"><div class="lab">Giao diện, nhãn · Pangram (hiển thị tạm bằng Be Vietnam Pro)</div><div class="f-ui" style="font-size:11px;font-weight:800;letter-spacing:.2em">TOÁN · HÀM SỐ</div><div class="f-ui" style="font-size:16px;font-weight:600;margin-top:10px">Đăng nhập · Gửi duyệt · Lưu bài</div><div class="f-ui" style="font-size:14px;margin-top:6px;color:var(--mute)">Bộ lọc: Lớp 10 · Chuyên đề</div></div>
+  </div>
+  <div class="note"><b>Lưu ý về Pangram:</b> theo trang của hãng Pangram Pangram, bản dùng thử chỉ dành cho mục đích cá nhân, phi thương mại. Nhúng vào website cần giấy phép Web, giới hạn theo số lượt xem trang mỗi tháng. Tôi <b>chưa xác nhận được Pangram có đủ chữ tiếng Việt</b> (trang sản phẩm không liệt kê). Bản PDF có nhúng font có thể cần thêm giấy phép Desktop. Đề xuất: kiểm tra bộ ký tự và mua giấy phép trước khi lập trình. Nếu không đạt thì dùng <b>Be Vietnam Pro</b> (miễn phí, thiết kế riêng cho tiếng Việt).</div>
+  <p>Noto Serif Display, Merriweather và Be Vietnam Pro đều miễn phí. Tôi đã kiểm tra trong kho Fontsource: cả ba có bộ ký tự tiếng Việt.</p>
+</div></section>
+
+<section id="mau" class="band"><div class="wrap">
+  <div class="sec-h"><h2>10. Bốn bộ màu đề xuất</h2><p>Bấm một bộ để xem bản phác ở mục 8 đổi màu. Mỗi bộ có một màu nhấn duy nhất, giống nguyên tắc của Quanta. Tỉ lệ tương phản đã tính theo chuẩn WCAG; mức AA cho chữ thường là 4,5:1.</p></div>
+  <div class="pals" id="pals"></div>
+  <div class="scroll" style="margin-top:18px"><table id="paltab">
+    <thead><tr><th>Bộ màu</th><th>Màu nhấn</th><th>Chữ chính</th><th>Nhấn trên nền trắng</th><th>Chữ trắng trên nền nhấn</th><th>Nhấn ở chế độ tối</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p style="margin-top:14px"><b>Khuyến nghị: Xanh cobalt học thuật.</b> Màu nhấn có tương phản cao nhất sau Chàm (6,78:1), hợp tinh thần học thuật, và không trùng với màu của sáu môn. Nếu logo BITEX có màu chủ đạo rõ ràng thì lấy màu đó làm màu nhấn, giữ nguyên phần còn lại.</p>
+  <h3>Màu nhận diện sáu môn (dùng chung cho mọi bộ)</h3>
+  <p>Chỉ dùng cho nhãn môn, ảnh bìa mặc định và biểu đồ báo cáo. Tất cả đạt tối thiểu 5:1 trên nền trắng.</p>
+  <div class="subj" id="subj"></div>
+</div></section>
+
+<section id="binhluan" class="band"><div class="wrap">
+  <div class="sec-h"><h2>11. Kiểm duyệt bình luận: hiện ngay, xử lý sau</h2><p>Bình luận hiện ngay không cần duyệt trước. Ba lớp bảo vệ dựa trên nội quy công khai. Các con số là đề xuất, Admin chỉnh được.</p></div>
+  <h3 style="margin-top:0">Nội quy bình luận (hiển thị ở đầu khung bình luận)</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Mã</th><th>Quy tắc</th><th>Xử lý</th></tr></thead>
+    <tbody>
+    <tr><td>Q1</td><td>Không xúc phạm, công kích cá nhân, phân biệt đối xử</td><td>Ẩn; lặp lại thì chặn</td></tr>
+    <tr><td>Q2</td><td>Không quảng cáo, rao bán, gắn liên kết không liên quan</td><td>Ẩn, chặn thiết bị 7 ngày</td></tr>
+    <tr><td>Q3</td><td>Không đăng thông tin cá nhân của người khác (số điện thoại, địa chỉ)</td><td>Ẩn ngay</td></tr>
+    <tr><td>Q4</td><td>Không đăng đáp án đề thi đang diễn ra, nội dung vi phạm bản quyền</td><td>Ẩn</td></tr>
+    <tr><td>Q5</td><td>Bình luận đúng chủ đề bài viết, dùng tiếng Việt có dấu</td><td>Nhắc nhở; ẩn nếu lặp lại nhiều lần</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card"><b>Lớp 1 · Tự động khi gửi</b>
+      <ul style="margin-top:8px;font-size:14px">
+        <li>Bắt buộc nhập tên hiển thị; email không bắt buộc</li>
+        <li>Bẫy chống máy gửi tự động (trường ẩn) và mã kiểm tra khi gửi dồn dập</li>
+        <li>Tối đa 3 bình luận / 5 phút / thiết bị; tối đa 2.000 ký tự</li>
+        <li>Lọc từ cấm tiếng Việt có dấu, không dấu, viết lách luật</li>
+        <li>Có từ 2 liên kết trở lên, chứa số điện thoại, hoặc trùng nội dung: <b>giữ lại</b>, không hiện</li>
+      </ul></div>
+    <div class="card"><b>Lớp 2 · Cộng đồng</b>
+      <ul style="margin-top:8px;font-size:14px">
+        <li>Nút <b>Báo cáo</b> trên mỗi bình luận, chọn mã quy tắc bị vi phạm</li>
+        <li>Đủ 3 báo cáo từ 3 thiết bị khác nhau: tự ẩn, chờ xem xét</li>
+        <li>Tác giả bài viết được ẩn tạm bình luận trên bài mình; việc này chuyển lên Biên tập viên</li>
+      </ul></div>
+    <div class="card"><b>Lớp 3 · Biên tập viên</b>
+      <ul style="margin-top:8px;font-size:14px">
+        <li>Hàng chờ: bị giữ lại, bị báo cáo, bị ẩn tạm</li>
+        <li>Xử lý: Giữ · Ẩn · Xóa · Chặn thiết bị hoặc IP (7 ngày, 30 ngày, vĩnh viễn), ghi mã quy tắc</li>
+        <li>Thang xử lý: lần 1 ẩn và nhắc, lần 2 chặn 7 ngày, lần 3 chặn vĩnh viễn</li>
+        <li>Mọi thao tác ghi nhật ký</li>
+      </ul></div>
+  </div>
+  <p style="margin-top:14px">Bình luận của tài khoản đã đăng nhập có nhãn <b>Giáo viên</b>, <b>Tác giả</b> hoặc <b>Biên tập viên</b>, giúp người đọc phân biệt với bình luận ẩn danh. <b>Thích</b> tính theo thiết bị. <b>Lưu bài</b> khi chưa đăng nhập chỉ lưu trên trình duyệt đang dùng.</p>
+</div></section>
+
+<section id="baocao" class="band"><div class="wrap">
+  <div class="sec-h"><h2>12. Báo cáo trên Admin Dashboard</h2><p>Lọc được theo khoảng thời gian, môn, cấp học, tỉnh thành. Xuất Excel (font Arial).</p></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Nhóm</th><th>Chỉ số</th></tr></thead>
+    <tbody>
+    <tr><td>Nội dung</td><td>Số bài xuất bản theo tháng, môn, lớp, chuyên đề, thể loại; số bài dùng khối CASIO, chia theo đời máy</td></tr>
+    <tr><td>Duyệt bài</td><td>Bài chờ duyệt, thời gian duyệt trung bình, tỉ lệ duyệt / trả về / từ chối, số bài theo từng biên tập viên</td></tr>
+    <tr><td>Giáo viên</td><td>Đăng ký mới, đang chờ duyệt, đang hoạt động; số bài theo tỉnh thành, theo trường; tác giả tích cực</td></tr>
+    <tr><td>Người đọc</td><td>Lượt xem, bài đọc nhiều, thời gian đọc, lượt thích, lượt lưu, lượt bấm "Bấm thử"</td></tr>
+    <tr><td>Bình luận</td><td>Số bình luận, số bị báo cáo, số bị ẩn theo mã quy tắc, thiết bị bị chặn</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="hatang" class="band"><div class="wrap">
+  <div class="sec-h"><h2>13. Hạ tầng và yêu cầu kỹ thuật</h2><p>Chi tiết máy chủ chờ IT cung cấp; dưới đây là yêu cầu tối thiểu từ phía ứng dụng.</p></div>
+  <div class="grid2">
+    <ul>
+      <li><b>HTTPS bắt buộc</b>: giả lập chỉ trao đổi dữ liệu với tên miền được khai báo.</li>
+      <li><b>Lưu trữ</b>: ảnh tự nén và tạo nhiều cỡ; video tối đa 20MB, không chuyển mã. 20MB tương đương khoảng 1–2 phút video 720p.</li>
+      <li><b>Sao lưu</b> cơ sở dữ liệu và tệp tải lên hằng ngày, giữ tối thiểu 14 bản.</li>
+      <li><b>Quy mô</b>: 30 giáo viên ban đầu, một máy chủ là đủ; thiết kế để mở rộng sau.</li>
+    </ul>
+    <ul>
+      <li><b>Bảo mật</b>: mật khẩu mã hóa, giới hạn số lần đăng nhập sai, phân quyền theo vai trò, nhật ký thao tác quản trị.</li>
+      <li><b>Hiển thị</b>: dùng tốt trên điện thoại; bản In/PDF giữ font web.</li>
+      <li><b>Tìm kiếm</b> tiếng Việt có dấu và không dấu.</li>
+      <li><b>Công nghệ</b>: chốt sau khi IT cung cấp thông tin máy chủ.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="mo" class="band"><div class="wrap">
+  <div class="sec-h"><h2>14. Câu hỏi còn mở</h2><p>Cần trả lời trước khi chuyển sang mockup chi tiết.</p></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>#</th><th>Câu hỏi</th><th>Vì sao cần</th></tr></thead>
+    <tbody>
+    <tr><td>1</td><td>Đội giả lập có bổ sung được lệnh <code>keylog</code>, <code>screenshot</code> và chức năng chụp LCD như mục 6 không? Ai phụ trách?</td><td>Đây là điều kiện để làm khối CASIO</td></tr>
+    <tr><td>2</td><td>Xác minh số điện thoại bằng mã OTP qua SMS hoặc Zalo (có chi phí theo tin nhắn), hay Admin gọi điện xác nhận khi duyệt?</td><td>Quyết định cách đăng ký và chi phí vận hành</td></tr>
+    <tr><td>3</td><td>Chọn bộ màu nào ở mục 10? Gửi giúp logo BITEX và tên chính thức của tạp chí.</td><td>Chốt nhận diện</td></tr>
+    <tr><td>4</td><td>BITEX có mua được giấy phép Pangram (Web, và Desktop nếu nhúng vào PDF) không? Bộ chữ có đủ tiếng Việt không?</td><td>Nếu không, chuyển sang Be Vietnam Pro</td></tr>
+    <tr><td>5</td><td>Danh sách chuyên đề theo chương trình.</td><td>Nạp danh mục ban đầu</td></tr>
+    <tr><td>6</td><td>Xác nhận danh sách 34 tỉnh thành mới.</td><td>Hồ sơ giáo viên và báo cáo theo tỉnh</td></tr>
+    <tr><td>7</td><td>Các con số ở mục 4 và 11 (giới hạn ký tự, số báo cáo để tự ẩn, thời hạn chặn) có phù hợp không?</td><td>Cấu hình mặc định</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Bước tiếp theo đề xuất</h3>
+  <ol>
+    <li>An Yênnn xem tài liệu này và trả lời các câu hỏi mở.</li>
+    <li>Làm mockup tương tác: trang chủ, trang bài, Studio có khối CASIO, hàng chờ duyệt, Dashboard.</li>
+    <li>Gửi đặc tả cổng kết nối (mục 6) cho đội giả lập, làm song song.</li>
+    <li>Chốt công nghệ theo máy chủ của IT, sau đó lập kế hoạch xây dựng theo giai đoạn.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <p>Nguồn tham khảo: quantamagazine.org (đo ngày 10/12/2026); mã bản thử nghiệm giả lập fx-580VN X và fx-880BTG PLUS của BITEX; trang giấy phép của Pangram Pangram; kho font Fontsource.</p>
+</div></footer>
+
+<script>
+{
+const PALS=[
+ {id:'cobalt',n:'Xanh cobalt học thuật',d:'Tin cậy, học thuật. Khuyến nghị.',acc:'#1F4FD1',deep:'#0B1630',ink:'#14171F',soft:'#E8EEFF',dacc:'#7FA3FF',c:['6,78:1','17,9:1','6,78:1','7,33:1']},
+ {id:'teal',n:'Xanh ngọc',d:'Gần tông vỏ giả lập BITEX, tươi mát.',acc:'#0B7A63',deep:'#0C1A16',ink:'#14201C',soft:'#E3F4EF',dacc:'#4FD1B0',c:['5,28:1','16,8:1','5,28:1','9,43:1']},
+ {id:'ver',n:'Đỏ son tạp chí',d:'Nổi bật, chất báo in.',acc:'#C8322A',deep:'#2A0F0D',ink:'#1A1A1A',soft:'#FCEBE9',dacc:'#FF7A6E',c:['5,32:1','17,4:1','5,32:1','7,27:1']},
+ {id:'indigo',n:'Chàm',d:'Hiện đại, gợi công nghệ.',acc:'#4B3FD1',deep:'#12101F',ink:'#18162A',soft:'#EEECFF',dacc:'#A59BFF',c:['7,17:1','17,7:1','7,17:1','7,80:1']}
+];
+const SUBJ=[['Toán','#1D4ED8','6,70:1'],['Vật lý','#6D28D9','7,10:1'],['Hóa học','#B4410C','5,67:1'],['Sinh học','#15803D','5,02:1'],['KHTN','#0E7490','5,36:1'],['Khác','#4B5563','7,56:1']];
+const box=document.getElementById('pals'),tb=document.querySelector('#paltab tbody'),mock=document.getElementById('mock');
+box.innerHTML=PALS.map(p=>`<button class="pal" type="button" id="pal-${p.id}" data-id="${p.id}" aria-pressed="false"><span class="n">${p.n}</span><span class="sw"><span style="background:${p.acc}"></span><span style="background:${p.deep}"></span><span style="background:${p.ink}"></span><span style="background:${p.soft}"></span><span style="background:#FFFFFF"></span></span><span class="d">${p.d}</span></button>`).join('');
+tb.innerHTML=PALS.map(p=>`<tr><td><b>${p.n}</b></td><td><code>${p.acc}</code></td><td><code>${p.ink}</code></td><td>${p.c[0]}</td><td>${p.c[2]}</td><td><code>${p.dacc}</code> · ${p.c[3]}</td></tr>`).join('');
+document.getElementById('subj').innerHTML=SUBJ.map(s=>`<div style="background:${s[1]}">${s[0]}<small>${s[1]} · ${s[2]}</small></div>`).join('');
+const apply=id=>{const p=PALS.find(x=>x.id===id)||PALS[0];mock.style.setProperty('--pa',p.acc);mock.style.setProperty('--pd',p.deep);for(const b of box.querySelectorAll('.pal'))b.setAttribute('aria-pressed',String(b.dataset.id===p.id));try{localStorage.setItem('bj-pal',p.id)}catch(e){}};
+box.addEventListener('click',e=>{const b=e.target.closest('.pal');if(b)apply(b.dataset.id)});
+let saved='cobalt';try{saved=localStorage.getItem('bj-pal')||'cobalt'}catch(e){}
+apply(saved);
+}
+</script>
+</body>
+</html>
