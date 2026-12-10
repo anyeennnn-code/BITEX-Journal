@@ -117,6 +117,14 @@ pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);border-r
 .row{display:grid;gap:6px}
 .r2{grid-template-columns:2fr 1fr}.r3{grid-template-columns:1fr 2fr 1fr}.r4{grid-template-columns:repeat(4,minmax(0,1fr))}.r12{grid-template-columns:1fr 2fr}
 .box.a{border-style:solid;border-color:var(--acc);color:var(--acc);font-weight:700}
+.rk{display:grid;grid-template-columns:2em minmax(0,1.4fr) minmax(0,2fr) 3em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rk .no{font-weight:800;color:var(--acc);font-size:16px}
+.rk small{display:block;color:var(--mute);font-size:12.5px}
+.rk .bar{height:10px;border-radius:5px;background:var(--acc)}
+.rk .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.stat div{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;color:var(--acc);font-variant-numeric:tabular-nums}
 footer{color:var(--mute);font-size:14px}
 @media(max-width:900px){.route{grid-template-columns:minmax(0,1fr);gap:18px}.stn{padding:0 0 0 36px}.stn .dot{position:absolute;left:0;top:0}.stn::before{top:11px;left:8px;width:6px;height:calc(100% + 18px);right:auto}.stn .who{margin-top:0}.pals{grid-template-columns:repeat(2,minmax(0,1fr))}.mk-art{grid-template-columns:minmax(0,1fr)}.mk-side{display:none}.subj{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.grid2,.grid3,.under,.wf{grid-template-columns:minmax(0,1fr)}}
@@ -180,7 +188,7 @@ footer{color:var(--mute);font-size:14px}
   <div class="scroll"><table class="stack">
     <thead><tr><th>#</th><th>Phân hệ</th><th>Chức năng chính</th><th>Yêu cầu</th></tr></thead>
     <tbody>
-    <tr><td>1</td><td><b>Cổng đọc</b></td><td>Trang chủ, trang môn, trang lớp, trang chuyên đề, trang bài viết, trang tác giả, tìm kiếm, lưu trữ theo tháng, chế độ In/PDF</td><td>8</td></tr>
+    <tr><td>1</td><td><b>Cổng đọc</b></td><td>Trang chủ, trang môn, trang lớp, trang chuyên đề, trang bài viết, trang tác giả, <b>trang Cộng đồng tác giả</b> (thống kê và xếp hạng công khai), tìm kiếm, lưu trữ theo tháng, chế độ In/PDF</td><td>8</td></tr>
     <tr><td>2</td><td><b>Tài khoản</b></td><td>Đăng ký bằng số điện thoại (không cần xác minh), chờ Admin duyệt, hồ sơ (họ tên, trường, tỉnh thành, khối dạy, môn), đổi mật khẩu</td><td>4, 7</td></tr>
     <tr><td>3</td><td><b>Studio soạn bài</b></td><td>Trình soạn thảo theo khối, mẫu bài theo thể loại, công thức toán, ảnh, video 20MB, nhúng YouTube, lưu nháp tự động, xem trước, kiểm tra trước khi gửi</td><td>1, 3, 6</td></tr>
     <tr><td>4</td><td><b>Khối CASIO</b></td><td>Mở giả lập 580VN X hoặc 880BTG PLUS bên cạnh trình soạn thảo, chèn keylog và ảnh màn hình, "Bấm thử" cho người đọc</td><td>2</td></tr>
@@ -365,7 +373,8 @@ máy → trang:  { bitex: 'keylog-changed', count }
       <div class="row r2"><div class="box a">Bài nổi bật: ảnh lớn, nhãn, tiêu đề, sa-pô, tác giả</div><div class="box">3 bài mới</div></div>
       <div class="row r4"><div class="box">Toán</div><div class="box">Vật lý</div><div class="box">Hóa học</div><div class="box">Sinh, KHTN</div></div>
       <div class="row r2"><div class="box">Lưới bài mới nhất</div><div class="box">Đọc nhiều tuần này</div></div>
-      <div class="row"><div class="box">Chuỗi chuyên đề · Tác giả tiêu biểu · Giới thiệu BITEX Journal · Chân trang</div></div>
+      <div class="row r2"><div class="box a">Cộng đồng: số giáo viên · số bài đã đăng</div><div class="box a">Bảng xếp hạng tác giả (top 5)</div></div>
+      <div class="row"><div class="box">Chuỗi chuyên đề · Giới thiệu BITEX Journal · Chân trang</div></div>
     </div>
     <div class="wfb"><h4>Studio soạn bài</h4>
       <div class="row"><div class="box">Thanh công cụ: Đoạn · Tiêu đề · Công thức · <b>Máy tính</b> · Ảnh · Video · Bảng · Hộp ghi nhớ</div></div>
@@ -381,6 +390,26 @@ máy → trang:  { bitex: 'keylog-changed', count }
       <div class="row r4"><div class="box a">Bài chờ duyệt</div><div class="box a">Tài khoản chờ</div><div class="box a">Bình luận bị báo cáo</div><div class="box a">Lượt xem tháng</div></div>
       <div class="row r2"><div class="box">Biểu đồ bài theo tháng, môn, tỉnh</div><div class="box">Giáo viên hoạt động</div></div>
       <div class="row"><div class="box">Người dùng · Danh mục · Kho ảnh bìa · Bình luận · Nhật ký · Cài đặt</div></div>
+    </div>
+  </div>
+
+  <h3>Thống kê cộng đồng và bảng xếp hạng tác giả (công khai)</h3>
+  <div class="grid2">
+    <div>
+      <div class="stat"><div><b>32</b>giáo viên đang hoạt động</div><div><b>146</b>bài đã đăng</div></div>
+      <div role="list" aria-label="Bảng xếp hạng tác giả"><div class="rk"><span class="no">1</span><span><b>Nguyễn Thị Lan</b><small>THPT Lê Quý Đôn · Đà Nẵng · Toán</small></span><span><span class="bar" style="display:block;width:100%"></span></span><span class="v">18</span></div><div class="rk"><span class="no">2</span><span><b>Trần Văn Minh</b><small>THCS Nguyễn Du · Huế · KHTN</small></span><span><span class="bar" style="display:block;width:78%"></span></span><span class="v">14</span></div><div class="rk"><span class="no">3</span><span><b>Lê Hoàng Anh</b><small>THPT Chu Văn An · Hà Nội · Vật lý</small></span><span><span class="bar" style="display:block;width:61%"></span></span><span class="v">11</span></div><div class="rk"><span class="no">4</span><span><b>Phạm Thu Hà</b><small>THPT Phan Bội Châu · Nghệ An · Hóa học</small></span><span><span class="bar" style="display:block;width:50%"></span></span><span class="v">9</span></div><div class="rk"><span class="no">5</span><span><b>Võ Minh Khoa</b><small>TH Kim Đồng · Cần Thơ · Toán</small></span><span><span class="bar" style="display:block;width:39%"></span></span><span class="v">7</span></div></div>
+      <p style="margin-top:8px;font-size:13px;color:var(--mute)">Số liệu và tên trong bản phác là ví dụ minh họa.</p>
+    </div>
+    <div>
+      <ul>
+        <li><b>Vị trí:</b> trang chủ hiện hai con số tổng và top 5 tác giả; nút "Xem toàn bộ" mở trang <b>Cộng đồng tác giả</b> với bảng xếp hạng đầy đủ.</li>
+        <li><b>Số giáo viên:</b> chỉ đếm tài khoản đã được Admin duyệt và đang hoạt động.</li>
+        <li><b>Số bài:</b> chỉ đếm bài <b>đã xuất bản</b>; bài nháp, chờ duyệt, bị từ chối, đã gỡ không tính. Bài sửa và duyệt lại vẫn tính là một bài.</li>
+        <li><b>Xếp hạng:</b> theo số bài đã xuất bản, cao xuống thấp. Bằng số bài thì ai đạt số đó sớm hơn đứng trước (đề xuất).</li>
+        <li><b>Bộ lọc trên trang Cộng đồng:</b> tháng này, năm học này, toàn thời gian; theo môn, cấp học, tỉnh thành.</li>
+        <li><b>Mỗi dòng hiển thị:</b> thứ hạng, họ tên, trường, tỉnh, môn, số bài; bấm vào tên mở trang tác giả.</li>
+        <li><b>Cập nhật:</b> ngay khi một bài được duyệt xuất bản.</li>
+      </ul>
     </div>
   </div>
 </div></section>
@@ -497,6 +526,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <tr><td>3</td><td>Font giao diện: mua giấy phép Pangram, hay dùng font miễn phí Plus Jakarta Sans (khuyến nghị) hoặc Lexend?</td><td>Chốt bộ font trước khi lập trình</td></tr>
     <tr><td>4</td><td>Danh sách chuyên đề theo chương trình.</td><td>Nạp danh mục ban đầu</td></tr>
     <tr><td>5</td><td>Các con số ở mục 4 và 11 (giới hạn ký tự, số báo cáo để tự ẩn, thời hạn chặn) có phù hợp không?</td><td>Cấu hình mặc định</td></tr>
+    <tr><td>6</td><td>Bảng xếp hạng công khai họ tên, trường, tỉnh của giáo viên: cần ghi điều khoản đồng ý khi đăng ký, hay cho giáo viên tự chọn ẩn khỏi bảng?</td><td>Quyền riêng tư của giáo viên</td></tr>
     </tbody>
   </table></div>
   <h3>Bước tiếp theo đề xuất</h3>
