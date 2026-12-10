@@ -14,7 +14,7 @@
    COLOUR nền trắng, mực gần đen, một màu nhấn xanh cobalt (bộ màu khuyến nghị)
    TYPE   Arial cho thân tài liệu (quy ước tài liệu); mẫu font đề xuất hiển thị đúng font
    LAYOUT tiêu đề + kết luận trên cùng, sơ đồ toàn chiều rộng; điện thoại xếp dọc */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#14171f,#e9ebf0);--mute:light-dark(#596070,#a3aab8);--line:light-dark(#dde1e8,#2b303a);--soft:light-dark(#f3f5f9,#191c23);--acc:light-dark(#1f4fd1,#7fa3ff);--accsoft:light-dark(#e8eeff,#1a2547);--warn:light-dark(#9a3412,#ffb38a);--warnsoft:light-dark(#fff3ea,#2a1a10)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#14171f,#e9ebf0);--mute:light-dark(#596070,#a3aab8);--line:light-dark(#dde1e8,#2b303a);--soft:light-dark(#f3f5f9,#191c23);--acc:light-dark(#c8322a,#ff7a6e);--accsoft:light-dark(#fcebe9,#3a1714);--warn:light-dark(#9a3412,#ffb38a);--warnsoft:light-dark(#fff3ea,#2a1a10)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -139,7 +139,7 @@ footer{color:var(--mute);font-size:14px}
   <div><span class="tag">Bản để xem xét</span><span class="tag">Phiên bản 1</span></div>
   <h1>BITEX Journal: đề xuất tổng quan giao diện và phân hệ</h1>
   <p class="meta">Ngày 10/12/2026 · Người nhận: An Yênnn · Tổng hợp từ yêu cầu ban đầu và hai lượt xác nhận</p>
-  <p class="lede"><b>Kết luận:</b> BITEX Journal là tạp chí trực tuyến cho giáo viên Toán, Lý, Hóa, Sinh, KHTN, gồm 9 phân hệ, 4 vai trò, hai lớp duyệt (tài khoản và bài viết). Giao diện theo phong cách Quanta Magazine: 3 font theo vai trò, một màu nhấn. Điểm khác biệt là <b>khối CASIO</b>: giáo viên bấm máy giả lập BITEX ngay trong trang soạn bài rồi chèn keylog vào bài. Bản giả lập đã có cổng kết nối và keylog; <b>còn thiếu lệnh lấy keylog qua cổng và chức năng chụp màn hình</b>, cần bổ sung trước khi làm khối CASIO.</p>
+  <p class="lede"><b>Kết luận:</b> BITEX Journal là tạp chí trực tuyến cho giáo viên Toán, Lý, Hóa, Sinh, KHTN, gồm 9 phân hệ, 4 vai trò, hai lớp duyệt (tài khoản và bài viết). Giao diện theo phong cách Quanta Magazine: 3 font theo vai trò, một màu nhấn. Điểm khác biệt là <b>khối CASIO</b>: giáo viên bấm máy giả lập BITEX ngay trong trang soạn bài rồi chèn keylog vào bài. Bản giả lập đã có keylog nhưng chưa có lệnh lấy keylog qua cổng và chưa chụp được màn hình; tạp chí có thể <b>tự làm phần này mà không cần đội giả lập</b> bằng cách đặt bản sao giả lập trên cùng tên miền (mục 6).</p>
 
   <div class="route" aria-label="Hành trình một bài viết qua các phân hệ">
     <div class="stn"><div class="dot"></div><div class="who">Giáo viên</div><div class="nm">Đăng ký tài khoản</div><ul><li>Số điện thoại, trường, tỉnh, khối, môn</li><li>Admin duyệt tài khoản</li></ul></div>
@@ -167,7 +167,7 @@ footer{color:var(--mute);font-size:14px}
     <thead><tr><th>Nội dung</th><th>Quyết định</th><th>Ảnh hưởng thiết kế</th></tr></thead>
     <tbody>
     <tr><td>Máy tính giả lập</td><td>Bản riêng của BITEX: fx-580VN X và fx-880BTG PLUS, chạy ngay trong trang soạn bài</td><td>Nhúng giả lập vào khung bên cạnh trình soạn thảo, trao đổi dữ liệu qua cổng kết nối (mục 6)</td></tr>
-    <tr><td>Chụp màn hình giả lập</td><td>Giả lập chưa có</td><td>Cần đội giả lập bổ sung chức năng chụp màn hình LCD</td></tr>
+    <tr><td>Chụp màn hình giả lập</td><td>Giả lập chưa có</td><td>Tạp chí tự chụp vùng LCD khi đặt bản sao giả lập cùng tên miền (mục 6, phương án A)</td></tr>
     <tr><td>Bản quyền hình phím CASIO</td><td>Không cần xử lý thêm</td><td>Dùng bộ hình phím có sẵn trong giả lập</td></tr>
     <tr><td>Công thức toán</td><td>Thư viện miễn phí, thao tác tương tự MathType</td><td>MathLive để soạn, KaTeX để hiển thị (chưa kiểm chứng giấy phép)</td></tr>
     <tr><td>Duyệt</td><td>Duyệt cả tài khoản và bài viết; bài sửa phải duyệt lại; có biên tập viên, duyệt chung mọi môn</td><td>Hai hàng chờ; một vai trò Biên tập viên không phân môn</td></tr>
@@ -176,8 +176,8 @@ footer{color:var(--mute);font-size:14px}
     <tr><td>Chuyên đề</td><td>Admin quản lý, phân loại theo chương trình; An Yênnn sẽ cung cấp danh sách</td><td>Cấu trúc danh mục dạng cây (mục 5)</td></tr>
     <tr><td>Tương tác</td><td>Bình luận, thích, lưu bài; không bắt buộc đăng nhập; bình luận hiện ngay, không duyệt trước</td><td>Kiểm duyệt sau theo nội quy (mục 11)</td></tr>
     <tr><td>Video</td><td>Tải trực tiếp tối đa 20MB và nhúng YouTube</td><td>Gợi ý dùng YouTube cho video dài</td></tr>
-    <tr><td>Nhận diện</td><td>Dùng nhận diện BITEX</td><td>Bộ màu chọn ở mục 10; cần logo BITEX</td></tr>
-    <tr><td>Font</td><td>Tiêu đề Noto Serif Display, thân bài Merriweather, giao diện và nhãn dùng Pangram; bản in/PDF giữ font như web</td><td>Pangram cần mua giấy phép; phương án miễn phí thay thế: Plus Jakarta Sans (mục 9)</td></tr>
+    <tr><td>Nhận diện</td><td>Dùng nhận diện BITEX</td><td>Bộ màu <b>Đỏ son tạp chí</b> (mục 10); còn cần logo BITEX</td></tr>
+    <tr><td>Font</td><td>Tiêu đề Noto Serif Display, thân bài Merriweather, giao diện và nhãn dùng <b>Plus Jakarta Sans</b>; bản in/PDF giữ font như web</td><td>Cả ba font miễn phí, có tiếng Việt; không cần mua giấy phép</td></tr>
     <tr><td>Hạ tầng</td><td>Khoảng 30 giáo viên ban đầu, máy chủ công ty, IT vận hành; tên miền và ngân sách để sau</td><td>Một máy chủ là đủ; cần HTTPS và sao lưu</td></tr>
     </tbody>
   </table></div>
@@ -226,7 +226,7 @@ footer{color:var(--mute);font-size:14px}
       <h3>Tài khoản giáo viên</h3>
       <div class="flow"><span class="st">Đăng ký</span><span class="ar">→</span><span class="st">Chờ duyệt</span><span class="ar">→</span><span class="st on">Hoạt động</span></div>
       <div class="flow"><span class="st alt">Từ chối (kèm lý do)</span><span class="st alt">Tạm khóa</span></div>
-      <p>Thông tin khi đăng ký: họ tên, số điện thoại (dùng làm tên đăng nhập, mỗi số chỉ đăng ký một tài khoản, không cần xác minh), mật khẩu, trường, tỉnh thành, cấp học, khối dạy (chọn nhiều), môn (chọn nhiều). Tài khoản đang chờ duyệt vẫn đăng nhập được để soạn nháp, nhưng chưa gửi duyệt được.</p>
+      <p>Thông tin khi đăng ký: họ tên, số điện thoại (dùng làm tên đăng nhập, mỗi số chỉ đăng ký một tài khoản, không cần xác minh), mật khẩu, trường, tỉnh thành, cấp học, khối dạy (chọn nhiều), môn (chọn nhiều). Khi đăng ký, giáo viên phải <b>đánh dấu đồng ý điều khoản</b>: cho phép hiển thị công khai họ tên, trường, tỉnh thành, môn, khối dạy và số bài đã đăng trên bài viết, trang tác giả và bảng xếp hạng. Không đồng ý thì không đăng ký được. Hệ thống lưu lại thời điểm đồng ý và phiên bản điều khoản. Tài khoản đang chờ duyệt vẫn đăng nhập được để soạn nháp, nhưng chưa gửi duyệt được.</p>
     </div>
     <div>
       <h3>Bài viết</h3>
@@ -237,7 +237,7 @@ footer{color:var(--mute);font-size:14px}
     </div>
   </div>
   <h3>Kiểm tra trước khi gửi duyệt (định dạng chuẩn, yêu cầu 6)</h3>
-  <p>Bắt buộc có: tiêu đề (tối đa 120 ký tự), sa-pô (tối đa 300 ký tự), cấp học, lớp, môn, ít nhất một chủ đề hoặc chuyên đề, thể loại, <b>ảnh bìa</b>. Giới hạn ký tự là con số đề xuất.</p>
+  <p>Bắt buộc có: tiêu đề (tối đa 120 ký tự), sa-pô (tối đa 300 ký tự), cấp học, lớp, môn, ít nhất một chủ đề hoặc chuyên đề, thể loại, <b>ảnh bìa</b>. Giới hạn ký tự đã xác nhận.</p>
   <h3>Ảnh bìa bắt buộc và kho ảnh</h3>
   <ul>
     <li>Giáo viên <b>tải ảnh của mình</b> hoặc <b>chọn ảnh từ kho</b>. Chưa có ảnh bìa thì không gửi duyệt được.</li>
@@ -307,7 +307,7 @@ footer{color:var(--mute);font-size:14px}
       <p><b>Keylog lưu dạng dữ liệu JSON, không lưu dạng ảnh.</b> Khi hiển thị, trang vẽ chuỗi phím bằng bộ hình phím có sẵn của giả lập. Nhờ vậy chữ sắc nét, tìm kiếm được, sửa được sau khi chèn và dùng được cho chức năng "Bấm thử".</p>
     </div>
     <div>
-      <h3 style="margin-top:0">Đề xuất bổ sung cổng (cho đội giả lập)</h3>
+      <h3 style="margin-top:0">Đặc tả bổ sung cổng (phương án C, nếu có người giữ mã giả lập)</h3>
 <pre>trang → máy:  { bitex: 'keylog', id }
 máy → trang:  { bitex: 'keylog', id, ok: true,
                 data: { model, exportedAt,
@@ -324,6 +324,17 @@ máy → trang:  { bitex: 'keylog-changed', count }
       <p>Dữ liệu trả về của <code>keylog</code> trùng định dạng nút "Tải JSON" hiện có, nên đội giả lập chỉ cần nối hàm sẵn có vào cổng. Lệnh <code>screenshot</code> cần viết mới.</p>
     </div>
   </div>
+  <h3>Phương án tự làm, không cần đội giả lập</h3>
+  <p>Trình duyệt chỉ cho trang soạn bài đọc vào bên trong giả lập khi cả hai nằm <b>cùng một tên miền</b>. Giả lập hiện chạy ở tên miền riêng (netlify.app), nên muốn tự làm thì phải đặt một bản sao giả lập lên tên miền của tạp chí.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Phương án</th><th>Cách làm</th><th>Ưu điểm</th><th>Hạn chế</th></tr></thead>
+    <tbody>
+    <tr><td><b>A. Bản sao cùng tên miền</b> (khuyến nghị)</td><td>Chép nguyên thư mục giả lập lên máy chủ tạp chí, ví dụ <code>/gia-lap/580/</code>, <code>/gia-lap/880/</code>. Trang soạn bài đọc keylog từ hàm có sẵn của giả lập (dữ liệu giống nút "Tải JSON") và chụp vùng màn hình LCD (là phần tử HTML) thành ảnh PNG bằng thư viện chuyển HTML sang ảnh.</td><td>Không sửa một dòng mã giả lập. Có cả keylog lẫn ảnh màn hình. Liền mạch như thiết kế ở trên.</td><td>Mỗi khi giả lập ra bản mới phải chép lại (IT có thể tự động hóa). Ảnh chụp từ HTML cần kiểm thử để chắc font LCD hiển thị đúng. Đọc hàm nội bộ nên đổi mã giả lập có thể làm hỏng kết nối; cần kiểm tra lại mỗi lần cập nhật.</td></tr>
+    <tr><td><b>B. Tải tệp rồi kéo thả</b></td><td>Giáo viên bấm "Tải JSON" hoặc "Tải ảnh PNG" có sẵn trên giả lập, rồi kéo thả tệp vào trình soạn thảo. Trình soạn thảo đọc tệp JSON và tạo khối CASIO.</td><td>Làm được ngay, không cần chép hay sửa gì.</td><td>Thêm thao tác tải và kéo thả. Chưa có ảnh màn hình LCD (giả lập chưa có chức năng này).</td></tr>
+    <tr><td><b>C. Tự viết thêm lệnh vào cổng</b></td><td>Viết thêm lệnh <code>keylog</code>, <code>screenshot</code> như đặc tả ở trên vào tệp <code>bridge.js</code> của giả lập.</td><td>Kết nối ổn định nhất, giả lập vẫn ở tên miền riêng.</td><td>Vẫn phải sửa và phát hành lại giả lập, nên cần người giữ mã nguồn giả lập.</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px">Đề xuất: làm <b>A</b> cho bản chính, giữ <b>B</b> làm đường dự phòng (ví dụ khi giả lập vừa cập nhật mà bản sao chưa kịp chép lại). Điều kiện: BITEX đồng ý đặt bản sao giả lập trên máy chủ tạp chí.</p>
 </div></section>
 
 <section id="quanta" class="band"><div class="wrap">
@@ -409,6 +420,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
         <li><b>Bộ lọc trên trang Cộng đồng:</b> tháng này, năm học này, toàn thời gian; theo môn, cấp học, tỉnh thành.</li>
         <li><b>Mỗi dòng hiển thị:</b> thứ hạng, họ tên, trường, tỉnh, môn, số bài; bấm vào tên mở trang tác giả.</li>
         <li><b>Cập nhật:</b> ngay khi một bài được duyệt xuất bản.</li>
+        <li><b>Quyền riêng tư:</b> giáo viên đã đồng ý công khai các thông tin này qua điều khoản khi đăng ký (mục 4).</li>
       </ul>
     </div>
   </div>
@@ -421,7 +433,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <div class="spec"><div class="lab">Thân bài · Merriweather 400 · 17px / giãn dòng 1,85 · cột 640px</div><div class="f-body">Học sinh thường quên điều kiện của biệt thức. Hãy cùng kiểm tra lại bằng máy tính cầm tay, từng bước một.</div></div>
     <div class="spec"><div class="lab">Giao diện, nhãn · Plus Jakarta Sans (thay Pangram, miễn phí)</div><div class="f-ui" style="font-size:11px;font-weight:800;letter-spacing:.2em">TOÁN · HÀM SỐ</div><div class="f-ui" style="font-size:16px;font-weight:600;margin-top:10px">Đăng nhập · Gửi duyệt · Lưu bài</div><div class="f-ui" style="font-size:14px;margin-top:6px;color:var(--mute)">Bộ lọc: Lớp 10 · Chuyên đề</div></div>
   </div>
-  <div class="note"><b>Lưu ý về Pangram:</b> theo trang của hãng Pangram Pangram, bản dùng thử chỉ dành cho mục đích cá nhân, phi thương mại. Nhúng vào website cần giấy phép Web, giới hạn theo số lượt xem trang mỗi tháng. Tôi <b>chưa xác nhận được Pangram có đủ chữ tiếng Việt</b> (trang sản phẩm không liệt kê). Bản PDF có nhúng font có thể cần thêm giấy phép Desktop. Đề xuất: kiểm tra bộ ký tự và mua giấy phép trước khi lập trình. Nếu không mua giấy phép, dùng một font miễn phí trong bảng dưới.</div>
+  <div class="note"><b>Vì sao không dùng Pangram:</b> theo trang của hãng Pangram Pangram, bản dùng thử chỉ dành cho mục đích cá nhân, phi thương mại. Nhúng vào website cần giấy phép Web, giới hạn theo số lượt xem trang mỗi tháng. Tôi <b>chưa xác nhận được Pangram có đủ chữ tiếng Việt</b> (trang sản phẩm không liệt kê). Bản PDF có nhúng font có thể cần thêm giấy phép Desktop. Đề xuất: kiểm tra bộ ký tự và mua giấy phép trước khi lập trình. <b>Đã chốt dùng Plus Jakarta Sans</b> thay cho Pangram.</div>
   <p>Noto Serif Display và Merriweather đều miễn phí và có bộ ký tự tiếng Việt (đã kiểm tra trong kho Fontsource).</p>
   <h3>Font miễn phí thay cho Pangram</h3>
   <p>Năm font không chân miễn phí (giấy phép SIL Open Font License, dùng được cho web, PDF và in ấn thương mại), cùng nhóm hình học như Pangram. Tôi đã kiểm tra trong kho Fontsource: cả năm đều có bộ ký tự tiếng Việt. Hai mẫu chữ trong bảng hiển thị bằng chính font đó.</p>
@@ -429,7 +441,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <thead><tr><th>Font</th><th>Mẫu chữ</th><th>Nhận xét</th></tr></thead>
     <tbody><tr><td><b>Plus Jakarta Sans</b><br><span style="font-size:13px;color:var(--mute)">Khuyến nghị</span></td><td><span style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.2em">TOÁN · HÀM SỐ</span><br><span style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:16px;font-weight:600">Đăng nhập · Gửi duyệt · Lưu bài</span></td><td>Hình học, hiện đại, chữ tròn và gọn; gần Pangram nhất về cảm giác</td></tr><tr><td><b>Lexend</b><br><span style="font-size:13px;color:var(--mute)">Phương án 2</span></td><td><span style="font-family:'Lexend',Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.2em">TOÁN · HÀM SỐ</span><br><span style="font-family:'Lexend',Arial,sans-serif;font-size:16px;font-weight:600">Đăng nhập · Gửi duyệt · Lưu bài</span></td><td>Hình học, thiết kế để dễ đọc, hợp với giáo dục; khoảng chữ rộng hơn</td></tr><tr><td><b>Be Vietnam Pro</b><br><span style="font-size:13px;color:var(--mute)">Phương án 3</span></td><td><span style="font-family:'Be Vietnam Pro',Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.2em">TOÁN · HÀM SỐ</span><br><span style="font-family:'Be Vietnam Pro',Arial,sans-serif;font-size:16px;font-weight:600">Đăng nhập · Gửi duyệt · Lưu bài</span></td><td>Thiết kế riêng cho tiếng Việt, dấu đặt đẹp nhất; ít "hình học" hơn</td></tr><tr><td><b>Montserrat</b><br><span style="font-size:13px;color:var(--mute)">Tham khảo</span></td><td><span style="font-family:'Montserrat',Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.2em">TOÁN · HÀM SỐ</span><br><span style="font-family:'Montserrat',Arial,sans-serif;font-size:16px;font-weight:600">Đăng nhập · Gửi duyệt · Lưu bài</span></td><td>Hình học, chữ rộng, phổ biến; dễ trông quen thuộc</td></tr><tr><td><b>Manrope</b><br><span style="font-size:13px;color:var(--mute)">Tham khảo</span></td><td><span style="font-family:'Manrope',Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.2em">TOÁN · HÀM SỐ</span><br><span style="font-family:'Manrope',Arial,sans-serif;font-size:16px;font-weight:600">Đăng nhập · Gửi duyệt · Lưu bài</span></td><td>Bán hình học, hẹp và gọn; hợp bảng số liệu Dashboard</td></tr></tbody>
   </table></div>
-  <p style="margin-top:12px"><b>Khuyến nghị: Plus Jakarta Sans</b> cho giao diện và nhãn. Đây là font gần Pangram nhất về dáng chữ và có đủ độ đậm từ 200 đến 800 cho nhãn viết hoa. Bản phác ở mục 8 đã chuyển sang font này. Nếu ưu tiên độ dễ đọc cho học sinh, chọn Lexend.</p>
+  <p style="margin-top:12px"><b>Đã chọn: Plus Jakarta Sans</b> cho giao diện và nhãn. Đây là font gần Pangram nhất về dáng chữ và có đủ độ đậm từ 200 đến 800 cho nhãn viết hoa. Bản phác ở mục 8 đã chuyển sang font này.</p>
 </div></section>
 
 <section id="mau" class="band"><div class="wrap">
@@ -439,14 +451,14 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <thead><tr><th>Bộ màu</th><th>Màu nhấn</th><th>Chữ chính</th><th>Nhấn trên nền trắng</th><th>Chữ trắng trên nền nhấn</th><th>Nhấn ở chế độ tối</th></tr></thead>
     <tbody></tbody>
   </table></div>
-  <p style="margin-top:14px"><b>Khuyến nghị: Xanh cobalt học thuật.</b> Màu nhấn có tương phản cao nhất sau Chàm (6,78:1), hợp tinh thần học thuật, và không trùng với màu của sáu môn. Nếu logo BITEX có màu chủ đạo rõ ràng thì lấy màu đó làm màu nhấn, giữ nguyên phần còn lại.</p>
+  <p style="margin-top:14px"><b>Đã chọn: Đỏ son tạp chí</b> (màu nhấn <code>#C8322A</code>, tương phản 5,32:1 trên nền trắng; chế độ tối <code>#FF7A6E</code>). Bản phác mục 8 và màu nhấn của chính tài liệu này đã đổi sang bộ màu này; ba bộ còn lại giữ để so sánh.</p>
   <h3>Màu nhận diện sáu môn (dùng chung cho mọi bộ)</h3>
-  <p>Chỉ dùng cho nhãn môn, khung ảnh trong kho ảnh và biểu đồ báo cáo. Tất cả đạt tối thiểu 5:1 trên nền trắng.</p>
+  <p>Chỉ dùng cho nhãn môn, khung ảnh trong kho ảnh và biểu đồ báo cáo. Tất cả đạt tối thiểu 4,5:1 trên nền trắng (chuẩn AA). Màu Hóa học đổi từ cam đất sang vàng nghệ <code>#A16207</code> để không lẫn với màu nhấn đỏ son.</p>
   <div class="subj" id="subj"></div>
 </div></section>
 
 <section id="binhluan" class="band"><div class="wrap">
-  <div class="sec-h"><h2>11. Kiểm duyệt bình luận: hiện ngay, xử lý sau</h2><p>Bình luận hiện ngay không cần duyệt trước. Ba lớp bảo vệ dựa trên nội quy công khai. Các con số là đề xuất, Admin chỉnh được.</p></div>
+  <div class="sec-h"><h2>11. Kiểm duyệt bình luận: hiện ngay, xử lý sau</h2><p>Bình luận hiện ngay không cần duyệt trước. Ba lớp bảo vệ dựa trên nội quy công khai. Các con số đã xác nhận; Admin vẫn chỉnh được sau này.</p></div>
   <h3 style="margin-top:0">Nội quy bình luận (hiển thị ở đầu khung bình luận)</h3>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Mã</th><th>Quy tắc</th><th>Xử lý</th></tr></thead>
@@ -521,19 +533,16 @@ máy → trang:  { bitex: 'keylog-changed', count }
   <div class="scroll"><table class="stack">
     <thead><tr><th>#</th><th>Câu hỏi</th><th>Vì sao cần</th></tr></thead>
     <tbody>
-    <tr><td>1</td><td>Đội giả lập có bổ sung được lệnh <code>keylog</code>, <code>screenshot</code> và chức năng chụp LCD như mục 6 không? Ai phụ trách?</td><td>Đây là điều kiện để làm khối CASIO</td></tr>
-    <tr><td>2</td><td>Chọn bộ màu nào ở mục 10? Gửi giúp logo BITEX và tên chính thức của tạp chí.</td><td>Chốt nhận diện</td></tr>
-    <tr><td>3</td><td>Font giao diện: mua giấy phép Pangram, hay dùng font miễn phí Plus Jakarta Sans (khuyến nghị) hoặc Lexend?</td><td>Chốt bộ font trước khi lập trình</td></tr>
-    <tr><td>4</td><td>Danh sách chuyên đề theo chương trình.</td><td>Nạp danh mục ban đầu</td></tr>
-    <tr><td>5</td><td>Các con số ở mục 4 và 11 (giới hạn ký tự, số báo cáo để tự ẩn, thời hạn chặn) có phù hợp không?</td><td>Cấu hình mặc định</td></tr>
-    <tr><td>6</td><td>Bảng xếp hạng công khai họ tên, trường, tỉnh của giáo viên: cần ghi điều khoản đồng ý khi đăng ký, hay cho giáo viên tự chọn ẩn khỏi bảng?</td><td>Quyền riêng tư của giáo viên</td></tr>
+    <tr><td>1</td><td>BITEX có đồng ý đặt bản sao giả lập trên máy chủ tạp chí để tự kết nối (phương án A, mục 6) không?</td><td>Điều kiện để làm khối CASIO không cần đội giả lập</td></tr>
+    <tr><td>2</td><td>Gửi giúp logo BITEX và tên chính thức của tạp chí (bộ màu đã chọn: Đỏ son tạp chí).</td><td>Chốt nhận diện</td></tr>
+    <tr><td>3</td><td>Danh sách chuyên đề theo chương trình.</td><td>Nạp danh mục ban đầu</td></tr>
     </tbody>
   </table></div>
   <h3>Bước tiếp theo đề xuất</h3>
   <ol>
     <li>An Yênnn xem tài liệu này và trả lời các câu hỏi mở.</li>
     <li>Làm mockup tương tác: trang chủ, trang bài, Studio có khối CASIO, hàng chờ duyệt, Dashboard.</li>
-    <li>Gửi đặc tả cổng kết nối (mục 6) cho đội giả lập, làm song song.</li>
+    <li>Thử phương án A (bản sao giả lập cùng tên miền) với cả hai máy để kiểm tra keylog và ảnh chụp LCD.</li>
     <li>Chốt công nghệ theo máy chủ của IT, sau đó lập kế hoạch xây dựng theo giai đoạn.</li>
   </ol>
 </div></section>
@@ -546,19 +555,19 @@ máy → trang:  { bitex: 'keylog-changed', count }
 <script>
 {
 const PALS=[
- {id:'cobalt',n:'Xanh cobalt học thuật',d:'Tin cậy, học thuật. Khuyến nghị.',acc:'#1F4FD1',deep:'#0B1630',ink:'#14171F',soft:'#E8EEFF',dacc:'#7FA3FF',c:['6,78:1','17,9:1','6,78:1','7,33:1']},
+ {id:'cobalt',n:'Xanh cobalt học thuật',d:'Tin cậy, học thuật.',acc:'#1F4FD1',deep:'#0B1630',ink:'#14171F',soft:'#E8EEFF',dacc:'#7FA3FF',c:['6,78:1','17,9:1','6,78:1','7,33:1']},
  {id:'teal',n:'Xanh ngọc',d:'Gần tông vỏ giả lập BITEX, tươi mát.',acc:'#0B7A63',deep:'#0C1A16',ink:'#14201C',soft:'#E3F4EF',dacc:'#4FD1B0',c:['5,28:1','16,8:1','5,28:1','9,43:1']},
- {id:'ver',n:'Đỏ son tạp chí',d:'Nổi bật, chất báo in.',acc:'#C8322A',deep:'#2A0F0D',ink:'#1A1A1A',soft:'#FCEBE9',dacc:'#FF7A6E',c:['5,32:1','17,4:1','5,32:1','7,27:1']},
+ {id:'ver',n:'Đỏ son tạp chí',d:'Nổi bật, chất báo in. Đã chọn.',acc:'#C8322A',deep:'#2A0F0D',ink:'#1A1A1A',soft:'#FCEBE9',dacc:'#FF7A6E',c:['5,32:1','17,4:1','5,32:1','7,27:1']},
  {id:'indigo',n:'Chàm',d:'Hiện đại, gợi công nghệ.',acc:'#4B3FD1',deep:'#12101F',ink:'#18162A',soft:'#EEECFF',dacc:'#A59BFF',c:['7,17:1','17,7:1','7,17:1','7,80:1']}
 ];
-const SUBJ=[['Toán','#1D4ED8','6,70:1'],['Vật lý','#6D28D9','7,10:1'],['Hóa học','#B4410C','5,67:1'],['Sinh học','#15803D','5,02:1'],['KHTN','#0E7490','5,36:1'],['Khác','#4B5563','7,56:1']];
+const SUBJ=[['Toán','#1D4ED8','6,70:1'],['Vật lý','#6D28D9','7,10:1'],['Hóa học','#A16207','4,92:1'],['Sinh học','#15803D','5,02:1'],['KHTN','#0E7490','5,36:1'],['Khác','#4B5563','7,56:1']];
 const box=document.getElementById('pals'),tb=document.querySelector('#paltab tbody'),mock=document.getElementById('mock');
 box.innerHTML=PALS.map(p=>`<button class="pal" type="button" id="pal-${p.id}" data-id="${p.id}" aria-pressed="false"><span class="n">${p.n}</span><span class="sw"><span style="background:${p.acc}"></span><span style="background:${p.deep}"></span><span style="background:${p.ink}"></span><span style="background:${p.soft}"></span><span style="background:#FFFFFF"></span></span><span class="d">${p.d}</span></button>`).join('');
 tb.innerHTML=PALS.map(p=>`<tr><td><b>${p.n}</b></td><td><code>${p.acc}</code></td><td><code>${p.ink}</code></td><td>${p.c[0]}</td><td>${p.c[2]}</td><td><code>${p.dacc}</code> · ${p.c[3]}</td></tr>`).join('');
 document.getElementById('subj').innerHTML=SUBJ.map(s=>`<div style="background:${s[1]}">${s[0]}<small>${s[1]} · ${s[2]}</small></div>`).join('');
-const apply=id=>{const p=PALS.find(x=>x.id===id)||PALS[0];mock.style.setProperty('--pa',p.acc);mock.style.setProperty('--pd',p.deep);for(const b of box.querySelectorAll('.pal'))b.setAttribute('aria-pressed',String(b.dataset.id===p.id));try{localStorage.setItem('bj-pal',p.id)}catch(e){}};
+const apply=id=>{const p=PALS.find(x=>x.id===id)||PALS[0];mock.style.setProperty('--pa',p.acc);mock.style.setProperty('--pd',p.deep);for(const b of box.querySelectorAll('.pal'))b.setAttribute('aria-pressed',String(b.dataset.id===p.id));try{localStorage.setItem('bj-pal2',p.id)}catch(e){}};
 box.addEventListener('click',e=>{const b=e.target.closest('.pal');if(b)apply(b.dataset.id)});
-let saved='cobalt';try{saved=localStorage.getItem('bj-pal')||'cobalt'}catch(e){}
+let saved='ver';try{saved=localStorage.getItem('bj-pal2')||'ver'}catch(e){}
 apply(saved);
 }
 </script>
