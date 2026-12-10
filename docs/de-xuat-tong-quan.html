@@ -139,7 +139,7 @@ footer{color:var(--mute);font-size:14px}
   <div><span class="tag">Bản để xem xét</span><span class="tag">Phiên bản 1</span></div>
   <h1>BITEX Journal: đề xuất tổng quan giao diện và phân hệ</h1>
   <p class="meta">Ngày 10/12/2026 · Người nhận: An Yênnn · Tổng hợp từ yêu cầu ban đầu và hai lượt xác nhận</p>
-  <p class="lede"><b>Kết luận:</b> BITEX Journal là tạp chí trực tuyến cho giáo viên Toán, Lý, Hóa, Sinh, KHTN, gồm 9 phân hệ, 4 vai trò, hai lớp duyệt (tài khoản và bài viết). Giao diện theo phong cách Quanta Magazine: 3 font theo vai trò, một màu nhấn. Điểm khác biệt là <b>khối CASIO</b>: giáo viên bấm máy giả lập BITEX ngay trong trang soạn bài rồi chèn keylog vào bài. Bản giả lập đã có keylog nhưng chưa có lệnh lấy keylog qua cổng và chưa chụp được màn hình; tạp chí có thể <b>tự làm phần này mà không cần đội giả lập</b> bằng cách đặt bản sao giả lập trên cùng tên miền (mục 6).</p>
+  <p class="lede"><b>Kết luận:</b> BITEX Journal là tạp chí trực tuyến cho giáo viên Toán, Lý, Hóa, Sinh, KHTN, gồm 9 phân hệ, 4 vai trò, hai lớp duyệt (tài khoản và bài viết). Giao diện theo phong cách Quanta Magazine: 3 font theo vai trò, một màu nhấn. Điểm khác biệt là <b>khối CASIO</b>: giáo viên bấm máy giả lập BITEX ngay trong trang soạn bài rồi chèn keylog vào bài. Bản giả lập đã có keylog nhưng chưa có lệnh lấy keylog qua cổng và chưa chụp được màn hình; đã chọn <b>phương án C</b>: phía tạp chí viết sẵn các lệnh bổ sung cho cổng kết nối, rồi gửi người giữ mã nguồn giả lập đưa vào và phát hành (mục 6).</p>
 
   <div class="route" aria-label="Hành trình một bài viết qua các phân hệ">
     <div class="stn"><div class="dot"></div><div class="who">Giáo viên</div><div class="nm">Đăng ký tài khoản</div><ul><li>Số điện thoại, trường, tỉnh, khối, môn</li><li>Admin duyệt tài khoản</li></ul></div>
@@ -167,7 +167,7 @@ footer{color:var(--mute);font-size:14px}
     <thead><tr><th>Nội dung</th><th>Quyết định</th><th>Ảnh hưởng thiết kế</th></tr></thead>
     <tbody>
     <tr><td>Máy tính giả lập</td><td>Bản riêng của BITEX: fx-580VN X và fx-880BTG PLUS, chạy ngay trong trang soạn bài</td><td>Nhúng giả lập vào khung bên cạnh trình soạn thảo, trao đổi dữ liệu qua cổng kết nối (mục 6)</td></tr>
-    <tr><td>Chụp màn hình giả lập</td><td>Giả lập chưa có</td><td>Tạp chí tự chụp vùng LCD khi đặt bản sao giả lập cùng tên miền (mục 6, phương án A)</td></tr>
+    <tr><td>Chụp màn hình giả lập</td><td>Giả lập chưa có</td><td>Phía tạp chí viết lệnh <code>screenshot</code> (kèm chức năng chụp LCD), người giữ mã đưa vào giả lập (mục 6, phương án C)</td></tr>
     <tr><td>Bản quyền hình phím CASIO</td><td>Không cần xử lý thêm</td><td>Dùng bộ hình phím có sẵn trong giả lập</td></tr>
     <tr><td>Công thức toán</td><td>Thư viện miễn phí, thao tác tương tự MathType</td><td>MathLive để soạn, KaTeX để hiển thị (chưa kiểm chứng giấy phép)</td></tr>
     <tr><td>Duyệt</td><td>Duyệt cả tài khoản và bài viết; bài sửa phải duyệt lại; có biên tập viên, duyệt chung mọi môn</td><td>Hai hàng chờ; một vai trò Biên tập viên không phân môn</td></tr>
@@ -307,7 +307,7 @@ footer{color:var(--mute);font-size:14px}
       <p><b>Keylog lưu dạng dữ liệu JSON, không lưu dạng ảnh.</b> Khi hiển thị, trang vẽ chuỗi phím bằng bộ hình phím có sẵn của giả lập. Nhờ vậy chữ sắc nét, tìm kiếm được, sửa được sau khi chèn và dùng được cho chức năng "Bấm thử".</p>
     </div>
     <div>
-      <h3 style="margin-top:0">Đặc tả bổ sung cổng (phương án C, nếu có người giữ mã giả lập)</h3>
+      <h3 style="margin-top:0">Đặc tả lệnh bổ sung cho cổng (phương án C, đã chọn)</h3>
 <pre>trang → máy:  { bitex: 'keylog', id }
 máy → trang:  { bitex: 'keylog', id, ok: true,
                 data: { model, exportedAt,
@@ -324,17 +324,23 @@ máy → trang:  { bitex: 'keylog-changed', count }
       <p>Dữ liệu trả về của <code>keylog</code> trùng định dạng nút "Tải JSON" hiện có, nên đội giả lập chỉ cần nối hàm sẵn có vào cổng. Lệnh <code>screenshot</code> cần viết mới.</p>
     </div>
   </div>
-  <h3>Phương án tự làm, không cần đội giả lập</h3>
+  <h3>So sánh ba phương án kết nối</h3>
   <p>Trình duyệt chỉ cho trang soạn bài đọc vào bên trong giả lập khi cả hai nằm <b>cùng một tên miền</b>. Giả lập hiện chạy ở tên miền riêng (netlify.app), nên muốn tự làm thì phải đặt một bản sao giả lập lên tên miền của tạp chí.</p>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Phương án</th><th>Cách làm</th><th>Ưu điểm</th><th>Hạn chế</th></tr></thead>
     <tbody>
-    <tr><td><b>A. Bản sao cùng tên miền</b> (khuyến nghị)</td><td>Chép nguyên thư mục giả lập lên máy chủ tạp chí, ví dụ <code>/gia-lap/580/</code>, <code>/gia-lap/880/</code>. Trang soạn bài đọc keylog từ hàm có sẵn của giả lập (dữ liệu giống nút "Tải JSON") và chụp vùng màn hình LCD (là phần tử HTML) thành ảnh PNG bằng thư viện chuyển HTML sang ảnh.</td><td>Không sửa một dòng mã giả lập. Có cả keylog lẫn ảnh màn hình. Liền mạch như thiết kế ở trên.</td><td>Mỗi khi giả lập ra bản mới phải chép lại (IT có thể tự động hóa). Ảnh chụp từ HTML cần kiểm thử để chắc font LCD hiển thị đúng. Đọc hàm nội bộ nên đổi mã giả lập có thể làm hỏng kết nối; cần kiểm tra lại mỗi lần cập nhật.</td></tr>
+    <tr><td><b>A. Bản sao cùng tên miền</b></td><td>Chép nguyên thư mục giả lập lên máy chủ tạp chí, ví dụ <code>/gia-lap/580/</code>, <code>/gia-lap/880/</code>. Trang soạn bài đọc keylog từ hàm có sẵn của giả lập (dữ liệu giống nút "Tải JSON") và chụp vùng màn hình LCD (là phần tử HTML) thành ảnh PNG bằng thư viện chuyển HTML sang ảnh.</td><td>Không sửa một dòng mã giả lập. Có cả keylog lẫn ảnh màn hình. Liền mạch như thiết kế ở trên.</td><td>Mỗi khi giả lập ra bản mới phải chép lại (IT có thể tự động hóa). Ảnh chụp từ HTML cần kiểm thử để chắc font LCD hiển thị đúng. Đọc hàm nội bộ nên đổi mã giả lập có thể làm hỏng kết nối; cần kiểm tra lại mỗi lần cập nhật.</td></tr>
     <tr><td><b>B. Tải tệp rồi kéo thả</b></td><td>Giáo viên bấm "Tải JSON" hoặc "Tải ảnh PNG" có sẵn trên giả lập, rồi kéo thả tệp vào trình soạn thảo. Trình soạn thảo đọc tệp JSON và tạo khối CASIO.</td><td>Làm được ngay, không cần chép hay sửa gì.</td><td>Thêm thao tác tải và kéo thả. Chưa có ảnh màn hình LCD (giả lập chưa có chức năng này).</td></tr>
-    <tr><td><b>C. Tự viết thêm lệnh vào cổng</b></td><td>Viết thêm lệnh <code>keylog</code>, <code>screenshot</code> như đặc tả ở trên vào tệp <code>bridge.js</code> của giả lập.</td><td>Kết nối ổn định nhất, giả lập vẫn ở tên miền riêng.</td><td>Vẫn phải sửa và phát hành lại giả lập, nên cần người giữ mã nguồn giả lập.</td></tr>
+    <tr><td><b>C. Tự viết thêm lệnh vào cổng</b> (đã chọn)</td><td>Viết thêm lệnh <code>keylog</code>, <code>screenshot</code> như đặc tả ở trên vào tệp <code>bridge.js</code> của giả lập.</td><td>Kết nối ổn định nhất, giả lập vẫn ở tên miền riêng.</td><td>Vẫn phải sửa và phát hành lại giả lập, nên cần người giữ mã nguồn giả lập.</td></tr>
     </tbody>
   </table></div>
-  <p style="margin-top:12px">Đề xuất: làm <b>A</b> cho bản chính, giữ <b>B</b> làm đường dự phòng (ví dụ khi giả lập vừa cập nhật mà bản sao chưa kịp chép lại). Điều kiện: BITEX đồng ý đặt bản sao giả lập trên máy chủ tạp chí.</p>
+  <p style="margin-top:12px"><b>Đã chọn phương án C</b>, giữ <b>B</b> làm đường dự phòng (khi giả lập chưa phát hành bản có lệnh mới). Cách làm:</p>
+  <ol>
+    <li>Phía tạp chí viết bản bổ sung cho cả hai máy: lệnh <code>keylog</code> (nối hàm sẵn có của nút "Tải JSON"), lệnh <code>screenshot</code> (chức năng chụp vùng LCD thành PNG, viết mới), thông báo <code>keylog-changed</code>.</li>
+    <li>Kèm theo: bản mô tả thay đổi, các tệp sửa đổi và trang thử nghiệm nhỏ để người giữ mã tự kiểm tra trước khi đưa vào.</li>
+    <li>An Yênnn gửi bộ này cho người giữ mã nguồn giả lập; người giữ mã chỉnh trong mã nguồn và phát hành.</li>
+    <li>Khi có tên miền chính thức của tạp chí, người giữ mã khai báo tên miền đó trong thẻ <code>bitex-export-origins</code> của cả hai máy.</li>
+  </ol>
 </div></section>
 
 <section id="quanta" class="band"><div class="wrap">
@@ -533,7 +539,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
   <div class="scroll"><table class="stack">
     <thead><tr><th>#</th><th>Câu hỏi</th><th>Vì sao cần</th></tr></thead>
     <tbody>
-    <tr><td>1</td><td>BITEX có đồng ý đặt bản sao giả lập trên máy chủ tạp chí để tự kết nối (phương án A, mục 6) không?</td><td>Điều kiện để làm khối CASIO không cần đội giả lập</td></tr>
+    <tr><td>1</td><td>Tên miền chính thức của tạp chí (để người giữ mã khai báo trong danh sách được phép của giả lập).</td><td>Khối CASIO chỉ kết nối được với tên miền đã khai báo</td></tr>
     <tr><td>2</td><td>Gửi giúp logo BITEX và tên chính thức của tạp chí (bộ màu đã chọn: Đỏ son tạp chí).</td><td>Chốt nhận diện</td></tr>
     <tr><td>3</td><td>Danh sách chuyên đề theo chương trình.</td><td>Nạp danh mục ban đầu</td></tr>
     </tbody>
@@ -542,7 +548,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
   <ol>
     <li>An Yênnn xem tài liệu này và trả lời các câu hỏi mở.</li>
     <li>Làm mockup tương tác: trang chủ, trang bài, Studio có khối CASIO, hàng chờ duyệt, Dashboard.</li>
-    <li>Thử phương án A (bản sao giả lập cùng tên miền) với cả hai máy để kiểm tra keylog và ảnh chụp LCD.</li>
+    <li>Viết bản bổ sung cổng kết nối (phương án C, mục 6) cho cả hai máy, kèm trang thử nghiệm, để An Yênnn gửi người giữ mã nguồn giả lập.</li>
     <li>Chốt công nghệ theo máy chủ của IT, sau đó lập kế hoạch xây dựng theo giai đoạn.</li>
   </ol>
 </div></section>
