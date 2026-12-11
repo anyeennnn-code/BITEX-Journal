@@ -256,13 +256,20 @@ footer{color:var(--mute);font-size:14px}
       <li>Dòng ghi nguồn ảnh tự thêm dưới chú thích, giáo viên không xóa được.</li>
       <li>Ảnh minh họa và ảnh bìa nằm chung một <b>Thư viện ảnh</b>, khác nhau ở cách phân loại: ảnh bìa theo môn và chuyên đề, ảnh minh họa theo chủ đề hình ảnh. Một ảnh có thể dùng cho cả hai.</li>
       <li>Admin quản lý chủ đề, thêm và gỡ ảnh; giáo viên được <b>đề xuất ảnh</b> của mình vào thư viện, Admin duyệt rồi mới dùng chung.</li>
-      <li>Mỗi ảnh lưu nguồn và quyền sử dụng. Chỉ nhận ảnh BITEX tự chụp, đã mua bản quyền, hoặc từ nguồn cho phép dùng lại; không lấy ảnh tùy ý trên mạng.</li>
+      <li>Mỗi ảnh lưu nguồn và quyền sử dụng. Ảnh lấy từ <b>nguồn miễn phí cho phép dùng lại</b> (bảng dưới) hoặc ảnh giáo viên tự chụp; không lấy ảnh tùy ý trên mạng.</li>
     </ul>
     <div class="scroll"><table>
       <thead><tr><th>Chủ đề hình ảnh (đề xuất ban đầu)</th><th>Ví dụ ảnh</th></tr></thead>
       <tbody><tr><td><b>Hình học</b></td><td>khối hộp, hình trụ, mái nhà, viên gạch, bánh xe</td></tr><tr><td><b>Công trình, kiến trúc</b></td><td>tòa nhà, cây cầu, cột điện, tháp nước, sân trường</td></tr><tr><td><b>Cảnh vật</b></td><td>đường phố, núi, sông, cánh đồng, bầu trời</td></tr><tr><td><b>Con người</b></td><td>học sinh, giáo viên, vận động viên, người lao động</td></tr><tr><td><b>Thiên nhiên, sinh vật</b></td><td>cây cối, động vật, tế bào, hoa quả</td></tr><tr><td><b>Dụng cụ, thí nghiệm</b></td><td>thước, compa, cân, ống nghiệm, mạch điện</td></tr><tr><td><b>Đời sống, kinh tế</b></td><td>chợ, cửa hàng, hóa đơn, xe cộ, tiền</td></tr><tr><td><b>Thể thao, chuyển động</b></td><td>sân bóng, đường đua, ném bóng, xe chạy</td></tr></tbody>
     </table></div>
   </div>
+  <h3>Nguồn ảnh miễn phí đề xuất cho thư viện</h3>
+  <p>Thư viện ảnh minh họa dùng nguồn miễn phí. Bảng dưới so sánh bốn nguồn theo điều kiện trong giấy phép và quy định API của từng nơi. Một số chi tiết lấy từ trang tổng hợp, nên cần đọc lại văn bản giấy phép hiện hành trước khi đưa vào dùng.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Nguồn</th><th>Giấy phép</th><th>Quy định khi dùng API</th><th>Hạn chế cần lưu ý</th><th>Vai trò đề xuất</th></tr></thead>
+    <tbody><tr><td><b>Pixabay</b></td><td>Pixabay Content License: dùng miễn phí, kể cả thương mại; không bắt buộc ghi nguồn</td><td>Không dùng link ảnh của Pixabay lâu dài; phải <b>tải ảnh về máy chủ</b> rồi mới dùng. Xin ghi "Pixabay" ở kết quả tìm kiếm</td><td>Không bán lại ảnh nguyên gốc, không đưa lên kho ảnh hay trang hình nền khác. Có cả ảnh do AI tạo</td><td><b>Nguồn chính</b>: cách dùng API khớp với việc lưu ảnh vào thư viện</td></tr><tr><td><b>Pexels</b></td><td>Pexels License: dùng miễn phí, kể cả thương mại; không bắt buộc ghi nguồn</td><td>Bắt buộc có link về Pexels khi dùng API (ví dụ "Ảnh từ Pexels"); API miễn phí nếu tuân thủ điều khoản</td><td>Không bán ảnh nguyên gốc, không phát tán trên kho ảnh khác; không dùng API để sao chép chức năng cốt lõi của Pexels</td><td><b>Nguồn bổ sung</b></td></tr><tr><td><b>Unsplash</b></td><td>Unsplash License: dùng miễn phí, kể cả thương mại</td><td>Phải dùng link ảnh của Unsplash, báo lượt tải khi giáo viên chèn ảnh, ghi tên tác giả và Unsplash kèm link</td><td>Không được gom ảnh Unsplash để dựng dịch vụ tương tự hoặc cạnh tranh</td><td>Chỉ dùng kiểu tìm và chèn trực tiếp, <b>không</b> chép vào thư viện</td></tr><tr><td><b>Openverse (gồm Wikimedia Commons, Flickr…)</b></td><td>Nhiều giấy phép Creative Commons khác nhau, xem từng ảnh</td><td>API lọc được ảnh cho phép dùng thương mại và cho phép chỉnh sửa</td><td>Hầu hết phải ghi tác giả và giấy phép đúng mẫu của từng ảnh</td><td>Dùng khi cần <b>địa danh, công trình có thật</b> mà kho ảnh khác không có</td></tr></tbody>
+  </table></div>
+  <p style="margin-top:12px"><b>Cách làm đề xuất:</b> Admin tìm ảnh qua API của Pixabay và Pexels ngay trong trang quản trị, chọn từng ảnh, gắn chủ đề rồi lưu vào thư viện, kèm tên tác giả, nguồn, giấy phép và đường dẫn gốc. Không tải hàng loạt tự động. Dòng ghi nguồn dưới ảnh trong bài luôn ghi tên nguồn, kể cả khi giấy phép không bắt buộc. Cần đăng ký khóa API miễn phí của từng nguồn dưới tên BITEX.</p>
   <h3>Mẫu bài theo thể loại (đề xuất)</h3>
   <div class="grid3">
     <div class="card"><b>Hướng dẫn giải bằng CASIO</b><br>Đề bài, Hướng dẫn bấm máy (khối CASIO), Giải thích, Lưu ý sai lầm, Bài tập tương tự</div>
@@ -559,7 +566,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <tr><td>1</td><td>Tên miền chính thức của tạp chí (để người giữ mã khai báo trong danh sách được phép của giả lập). <b>An Yênnn sẽ cung cấp sau.</b></td><td>Không chặn việc viết lệnh bổ sung; chỉ cần trước khi chạy thật khối CASIO</td></tr>
     <tr><td>2</td><td>Gửi giúp logo BITEX và tên chính thức của tạp chí (bộ màu đã chọn: Đỏ son tạp chí).</td><td>Chốt nhận diện</td></tr>
     <tr><td>3</td><td>Danh sách chuyên đề theo chương trình.</td><td>Nạp danh mục ban đầu</td></tr>
-    <tr><td>4</td><td>Nguồn ảnh ban đầu cho thư viện ảnh minh họa: BITEX tự chụp, mua bản quyền, hay dùng nguồn ảnh miễn phí cho phép dùng lại? Danh sách chủ đề hình ảnh ở mục 4 đã đủ chưa?</td><td>Quyền sử dụng ảnh và dữ liệu nạp ban đầu</td></tr>
+    <tr><td>4</td><td>Thư viện ảnh dùng nguồn miễn phí (đã chốt). Chọn nguồn nào trong bảng ở mục 4 (đề xuất: Pixabay làm nguồn chính, Pexels bổ sung)? Danh sách chủ đề hình ảnh đã đủ chưa?</td><td>Quyền sử dụng ảnh và dữ liệu nạp ban đầu</td></tr>
     </tbody>
   </table></div>
   <h3>Bước tiếp theo đề xuất</h3>
