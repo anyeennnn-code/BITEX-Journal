@@ -190,9 +190,9 @@ footer{color:var(--mute);font-size:14px}
     <tbody>
     <tr><td>1</td><td><b>Cổng đọc</b></td><td>Trang chủ, trang môn, trang lớp, trang chuyên đề, trang bài viết, trang tác giả, <b>trang Cộng đồng tác giả</b> (thống kê và xếp hạng công khai), tìm kiếm, lưu trữ theo tháng, chế độ In/PDF</td><td>8</td></tr>
     <tr><td>2</td><td><b>Tài khoản</b></td><td>Đăng ký bằng số điện thoại (không cần xác minh), chờ Admin duyệt, hồ sơ (họ tên, trường, tỉnh thành, khối dạy, môn), đổi mật khẩu</td><td>4, 7</td></tr>
-    <tr><td>3</td><td><b>Studio soạn bài</b></td><td>Trình soạn thảo theo khối, mẫu bài theo thể loại, công thức toán, ảnh, video 20MB, nhúng YouTube, lưu nháp tự động, xem trước, kiểm tra trước khi gửi</td><td>1, 3, 6</td></tr>
+    <tr><td>3</td><td><b>Studio soạn bài</b></td><td>Trình soạn thảo theo khối, mẫu bài theo thể loại, công thức toán, ảnh tải lên, <b>thư viện ảnh minh họa</b>, video 20MB, nhúng YouTube, lưu nháp tự động, xem trước, kiểm tra trước khi gửi</td><td>1, 3, 6</td></tr>
     <tr><td>4</td><td><b>Khối CASIO</b></td><td>Mở giả lập 580VN X hoặc 880BTG PLUS bên cạnh trình soạn thảo, chèn keylog và ảnh màn hình, "Bấm thử" cho người đọc</td><td>2</td></tr>
-    <tr><td>5</td><td><b>Phân loại</b></td><td>Cấp học, lớp, môn, chủ đề, chuyên đề theo chương trình, thể loại, thẻ tự do; <b>kho ảnh bìa</b> phân loại theo môn và chuyên đề</td><td>5, 6</td></tr>
+    <tr><td>5</td><td><b>Phân loại</b></td><td>Cấp học, lớp, môn, chủ đề, chuyên đề theo chương trình, thể loại, thẻ tự do; <b>thư viện ảnh</b>: ảnh bìa theo môn và chuyên đề, ảnh minh họa theo chủ đề hình ảnh</td><td>5, 6</td></tr>
     <tr><td>6</td><td><b>Duyệt bài</b></td><td>Hàng chờ, góp ý trên bài, trả về, từ chối kèm lý do, duyệt lại bài đã sửa, lịch sử phiên bản</td><td>7</td></tr>
     <tr><td>7</td><td><b>Tương tác</b></td><td>Bình luận, thích, lưu bài, chia sẻ, báo cáo bình luận vi phạm</td><td>Thêm</td></tr>
     <tr><td>8</td><td><b>Admin Dashboard</b></td><td>Báo cáo, ba hàng chờ, quản lý người dùng, quản lý danh mục, kiểm duyệt bình luận, nhật ký hoạt động</td><td>8</td></tr>
@@ -246,6 +246,23 @@ footer{color:var(--mute);font-size:14px}
     <li>Ảnh giáo viên tải lên chỉ dùng cho bài đó; Admin có thể đưa vào kho chung nếu phù hợp.</li>
     <li>Mỗi ảnh trong kho ghi nguồn và quyền sử dụng; Admin thấy ảnh nào đang được nhiều bài dùng để bổ sung ảnh mới, tránh trùng lặp trên trang chủ.</li>
   </ul>
+  <h3>Thư viện ảnh minh họa (ảnh thực tế)</h3>
+  <p>Giúp giáo viên chèn ảnh thật minh họa cho nội dung bài, ví dụ bài toán đo khoảng cách giữa hai tòa nhà thì chèn ảnh hai tòa nhà, bài về thể tích thì chèn ảnh bể nước.</p>
+  <div class="grid2">
+    <ul>
+      <li>Nút <b>Thư viện ảnh</b> trên thanh công cụ Studio mở khung chọn ảnh bên cạnh trình soạn thảo.</li>
+      <li>Tìm theo <b>từ khóa</b> (ví dụ "tòa nhà", "cầu") và lọc theo <b>chủ đề hình ảnh</b> ở bảng bên. Mỗi ảnh có thể gắn nhiều chủ đề và nhiều từ khóa.</li>
+      <li>Bấm ảnh để chèn vào vị trí con trỏ, kèm chú thích; giáo viên sửa chú thích, chọn cỡ (hẹp, vừa cột chữ, tràn rộng) và vùng cắt.</li>
+      <li>Dòng ghi nguồn ảnh tự thêm dưới chú thích, giáo viên không xóa được.</li>
+      <li>Ảnh minh họa và ảnh bìa nằm chung một <b>Thư viện ảnh</b>, khác nhau ở cách phân loại: ảnh bìa theo môn và chuyên đề, ảnh minh họa theo chủ đề hình ảnh. Một ảnh có thể dùng cho cả hai.</li>
+      <li>Admin quản lý chủ đề, thêm và gỡ ảnh; giáo viên được <b>đề xuất ảnh</b> của mình vào thư viện, Admin duyệt rồi mới dùng chung.</li>
+      <li>Mỗi ảnh lưu nguồn và quyền sử dụng. Chỉ nhận ảnh BITEX tự chụp, đã mua bản quyền, hoặc từ nguồn cho phép dùng lại; không lấy ảnh tùy ý trên mạng.</li>
+    </ul>
+    <div class="scroll"><table>
+      <thead><tr><th>Chủ đề hình ảnh (đề xuất ban đầu)</th><th>Ví dụ ảnh</th></tr></thead>
+      <tbody><tr><td><b>Hình học</b></td><td>khối hộp, hình trụ, mái nhà, viên gạch, bánh xe</td></tr><tr><td><b>Công trình, kiến trúc</b></td><td>tòa nhà, cây cầu, cột điện, tháp nước, sân trường</td></tr><tr><td><b>Cảnh vật</b></td><td>đường phố, núi, sông, cánh đồng, bầu trời</td></tr><tr><td><b>Con người</b></td><td>học sinh, giáo viên, vận động viên, người lao động</td></tr><tr><td><b>Thiên nhiên, sinh vật</b></td><td>cây cối, động vật, tế bào, hoa quả</td></tr><tr><td><b>Dụng cụ, thí nghiệm</b></td><td>thước, compa, cân, ống nghiệm, mạch điện</td></tr><tr><td><b>Đời sống, kinh tế</b></td><td>chợ, cửa hàng, hóa đơn, xe cộ, tiền</td></tr><tr><td><b>Thể thao, chuyển động</b></td><td>sân bóng, đường đua, ném bóng, xe chạy</td></tr></tbody>
+    </table></div>
+  </div>
   <h3>Mẫu bài theo thể loại (đề xuất)</h3>
   <div class="grid3">
     <div class="card"><b>Hướng dẫn giải bằng CASIO</b><br>Đề bài, Hướng dẫn bấm máy (khối CASIO), Giải thích, Lưu ý sai lầm, Bài tập tương tự</div>
@@ -394,7 +411,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
       <div class="row"><div class="box">Chuỗi chuyên đề · Giới thiệu BITEX Journal · Chân trang</div></div>
     </div>
     <div class="wfb"><h4>Studio soạn bài</h4>
-      <div class="row"><div class="box">Thanh công cụ: Đoạn · Tiêu đề · Công thức · <b>Máy tính</b> · Ảnh · Video · Bảng · Hộp ghi nhớ</div></div>
+      <div class="row"><div class="box">Thanh công cụ: Đoạn · Tiêu đề · Công thức · <b>Máy tính</b> · Ảnh · <b>Thư viện ảnh</b> · Video · Bảng · Hộp ghi nhớ</div></div>
       <div class="row r3"><div class="box">Bài của tôi theo trạng thái</div><div class="box a">Trình soạn thảo theo khối</div><div class="box a">Máy giả lập + keylog + nút Chèn</div></div>
       <div class="row"><div class="box">Bảng thông tin bài: phân loại, sa-pô, ảnh bìa (tải lên hoặc chọn từ kho) · Xem trước · Gửi duyệt</div></div>
       <div class="row"><div class="box">Góp ý của biên tập viên hiển thị ngay cạnh đoạn được góp ý</div></div>
@@ -406,7 +423,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <div class="wfb"><h4>Admin Dashboard</h4>
       <div class="row r4"><div class="box a">Bài chờ duyệt</div><div class="box a">Tài khoản chờ</div><div class="box a">Bình luận bị báo cáo</div><div class="box a">Lượt xem tháng</div></div>
       <div class="row r2"><div class="box">Biểu đồ bài theo tháng, môn, tỉnh</div><div class="box">Giáo viên hoạt động</div></div>
-      <div class="row"><div class="box">Người dùng · Danh mục · Kho ảnh bìa · Bình luận · Nhật ký · Cài đặt</div></div>
+      <div class="row"><div class="box">Người dùng · Danh mục · Thư viện ảnh (bìa, minh họa, ảnh đề xuất) · Bình luận · Nhật ký · Cài đặt</div></div>
     </div>
   </div>
 
@@ -539,9 +556,10 @@ máy → trang:  { bitex: 'keylog-changed', count }
   <div class="scroll"><table class="stack">
     <thead><tr><th>#</th><th>Câu hỏi</th><th>Vì sao cần</th></tr></thead>
     <tbody>
-    <tr><td>1</td><td>Tên miền chính thức của tạp chí (để người giữ mã khai báo trong danh sách được phép của giả lập).</td><td>Khối CASIO chỉ kết nối được với tên miền đã khai báo</td></tr>
+    <tr><td>1</td><td>Tên miền chính thức của tạp chí (để người giữ mã khai báo trong danh sách được phép của giả lập). <b>An Yênnn sẽ cung cấp sau.</b></td><td>Không chặn việc viết lệnh bổ sung; chỉ cần trước khi chạy thật khối CASIO</td></tr>
     <tr><td>2</td><td>Gửi giúp logo BITEX và tên chính thức của tạp chí (bộ màu đã chọn: Đỏ son tạp chí).</td><td>Chốt nhận diện</td></tr>
     <tr><td>3</td><td>Danh sách chuyên đề theo chương trình.</td><td>Nạp danh mục ban đầu</td></tr>
+    <tr><td>4</td><td>Nguồn ảnh ban đầu cho thư viện ảnh minh họa: BITEX tự chụp, mua bản quyền, hay dùng nguồn ảnh miễn phí cho phép dùng lại? Danh sách chủ đề hình ảnh ở mục 4 đã đủ chưa?</td><td>Quyền sử dụng ảnh và dữ liệu nạp ban đầu</td></tr>
     </tbody>
   </table></div>
   <h3>Bước tiếp theo đề xuất</h3>
