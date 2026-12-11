@@ -190,9 +190,9 @@ footer{color:var(--mute);font-size:14px}
     <tbody>
     <tr><td>1</td><td><b>Cổng đọc</b></td><td>Trang chủ, trang môn, trang lớp, trang chuyên đề, trang bài viết, trang tác giả, <b>trang Cộng đồng tác giả</b> (thống kê và xếp hạng công khai), tìm kiếm, lưu trữ theo tháng, chế độ In/PDF</td><td>8</td></tr>
     <tr><td>2</td><td><b>Tài khoản</b></td><td>Đăng ký bằng số điện thoại (không cần xác minh), chờ Admin duyệt, hồ sơ (họ tên, trường, tỉnh thành, khối dạy, môn), đổi mật khẩu</td><td>4, 7</td></tr>
-    <tr><td>3</td><td><b>Studio soạn bài</b></td><td>Trình soạn thảo theo khối, mẫu bài theo thể loại, công thức toán, ảnh tải lên, <b>thư viện ảnh minh họa</b>, video 20MB, nhúng YouTube, lưu nháp tự động, xem trước, kiểm tra trước khi gửi</td><td>1, 3, 6</td></tr>
+    <tr><td>3</td><td><b>Studio soạn bài</b></td><td>Trình soạn thảo theo khối, mẫu bài theo thể loại, công thức toán, ảnh tải lên, <b>thư viện hình minh họa</b> (chỉnh được nhãn, số đo, góc), video 20MB, nhúng YouTube, lưu nháp tự động, xem trước, kiểm tra trước khi gửi</td><td>1, 3, 6</td></tr>
     <tr><td>4</td><td><b>Khối CASIO</b></td><td>Mở giả lập 580VN X hoặc 880BTG PLUS bên cạnh trình soạn thảo, chèn keylog và ảnh màn hình, "Bấm thử" cho người đọc</td><td>2</td></tr>
-    <tr><td>5</td><td><b>Phân loại</b></td><td>Cấp học, lớp, môn, chủ đề, chuyên đề theo chương trình, thể loại, thẻ tự do; <b>thư viện ảnh</b>: ảnh bìa theo môn và chuyên đề, ảnh minh họa theo chủ đề hình ảnh</td><td>5, 6</td></tr>
+    <tr><td>5</td><td><b>Phân loại</b></td><td>Cấp học, lớp, môn, chủ đề, chuyên đề theo chương trình, thể loại, thẻ tự do; <b>kho ảnh bìa</b> theo môn và chuyên đề; <b>thư viện hình minh họa</b> theo chủ đề hình</td><td>5, 6</td></tr>
     <tr><td>6</td><td><b>Duyệt bài</b></td><td>Hàng chờ, góp ý trên bài, trả về, từ chối kèm lý do, duyệt lại bài đã sửa, lịch sử phiên bản</td><td>7</td></tr>
     <tr><td>7</td><td><b>Tương tác</b></td><td>Bình luận, thích, lưu bài, chia sẻ, báo cáo bình luận vi phạm</td><td>Thêm</td></tr>
     <tr><td>8</td><td><b>Admin Dashboard</b></td><td>Báo cáo, ba hàng chờ, quản lý người dùng, quản lý danh mục, kiểm duyệt bình luận, nhật ký hoạt động</td><td>8</td></tr>
@@ -246,30 +246,80 @@ footer{color:var(--mute);font-size:14px}
     <li>Ảnh giáo viên tải lên chỉ dùng cho bài đó; Admin có thể đưa vào kho chung nếu phù hợp.</li>
     <li>Mỗi ảnh trong kho ghi nguồn và quyền sử dụng; Admin thấy ảnh nào đang được nhiều bài dùng để bổ sung ảnh mới, tránh trùng lặp trên trang chủ.</li>
   </ul>
-  <h3>Thư viện ảnh minh họa (ảnh thực tế)</h3>
-  <p>Giúp giáo viên chèn ảnh thật minh họa cho nội dung bài, ví dụ bài toán đo khoảng cách giữa hai tòa nhà thì chèn ảnh hai tòa nhà, bài về thể tích thì chèn ảnh bể nước.</p>
-  <div class="grid2">
-    <ul>
-      <li>Nút <b>Thư viện ảnh</b> trên thanh công cụ Studio mở khung chọn ảnh bên cạnh trình soạn thảo.</li>
-      <li>Tìm theo <b>từ khóa</b> (ví dụ "tòa nhà", "cầu") và lọc theo <b>chủ đề hình ảnh</b> ở bảng bên. Mỗi ảnh có thể gắn nhiều chủ đề và nhiều từ khóa.</li>
-      <li>Bấm ảnh để chèn vào vị trí con trỏ, kèm chú thích; giáo viên sửa chú thích, chọn cỡ (hẹp, vừa cột chữ, tràn rộng) và vùng cắt.</li>
-      <li>Dòng ghi nguồn ảnh tự thêm dưới chú thích, giáo viên không xóa được.</li>
-      <li>Ảnh minh họa và ảnh bìa nằm chung một <b>Thư viện ảnh</b>, khác nhau ở cách phân loại: ảnh bìa theo môn và chuyên đề, ảnh minh họa theo chủ đề hình ảnh. Một ảnh có thể dùng cho cả hai.</li>
-      <li>Admin quản lý chủ đề, thêm và gỡ ảnh; giáo viên được <b>đề xuất ảnh</b> của mình vào thư viện, Admin duyệt rồi mới dùng chung.</li>
-      <li>Mỗi ảnh lưu nguồn và quyền sử dụng. Ảnh lấy từ <b>nguồn miễn phí cho phép dùng lại</b> (bảng dưới) hoặc ảnh giáo viên tự chụp; không lấy ảnh tùy ý trên mạng.</li>
-    </ul>
-    <div class="scroll"><table>
-      <thead><tr><th>Chủ đề hình ảnh (đề xuất ban đầu)</th><th>Ví dụ ảnh</th></tr></thead>
-      <tbody><tr><td><b>Hình học</b></td><td>khối hộp, hình trụ, mái nhà, viên gạch, bánh xe</td></tr><tr><td><b>Công trình, kiến trúc</b></td><td>tòa nhà, cây cầu, cột điện, tháp nước, sân trường</td></tr><tr><td><b>Cảnh vật</b></td><td>đường phố, núi, sông, cánh đồng, bầu trời</td></tr><tr><td><b>Con người</b></td><td>học sinh, giáo viên, vận động viên, người lao động</td></tr><tr><td><b>Thiên nhiên, sinh vật</b></td><td>cây cối, động vật, tế bào, hoa quả</td></tr><tr><td><b>Dụng cụ, thí nghiệm</b></td><td>thước, compa, cân, ống nghiệm, mạch điện</td></tr><tr><td><b>Đời sống, kinh tế</b></td><td>chợ, cửa hàng, hóa đơn, xe cộ, tiền</td></tr><tr><td><b>Thể thao, chuyển động</b></td><td>sân bóng, đường đua, ném bóng, xe chạy</td></tr></tbody>
-    </table></div>
+  <h3>Thư viện hình minh họa (hình vẽ kiểu sách giáo khoa)</h3>
+  <p>Hình vẽ minh họa như trong sách giáo khoa và tài liệu học tập, <b>không phải ảnh chụp</b>. Ví dụ bài toán đo khoảng cách giữa hai tòa nhà: giáo viên chèn hình vẽ hai tòa nhà, rồi thêm điểm A, B, đoạn AB, chiều cao, góc α ngay trong bài.</p>
+  <div class="grid2" style="margin-bottom:8px">
+    <figure style="margin:0"><div style="border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff"><svg viewBox="0 0 300 200" style="display:block;width:100%;height:auto;max-height:260px" role="img" aria-label="Hình minh họa hai tòa nhà, nét đen trắng, có lớp chú thích">
+<rect width="300" height="200" fill="#ffffff"/>
+<rect x="0" y="172" width="300" height="28" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<rect x="30" y="58" width="56" height="114" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/><rect x="38" y="70" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="38" y="92" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="38" y="114" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="38" y="136" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="54" y="70" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="54" y="92" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="54" y="114" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="54" y="136" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="70" y="70" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="70" y="92" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="70" y="114" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="70" y="136" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="204" y="92" width="44" height="80" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/><rect x="214" y="104" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="214" y="126" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="214" y="148" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="230" y="104" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="230" y="126" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/><rect x="230" y="148" width="8" height="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+<circle cx="140" cy="150" r="5" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/><path d="M140 155v10M134 160h12M140 165l-5 7M140 165l5 7" stroke="#1a1a1a" stroke-width="1.4" fill="none"/>
+<g class="ann"><path d="M86 172H204" stroke="#c8322a" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="86" cy="172" r="3" fill="#c8322a"/><circle cx="204" cy="172" r="3" fill="#c8322a"/>
+<text x="80" y="190" font-size="12" font-weight="700" fill="#c8322a">A</text><text x="206" y="190" font-size="12" font-weight="700" fill="#c8322a">B</text>
+<text x="130" y="186" font-size="11" fill="#c8322a">AB = ?</text>
+<path d="M86 58V172" stroke="#c8322a" stroke-width="1.2"/><text x="92" y="64" font-size="11" fill="#c8322a">h = 40 m</text>
+<path d="M86 58L204 172" stroke="#c8322a" stroke-width="1" stroke-dasharray="3 3"/><path d="M182 172a22 22 0 0 0-6-15" stroke="#c8322a" fill="none"/><text x="160" y="166" font-size="11" fill="#c8322a">α</text></g>
+</svg></div><figcaption style="font-size:13px;color:var(--mute);margin-top:6px">Kiểu nét đen trắng</figcaption></figure>
+    <figure style="margin:0"><div style="border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff"><svg viewBox="0 0 300 200" style="display:block;width:100%;height:auto;max-height:260px" role="img" aria-label="Hình minh họa hai tòa nhà, màu phẳng, có lớp chú thích">
+<rect width="300" height="200" fill="#eaf3fb"/>
+<rect x="0" y="172" width="300" height="28" fill="#bfe0b0" stroke="#1a1a1a" stroke-width="1.2"/>
+<rect x="30" y="58" width="56" height="114" fill="#9fb7d8" stroke="#1a1a1a" stroke-width="1.6"/><rect x="38" y="70" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="38" y="92" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="38" y="114" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="38" y="136" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="54" y="70" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="54" y="92" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="54" y="114" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="54" y="136" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="70" y="70" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="70" y="92" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="70" y="114" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="70" y="136" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="204" y="92" width="44" height="80" fill="#c9b28f" stroke="#1a1a1a" stroke-width="1.6"/><rect x="214" y="104" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="214" y="126" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="214" y="148" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="230" y="104" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="230" y="126" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/><rect x="230" y="148" width="8" height="10" fill="#5d7ea8" stroke="#1a1a1a" stroke-width="1"/>
+<circle cx="140" cy="150" r="5" fill="#e07a5f" stroke="#1a1a1a" stroke-width="1.2"/><path d="M140 155v10M134 160h12M140 165l-5 7M140 165l5 7" stroke="#1a1a1a" stroke-width="1.4" fill="none"/>
+<g class="ann"><path d="M86 172H204" stroke="#c8322a" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="86" cy="172" r="3" fill="#c8322a"/><circle cx="204" cy="172" r="3" fill="#c8322a"/>
+<text x="80" y="190" font-size="12" font-weight="700" fill="#c8322a">A</text><text x="206" y="190" font-size="12" font-weight="700" fill="#c8322a">B</text>
+<text x="130" y="186" font-size="11" fill="#c8322a">AB = ?</text>
+<path d="M86 58V172" stroke="#c8322a" stroke-width="1.2"/><text x="92" y="64" font-size="11" fill="#c8322a">h = 40 m</text>
+<path d="M86 58L204 172" stroke="#c8322a" stroke-width="1" stroke-dasharray="3 3"/><path d="M182 172a22 22 0 0 0-6-15" stroke="#c8322a" fill="none"/><text x="160" y="166" font-size="11" fill="#c8322a">α</text></g>
+</svg></div><figcaption style="font-size:13px;color:var(--mute);margin-top:6px">Kiểu màu phẳng. Phần màu đỏ là lớp chú thích do giáo viên thêm. Hình là bản phác minh họa.</figcaption></figure>
   </div>
-  <h3>Nguồn ảnh miễn phí đề xuất cho thư viện</h3>
-  <p>Thư viện ảnh minh họa dùng nguồn miễn phí. Bảng dưới so sánh bốn nguồn theo điều kiện trong giấy phép và quy định API của từng nơi. Một số chi tiết lấy từ trang tổng hợp, nên cần đọc lại văn bản giấy phép hiện hành trước khi đưa vào dùng.</p>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:8px">Chèn hình</h3>
+      <ul>
+        <li>Nút <b>Hình minh họa</b> trên thanh công cụ Studio mở khung chọn hình bên cạnh trình soạn thảo.</li>
+        <li>Tìm theo <b>từ khóa</b> ("tòa nhà", "cái thang", "cột cờ") và lọc theo <b>chủ đề hình</b> (bảng bên phải).</li>
+        <li>Mỗi hình có <b>hai kiểu</b>: nét đen trắng và màu phẳng; giáo viên chọn kiểu khi chèn và đổi lại được sau đó. Hình chỉ có một kiểu thì được gắn nhãn kiểu đó.</li>
+        <li>Hình lưu dạng vector (SVG): phóng to không vỡ, in và xuất PDF sắc nét.</li>
+      </ul>
+      <h3>Chỉnh hình ngay trong bài</h3>
+      <ul>
+        <li>Lớp chú thích nằm trên hình gốc: <b>nhãn điểm</b> (A, B, C), <b>đoạn thẳng</b> và nét đứt, <b>mũi tên</b>, <b>kí hiệu góc</b> (góc vuông, α, β), <b>số đo</b> (40 m, 30°), ô chữ ngắn có công thức.</li>
+        <li>Kéo thả để đặt vị trí; chú thích bám theo hình khi đổi cỡ.</li>
+        <li>Hình gốc trong thư viện không bị thay đổi; mỗi bài lưu lớp chú thích riêng, sửa lại được bất cứ lúc nào.</li>
+        <li>Màu chú thích mặc định là màu nhấn của tạp chí; có thể đổi sang đen để in.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="scroll"><table>
+        <thead><tr><th>Chủ đề hình (đề xuất ban đầu)</th><th>Ví dụ hình vẽ</th></tr></thead>
+        <tbody>
+        <tr><td><b>Hình học, vật thể</b></td><td>khối hộp, hình trụ, hình nón, bể nước, thùng hàng</td></tr>
+        <tr><td><b>Công trình</b></td><td>tòa nhà, cây cầu, cột điện, tháp, cột cờ, cầu thang</td></tr>
+        <tr><td><b>Cảnh vật</b></td><td>con đường, dòng sông, ngọn núi, cánh đồng, bờ biển</td></tr>
+        <tr><td><b>Con người</b></td><td>học sinh, người đứng quan sát, người leo thang, vận động viên</td></tr>
+        <tr><td><b>Thiên nhiên, sinh vật</b></td><td>cây, con vật, tế bào, cơ quan, hoa quả</td></tr>
+        <tr><td><b>Dụng cụ, thí nghiệm</b></td><td>thước, compa, cân, ống nghiệm, mạch điện, ròng rọc</td></tr>
+        <tr><td><b>Giao thông, chuyển động</b></td><td>ô tô, xe đạp, tàu thuyền, máy bay, quả bóng</td></tr>
+        <tr><td><b>Đời sống</b></td><td>cửa hàng, hóa đơn, đồng hồ, lịch, bàn ghế</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <h3>Nguồn hình: kết hợp nguồn miễn phí và BITEX tự vẽ</h3>
+  <p><b>Giai đoạn đầu</b> lấy hình vẽ từ nguồn miễn phí có giấy phép rõ ràng. <b>Sau đó</b> BITEX vẽ bổ sung dần các hình hay dùng theo <b>chuẩn vẽ BITEX</b>: cùng độ dày nét, cùng bảng màu, tách lớp nét và lớp màu để mỗi hình có đủ hai kiểu. Không lấy hình từ sách giáo khoa vì thuộc bản quyền của nhà xuất bản.</p>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>Nguồn</th><th>Giấy phép</th><th>Quy định khi dùng API</th><th>Hạn chế cần lưu ý</th><th>Vai trò đề xuất</th></tr></thead>
-    <tbody><tr><td><b>Pixabay</b></td><td>Pixabay Content License: dùng miễn phí, kể cả thương mại; không bắt buộc ghi nguồn</td><td>Không dùng link ảnh của Pixabay lâu dài; phải <b>tải ảnh về máy chủ</b> rồi mới dùng. Xin ghi "Pixabay" ở kết quả tìm kiếm</td><td>Không bán lại ảnh nguyên gốc, không đưa lên kho ảnh hay trang hình nền khác. Có cả ảnh do AI tạo</td><td><b>Nguồn chính</b>: cách dùng API khớp với việc lưu ảnh vào thư viện</td></tr><tr><td><b>Pexels</b></td><td>Pexels License: dùng miễn phí, kể cả thương mại; không bắt buộc ghi nguồn</td><td>Bắt buộc có link về Pexels khi dùng API (ví dụ "Ảnh từ Pexels"); API miễn phí nếu tuân thủ điều khoản</td><td>Không bán ảnh nguyên gốc, không phát tán trên kho ảnh khác; không dùng API để sao chép chức năng cốt lõi của Pexels</td><td><b>Nguồn bổ sung</b></td></tr><tr><td><b>Unsplash</b></td><td>Unsplash License: dùng miễn phí, kể cả thương mại</td><td>Phải dùng link ảnh của Unsplash, báo lượt tải khi giáo viên chèn ảnh, ghi tên tác giả và Unsplash kèm link</td><td>Không được gom ảnh Unsplash để dựng dịch vụ tương tự hoặc cạnh tranh</td><td>Chỉ dùng kiểu tìm và chèn trực tiếp, <b>không</b> chép vào thư viện</td></tr><tr><td><b>Openverse (gồm Wikimedia Commons, Flickr…)</b></td><td>Nhiều giấy phép Creative Commons khác nhau, xem từng ảnh</td><td>API lọc được ảnh cho phép dùng thương mại và cho phép chỉnh sửa</td><td>Hầu hết phải ghi tác giả và giấy phép đúng mẫu của từng ảnh</td><td>Dùng khi cần <b>địa danh, công trình có thật</b> mà kho ảnh khác không có</td></tr></tbody>
+    <thead><tr><th>Nguồn</th><th>Giấy phép</th><th>Phù hợp</th><th>Lưu ý</th></tr></thead>
+    <tbody>
+    <tr><td><b>OpenClipart</b></td><td>CC0 (phạm vi công cộng): dùng, sửa, thương mại đều được, không cần ghi nguồn</td><td><b>Nguồn chính.</b> Nhiều hình vẽ nét và clipart đồ vật, công trình, con người</td><td>Phong cách không đồng nhất giữa các tác giả; hình chứa logo hay thương hiệu vẫn có thể bị hạn chế</td></tr>
+    <tr><td><b>Open Peeps</b></td><td>CC0</td><td>Hình người vẽ tay, ghép được tư thế; hợp chủ đề Con người</td><td>Chỉ có hình người</td></tr>
+    <tr><td><b>Pixabay</b> (mục Vector, Minh họa)</td><td>Pixabay Content License: dùng và sửa miễn phí, kể cả thương mại, không bắt buộc ghi nguồn</td><td><b>Nguồn bổ sung</b> hình màu phẳng</td><td>Không phân phối lại hình nguyên gốc đứng riêng; có cả hình do AI tạo, cần lọc khi chọn</td></tr>
+    <tr><td><b>Wikimedia Commons</b> (SVG)</td><td>Theo từng tệp, thường là CC BY-SA</td><td>Sơ đồ khoa học: tế bào, mạch điện, thí nghiệm</td><td>Phải ghi tác giả và giấy phép đầy đủ; hình đã sửa phải chia sẻ cùng giấy phép</td></tr>
+    <tr><td>unDraw, SVG Repo</td><td>unDraw: giấy phép riêng; SVG Repo: khác nhau theo từng hình</td><td>Không khuyến nghị</td><td>unDraw cấm gom thành bộ hay dịch vụ tương tự và phong cách không hợp tài liệu học tập; SVG Repo phải kiểm tra giấy phép từng hình</td></tr>
+    </tbody>
   </table></div>
-  <p style="margin-top:12px"><b>Cách làm đề xuất:</b> Admin tìm ảnh qua API của Pixabay và Pexels ngay trong trang quản trị, chọn từng ảnh, gắn chủ đề rồi lưu vào thư viện, kèm tên tác giả, nguồn, giấy phép và đường dẫn gốc. Không tải hàng loạt tự động. Dòng ghi nguồn dưới ảnh trong bài luôn ghi tên nguồn, kể cả khi giấy phép không bắt buộc. Cần đăng ký khóa API miễn phí của từng nguồn dưới tên BITEX.</p>
+  <p style="margin-top:12px"><b>Quy trình đưa hình vào thư viện:</b> Admin chọn từng hình, chuyển về chuẩn vẽ BITEX nếu cần (chỉnh nét, tạo kiểu thứ hai), gắn chủ đề và từ khóa, lưu nguồn, giấy phép, tác giả. Giáo viên được đề xuất hình tự vẽ, Admin duyệt rồi mới dùng chung. Thư viện hình minh họa tách riêng với kho ảnh bìa. Một số chi tiết giấy phép lấy từ trang tổng hợp, cần đọc lại văn bản gốc trước khi dùng.</p>
   <h3>Mẫu bài theo thể loại (đề xuất)</h3>
   <div class="grid3">
     <div class="card"><b>Hướng dẫn giải bằng CASIO</b><br>Đề bài, Hướng dẫn bấm máy (khối CASIO), Giải thích, Lưu ý sai lầm, Bài tập tương tự</div>
@@ -418,7 +468,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
       <div class="row"><div class="box">Chuỗi chuyên đề · Giới thiệu BITEX Journal · Chân trang</div></div>
     </div>
     <div class="wfb"><h4>Studio soạn bài</h4>
-      <div class="row"><div class="box">Thanh công cụ: Đoạn · Tiêu đề · Công thức · <b>Máy tính</b> · Ảnh · <b>Thư viện ảnh</b> · Video · Bảng · Hộp ghi nhớ</div></div>
+      <div class="row"><div class="box">Thanh công cụ: Đoạn · Tiêu đề · Công thức · <b>Máy tính</b> · Ảnh · <b>Hình minh họa</b> · Video · Bảng · Hộp ghi nhớ</div></div>
       <div class="row r3"><div class="box">Bài của tôi theo trạng thái</div><div class="box a">Trình soạn thảo theo khối</div><div class="box a">Máy giả lập + keylog + nút Chèn</div></div>
       <div class="row"><div class="box">Bảng thông tin bài: phân loại, sa-pô, ảnh bìa (tải lên hoặc chọn từ kho) · Xem trước · Gửi duyệt</div></div>
       <div class="row"><div class="box">Góp ý của biên tập viên hiển thị ngay cạnh đoạn được góp ý</div></div>
@@ -430,7 +480,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <div class="wfb"><h4>Admin Dashboard</h4>
       <div class="row r4"><div class="box a">Bài chờ duyệt</div><div class="box a">Tài khoản chờ</div><div class="box a">Bình luận bị báo cáo</div><div class="box a">Lượt xem tháng</div></div>
       <div class="row r2"><div class="box">Biểu đồ bài theo tháng, môn, tỉnh</div><div class="box">Giáo viên hoạt động</div></div>
-      <div class="row"><div class="box">Người dùng · Danh mục · Thư viện ảnh (bìa, minh họa, ảnh đề xuất) · Bình luận · Nhật ký · Cài đặt</div></div>
+      <div class="row"><div class="box">Người dùng · Danh mục · Kho ảnh bìa · Thư viện hình minh họa (cả hình giáo viên đề xuất) · Bình luận · Nhật ký · Cài đặt</div></div>
     </div>
   </div>
 
@@ -566,7 +616,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <tr><td>1</td><td>Tên miền chính thức của tạp chí (để người giữ mã khai báo trong danh sách được phép của giả lập). <b>An Yênnn sẽ cung cấp sau.</b></td><td>Không chặn việc viết lệnh bổ sung; chỉ cần trước khi chạy thật khối CASIO</td></tr>
     <tr><td>2</td><td>Gửi giúp logo BITEX và tên chính thức của tạp chí (bộ màu đã chọn: Đỏ son tạp chí).</td><td>Chốt nhận diện</td></tr>
     <tr><td>3</td><td>Danh sách chuyên đề theo chương trình.</td><td>Nạp danh mục ban đầu</td></tr>
-    <tr><td>4</td><td>Thư viện ảnh dùng nguồn miễn phí (đã chốt). Chọn nguồn nào trong bảng ở mục 4 (đề xuất: Pixabay làm nguồn chính, Pexels bổ sung)? Danh sách chủ đề hình ảnh đã đủ chưa?</td><td>Quyền sử dụng ảnh và dữ liệu nạp ban đầu</td></tr>
+    <tr><td>4</td><td>Thư viện hình minh họa: đồng ý nguồn đề xuất ở mục 4 (OpenClipart chính, Open Peeps và Pixabay bổ sung, Wikimedia Commons cho sơ đồ khoa học)? Ai vẽ bổ sung theo chuẩn vẽ BITEX? Danh sách chủ đề hình đã đủ chưa?</td><td>Nạp hình ban đầu và lập kế hoạch vẽ bổ sung</td></tr>
     </tbody>
   </table></div>
   <h3>Bước tiếp theo đề xuất</h3>
