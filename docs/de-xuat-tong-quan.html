@@ -329,7 +329,7 @@ footer{color:var(--mute);font-size:14px}
 </div></section>
 
 <section id="phanloai" class="band"><div class="wrap">
-  <div class="sec-h"><h2>5. Phân loại bài viết</h2><p>Admin quản lý toàn bộ danh mục. Chuyên đề chờ danh sách theo chương trình do An Yênnn cung cấp.</p></div>
+  <div class="sec-h"><h2>5. Phân loại bài viết</h2><p>Admin quản lý toàn bộ danh mục. Danh mục ban đầu trích từ chương trình GDPT 2018 trong thư mục <code>References/</code>: <b>245 chủ đề</b> theo môn và lớp, <b>36 chuyên đề học tập</b> lớp 10–12. Chi tiết ở <code>References/danh-muc-chu-de-theo-mon-lop.md</code>.</p></div>
   <div class="grid2">
     <div class="scroll"><table>
       <thead><tr><th>Trường</th><th>Giá trị</th><th>Chọn</th></tr></thead>
@@ -337,8 +337,8 @@ footer{color:var(--mute);font-size:14px}
       <tr><td>Cấp học</td><td>Tiểu học, THCS, THPT</td><td>Một</td></tr>
       <tr><td>Lớp</td><td>1–5, 6–9, 10–12 theo cấp học</td><td>Nhiều</td></tr>
       <tr><td>Môn</td><td>Toán, Vật lý, Hóa học, Sinh học, KHTN, Khác</td><td>Một</td></tr>
-      <tr><td>Chủ đề</td><td>Theo môn, ví dụ Hàm số, Thống kê</td><td>Nhiều</td></tr>
-      <tr><td>Chuyên đề</td><td>Cây theo chương trình: Môn → Lớp → Chuyên đề</td><td>Nhiều</td></tr>
+      <tr><td>Chủ đề</td><td>Chủ đề theo chương trình, lọc theo môn và lớp, ví dụ Toán 9: Đường tròn <i>(đề xuất, chờ chốt)</i></td><td>Nhiều</td></tr>
+      <tr><td>Chuyên đề</td><td>Chuyên đề học tập lớp 10–12, mã x.y, ví dụ Toán 10.2: Hệ phương trình bậc nhất ba ẩn <i>(đề xuất, chờ chốt)</i></td><td>Nhiều</td></tr>
       <tr><td>Thể loại</td><td>Hướng dẫn CASIO, Kinh nghiệm, Đề và lời giải, Ứng dụng phần mềm</td><td>Một</td></tr>
       <tr><td>Thẻ</td><td>Tự do, giáo viên gõ</td><td>Nhiều</td></tr>
       </tbody>
@@ -349,7 +349,8 @@ footer{color:var(--mute);font-size:14px}
         <li><b>KHTN</b> chỉ chọn được lớp 6–9.</li>
         <li><b>Vật lý, Hóa học, Sinh học</b> mặc định gắn THPT (lớp 10–12).</li>
         <li><b>Tiểu học</b> chỉ có Toán và Khác.</li>
-        <li>Chuyên đề chỉ hiện những mục khớp với môn và lớp đã chọn.</li>
+        <li>Chủ đề và chuyên đề chỉ hiện những mục khớp với môn và lớp đã chọn.</li>
+        <li>KHTN không có chuyên đề học tập; chủ đề KHTN gắn thêm 1 trong 4 mạch (Chất, Vật sống, Năng lượng, Trái Đất và bầu trời) để lọc theo phân môn.</li>
       </ul>
       <h3>Tỉnh thành (đã xác nhận)</h3>
       <p>Danh sách tỉnh thành trong hồ sơ giáo viên và báo cáo dùng <b>34 đơn vị hành chính cấp tỉnh</b> áp dụng từ 01/7/2025.</p>
@@ -615,7 +616,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <tbody>
     <tr><td>1</td><td>Tên miền chính thức của tạp chí (để người giữ mã khai báo trong danh sách được phép của giả lập). <b>An Yênnn sẽ cung cấp sau.</b></td><td>Không chặn việc viết lệnh bổ sung; chỉ cần trước khi chạy thật khối CASIO</td></tr>
     <tr><td>2</td><td>Gửi giúp logo BITEX và tên chính thức của tạp chí (bộ màu đã chọn: Đỏ son tạp chí).</td><td>Chốt nhận diện</td></tr>
-    <tr><td>3</td><td>Danh sách chuyên đề theo chương trình.</td><td>Nạp danh mục ban đầu</td></tr>
+    <tr><td>3</td><td>Danh mục đã trích từ chương trình (245 chủ đề, 36 chuyên đề học tập). Cần chốt cách dùng: trường <b>Chủ đề</b> = chủ đề theo lớp, trường <b>Chuyên đề</b> = chuyên đề học tập lớp 10–12, như mục 5 đề xuất?</td><td>Nạp danh mục ban đầu</td></tr>
     <tr><td>4</td><td>Ai sẽ vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX (nguồn và chủ đề hình đã chốt)?</td><td>Lập kế hoạch vẽ bổ sung sau giai đoạn đầu</td></tr>
     </tbody>
   </table></div>
