@@ -2,6 +2,24 @@
 
 Trích từ 5 tệp chương trình GDPT 2018 trong thư mục `References/`. Danh mục này là dữ liệu nạp ban đầu cho trường phân loại bài viết trên BITEX Journal.
 
+## Cách dùng trên BITEX Journal (đã chốt)
+
+Gộp thành **một cây chuyên đề duy nhất**, 281 mục lá (245 chủ đề theo lớp và 36 chuyên đề học tập). Không có trường Chủ đề riêng.
+
+```
+Môn → Lớp → Nhóm → Chuyên đề
+Toán → Lớp 9  → Hình học và Đo lường → Đường tròn
+Toán → Lớp 10 → Chuyên đề học tập     → 10.2 Hệ phương trình bậc nhất ba ẩn
+```
+
+- **Nhóm** là mạch nội dung của chương trình (in đậm trong danh mục, hoặc ghi trong ngoặc vuông với KHTN và Hoá học).
+- Lớp 10–12 có thêm nhóm **Chuyên đề học tập** (mã x.y).
+- Ba quy tắc riêng (An Yênnn đã đồng ý):
+  1. Vật lí không chia mạch: chuyên đề nằm thẳng dưới lớp.
+  2. KHTN không có chuyên đề học tập; nhóm là 1 trong 4 mạch (Chất, Vật sống, Năng lượng, Trái Đất và bầu trời) để lọc theo phân môn.
+  3. Môn Khác không có chương trình; Admin tự tạo chuyên đề khi cần.
+- Với Toán, các nội dung nhỏ sau dấu hai chấm chỉ để tham khảo, không phải mục trong cây.
+
 ## Cách đọc
 
 Chương trình dùng ba cấp. Danh mục giữ đúng tên gọi trong chương trình, không đổi chữ.
