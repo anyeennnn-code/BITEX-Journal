@@ -12,6 +12,8 @@ Thư mục này lưu chương trình môn học của Chương trình giáo dụ
 | `chuong-trinh-giao-duc-pho-thong-mon-hoa.md` | Hoá học | 10–12, có chuyên đề học tập | THPT |
 | `chuong-trinh-giao-duc-pho-thong-mon-sinh.md` | Sinh học | 10–12, có chuyên đề học tập | THPT |
 
+`danh-muc-chu-de-theo-mon-lop.md` là danh mục chủ đề và chuyên đề học tập theo môn, lớp, trích từ 5 tệp trên. Đây là dữ liệu nạp ban đầu cho trường phân loại.
+
 ## Ghi chú
 
 - Các tệp ở dạng Markdown, giữ nguyên nội dung An Yênnn cung cấp; chỉ đổi tên tệp cho gọn.
