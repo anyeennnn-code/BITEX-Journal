@@ -14,7 +14,10 @@ Toán → Lớp 10 → Chuyên đề học tập     → 10.2 Hệ phương trì
 
 - **Nhóm** là mạch nội dung của chương trình (in đậm trong danh mục, hoặc ghi trong ngoặc vuông với KHTN và Hoá học).
 - Lớp 10–12 có thêm nhóm **Chuyên đề học tập** (mã x.y).
-- Vật lí không chia mạch: chuyên đề nằm thẳng dưới lớp.
+- Ba quy tắc riêng (An Yênnn đã đồng ý):
+  1. Vật lí không chia mạch: chuyên đề nằm thẳng dưới lớp.
+  2. KHTN không có chuyên đề học tập; nhóm là 1 trong 4 mạch (Chất, Vật sống, Năng lượng, Trái Đất và bầu trời) để lọc theo phân môn.
+  3. Môn Khác không có chương trình; Admin tự tạo chuyên đề khi cần.
 - Với Toán, các nội dung nhỏ sau dấu hai chấm chỉ để tham khảo, không phải mục trong cây.
 
 ## Cách đọc
