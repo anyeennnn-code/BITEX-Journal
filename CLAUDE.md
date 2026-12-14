@@ -1,0 +1,60 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Tình trạng dự án
+
+BITEX Journal là tạp chí trực tuyến để giáo viên viết và chia sẻ bài về ứng dụng máy tính CASIO (fx-580VN X, fx-880BTG PLUS) và phần mềm dạy học. Dự án đang ở **giai đoạn 1: đề xuất**. Repo **chưa có mã nguồn**, nên chưa có lệnh build, lint hay test. Bước tiếp theo đã thống nhất là làm mockup tương tác: trang chủ, trang bài, Studio có khối CASIO, hàng chờ duyệt, Dashboard.
+
+Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tên này và trả lời bằng tiếng Việt.
+
+## Cấu trúc
+
+- `docs/de-xuat-tong-quan.html`: tài liệu đề xuất tổng quan, một tệp HTML tự chứa (CSS nội tuyến, SVG nội tuyến, không có tệp phụ). Đây là **nguồn sự thật** cho mọi quyết định.
+  - Mục 1 liệt kê các quyết định đã chốt.
+  - Mục 14 liệt kê các câu hỏi còn mở.
+  - Khi một câu hỏi được trả lời, cập nhật cả hai nơi và mọi mục liên quan. Dùng `grep` để tìm hết các chỗ nhắc tới cùng một khái niệm.
+- `References/`: chương trình GDPT 2018 (Thông tư 32/2018/TT-BGDĐT) các môn Toán, KHTN, Lý, Hóa, Sinh.
+  - Các tệp `chuong-trinh-...md` là bản An Yênnn cung cấp. **Không sửa nội dung.** Chúng được chuyển từ PDF nên bảng hay bị vỡ cột. Khi trích dữ liệu, lấy theo phần "Nội dung cụ thể và yêu cầu cần đạt" của từng lớp, đừng tin bảng tổng quát ở đầu tệp.
+  - `danh-muc-chu-de-theo-mon-lop.md` là danh mục phân loại do Claude trích từ các tệp trên. Sửa danh mục thì phải cập nhật lại số đếm ở bảng tổng hợp đầu tệp và ở mục 5 của tài liệu đề xuất.
+- `Rules/van-hanh`: tệp rỗng do An Yênnn tạo. Không xoá, không tự điền nội dung.
+
+## Các quyết định đã chốt cần nhớ khi thiết kế
+
+Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai:
+
+- **Phân loại** dùng **một cây chuyên đề duy nhất**: Môn → Lớp → Nhóm → Chuyên đề, gồm 281 mục lá (245 chủ đề theo lớp và 36 chuyên đề học tập lớp 10–12). Không có trường "Chủ đề" riêng.
+  - Nhóm là mạch nội dung của chương trình. Lớp 10–12 có thêm nhóm "Chuyên đề học tập", đánh mã x.y.
+  - Vật lí không có tầng Nhóm.
+  - KHTN chỉ có lớp 6–9 và dùng 4 mạch làm nhóm.
+  - Môn Khác do Admin tự tạo chuyên đề.
+  - Tiểu học chỉ có Toán và Khác.
+- **Máy tính giả lập** là sản phẩm riêng của BITEX, nhúng bằng iframe và `postMessage` qua `bridge.js`.
+  - fx-580VN X: https://bitex-calculator-beta.netlify.app/
+  - fx-880BTG PLUS: https://fx880btgplus.netlify.app/
+  - Hai máy hiện có các lệnh `hello`, `export`, `highlight`. Origin được phép khai báo trong meta `bitex-export-origins`.
+  - Đã chọn **phương án C**: phía tạp chí viết thêm lệnh `keylog`, `screenshot` (kèm chụp LCD) và sự kiện `keylog-changed`, rồi gửi cho người giữ mã giả lập đưa vào. Không sửa trực tiếp mã giả lập.
+- **Font web:**
+  - Tiêu đề: Noto Serif Display.
+  - Thân bài: Merriweather.
+  - Giao diện và nhãn: Plus Jakarta Sans.
+  - Bản In/PDF của web giữ nguyên các font này.
+  - Riêng tệp xuất bản dạng docx, xlsx, pptx dùng **Arial**. Bản thân tài liệu đề xuất cũng dùng Arial.
+- **Màu:**
+  - Bộ màu "Đỏ son tạp chí", nhấn `#C8322A` (chế độ tối `#FF7A6E`), chữ `#1A1A1A`.
+  - Màu theo môn: Toán `#1D4ED8`, Lý `#6D28D9`, Hóa `#A16207`, Sinh `#15803D`, KHTN `#0E7490`, Khác `#4B5563`.
+- **Hình minh họa** là hình vẽ kiểu sách giáo khoa, không phải ảnh chụp thực tế. Mỗi hình có hai kiểu nét và có thể chỉnh lớp chú thích.
+- **Tỉnh thành:** dùng 34 đơn vị hành chính cấp tỉnh áp dụng từ 01/7/2025.
+
+## Cách làm việc
+
+- **Xuất bản artifact:** tài liệu đề xuất được đăng thành artifact (slug `2bc3027c-cdc4-4275-bc03-9f21cd842633`).
+  - Sau mỗi lần sửa `docs/de-xuat-tong-quan.html`, đăng lại bằng `publish_files` với `as: index.html` và `base_version` lấy từ `get_artifact`.
+  - Nếu yêu cầu đến từ bình luận trên artifact, trả lời trong đúng luồng bình luận đó.
+- **Git:**
+  - Làm việc trên nhánh `claude/...`, mỗi lần cập nhật mở một PR mới vào `main` bằng `gh api`.
+  - Các PR trước đều đã được gộp. Trước khi làm tiếp, chạy `git fetch origin && git merge --ff-only origin/main`.
+- **Kiểm tra trước khi kết luận.** An Yênnn yêu cầu mọi kết luận có căn cứ.
+  - Khi trích từ tài liệu nguồn, ghi rõ chỗ nào không thống nhất trong nguồn.
+  - Khi thông tin chưa rõ, hỏi lại; không tự suy diễn.
+  - Phân biệt rõ phần nào là đề xuất của Claude, phần nào An Yênnn đã chốt.
