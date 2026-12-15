@@ -85,6 +85,7 @@ Cơ sở tính:
   - Ngoại lệ: Admin được đưa ảnh giáo viên tải lên vào kho ảnh chung mà không cần giáo viên đồng ý. Ảnh đã vào kho chung thì mọi thành viên đều dùng được.
   - Điều khoản không cần ghi rõ việc chuyển bản quyền.
   - Vẫn giữ chế độ In/PDF, tải keylog và ảnh màn hình, sao chép công thức.
+  - Website **không chặn sao chép bằng kỹ thuật**; điều khoản bản quyền giữ nguyên, cuối bài hiển thị dòng nhắc bản quyền. **[Chốt]**
 - **Dữ liệu cá nhân:**
   - Không đặt thêm yêu cầu tuân thủ quy định nào. **[Chốt]**
   - Số điện thoại không bao giờ hiển thị công khai. **[Chốt]**
@@ -94,6 +95,7 @@ Cơ sở tính:
   - Tên chính thức: **BITEXEDU JOURNAL**. **[Chốt]**
   - Logo BITEX EDU: `assets/brand/bitexedu-logo.png` (bản cắt sát, nền trong suốt) và `bitexedu-logo-goc.png` (bản gốc 1080 × 1080). Màu logo: đỏ `#EE2E24`, xanh `#0068B3`. **[Chốt]**
   - Bộ màu "Đỏ son tạp chí". Màu môn Toán là `#1E3A8A`, khác rõ xanh logo. **[Chốt]**
+  - Chế độ tối có, nhưng làm sau khi ra mắt; tháng 6/2027 chỉ có giao diện sáng. **[Chốt]**
   - Font và cây chuyên đề theo tài liệu đề xuất. **[Chốt]**
 
 ---
@@ -142,6 +144,8 @@ Cơ sở tính:
   - ảnh tải lên;
   - hình minh họa kiểu sách giáo khoa, chỉnh được lớp chú thích;
   - video tối đa 20MB và video nhúng từ YouTube.
+- Soạn bài trên máy tính và máy tính bảng nằm ngang; trên điện thoại giáo viên chỉ xem Bài của tôi và đọc góp ý. **[Chốt]**
+- Có mẫu bài cho cả 4 thể loại, kể cả "Ứng dụng phần mềm" **[Chốt]**; bố cục mẫu này **[Đề xuất]**.
 - Bài nháp được lưu tự động; xem trước được bài như người đọc sẽ thấy.
 - Bài chỉ gửi duyệt được khi có đủ: tiêu đề (tối đa 120 ký tự), sa-pô (tối đa 300 ký tự), cấp học, lớp, môn, ít nhất một chuyên đề, thể loại, ảnh bìa.
 - Nếu chưa có ảnh bìa, giáo viên chọn từ kho ảnh. Kho tự lọc theo môn và chuyên đề của bài.
@@ -165,6 +169,7 @@ Cơ sở tính:
 
 **Ràng buộc:**
 - Máy tính giả lập là sản phẩm riêng của BITEX. Tạp chí không sửa trực tiếp mã giả lập.
+- Bộ hình phím của giả lập được chép về máy chủ tạp chí để vẽ chuỗi phím trên trang bài và bản In/PDF. **[Chốt]**
 - Các lệnh còn thiếu do phía tạp chí viết, rồi gửi người giữ mã đưa vào (phương án C).
 - Các lệnh mới chắc chắn có trong giả lập trước tháng 6/2027. Không dùng phương án dự phòng B khi ra mắt. **[Chốt]**
 
@@ -248,6 +253,11 @@ Cơ sở tính:
 3. Bản logo trắng hoặc bản cho nền tối: BITEX có, An Yênnn sẽ gửi sau.
 
 **Đã chốt ngày 15/12/2026:**
+- Chế độ tối làm sau khi ra mắt.
+- Studio dùng trên máy tính và máy tính bảng nằm ngang, không soạn trên điện thoại.
+- Không chặn sao chép bằng kỹ thuật; giữ điều khoản bản quyền.
+- Bộ hình phím của giả lập được chép về máy chủ tạp chí.
+- Thanh đầu trang thêm môn Khác, lối vào trang lớp, nút Đăng ký; thêm mẫu bài "Ứng dụng phần mềm".
 - Email bắt buộc khi đăng ký, không xác minh.
 - Không cần ghi rõ việc chuyển bản quyền. Bài bị từ chối và ảnh giáo viên tự tải lên không thuộc BITEX.
 - Giữ In/PDF, tải keylog và ảnh màn hình, sao chép công thức.

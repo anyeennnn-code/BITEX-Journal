@@ -46,6 +46,13 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Màu theo môn: Toán `#1E3A8A` (đổi từ `#1D4ED8` để không trùng xanh logo `#0068B3`), Lý `#6D28D9`, Hóa `#A16207`, Sinh `#15803D`, KHTN `#0E7490`, Khác `#4B5563`.
 - **Hình minh họa** là hình vẽ kiểu sách giáo khoa, không phải ảnh chụp thực tế. Mỗi hình có hai kiểu nét và có thể chỉnh lớp chú thích.
 - **Tỉnh thành:** dùng 34 đơn vị hành chính cấp tỉnh áp dụng từ 01/7/2025.
+- **Frontend (chốt 15/12/2026):**
+  - Chế độ tối làm sau khi ra mắt; ra mắt chỉ có giao diện sáng.
+  - Studio dùng trên máy tính và máy tính bảng nằm ngang, không soạn trên điện thoại. Cổng đọc phải dùng tốt trên điện thoại.
+  - Không chặn sao chép bằng kỹ thuật; điều khoản bản quyền giữ nguyên.
+  - Bộ hình phím của giả lập chép về máy chủ tạp chí.
+  - Thanh đầu trang có đủ 6 môn (kể cả Khác), lối vào trang lớp, nút Đăng ký. Có mẫu bài cho cả 4 thể loại.
+  - `bridge.js` không trả lời khi danh sách origin trống, nên lệnh `hello` cần thời gian chờ. Trường `key` của keylog phải trùng tên phím mà `highlight` nhận.
 
 ## Cách làm việc
 
