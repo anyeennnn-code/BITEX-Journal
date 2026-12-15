@@ -246,8 +246,7 @@ Cơ sở tính:
 1. Tên miền chính thức của tạp chí. An Yênnn sẽ gửi sau.
 2. Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 
-**Phát sinh khi nhận logo** (Claude nêu ra, chờ An Yênnn trả lời):
-3. Logo có chữ xanh nên khó đọc trên nền tối. BITEX có bản logo trắng hoặc bản cho nền tối không?
+3. Bản logo trắng hoặc bản cho nền tối: BITEX có, An Yênnn sẽ gửi sau.
 
 **Đã chốt ngày 15/12/2026:**
 - Email bắt buộc khi đăng ký, không xác minh.
