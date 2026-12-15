@@ -145,7 +145,7 @@ Cơ sở tính:
   - hình minh họa kiểu sách giáo khoa, chỉnh được lớp chú thích;
   - video tối đa 20MB và video nhúng từ YouTube.
 - Soạn bài trên máy tính và máy tính bảng nằm ngang; trên điện thoại giáo viên chỉ xem Bài của tôi và đọc góp ý. **[Chốt]**
-- Có mẫu bài cho cả 4 thể loại, kể cả "Ứng dụng phần mềm" **[Chốt]**. Bố cục mẫu này mở đầu bằng đề bài hoặc tình huống dạy học và không có phần giới thiệu phần mềm, theo yêu cầu của An Yênnn; các phần còn lại là **[Đề xuất]**, chờ xác nhận lần cuối.
+- Có mẫu bài cho cả 4 thể loại, kể cả "Ứng dụng phần mềm" **[Chốt]**. Bố cục mẫu này gồm 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp; không có phần giới thiệu phần mềm. **[Chốt]**
 - Bài nháp được lưu tự động; xem trước được bài như người đọc sẽ thấy.
 - Bài chỉ gửi duyệt được khi có đủ: tiêu đề (tối đa 120 ký tự), sa-pô (tối đa 300 ký tự), cấp học, lớp, môn, ít nhất một chuyên đề, thể loại, ảnh bìa.
 - Nếu chưa có ảnh bìa, giáo viên chọn từ kho ảnh. Kho tự lọc theo môn và chuyên đề của bài.
@@ -257,7 +257,7 @@ Cơ sở tính:
 - Studio dùng trên máy tính và máy tính bảng nằm ngang, không soạn trên điện thoại.
 - Không chặn sao chép bằng kỹ thuật; giữ điều khoản bản quyền.
 - Bộ hình phím của giả lập được chép về máy chủ tạp chí.
-- Thanh đầu trang thêm môn Khác, lối vào trang lớp, nút Đăng ký; thêm mẫu bài "Ứng dụng phần mềm".
+- Thanh đầu trang thêm môn Khác, lối vào trang lớp, nút Đăng ký; thêm mẫu bài "Ứng dụng phần mềm" gồm 5 phần (không có phần giới thiệu phần mềm).
 - Email bắt buộc khi đăng ký, không xác minh.
 - Không cần ghi rõ việc chuyển bản quyền. Bài bị từ chối và ảnh giáo viên tự tải lên không thuộc BITEX.
 - Giữ In/PDF, tải keylog và ảnh màn hình, sao chép công thức.
