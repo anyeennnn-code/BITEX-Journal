@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Tình trạng dự án
 
-BITEX Journal là tạp chí trực tuyến để giáo viên viết và chia sẻ bài về ứng dụng máy tính CASIO (fx-580VN X, fx-880BTG PLUS) và phần mềm dạy học. Dự án đang ở **giai đoạn 1: đề xuất**. Repo **chưa có mã nguồn**, nên chưa có lệnh build, lint hay test. Bước tiếp theo đã thống nhất là làm mockup tương tác: trang chủ, trang bài, Studio có khối CASIO, hàng chờ duyệt, Dashboard.
+**BITEXEDU JOURNAL** (tên chính thức; tên thư mục repo vẫn là BITEX-Journal) là tạp chí trực tuyến để giáo viên viết và chia sẻ bài về ứng dụng máy tính CASIO (fx-580VN X, fx-880BTG PLUS) và phần mềm dạy học. Dự án đang ở **giai đoạn 1: đề xuất**. Repo **chưa có mã nguồn**, nên chưa có lệnh build, lint hay test. Bước tiếp theo đã thống nhất là làm mockup tương tác: trang chủ, trang bài, Studio có khối CASIO, hàng chờ duyệt, Dashboard.
 
 Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tên này và trả lời bằng tiếng Việt.
 
@@ -17,6 +17,7 @@ Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tê
 - `References/`: chương trình GDPT 2018 (Thông tư 32/2018/TT-BGDĐT) các môn Toán, KHTN, Lý, Hóa, Sinh.
   - Các tệp `chuong-trinh-...md` là bản An Yênnn cung cấp. **Không sửa nội dung.** Chúng được chuyển từ PDF nên bảng hay bị vỡ cột. Khi trích dữ liệu, lấy theo phần "Nội dung cụ thể và yêu cầu cần đạt" của từng lớp, đừng tin bảng tổng quát ở đầu tệp.
   - `danh-muc-chu-de-theo-mon-lop.md` là danh mục phân loại do Claude trích từ các tệp trên. Sửa danh mục thì phải cập nhật lại số đếm ở bảng tổng hợp đầu tệp và ở mục 5 của tài liệu đề xuất.
+- `assets/brand/`: logo BITEX EDU do An Yênnn cung cấp (đỏ `#EE2E24`, xanh `#0068B3`, nền trong suốt). Không chỉnh sửa logo.
 - `Rules/van-hanh`: tệp rỗng do An Yênnn tạo. Không xoá, không tự điền nội dung.
 
 ## Các quyết định đã chốt cần nhớ khi thiết kế
@@ -42,7 +43,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Riêng tệp xuất bản dạng docx, xlsx, pptx dùng **Arial**. Bản thân tài liệu đề xuất cũng dùng Arial.
 - **Màu:**
   - Bộ màu "Đỏ son tạp chí", nhấn `#C8322A` (chế độ tối `#FF7A6E`), chữ `#1A1A1A`.
-  - Màu theo môn: Toán `#1D4ED8`, Lý `#6D28D9`, Hóa `#A16207`, Sinh `#15803D`, KHTN `#0E7490`, Khác `#4B5563`.
+  - Màu theo môn: Toán `#1E3A8A` (đổi từ `#1D4ED8` để không trùng xanh logo `#0068B3`), Lý `#6D28D9`, Hóa `#A16207`, Sinh `#15803D`, KHTN `#0E7490`, Khác `#4B5563`.
 - **Hình minh họa** là hình vẽ kiểu sách giáo khoa, không phải ảnh chụp thực tế. Mỗi hình có hai kiểu nét và có thể chỉnh lớp chú thích.
 - **Tỉnh thành:** dùng 34 đơn vị hành chính cấp tỉnh áp dụng từ 01/7/2025.
 
