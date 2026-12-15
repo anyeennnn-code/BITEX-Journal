@@ -4,6 +4,7 @@ Tài liệu này mô tả **ai dùng, vấn đề gì, muốn đạt được g�
 
 Quy ước ghi nguồn:
 - **[Chốt]**: An Yênnn đã trả lời hoặc đã duyệt.
+- **[Đề xuất]**: Claude đề xuất, chờ An Yênnn duyệt.
 - **[Mở]**: chưa có lời giải, xem mục cuối.
 
 ---
@@ -51,7 +52,24 @@ Người đọc gồm cả giáo viên và học sinh. Bài viết vì vậy ph�
 - Số giáo viên hoạt động.
 - Lượt đọc.
 
-Mức mục tiêu cho từng chỉ số chưa có. **[Mở]**
+**Mức cơ bản cho giai đoạn đầu** **[Đề xuất]**
+
+Giai đoạn đầu là 6 tháng sau ra mắt, từ tháng 7/2027 đến tháng 12/2027.
+
+| Chỉ số | Cách đếm | Tháng 1–3 | Tháng 4–6 |
+|---|---|---|---|
+| Giáo viên hoạt động | Giáo viên có ít nhất 1 bài được xuất bản trong tháng | ≥ 10 người | ≥ 15 người |
+| Số bài xuất bản | Bài được duyệt và xuất bản trong tháng; bản sửa của bài cũ không tính là bài mới | ≥ 15 bài/tháng | ≥ 25 bài/tháng |
+| Lượt đọc | Lượt mở trang bài, không tính tác giả và nhân viên BITEX; mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày | Trung bình ≥ 100 lượt/bài trong 30 ngày đầu | ≥ 3.000 lượt/tháng vào tháng thứ 6 |
+
+Nếu đạt các mức trên, kho bài mẫu có khoảng 120 bài sau 6 tháng (15 × 3 + 25 × 3).
+
+Cơ sở tính:
+- Chưa có dữ liệu thực tế. Các mức trên suy ra từ khoảng 30 giáo viên ban đầu, với giả định giáo viên hoạt động viết 1–2 bài mỗi tháng.
+- Giáo viên hoạt động bằng khoảng 1/3 số giáo viên ban đầu ở 3 tháng đầu, tăng lên khoảng 1/2 ở 3 tháng sau.
+- 25 bài mỗi tháng tương đương 1–2 bài mỗi ngày làm việc. Mức này cần được Biên tập viên xác nhận là duyệt kịp.
+- Lượt đọc: 25 bài mới × 100 lượt là khoảng 2.500 lượt, cộng thêm lượt đọc của bài cũ, nên đặt khoảng 3.000 lượt mỗi tháng.
+- Sau 3 tháng đầu, đối chiếu với số liệu thật rồi điều chỉnh mức của 3 tháng sau.
 
 ### Ràng buộc chung
 
@@ -61,11 +79,16 @@ Mức mục tiêu cho từng chỉ số chưa có. **[Mở]**
   - Cấp học: Tiểu học, THCS, THPT; không có đại học.
   - Môn: Toán, Lý, Hóa, Sinh, KHTN, Khác.
   - Tỉnh thành: 34 đơn vị hành chính cấp tỉnh áp dụng từ 01/7/2025. **[Chốt]**
-- **Bản quyền bài viết thuộc BITEX.** Người đọc không được sao chép hay dùng lại bài, chỉ được chia sẻ đường dẫn. **[Chốt]**
+- **Bản quyền:** **[Chốt]**
+  - Bài đã xuất bản thuộc BITEX. Người đọc không được sao chép hay dùng lại bài, chỉ được chia sẻ đường dẫn.
+  - Bài bị từ chối và ảnh giáo viên tự tải lên **không** thuộc BITEX.
+  - Điều khoản không cần ghi rõ việc chuyển bản quyền.
+  - Vẫn giữ chế độ In/PDF, tải keylog và ảnh màn hình, sao chép công thức.
 - **Dữ liệu cá nhân:**
   - Không đặt thêm yêu cầu tuân thủ quy định nào. **[Chốt]**
   - Số điện thoại không bao giờ hiển thị công khai. **[Chốt]**
-- **Thông báo gửi qua email**, thay cho SMS hoặc Zalo. **[Chốt]**
+  - Email không nằm trong danh sách thông tin công khai của điều khoản đăng ký, nên cũng không hiển thị. **[Đề xuất]**
+- **Thông báo gửi qua email**, thay cho SMS hoặc Zalo. Email là thông tin bắt buộc khi đăng ký, không cần xác minh. **[Chốt]**
 - **Nhận diện:**
   - Dùng nhận diện BITEX, bộ màu "Đỏ son tạp chí".
   - Font và cây chuyên đề theo tài liệu đề xuất. **[Chốt]**
@@ -84,11 +107,9 @@ Mức mục tiêu cho từng chỉ số chưa có. **[Mở]**
 - Mỗi bài hiển thị tác giả gồm họ tên, trường, tỉnh, môn, khối dạy. Không hiển thị số điện thoại.
 - Trang Cộng đồng tác giả công khai số giáo viên và số bài của từng người, xếp hạng theo số bài.
 - Người đọc chia sẻ được đường dẫn bài, nhưng không được sao chép hay dùng lại nội dung.
+- Người đọc vẫn in hoặc lưu được bài dưới dạng PDF.
 
-**Ràng buộc:** bản quyền thuộc BITEX.
-
-**Mở:**
-- Chế độ In/PDF dành cho người đọc còn giữ không.
+**Ràng buộc:** bản quyền bài đã xuất bản thuộc BITEX.
 
 ## 2. Tài khoản
 
@@ -98,16 +119,13 @@ Mức mục tiêu cho từng chỉ số chưa có. **[Mở]**
 
 **Hành vi mong muốn:**
 - Đăng ký bằng số điện thoại, không xác minh. Mỗi số chỉ đăng ký được một tài khoản.
+- Email là thông tin bắt buộc khi đăng ký, không xác minh. Email dùng để nhận thông báo.
 - Hồ sơ gồm: họ tên, trường, tỉnh, cấp học, khối dạy, môn.
 - Khi đăng ký, giáo viên bắt buộc đồng ý điều khoản cho phép công khai thông tin hồ sơ (trừ số điện thoại). Hệ thống lưu lại thời điểm đồng ý và phiên bản điều khoản.
 - Tài khoản chờ duyệt vẫn soạn nháp được, nhưng chưa gửi duyệt được.
 - Admin duyệt, từ chối (kèm lý do) hoặc tạm khóa tài khoản.
 
-**Ràng buộc:** số điện thoại bị ẩn ở mọi trang công khai.
-
-**Mở:**
-- Có thu thập email không, có xác minh email không.
-- Điều khoản có cần thêm nội dung chuyển bản quyền bài viết cho BITEX không.
+**Ràng buộc:** số điện thoại và email bị ẩn ở mọi trang công khai.
 
 ## 3. Studio soạn bài
 
@@ -124,6 +142,7 @@ Mức mục tiêu cho từng chỉ số chưa có. **[Mở]**
 - Bài nháp được lưu tự động; xem trước được bài như người đọc sẽ thấy.
 - Bài chỉ gửi duyệt được khi có đủ: tiêu đề (tối đa 120 ký tự), sa-pô (tối đa 300 ký tự), cấp học, lớp, môn, ít nhất một chuyên đề, thể loại, ảnh bìa.
 - Nếu chưa có ảnh bìa, giáo viên chọn từ kho ảnh. Kho tự lọc theo môn và chuyên đề của bài.
+- Ảnh giáo viên tự tải lên vẫn thuộc giáo viên, chỉ dùng cho bài đó.
 
 **Ràng buộc:** chỉ dùng thư viện miễn phí; video tối đa 20MB.
 
@@ -139,16 +158,15 @@ Mức mục tiêu cho từng chỉ số chưa có. **[Mở]**
 **Hành vi mong muốn:**
 - Giáo viên mở máy tính giả lập fx-580VN X hoặc fx-880BTG PLUS ngay cạnh bài đang soạn.
 - Giáo viên bấm phím trên giả lập rồi chèn vào bài chuỗi phím đã bấm (keylog) và ảnh màn hình máy.
-- Người đọc xem lại thao tác và "Bấm thử" trên giả lập.
+- Người đọc xem lại thao tác, "Bấm thử" trên giả lập, và tải được keylog hoặc ảnh màn hình.
 
 **Ràng buộc:**
 - Máy tính giả lập là sản phẩm riêng của BITEX. Tạp chí không sửa trực tiếp mã giả lập.
 - Các lệnh còn thiếu do phía tạp chí viết, rồi gửi người giữ mã đưa vào (phương án C).
+- Các lệnh mới chắc chắn có trong giả lập trước tháng 6/2027. Không dùng phương án dự phòng B khi ra mắt. **[Chốt]**
 
 **Mở:**
-- Nếu người giữ mã chưa đưa được các lệnh mới vào trước tháng 6/2027, có ra mắt khối CASIO bằng phương án dự phòng B (tải tệp từ giả lập rồi kéo vào bài) không.
 - Tên miền tạp chí, để người giữ mã khai báo vào danh sách trang được phép nhúng giả lập.
-- Việc cho người đọc tải keylog hoặc ảnh màn hình có trái với quy định "không sao chép" không.
 
 ## 5. Phân loại
 
@@ -204,8 +222,10 @@ Mức mục tiêu cho từng chỉ số chưa có. **[Mở]**
 - Quản lý người dùng, vai trò, danh mục, kho ảnh bìa và thư viện hình.
 - Có nhật ký hoạt động.
 
+- Báo cáo đặt số liệu thực cạnh mức mục tiêu của giai đoạn đầu (xem phần chung).
+
 **Mở:**
-- Mức mục tiêu cho từng chỉ số.
+- Mức mục tiêu đang là đề xuất, chờ An Yênnn duyệt.
 
 ## 9. Thông báo
 
@@ -215,10 +235,9 @@ Mức mục tiêu cho từng chỉ số chưa có. **[Mở]**
 - Thông báo trong web.
 - Kết quả duyệt gửi qua **email**.
 
-**Ràng buộc:** dùng email, không dùng SMS hay Zalo.
+**Ràng buộc:** dùng email, không dùng SMS hay Zalo. Email lấy từ hồ sơ đăng ký (bắt buộc, không xác minh).
 
 **Mở:**
-- Hiện tài khoản chỉ có số điện thoại. Email lấy từ đâu, có bắt buộc không.
 - Khách bình luận có nhận thông báo khi được trả lời không.
 
 ---
@@ -230,14 +249,13 @@ Mức mục tiêu cho từng chỉ số chưa có. **[Mở]**
 2. Logo BITEX và tên chính thức của tạp chí.
 3. Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 
-**Phát sinh từ các câu trả lời lần này** (Claude nêu ra, chờ An Yênnn trả lời):
-4. **Email cho thông báo:**
-   - Email bắt buộc hay tùy chọn khi đăng ký?
-   - Có cần xác minh email không?
-   - Khách bình luận có nhận email khi được trả lời không?
-5. **Bản quyền thuộc BITEX:**
-   - Điều khoản đăng ký hoặc gửi bài có cần ghi rõ việc chuyển bản quyền không?
-   - Bài bị từ chối và ảnh do giáo viên tự tải lên có thuộc BITEX không?
-6. **"Không được sao chép"** có áp dụng với các tính năng sau không: chế độ In/PDF của người đọc, tải keylog hoặc ảnh màn hình, sao chép công thức? Lưu ý: trên web chỉ hạn chế được việc sao chép, không chặn được hoàn toàn.
-7. **Mức mục tiêu** của 3 chỉ số thành công. Ví dụ: số bài mỗi tháng sau 6 tháng.
-8. **Phương án dự phòng B cho khối CASIO:** có dùng khi ra mắt tháng 6/2027 nếu phương án C chưa xong không?
+**Còn mở sau lượt trả lời ngày 15/12/2026:**
+4. Khách bình luận (không có tài khoản) có nhận email khi được trả lời không?
+5. Mức cơ bản cho giai đoạn đầu ở phần chung đang là đề xuất của Claude. An Yênnn duyệt hoặc chỉnh.
+6. Ảnh giáo viên tự tải lên không thuộc BITEX. Tài liệu đề xuất đang có quy tắc "Admin có thể đưa ảnh giáo viên tải lên vào kho chung". Việc này có cần giáo viên đồng ý trước không?
+
+**Đã chốt ngày 15/12/2026:**
+- Email bắt buộc khi đăng ký, không xác minh.
+- Không cần ghi rõ việc chuyển bản quyền. Bài bị từ chối và ảnh giáo viên tự tải lên không thuộc BITEX.
+- Giữ In/PDF, tải keylog và ảnh màn hình, sao chép công thức.
+- Không dùng phương án dự phòng B; các lệnh mới chắc chắn xong trước tháng 6/2027.
