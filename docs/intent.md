@@ -52,7 +52,7 @@ Người đọc gồm cả giáo viên và học sinh. Bài viết vì vậy ph�
 - Số giáo viên hoạt động.
 - Lượt đọc.
 
-**Mức cơ bản cho giai đoạn đầu** **[Đề xuất]**
+**Mức cơ bản cho giai đoạn đầu** **[Chốt]** (Claude đề xuất, An Yênnn đã duyệt ngày 15/12/2026)
 
 Giai đoạn đầu là 6 tháng sau ra mắt, từ tháng 7/2027 đến tháng 12/2027.
 
@@ -82,6 +82,7 @@ Cơ sở tính:
 - **Bản quyền:** **[Chốt]**
   - Bài đã xuất bản thuộc BITEX. Người đọc không được sao chép hay dùng lại bài, chỉ được chia sẻ đường dẫn.
   - Bài bị từ chối và ảnh giáo viên tự tải lên **không** thuộc BITEX.
+  - Ngoại lệ: Admin được đưa ảnh giáo viên tải lên vào kho ảnh chung mà không cần giáo viên đồng ý. Ảnh đã vào kho chung thì mọi thành viên đều dùng được.
   - Điều khoản không cần ghi rõ việc chuyển bản quyền.
   - Vẫn giữ chế độ In/PDF, tải keylog và ảnh màn hình, sao chép công thức.
 - **Dữ liệu cá nhân:**
@@ -142,7 +143,7 @@ Cơ sở tính:
 - Bài nháp được lưu tự động; xem trước được bài như người đọc sẽ thấy.
 - Bài chỉ gửi duyệt được khi có đủ: tiêu đề (tối đa 120 ký tự), sa-pô (tối đa 300 ký tự), cấp học, lớp, môn, ít nhất một chuyên đề, thể loại, ảnh bìa.
 - Nếu chưa có ảnh bìa, giáo viên chọn từ kho ảnh. Kho tự lọc theo môn và chuyên đề của bài.
-- Ảnh giáo viên tự tải lên vẫn thuộc giáo viên, chỉ dùng cho bài đó.
+- Ảnh giáo viên tự tải lên vẫn thuộc giáo viên, chỉ dùng cho bài đó, cho đến khi Admin đưa vào kho ảnh chung. Việc này không cần giáo viên đồng ý; sau đó mọi thành viên đều dùng được ảnh. **[Chốt]**
 
 **Ràng buộc:** chỉ dùng thư viện miễn phí; video tối đa 20MB.
 
@@ -224,9 +225,6 @@ Cơ sở tính:
 
 - Báo cáo đặt số liệu thực cạnh mức mục tiêu của giai đoạn đầu (xem phần chung).
 
-**Mở:**
-- Mức mục tiêu đang là đề xuất, chờ An Yênnn duyệt.
-
 ## 9. Thông báo
 
 **Ai:** giáo viên (kết quả duyệt tài khoản và bài); có thể thêm Biên tập viên và Admin (việc mới cần xử lý).
@@ -234,11 +232,9 @@ Cơ sở tính:
 **Hành vi mong muốn:**
 - Thông báo trong web.
 - Kết quả duyệt gửi qua **email**.
+- Khách bình luận không có tài khoản không nhận email khi được trả lời. **[Chốt]**
 
 **Ràng buộc:** dùng email, không dùng SMS hay Zalo. Email lấy từ hồ sơ đăng ký (bắt buộc, không xác minh).
-
-**Mở:**
-- Khách bình luận có nhận thông báo khi được trả lời không.
 
 ---
 
@@ -249,13 +245,11 @@ Cơ sở tính:
 2. Logo BITEX và tên chính thức của tạp chí.
 3. Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 
-**Còn mở sau lượt trả lời ngày 15/12/2026:**
-4. Khách bình luận (không có tài khoản) có nhận email khi được trả lời không?
-5. Mức cơ bản cho giai đoạn đầu ở phần chung đang là đề xuất của Claude. An Yênnn duyệt hoặc chỉnh.
-6. Ảnh giáo viên tự tải lên không thuộc BITEX. Tài liệu đề xuất đang có quy tắc "Admin có thể đưa ảnh giáo viên tải lên vào kho chung". Việc này có cần giáo viên đồng ý trước không?
-
 **Đã chốt ngày 15/12/2026:**
 - Email bắt buộc khi đăng ký, không xác minh.
 - Không cần ghi rõ việc chuyển bản quyền. Bài bị từ chối và ảnh giáo viên tự tải lên không thuộc BITEX.
 - Giữ In/PDF, tải keylog và ảnh màn hình, sao chép công thức.
 - Không dùng phương án dự phòng B; các lệnh mới chắc chắn xong trước tháng 6/2027.
+- Khách bình luận không nhận email khi được trả lời.
+- Duyệt mức cơ bản của 3 chỉ số cho giai đoạn đầu.
+- Admin đưa ảnh giáo viên tải lên vào kho chung không cần giáo viên đồng ý; ảnh trong kho chung mọi thành viên dùng được.
