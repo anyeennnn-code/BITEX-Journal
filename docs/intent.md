@@ -1,4 +1,4 @@
-# BITEX Journal – Ý định sản phẩm (intent)
+# BITEXEDU JOURNAL – Ý định sản phẩm (intent)
 
 Tài liệu này mô tả **ai dùng, vấn đề gì, muốn đạt được gì và bị ràng buộc bởi điều gì** cho cả 9 phân hệ. Tài liệu cố ý không chọn kiến trúc, công nghệ hay cách cài đặt. Cách làm cụ thể nằm ở `docs/de-xuat-tong-quan.html`.
 
@@ -13,7 +13,7 @@ Quy ước ghi nguồn:
 
 ### Mục đích
 
-BITEX Journal là tạp chí trực tuyến nơi giáo viên viết và chia sẻ bài về ứng dụng máy tính CASIO (fx-580VN X, fx-880BTG PLUS) và phần mềm dạy học. **[Chốt]**
+**BITEXEDU JOURNAL** (tên chính thức) là tạp chí trực tuyến nơi giáo viên viết và chia sẻ bài về ứng dụng máy tính CASIO (fx-580VN X, fx-880BTG PLUS) và phần mềm dạy học. **[Chốt]**
 
 BITEX muốn tạp chí đạt hai điều:
 1. Xây dựng **cộng đồng giáo viên**.
@@ -91,7 +91,9 @@ Cơ sở tính:
   - Email không nằm trong danh sách thông tin công khai của điều khoản đăng ký, nên cũng không hiển thị. **[Đề xuất]**
 - **Thông báo gửi qua email**, thay cho SMS hoặc Zalo. Email là thông tin bắt buộc khi đăng ký, không cần xác minh. **[Chốt]**
 - **Nhận diện:**
-  - Dùng nhận diện BITEX, bộ màu "Đỏ son tạp chí".
+  - Tên chính thức: **BITEXEDU JOURNAL**. **[Chốt]**
+  - Logo BITEX EDU: `assets/brand/bitexedu-logo.png` (bản cắt sát, nền trong suốt) và `bitexedu-logo-goc.png` (bản gốc 1080 × 1080). Màu logo: đỏ `#EE2E24`, xanh `#0068B3`. **[Chốt]**
+  - Bộ màu "Đỏ son tạp chí".
   - Font và cây chuyên đề theo tài liệu đề xuất. **[Chốt]**
 
 ---
@@ -241,9 +243,12 @@ Cơ sở tính:
 ## Câu hỏi chưa có lời giải
 
 **Đã có từ trước:**
-1. Tên miền chính thức của tạp chí.
-2. Logo BITEX và tên chính thức của tạp chí.
-3. Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
+1. Tên miền chính thức của tạp chí. An Yênnn sẽ gửi sau.
+2. Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
+
+**Phát sinh khi nhận logo** (Claude nêu ra, chờ An Yênnn trả lời):
+3. Màu xanh của logo (`#0068B3`) gần như trùng màu môn Toán (`#1D4ED8`), độ tương phản giữa hai màu chỉ 1,16:1. Người đọc có thể nhầm nhãn môn Toán với màu thương hiệu. Giữ nguyên, hay đổi màu môn Toán?
+4. Logo có chữ xanh nên khó đọc trên nền tối. BITEX có bản logo trắng hoặc bản cho nền tối không?
 
 **Đã chốt ngày 15/12/2026:**
 - Email bắt buộc khi đăng ký, không xác minh.
@@ -253,3 +258,4 @@ Cơ sở tính:
 - Khách bình luận không nhận email khi được trả lời.
 - Duyệt mức cơ bản của 3 chỉ số cho giai đoạn đầu.
 - Admin đưa ảnh giáo viên tải lên vào kho chung không cần giáo viên đồng ý; ảnh trong kho chung mọi thành viên dùng được.
+- Tên chính thức là BITEXEDU JOURNAL; logo BITEX EDU đã nhận.
