@@ -125,7 +125,7 @@ Bản In/PDF giữ nguyên các font này.
 4. **Lệnh `highlight` nhận tên phím theo bộ tên của fx-580VN X**, ví dụ `cursor-left`, `delete`, `equals`.
    - Trên fx-580VN X, tên phím là thuộc tính `data-action` hoặc `data-digit` của bàn phím. Phím nằm ở tầng SHIFT thì tự tô SHIFT trước.
    - Trên fx-880BTG PLUS, máy dùng **cùng bộ tên của 580VN X** rồi đổi sang phím của 880 qua bảng `KEYMAP` (ví dụ `menu` → phím `home`, `equals` → phím `exe`). Ghi chú trong mã nói rõ mục đích: để trang chứa dùng chung một bộ tên cho hai máy.
-   - Bảng `KEYMAP` hiện có khoảng 60 tên (10 chữ số và các phím tính toán thường dùng). **Tên không có trong bảng bị bỏ qua, không báo lỗi.** Số phím tô được trả về trong kết quả.
+   - Bảng `KEYMAP` hiện có 56 tên: 46 phím tính toán thường dùng và 10 chữ số. **Tên không có trong bảng bị bỏ qua, không báo lỗi.** Số phím tô được trả về trong kết quả.
    - Cả hai máy: người dùng bấm đúng phím đang sáng thì chuyển sang phím kế tiếp; tên phím chỉ chấp nhận chữ thường, số và dấu gạch ngang.
 5. **Lệnh `hello` trả về** `model` và `features`. Máy 880BTG PLUS trả thêm `version` và `keys: 'fx580'` (cho biết dùng bộ tên phím của 580). Có thể dùng để kiểm tra đúng đời máy trước khi chèn khối.
 
@@ -261,8 +261,8 @@ Tài liệu đề xuất ghi "Công nghệ: chốt sau khi IT cung cấp thông 
 | 1 | Thanh đầu trang thiếu môn Khác, trang lớp, nút Đăng ký | **Đã sửa** ngày 15/12/2026 |
 | 2 | Thể loại có 4 loại nhưng mẫu bài chỉ có 3 | **Đã sửa**: 4 thể loại, 3 bố cục |
 | 3 | MathLive, KaTeX ghi "chưa kiểm chứng giấy phép" | **Đã sửa**: MIT |
-| 4 | Đặc tả `keylog` chưa ràng buộc tên phím trùng với `highlight` | **Đã bổ sung** vào mục 6 tài liệu đề xuất. Cần sửa thêm: ghi rõ cả hai máy dùng bộ tên của fx-580VN X (phát hiện khi đọc `bridge.js` của 880) |
-| 4a | CLAUDE.md và tài liệu đề xuất ghi "hai máy có lệnh `hello`, `export`, `highlight`" nhưng chưa nói máy 880 chỉ tô được các phím có trong `KEYMAP` | **Chưa sửa**. Đề xuất bổ sung vào mục 6 |
+| 4 | Đặc tả `keylog` chưa ràng buộc tên phím trùng với `highlight` | **Đã bổ sung** vào mục 6 tài liệu đề xuất. Đã ghi rõ cả hai máy dùng bộ tên của fx-580VN X |
+| 4a | CLAUDE.md và tài liệu đề xuất ghi "hai máy có lệnh `hello`, `export`, `highlight`" nhưng chưa nói máy 880 chỉ tô được các phím có trong `KEYMAP` | **Đã bổ sung** vào mục 6 ngày 15/12/2026 |
 | 5 | Hồ sơ giáo viên: mục 2 của tài liệu đề xuất không có "cấp học"; mục 4 và intent.md thì có | **Chưa sửa**. Đề xuất thêm "cấp học" vào mục 2 cho thống nhất |
 | 6 | Từ "Lưu trữ" có hai nghĩa: lưu trữ theo tháng ở Cổng đọc, và trạng thái bài bị Admin gỡ | **Chưa sửa**. Đề xuất đổi trạng thái thành "Đã gỡ" |
 
@@ -276,8 +276,8 @@ Tài liệu đề xuất ghi "Công nghệ: chốt sau khi IT cung cấp thông 
 
 **Chờ An Yênnn duyệt (đề xuất trong tài liệu này)**
 - Ô "Phần mềm" trong bảng thông tin bài (mục 3.4).
-- Các chỗ chưa thống nhất số 4a, 5 và 6 (mục 6).
-- Cách xử lý phím 880BTG PLUS chưa có trong bảng chuyển đổi (mục 4.1).
+- Các chỗ chưa thống nhất số 5 và 6 (mục 6).
+- Cách xử lý phím 880BTG PLUS chưa có trong bảng chuyển đổi (mục 4.1; đã ghi vào mục 6 tài liệu đề xuất dưới dạng đề xuất).
 - Kiến trúc frontend (mục 5), sau khi IT cung cấp thông tin máy chủ.
 
 **Bước tiếp theo đã thống nhất**

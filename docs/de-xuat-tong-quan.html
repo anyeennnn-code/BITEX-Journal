@@ -377,7 +377,7 @@ footer{color:var(--mute);font-size:14px}
     <tr><td>Danh sách tên miền được phép</td><td>Đang trống</td><td>Đang trống</td><td>Thêm tên miền của tạp chí</td></tr>
     <tr><td>Nhật ký phím (keylog)</td><td>Có: sao chép Word (font ES03), ký hiệu, PNG, JSON</td><td>Có: sao chép Word (font CW01), ký hiệu, PNG, JSON</td><td><b>Thiếu lệnh lấy keylog qua cổng</b></td></tr>
     <tr><td>Chụp màn hình LCD</td><td>Chưa có</td><td>Chưa có</td><td><b>Thiếu, cần bổ sung</b></td></tr>
-    <tr><td>Tô sáng phím hướng dẫn</td><td>Có (<code>highlight</code>)</td><td>Có</td><td>Dùng cho nút "Bấm thử" của người đọc</td></tr>
+    <tr><td>Tô sáng phím hướng dẫn</td><td>Có (<code>highlight</code>); tên phím theo bàn phím của máy</td><td>Có; nhận <b>bộ tên phím của fx-580VN X</b> rồi đổi sang phím 880 qua bảng <code>KEYMAP</code> (56 tên: 46 phím và 10 chữ số). Tên không có trong bảng bị bỏ qua, không báo lỗi</td><td>Dùng cho nút "Bấm thử" của người đọc; phím 880 chưa có trong bảng thì "Bấm thử" thiếu bước</td></tr>
     </tbody>
   </table></div>
   <div class="grid2" style="margin-top:20px">
@@ -409,7 +409,8 @@ máy → trang:  { bitex: 'keylog-changed', count }
       <p>Dữ liệu trả về của <code>keylog</code> trùng định dạng nút "Tải JSON" hiện có, nên đội giả lập chỉ cần nối hàm sẵn có vào cổng. Lệnh <code>screenshot</code> cần viết mới.</p>
       <p><b>Lưu ý khi viết lệnh (đề xuất, từ việc đọc <code>bridge.js</code> ngày 15/12/2026):</b></p>
       <ul>
-        <li>Trường <code>key</code> trong keylog phải dùng đúng tên phím mà lệnh <code>highlight</code> nhận (thuộc tính <code>data-action</code> hoặc <code>data-digit</code> của bàn phím, ví dụ <code>cursor-left</code>, <code>delete</code>). Nếu khác tên, nút "Bấm thử" không tô đúng phím.</li>
+        <li>Trường <code>key</code> trong keylog phải dùng đúng tên phím mà lệnh <code>highlight</code> nhận, tức <b>bộ tên phím của fx-580VN X cho cả hai máy</b> (thuộc tính <code>data-action</code> hoặc <code>data-digit</code> của bàn phím 580, ví dụ <code>cursor-left</code>, <code>delete</code>, <code>equals</code>). Máy 880BTG PLUS cũng nhận bộ tên này và báo <code>keys: 'fx580'</code> trong lệnh <code>hello</code>. Nếu khác tên, nút "Bấm thử" không tô đúng phím.</li>
+        <li>Máy 880BTG PLUS chỉ tô được các phím có trong bảng <code>KEYMAP</code>. Lệnh <code>highlight</code> trả về số phím tô được: trang bài so với số phím trong keylog, thiếu thì báo người đọc "Một số phím chưa tô được, xem chuỗi phím trong bài". Khi gửi bản bổ sung (phương án C), kèm danh sách phím 880 còn thiếu trong <code>KEYMAP</code> để người giữ mã bổ sung.</li>
         <li>Khi danh sách tên miền được phép còn trống, hoặc giả lập mở riêng không nằm trong khung, cổng không trả lời gì, kể cả báo lỗi. Trang soạn bài phải tự đặt thời gian chờ cho lệnh <code>hello</code> (ví dụ 3 giây) rồi báo "Chưa kết nối được giả lập".</li>
       </ul>
     </div>
