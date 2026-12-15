@@ -145,7 +145,7 @@ Cơ sở tính:
   - hình minh họa kiểu sách giáo khoa, chỉnh được lớp chú thích;
   - video tối đa 20MB và video nhúng từ YouTube.
 - Soạn bài trên máy tính và máy tính bảng nằm ngang; trên điện thoại giáo viên chỉ xem Bài của tôi và đọc góp ý. **[Chốt]**
-- Có mẫu bài cho cả 4 thể loại, kể cả "Ứng dụng phần mềm" **[Chốt]**. Bố cục mẫu này mở đầu bằng đề bài hoặc tình huống dạy học, theo yêu cầu của An Yênnn; các phần còn lại là **[Đề xuất]**, chờ xác nhận lần cuối.
+- Có mẫu bài cho cả 4 thể loại, kể cả "Ứng dụng phần mềm" **[Chốt]**. Bố cục mẫu này mở đầu bằng đề bài hoặc tình huống dạy học và không có phần giới thiệu phần mềm, theo yêu cầu của An Yênnn; các phần còn lại là **[Đề xuất]**, chờ xác nhận lần cuối.
 - Bài nháp được lưu tự động; xem trước được bài như người đọc sẽ thấy.
 - Bài chỉ gửi duyệt được khi có đủ: tiêu đề (tối đa 120 ký tự), sa-pô (tối đa 300 ký tự), cấp học, lớp, môn, ít nhất một chuyên đề, thể loại, ảnh bìa.
 - Nếu chưa có ảnh bìa, giáo viên chọn từ kho ảnh. Kho tự lọc theo môn và chuyên đề của bài.
