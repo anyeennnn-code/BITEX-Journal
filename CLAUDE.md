@@ -51,7 +51,10 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Studio dùng trên máy tính và máy tính bảng nằm ngang, không soạn trên điện thoại. Cổng đọc phải dùng tốt trên điện thoại.
   - Không chặn sao chép bằng kỹ thuật; điều khoản bản quyền giữ nguyên.
   - Bộ hình phím của giả lập chép về máy chủ tạp chí.
-  - Thanh đầu trang có đủ 6 môn (kể cả Khác), lối vào trang lớp, nút Đăng ký. Có mẫu bài cho cả 4 thể loại. Mẫu "Ứng dụng phần mềm" đã chốt 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp (không có phần giới thiệu phần mềm).
+  - Thanh đầu trang có đủ 6 môn (kể cả Khác), lối vào trang lớp, nút Đăng ký. Có mẫu bài cho cả 4 thể loại, dùng 3 bố cục:
+    - Hướng dẫn giải bằng CASIO và Ứng dụng phần mềm dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. Không có phần giới thiệu phần mềm.
+    - Kinh nghiệm dạy học: Bối cảnh, Cách làm, Kết quả, Bài học rút ra.
+    - Đề và lời giải: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề.
   - `bridge.js` không trả lời khi danh sách origin trống, nên lệnh `hello` cần thời gian chờ. Trường `key` của keylog phải trùng tên phím mà `highlight` nhận.
 
 ## Cách làm việc
