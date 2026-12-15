@@ -146,7 +146,7 @@ Cơ sở tính:
   - video tối đa 20MB và video nhúng từ YouTube.
 - Soạn bài trên máy tính và máy tính bảng nằm ngang; trên điện thoại giáo viên chỉ xem Bài của tôi và đọc góp ý. **[Chốt]**
 - Có mẫu bài cho cả 4 thể loại, dùng 3 bố cục **[Chốt]**:
-  - Hướng dẫn giải bằng CASIO và Ứng dụng phần mềm dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. Không có phần giới thiệu phần mềm.
+  - Hướng dẫn giải bằng CASIO và Ứng dụng phần mềm dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. Không có phần giới thiệu phần mềm. Các bước thực hiện: bài CASIO dùng khối CASIO, bài phần mềm dùng ảnh chụp hoặc video.
   - Kinh nghiệm dạy học: Bối cảnh, Cách làm, Kết quả, Bài học rút ra.
   - Đề và lời giải: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề (độ khó, câu phân loại, lỗi học sinh hay mắc).
 - Bài nháp được lưu tự động; xem trước được bài như người đọc sẽ thấy.
