@@ -93,7 +93,7 @@ Cơ sở tính:
 - **Nhận diện:**
   - Tên chính thức: **BITEXEDU JOURNAL**. **[Chốt]**
   - Logo BITEX EDU: `assets/brand/bitexedu-logo.png` (bản cắt sát, nền trong suốt) và `bitexedu-logo-goc.png` (bản gốc 1080 × 1080). Màu logo: đỏ `#EE2E24`, xanh `#0068B3`. **[Chốt]**
-  - Bộ màu "Đỏ son tạp chí".
+  - Bộ màu "Đỏ son tạp chí". Màu môn Toán là `#1E3A8A`, khác rõ xanh logo. **[Chốt]**
   - Font và cây chuyên đề theo tài liệu đề xuất. **[Chốt]**
 
 ---
@@ -247,8 +247,7 @@ Cơ sở tính:
 2. Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 
 **Phát sinh khi nhận logo** (Claude nêu ra, chờ An Yênnn trả lời):
-3. Màu xanh của logo (`#0068B3`) gần như trùng màu môn Toán (`#1D4ED8`), độ tương phản giữa hai màu chỉ 1,16:1. Người đọc có thể nhầm nhãn môn Toán với màu thương hiệu. Giữ nguyên, hay đổi màu môn Toán?
-4. Logo có chữ xanh nên khó đọc trên nền tối. BITEX có bản logo trắng hoặc bản cho nền tối không?
+3. Logo có chữ xanh nên khó đọc trên nền tối. BITEX có bản logo trắng hoặc bản cho nền tối không?
 
 **Đã chốt ngày 15/12/2026:**
 - Email bắt buộc khi đăng ký, không xác minh.
@@ -259,3 +258,4 @@ Cơ sở tính:
 - Duyệt mức cơ bản của 3 chỉ số cho giai đoạn đầu.
 - Admin đưa ảnh giáo viên tải lên vào kho chung không cần giáo viên đồng ý; ảnh trong kho chung mọi thành viên dùng được.
 - Tên chính thức là BITEXEDU JOURNAL; logo BITEX EDU đã nhận.
+- Đổi màu môn Toán từ `#1D4ED8` sang xanh hải quân `#1E3A8A` (chữ trắng 10,36:1; ΔE2000 so với xanh logo là 17, trước đây là 12).

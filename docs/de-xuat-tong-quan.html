@@ -535,7 +535,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
   </table></div>
   <p style="margin-top:14px"><b>Đã chọn: Đỏ son tạp chí</b> (màu nhấn <code>#C8322A</code>, tương phản 5,32:1 trên nền trắng; chế độ tối <code>#FF7A6E</code>). Bản phác mục 8 và màu nhấn của chính tài liệu này đã đổi sang bộ màu này; ba bộ còn lại giữ để so sánh.</p>
   <h3>Màu nhận diện sáu môn (dùng chung cho mọi bộ)</h3>
-  <p>Chỉ dùng cho nhãn môn, khung ảnh trong kho ảnh và biểu đồ báo cáo. Tất cả đạt tối thiểu 4,5:1 trên nền trắng (chuẩn AA). Màu Hóa học đổi từ cam đất sang vàng nghệ <code>#A16207</code> để không lẫn với màu nhấn đỏ son.</p>
+  <p>Chỉ dùng cho nhãn môn, khung ảnh trong kho ảnh và biểu đồ báo cáo. Tất cả đạt tối thiểu 4,5:1 trên nền trắng (chuẩn AA). Màu Hóa học đổi từ cam đất sang vàng nghệ <code>#A16207</code> để không lẫn với màu nhấn đỏ son. Màu Toán đổi từ <code>#1D4ED8</code> sang xanh hải quân <code>#1E3A8A</code> để không trùng màu xanh của logo BITEX EDU (<code>#0068B3</code>).</p>
   <div class="subj" id="subj"></div>
 </div></section>
 
@@ -643,7 +643,7 @@ const PALS=[
  {id:'ver',n:'Đỏ son tạp chí',d:'Nổi bật, chất báo in. Đã chọn.',acc:'#C8322A',deep:'#2A0F0D',ink:'#1A1A1A',soft:'#FCEBE9',dacc:'#FF7A6E',c:['5,32:1','17,4:1','5,32:1','7,27:1']},
  {id:'indigo',n:'Chàm',d:'Hiện đại, gợi công nghệ.',acc:'#4B3FD1',deep:'#12101F',ink:'#18162A',soft:'#EEECFF',dacc:'#A59BFF',c:['7,17:1','17,7:1','7,17:1','7,80:1']}
 ];
-const SUBJ=[['Toán','#1D4ED8','6,70:1'],['Vật lý','#6D28D9','7,10:1'],['Hóa học','#A16207','4,92:1'],['Sinh học','#15803D','5,02:1'],['KHTN','#0E7490','5,36:1'],['Khác','#4B5563','7,56:1']];
+const SUBJ=[['Toán','#1E3A8A','10,36:1'],['Vật lý','#6D28D9','7,10:1'],['Hóa học','#A16207','4,92:1'],['Sinh học','#15803D','5,02:1'],['KHTN','#0E7490','5,36:1'],['Khác','#4B5563','7,56:1']];
 const box=document.getElementById('pals'),tb=document.querySelector('#paltab tbody'),mock=document.getElementById('mock');
 box.innerHTML=PALS.map(p=>`<button class="pal" type="button" id="pal-${p.id}" data-id="${p.id}" aria-pressed="false"><span class="n">${p.n}</span><span class="sw"><span style="background:${p.acc}"></span><span style="background:${p.deep}"></span><span style="background:${p.ink}"></span><span style="background:${p.soft}"></span><span style="background:#FFFFFF"></span></span><span class="d">${p.d}</span></button>`).join('');
 tb.innerHTML=PALS.map(p=>`<tr><td><b>${p.n}</b></td><td><code>${p.acc}</code></td><td><code>${p.ink}</code></td><td>${p.c[0]}</td><td>${p.c[2]}</td><td><code>${p.dacc}</code> · ${p.c[3]}</td></tr>`).join('');
