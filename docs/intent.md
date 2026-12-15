@@ -242,10 +242,9 @@ Cơ sở tính:
 
 ## Câu hỏi chưa có lời giải
 
-**Đã có từ trước:**
+**Đang chờ:**
 1. Tên miền chính thức của tạp chí. An Yênnn sẽ gửi sau.
 2. Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
-
 3. Bản logo trắng hoặc bản cho nền tối: BITEX có, An Yênnn sẽ gửi sau.
 
 **Đã chốt ngày 15/12/2026:**
