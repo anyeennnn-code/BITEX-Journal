@@ -138,7 +138,7 @@ footer{color:var(--mute);font-size:14px}
 <div class="wrap">
   <div><span class="tag">Bản để xem xét</span><span class="tag">Phiên bản 1</span></div>
   <h1>BITEXEDU JOURNAL: đề xuất tổng quan giao diện và phân hệ</h1>
-  <p class="meta">Ngày 10/12/2026, cập nhật 15/12/2026 · Người nhận: An Yênnn · Tổng hợp từ yêu cầu ban đầu và các lượt xác nhận · Ý định sản phẩm (người dùng, mục tiêu, ràng buộc) ở <code>docs/intent.md</code></p>
+  <p class="meta">Ngày 10/12/2026, cập nhật 16/12/2026 · Người nhận: An Yênnn · Tổng hợp từ yêu cầu ban đầu và các lượt xác nhận · Ý định sản phẩm (người dùng, mục tiêu, ràng buộc) ở <code>docs/intent.md</code></p>
   <p class="lede"><b>Kết luận:</b> BITEXEDU JOURNAL là tạp chí trực tuyến cho giáo viên Toán, Lý, Hóa, Sinh, KHTN, gồm 9 phân hệ, 4 vai trò, hai lớp duyệt (tài khoản và bài viết). Giao diện theo phong cách Quanta Magazine: 3 font theo vai trò, một màu nhấn. Điểm khác biệt là <b>khối CASIO</b>: giáo viên bấm máy giả lập BITEX ngay trong trang soạn bài rồi chèn keylog vào bài. Bản giả lập đã có keylog nhưng chưa có lệnh lấy keylog qua cổng và chưa chụp được màn hình; đã chọn <b>phương án C</b>: phía tạp chí viết sẵn các lệnh bổ sung cho cổng kết nối, rồi gửi người giữ mã nguồn giả lập đưa vào và phát hành (mục 6).</p>
 
   <div class="route" aria-label="Hành trình một bài viết qua các phân hệ">
@@ -162,7 +162,7 @@ footer{color:var(--mute);font-size:14px}
 
 <main>
 <section id="chot" class="band"><div class="wrap">
-  <div class="sec-h"><h2>1. Các quyết định đã chốt</h2><p>Theo trả lời của An Yênnn qua các lượt trao đổi đến ngày 15/12/2026.</p></div>
+  <div class="sec-h"><h2>1. Các quyết định đã chốt</h2><p>Theo trả lời của An Yênnn qua các lượt trao đổi đến ngày 16/12/2026.</p></div>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Nội dung</th><th>Quyết định</th><th>Ảnh hưởng thiết kế</th></tr></thead>
     <tbody>
@@ -187,6 +187,10 @@ footer{color:var(--mute);font-size:14px}
     <tr><td>Thanh đầu trang</td><td>Thêm môn <b>Khác</b>, lối vào <b>trang lớp</b> và nút <b>Đăng ký</b></td><td>Bản phác mục 8 đã cập nhật</td></tr>
     <tr><td>Phím 880BTG PLUS chưa có trong bảng chuyển đổi</td><td>Trang bài so số phím tô được với số phím trong keylog; thiếu thì báo người đọc "Một số phím chưa tô được, xem chuỗi phím trong bài". Bản bổ sung gửi người giữ mã kèm danh sách phím 880 còn thiếu trong <code>KEYMAP</code> (duyệt 16/12/2026)</td><td>Nút "Bấm thử" không âm thầm thiếu bước (mục 6)</td></tr>
     <tr><td>Ô Phần mềm</td><td>Bảng thông tin bài có ô <b>Phần mềm</b> (tên, phiên bản), chỉ hiện khi thể loại là Ứng dụng phần mềm; <b>không bắt buộc</b> khi gửi duyệt (duyệt 16/12/2026)</td><td>Trang bài hiện tên phần mềm ở cột trái, cạnh thẻ (mục 4)</td></tr>
+    <tr><td>Quên mật khẩu</td><td>Chỉ lấy lại qua đường dẫn đặt lại gửi tới email đã khai khi đăng ký (duyệt 16/12/2026)</td><td>Email khai sai thì không tự lấy lại được tài khoản; form đăng ký cần nhắc giáo viên kiểm tra kỹ email (mục 4)</td></tr>
+    <tr><td>Tài khoản bị từ chối</td><td>Không tạo tài khoản mới. Giáo viên đăng nhập, xem lý do, sửa hồ sơ rồi gửi duyệt lại (duyệt 16/12/2026)</td><td>Vẫn đúng quy tắc mỗi số điện thoại một tài khoản; lịch sử từ chối được giữ (mục 4)</td></tr>
+    <tr><td>Rút bài đang chờ duyệt</td><td>Giáo viên rút được bài về Nháp khi chưa có Biên tập viên mở xem bài; Biên tập viên đang xem thì phải chờ kết quả (duyệt 16/12/2026)</td><td>Hàng chờ cần đánh dấu bài đang được ai xem; lần rút được ghi nhật ký (mục 4)</td></tr>
+    <tr><td>Bài của Biên tập viên, Admin</td><td>Được tự duyệt bài của chính mình; vẫn ghi nhật ký (duyệt 16/12/2026)</td><td>Nhật ký và báo cáo đánh dấu riêng các lần tự duyệt (mục 3, 4)</td></tr>
     <tr><td>Tên trạng thái bài bị gỡ</td><td>Đổi từ "Lưu trữ" thành <b>Đã gỡ</b> (duyệt 16/12/2026)</td><td>"Lưu trữ" chỉ còn nghĩa lưu trữ theo tháng ở Cổng đọc (mục 4)</td></tr>
     <tr><td>Mẫu bài theo thể loại</td><td>Ba bố cục cho bốn thể loại. <b>Hướng dẫn giải bằng CASIO</b> và <b>Ứng dụng phần mềm</b> dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. <b>Kinh nghiệm dạy học</b>: Bối cảnh, Cách làm, Kết quả, Bài học rút ra. <b>Đề và lời giải</b>: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề</td><td>Không có phần giới thiệu phần mềm. Các bước thực hiện: bài CASIO dùng khối CASIO, bài phần mềm dùng ảnh chụp hoặc video (mục 4)</td></tr>
     <tr><td>Hạ tầng</td><td>Khoảng 30 giáo viên ban đầu, máy chủ công ty, IT vận hành; ra mắt tháng 6/2027; tên miền và ngân sách để sau</td><td>Một máy chủ là đủ; cần HTTPS và sao lưu</td></tr>
@@ -200,7 +204,7 @@ footer{color:var(--mute);font-size:14px}
     <thead><tr><th>#</th><th>Phân hệ</th><th>Chức năng chính</th><th>Yêu cầu</th></tr></thead>
     <tbody>
     <tr><td>1</td><td><b>Cổng đọc</b></td><td>Trang chủ, trang môn, trang lớp, trang chuyên đề, trang bài viết, trang tác giả, <b>trang Cộng đồng tác giả</b> (thống kê và xếp hạng công khai), tìm kiếm, lưu trữ theo tháng, chế độ In/PDF</td><td>8</td></tr>
-    <tr><td>2</td><td><b>Tài khoản</b></td><td>Đăng ký bằng số điện thoại và email (không cần xác minh), chờ Admin duyệt, hồ sơ (họ tên, trường, tỉnh thành, cấp học, khối dạy, môn), đổi mật khẩu</td><td>4, 7</td></tr>
+    <tr><td>2</td><td><b>Tài khoản</b></td><td>Đăng ký bằng số điện thoại và email (không cần xác minh), chờ Admin duyệt, hồ sơ (họ tên, trường, tỉnh thành, cấp học, khối dạy, môn), đổi mật khẩu, quên mật khẩu (đặt lại qua email)</td><td>4, 7</td></tr>
     <tr><td>3</td><td><b>Studio soạn bài</b></td><td>Trình soạn thảo theo khối, mẫu bài theo thể loại, công thức toán, ảnh tải lên, <b>thư viện hình minh họa</b> (chỉnh được nhãn, số đo, góc), video 20MB, nhúng YouTube, lưu nháp tự động, xem trước, kiểm tra trước khi gửi</td><td>1, 3, 6</td></tr>
     <tr><td>4</td><td><b>Khối CASIO</b></td><td>Mở giả lập 580VN X hoặc 880BTG PLUS bên cạnh trình soạn thảo, chèn keylog và ảnh màn hình, "Bấm thử" cho người đọc</td><td>2</td></tr>
     <tr><td>5</td><td><b>Phân loại</b></td><td>Cấp học, lớp, môn, cây chuyên đề theo chương trình, thể loại, thẻ tự do; <b>kho ảnh bìa</b> theo môn và chuyên đề; <b>thư viện hình minh họa</b> theo chủ đề hình</td><td>5, 6</td></tr>
@@ -221,7 +225,7 @@ footer{color:var(--mute);font-size:14px}
     <tr><td>Bình luận, thích, lưu bài</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
     <tr><td>Viết bài, gửi duyệt, sửa bài của mình</td><td></td><td>✓</td><td>✓</td><td>✓</td></tr>
     <tr><td>Ẩn tạm bình luận trên bài của mình</td><td></td><td>✓</td><td>✓</td><td>✓</td></tr>
-    <tr><td>Duyệt, trả về, từ chối bài</td><td></td><td></td><td>✓</td><td>✓</td></tr>
+    <tr><td>Duyệt, trả về, từ chối bài (kể cả tự duyệt bài của mình)</td><td></td><td></td><td>✓</td><td>✓</td></tr>
     <tr><td>Kiểm duyệt bình luận, chặn thiết bị</td><td></td><td></td><td>✓</td><td>✓</td></tr>
     <tr><td>Duyệt tài khoản giáo viên</td><td></td><td></td><td></td><td>✓</td></tr>
     <tr><td>Quản lý danh mục, người dùng, vai trò</td><td></td><td></td><td></td><td>✓</td></tr>
@@ -236,15 +240,15 @@ footer{color:var(--mute);font-size:14px}
     <div>
       <h3>Tài khoản giáo viên</h3>
       <div class="flow"><span class="st">Đăng ký</span><span class="ar">→</span><span class="st">Chờ duyệt</span><span class="ar">→</span><span class="st on">Hoạt động</span></div>
-      <div class="flow"><span class="st alt">Từ chối (kèm lý do)</span><span class="st alt">Tạm khóa</span></div>
-      <p>Thông tin khi đăng ký: họ tên, số điện thoại (dùng làm tên đăng nhập, mỗi số chỉ đăng ký một tài khoản, không cần xác minh), email (bắt buộc, không cần xác minh, dùng để nhận thông báo), mật khẩu, trường, tỉnh thành, cấp học, khối dạy (chọn nhiều), môn (chọn nhiều). Khi đăng ký, giáo viên phải <b>đánh dấu đồng ý điều khoản</b>: cho phép hiển thị công khai họ tên, trường, tỉnh thành, môn, khối dạy và số bài đã đăng trên bài viết, trang tác giả và bảng xếp hạng. Không đồng ý thì không đăng ký được. Hệ thống lưu lại thời điểm đồng ý và phiên bản điều khoản. Tài khoản đang chờ duyệt vẫn đăng nhập được để soạn nháp, nhưng chưa gửi duyệt được.</p>
+      <div class="flow"><span class="st alt">Từ chối (kèm lý do)</span><span class="ar">→ sửa hồ sơ →</span><span class="st">Chờ duyệt</span><span class="ar">·</span><span class="st alt">Tạm khóa</span></div>
+      <p>Thông tin khi đăng ký: họ tên, số điện thoại (dùng làm tên đăng nhập, mỗi số chỉ đăng ký một tài khoản, không cần xác minh), email (bắt buộc, không cần xác minh, dùng để nhận thông báo), mật khẩu, trường, tỉnh thành, cấp học, khối dạy (chọn nhiều), môn (chọn nhiều). Khi đăng ký, giáo viên phải <b>đánh dấu đồng ý điều khoản</b>: cho phép hiển thị công khai họ tên, trường, tỉnh thành, môn, khối dạy và số bài đã đăng trên bài viết, trang tác giả và bảng xếp hạng. Không đồng ý thì không đăng ký được. Hệ thống lưu lại thời điểm đồng ý và phiên bản điều khoản. Tài khoản đang chờ duyệt vẫn đăng nhập được để soạn nháp, nhưng chưa gửi duyệt được. Tài khoản bị từ chối vẫn đăng nhập được để xem lý do, sửa hồ sơ và gửi duyệt lại; không tạo tài khoản mới. Quên mật khẩu thì lấy lại qua đường dẫn gửi tới email đã khai; email khai sai thì không tự lấy lại được, nên form đăng ký cần nhắc kiểm tra kỹ email.</p>
     </div>
     <div>
       <h3>Bài viết</h3>
       <div class="flow"><span class="st">Nháp</span><span class="ar">→</span><span class="st">Chờ duyệt</span><span class="ar">→</span><span class="st on">Đã xuất bản</span></div>
       <div class="flow"><span class="st alt">Cần chỉnh sửa</span><span class="ar">↔</span><span class="st">Chờ duyệt</span><span class="ar">·</span><span class="st alt">Từ chối</span></div>
       <div class="flow"><span class="st on">Đã xuất bản</span><span class="ar">→ sửa →</span><span class="st">Chờ duyệt lại</span><span class="ar">→</span><span class="st on">Xuất bản bản mới</span></div>
-      <p>Trong lúc bản sửa chờ duyệt, <b>bản cũ vẫn hiển thị</b>, nên bài không biến mất khỏi trang. Admin có thể gỡ bài đã đăng (chuyển sang trạng thái <b>Đã gỡ</b>). Từ "Lưu trữ" chỉ dùng cho trang lưu trữ theo tháng ở Cổng đọc.</p>
+      <p>Trong lúc bản sửa chờ duyệt, <b>bản cũ vẫn hiển thị</b>, nên bài không biến mất khỏi trang. Giáo viên rút được bài đang chờ duyệt về Nháp khi chưa có Biên tập viên mở xem bài; khi Biên tập viên đang xem thì phải chờ kết quả. Biên tập viên và Admin được tự duyệt bài của chính mình; nhật ký ghi rõ đó là lần tự duyệt. Admin có thể gỡ bài đã đăng (chuyển sang trạng thái <b>Đã gỡ</b>). Từ "Lưu trữ" chỉ dùng cho trang lưu trữ theo tháng ở Cổng đọc.</p>
     </div>
   </div>
   <h3>Kiểm tra trước khi gửi duyệt (định dạng chuẩn, yêu cầu 6)</h3>

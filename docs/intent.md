@@ -129,6 +129,8 @@ Cơ sở tính:
 - Khi đăng ký, giáo viên bắt buộc đồng ý điều khoản cho phép công khai thông tin hồ sơ (trừ số điện thoại). Hệ thống lưu lại thời điểm đồng ý và phiên bản điều khoản.
 - Tài khoản chờ duyệt vẫn soạn nháp được, nhưng chưa gửi duyệt được.
 - Admin duyệt, từ chối (kèm lý do) hoặc tạm khóa tài khoản.
+- Tài khoản bị từ chối không tạo lại tài khoản mới: giáo viên đăng nhập, xem lý do, sửa hồ sơ rồi gửi duyệt lại. **[Chốt]**
+- Quên mật khẩu: chỉ lấy lại qua đường dẫn đặt lại gửi tới email đã khai. Email khai sai thì không tự lấy lại được tài khoản. **[Chốt]**
 
 **Ràng buộc:** số điện thoại và email bị ẩn ở mọi trang công khai.
 
@@ -207,6 +209,8 @@ Cơ sở tính:
 **Hành vi mong muốn:**
 - Mọi bài phải qua duyệt mới được xuất bản. Biên tập viên duyệt chung cho mọi môn.
 - Biên tập viên có thể duyệt, góp ý ngay trên bài, trả bài về để sửa, hoặc từ chối kèm lý do.
+- Giáo viên rút được bài đang chờ duyệt về Nháp khi chưa có Biên tập viên mở xem bài; Biên tập viên đang xem thì phải chờ kết quả. **[Chốt]**
+- Biên tập viên và Admin được tự duyệt bài của chính mình; nhật ký ghi rõ đó là lần tự duyệt. **[Chốt]**
 - Bài đã xuất bản mà được sửa thì phải duyệt lại. Trong lúc chờ, bản cũ vẫn hiển thị.
 - Mọi lần đổi trạng thái đều ghi lại người thao tác, thời điểm và nhận xét.
 
@@ -257,6 +261,10 @@ Cơ sở tính:
 3. Bản logo trắng hoặc bản cho nền tối: BITEX có, An Yênnn sẽ gửi sau.
 
 **Đã chốt ngày 16/12/2026:**
+- Quên mật khẩu: chỉ lấy lại qua email đã khai.
+- Tài khoản bị từ chối: sửa hồ sơ và gửi duyệt lại, không tạo tài khoản mới.
+- Giáo viên rút được bài đang chờ duyệt khi chưa có Biên tập viên mở xem.
+- Biên tập viên và Admin được tự duyệt bài của mình, có ghi nhật ký.
 - Bảng thông tin bài có ô "Phần mềm" (tên, phiên bản), chỉ hiện với thể loại Ứng dụng phần mềm, không bắt buộc khi gửi duyệt.
 - Trạng thái bài bị Admin gỡ gọi là "Đã gỡ"; "Lưu trữ" chỉ dùng cho lưu trữ theo tháng ở Cổng đọc.
 - Phím máy 880BTG PLUS chưa có trong bảng chuyển đổi `KEYMAP`: trang bài báo người đọc khi "Bấm thử" tô thiếu phím; bản bổ sung gửi người giữ mã kèm danh sách phím còn thiếu.

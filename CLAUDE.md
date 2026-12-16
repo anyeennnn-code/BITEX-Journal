@@ -10,6 +10,7 @@ Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tê
 
 ## Cấu trúc
 
+- `docs/phan-tich-frontend.md`, `docs/phan-tich-backend.md`: bản phân tích frontend và backend để An Yênnn xem lại; nếu khác tài liệu đề xuất thì theo tài liệu đề xuất.
 - `docs/de-xuat-tong-quan.html`: tài liệu đề xuất tổng quan, một tệp HTML tự chứa (CSS nội tuyến, SVG nội tuyến, không có tệp phụ). Đây là **nguồn sự thật** cho mọi quyết định.
   - Mục 1 liệt kê các quyết định đã chốt.
   - Mục 14 liệt kê các câu hỏi còn mở.
@@ -58,6 +59,11 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - `bridge.js` không trả lời khi danh sách origin trống, nên lệnh `hello` cần thời gian chờ. Trường `key` của keylog phải trùng tên phím mà `highlight` nhận, tức bộ tên phím của fx-580VN X cho cả hai máy. Máy 880BTG PLUS đổi bộ tên này sang phím 880 qua bảng `KEYMAP` (56 tên); tên không có trong bảng bị bỏ qua.
   - Trạng thái bài bị Admin gỡ gọi là "Đã gỡ"; "Lưu trữ" chỉ dùng cho lưu trữ theo tháng ở Cổng đọc.
   - Chốt 16/12/2026: khi "Bấm thử" tô thiếu phím (so số phím `highlight` trả về với số phím trong keylog), trang bài báo người đọc xem chuỗi phím trong bài. Bản bổ sung phương án C gửi kèm danh sách phím 880 còn thiếu trong `KEYMAP`.
+- **Tài khoản và duyệt bài (chốt 16/12/2026):**
+  - Quên mật khẩu chỉ lấy lại qua đường dẫn gửi tới email đã khai; email khai sai thì không tự lấy lại được.
+  - Tài khoản bị từ chối không tạo lại tài khoản mới: giáo viên sửa hồ sơ và gửi duyệt lại.
+  - Giáo viên rút được bài đang Chờ duyệt về Nháp khi chưa có Biên tập viên mở xem bài.
+  - Biên tập viên và Admin được tự duyệt bài của mình; nhật ký ghi rõ lần tự duyệt.
 
 ## Cách làm việc
 

@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Đề xuất backend
 
-Ngày 16/12/2026 · Người nhận: An Yênnn · Bản để xem lại
+Ngày 16/12/2026, cập nhật cùng ngày sau khi An Yênnn chốt câu 1–4 · Người nhận: An Yênnn · Bản để xem lại
 
 Tài liệu này đề xuất phần máy chủ (backend) của BITEXEDU JOURNAL: chia mô-đun, dữ liệu, quy tắc nghiệp vụ, API, bảo mật và vận hành. Nguồn sự thật vẫn là `docs/de-xuat-tong-quan.html`. Nếu hai tài liệu khác nhau, theo tài liệu đề xuất.
 
@@ -31,7 +31,7 @@ Repo hiện **chưa có mã**. Tài liệu đề xuất ghi "Công nghệ: chố
   3. Bình luận, thích, đếm lượt đọc của khách không đăng nhập → dựa vào mã thiết bị, mà mã này giả mạo được; cần thêm lớp giới hạn theo IP (mục 9, 11).
   4. Đếm 3 chỉ số thành công đúng định nghĩa đã duyệt (mục 9).
   5. Không bao giờ để lộ số điện thoại và email ra trang công khai → tách hẳn kiểu dữ liệu công khai và nội bộ (mục 11).
-- **13 câu hỏi cần An Yênnn trả lời** (mục 13). Bốn câu ảnh hưởng trực tiếp tới cấu trúc dữ liệu nên cần trả lời trước khi lập trình: quên mật khẩu, số điện thoại của tài khoản bị từ chối, giáo viên rút bài đang chờ duyệt, Biên tập viên tự duyệt bài của mình.
+- **Bốn câu ảnh hưởng cấu trúc dữ liệu đã được An Yênnn chốt ngày 16/12/2026**: quên mật khẩu lấy lại qua email; tài khoản bị từ chối sửa hồ sơ và gửi lại; giáo viên rút được bài chờ duyệt khi chưa có Biên tập viên mở xem; Biên tập viên và Admin được tự duyệt bài của mình. Còn **9 câu** ở mục 13.
 
 ---
 
@@ -241,29 +241,40 @@ Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-�
 | Chờ duyệt | Từ chối | Admin | Bắt buộc ghi lý do; gửi email |
 | Hoạt động | Tạm khóa | Admin | Huỷ mọi phiên đăng nhập ngay lập tức |
 | Tạm khóa | Hoạt động | Admin | |
+| Từ chối | Chờ duyệt | Giáo viên | Sửa hồ sơ rồi gửi duyệt lại; không tạo tài khoản mới; lịch sử từ chối giữ trong `account_events` **[Chốt]** 16/12/2026 |
 
 - Tài khoản **Chờ duyệt** đăng nhập và soạn nháp được, nhưng máy chủ từ chối lệnh gửi duyệt **[Chốt]**.
 - **[Đề xuất]** Dùng phiên lưu trong cơ sở dữ liệu (cookie phiên), không dùng JWT. Lý do: khi Admin tạm khóa, phiên phải mất hiệu lực ngay. JWT thì còn hiệu lực đến khi hết hạn.
-- **[Hỏi]** Tài khoản bị Từ chối, Tạm khóa: có đăng nhập được không, và số điện thoại đó có đăng ký lại được không (mục 13, câu 2 và 7).
+- Tài khoản **Từ chối** vẫn đăng nhập được để xem lý do, sửa hồ sơ và gửi duyệt lại **[Chốt]** 16/12/2026. Vì không tạo tài khoản mới, số điện thoại vẫn gắn với tài khoản cũ, đúng quy tắc mỗi số một tài khoản.
+- **Quên mật khẩu** **[Chốt]** 16/12/2026: chỉ lấy lại qua đường dẫn gửi tới email đã khai. Cách làm **[Đề xuất]**:
+  - Giáo viên nhập số điện thoại; máy chủ gửi đường dẫn tới email của tài khoản đó.
+  - Trang luôn báo cùng một câu "Nếu số này đã đăng ký, đường dẫn đã được gửi tới email của tài khoản", để không ai dò được số nào đã đăng ký.
+  - Đường dẫn dùng một lần, hết hạn sau 30 phút; máy chủ chỉ lưu bản băm của mã trong đường dẫn.
+  - Đặt lại xong thì huỷ mọi phiên đăng nhập cũ và gửi email báo "mật khẩu vừa được đổi".
+  - Giới hạn số lần yêu cầu, ví dụ 3 lần mỗi giờ cho một số điện thoại.
+  - **Hệ quả cần biết:** email khai sai thì giáo viên không tự lấy lại được tài khoản. Đề xuất form đăng ký bắt nhập email hai lần và trang hồ sơ hiện email để giáo viên tự kiểm tra.
+- **[Hỏi]** Tài khoản Từ chối có còn soạn nháp được không; tài khoản Tạm khóa xử lý thế nào trên Cổng đọc (mục 13, câu 7).
 
 ### 5.2 Bài viết
 
 | Từ | Sang | Ai | Điều kiện |
 |---|---|---|---|
 | Nháp | Chờ duyệt | Tác giả | Tài khoản Hoạt động; đủ trường bắt buộc (dưới bảng) |
-| Chờ duyệt | Đã xuất bản | BTV, Admin | Đặt `published_revision_id`, ghi `first_published_at` nếu là lần đầu |
+| Chờ duyệt | Đã xuất bản | BTV, Admin (kể cả bài của chính mình **[Chốt]**) | Đặt `published_revision_id`, ghi `first_published_at` nếu là lần đầu |
 | Chờ duyệt | Cần chỉnh sửa | BTV, Admin | Nên có ít nhất một góp ý hoặc nhận xét |
 | Cần chỉnh sửa | Chờ duyệt | Tác giả | Kiểm tra lại đủ trường |
 | Chờ duyệt | Từ chối | BTV, Admin | Bắt buộc lý do |
 | Đã xuất bản | (bản sửa) Nháp → Chờ duyệt lại | Tác giả | Bản cũ vẫn hiển thị |
+| Chờ duyệt | Nháp (rút bài) | Tác giả | Chưa có Biên tập viên đang xem bài **[Chốt]** |
 | Đã xuất bản | Đã gỡ | Admin | Bắt buộc lý do; trang bài trả về mã 410 (đã gỡ) thay cho 404 |
 
 **Điều kiện gửi duyệt** **[Chốt]**: tiêu đề (tối đa 120 ký tự), sa-pô (tối đa 300 ký tự), cấp học, lớp, môn, ít nhất một chuyên đề, thể loại, ảnh bìa. Ô Phần mềm không bắt buộc và chỉ nhận khi thể loại là Ứng dụng phần mềm.
 
 - **[Đề xuất]** Đếm ký tự theo ký tự người đọc nhìn thấy (grapheme), sau khi chuẩn hoá NFC. Nếu đếm theo đơn vị mã của JavaScript, chữ tiếng Việt gõ ở dạng tổ hợp (NFD) sẽ bị tính dài hơn thực tế, và giao diện với máy chủ đếm khác nhau.
-- **[Đề xuất] Nhận bài để duyệt.** Khi Biên tập viên mở một bài trong hàng chờ, bài được đánh dấu "đang được X xem" trong 30 phút để hai người không duyệt cùng lúc. Đây chỉ là nhắc nhở; quyết định duyệt vẫn kiểm tra trạng thái hiện tại để tránh hai quyết định chồng nhau.
+- **Rút bài** **[Chốt]** 16/12/2026: giáo viên rút được bài đang Chờ duyệt về Nháp khi chưa có Biên tập viên mở xem bài; Biên tập viên đang xem thì phải chờ kết quả. Lần rút được ghi vào `review_events`.
+- **Đánh dấu bài đang được xem.** Quyết định rút bài ở trên cần máy chủ biết bài nào đang được Biên tập viên xem. **[Đề xuất]** Khi Biên tập viên mở bài trong hàng chờ, máy chủ ghi "đang được X xem" (người, thời điểm). Dấu này hết hiệu lực sau 30 phút không thao tác, hoặc khi Biên tập viên đóng bài mà chưa quyết định; khi đó giáo viên lại rút được. Dấu này cũng giúp hai Biên tập viên không duyệt cùng một bài. Lệnh rút và lệnh mở bài kiểm tra nhau trong cùng một giao dịch, nên không thể xảy ra chuyện giáo viên rút đúng lúc Biên tập viên vừa mở.
+- **Tự duyệt** **[Chốt]** 16/12/2026: Biên tập viên và Admin được tự duyệt bài của chính mình. **[Đề xuất]** Bài vẫn đi qua bước Chờ duyệt (để kiểm tra đủ trường bắt buộc); `review_events` có cờ `self_approved`; báo cáo "số bài theo từng biên tập viên" (mục 12 tài liệu đề xuất) tách riêng số bài tự duyệt.
 - **[Hỏi]** Bài "quá hạn duyệt" xuất hiện trong hàng chờ (mục 8 tài liệu đề xuất) nhưng chưa có mốc số ngày (mục 13, câu 5).
-- **[Hỏi]** Giáo viên có được rút bài đang Chờ duyệt về Nháp không; Biên tập viên viết bài thì ai duyệt (mục 13, câu 3 và 4).
 
 ### 5.3 Bình luận
 
@@ -288,8 +299,8 @@ Dạng REST, dữ liệu JSON, tiền tố `/api/v1`. Cổng đọc dựng HTML 
 | Nhóm | Đường dẫn tiêu biểu | Ai gọi |
 |---|---|---|
 | Công khai | `GET /bai/{slug}`, `/mon/{mon}`, `/lop/{lop}`, `/chuyen-de/{id}`, `/tac-gia/{id}`, `/cong-dong`, `/tim-kiem?q=`, `/luu-tru/{nam}/{thang}` (trang HTML) | Mọi người |
-| Tài khoản | `POST /api/v1/auth/register`, `/login`, `/logout`, `PUT /api/v1/me/password`, `GET/PUT /api/v1/me` | Giáo viên |
-| Studio | `POST /api/v1/articles`, `PUT /articles/{id}/draft` (kèm `lock_version`), `POST /articles/{id}/submit`, `GET /articles/mine?status=` | Tác giả |
+| Tài khoản | `POST /api/v1/auth/register`, `/login`, `/logout`, `/password-reset/request`, `/password-reset/confirm`, `POST /api/v1/me/resubmit` (gửi lại hồ sơ bị từ chối), `PUT /api/v1/me/password`, `GET/PUT /api/v1/me` | Giáo viên |
+| Studio | `POST /api/v1/articles`, `PUT /articles/{id}/draft` (kèm `lock_version`), `POST /articles/{id}/submit`, `/withdraw`, `GET /articles/mine?status=` | Tác giả |
 | Tệp | `POST /api/v1/media` (ảnh, video), `POST /api/v1/media/lcd` (ảnh màn hình giả lập) | Tác giả |
 | Kho | `GET /api/v1/covers?subject=&topic=`, `GET /api/v1/illustrations?q=&group=` | Tác giả |
 | Duyệt | `GET /api/v1/review/queue`, `GET /review/{rev}/diff`, `POST /review/{rev}/comments`, `POST /review/{rev}/decision` | BTV, Admin |
@@ -475,14 +486,14 @@ Máy chủ đề xuất: 2 nhân CPU, 4GB RAM, 50GB đĩa là đủ cho năm đ�
 
 Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nhất. Tôi không tự chọn thay.
 
-**Ảnh hưởng cấu trúc dữ liệu, cần trả lời trước khi lập trình**
+**Đã chốt ngày 16/12/2026** (đã cập nhật vào mục 5, 6 và vào tài liệu đề xuất, `intent.md`)
 
-| # | Câu hỏi | Vì sao cần |
+| # | Câu hỏi | Trả lời của An Yênnn |
 |---|---|---|
-| 1 | **Quên mật khẩu** thì lấy lại thế nào? Nguồn chỉ có "đổi mật khẩu". Số điện thoại và email đều không xác minh. Hai cách: (a) gửi đường dẫn đặt lại qua email đã khai; (b) Admin đặt lại thủ công | Không có cách lấy lại thì giáo viên quên mật khẩu sẽ mất tài khoản. Cách (a) có rủi ro: email khai sai thì đường dẫn tới người khác |
-| 2 | Số điện thoại của tài khoản **bị từ chối** có đăng ký lại được không? | "Mỗi số chỉ một tài khoản" **[Chốt]**. Nếu giữ số, giáo viên khai nhầm sẽ không đăng ký lại được |
-| 3 | Giáo viên có được **rút bài đang Chờ duyệt** về Nháp để sửa không? | Quyết định máy trạng thái bài; nếu không cho, giáo viên phải chờ bị trả về mới sửa được |
-| 4 | Biên tập viên và Admin viết bài (bảng vai trò cho phép) thì **có tự duyệt bài của mình** được không? | Tôi đề xuất không: phải người khác duyệt. Cần An Yênnn xác nhận |
+| 1 | Quên mật khẩu thì lấy lại thế nào? | Chỉ qua đường dẫn gửi tới email đã khai. Email khai sai thì không tự lấy lại được |
+| 2 | Số điện thoại của tài khoản bị từ chối có đăng ký lại được không? | Không tạo tài khoản mới: giáo viên sửa hồ sơ và gửi duyệt lại |
+| 3 | Giáo viên có được rút bài đang Chờ duyệt về Nháp không? | Được, khi chưa có Biên tập viên mở xem bài |
+| 4 | Biên tập viên, Admin có tự duyệt bài của mình được không? | Được tự duyệt, vẫn ghi nhật ký. (Tôi từng đề xuất "không"; An Yênnn chọn cho phép) |
 
 **Ảnh hưởng quy tắc và báo cáo**
 
@@ -490,7 +501,7 @@ Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nh�
 |---|---|---|
 | 5 | Bài chờ bao nhiêu ngày thì tính là **"quá hạn duyệt"**? | Hàng chờ duyệt có mục này (mục 8 tài liệu đề xuất) nhưng chưa có mốc |
 | 6 | **"Năm học này"** ở bộ lọc trang Cộng đồng bắt đầu từ ngày nào (ví dụ 01/9)? | Cần mốc để tính |
-| 7 | Tài khoản **Tạm khóa**: bài đã xuất bản và tên trên bảng xếp hạng còn hiển thị không? Tài khoản **Từ chối** còn đăng nhập xem lý do được không? | Quyết định truy vấn của Cổng đọc và luồng đăng nhập |
+| 7 | Tài khoản **Tạm khóa**: bài đã xuất bản và tên trên bảng xếp hạng còn hiển thị không? Tài khoản **Từ chối** (đã chốt: đăng nhập được để sửa hồ sơ) có còn soạn nháp được như tài khoản chờ duyệt không? | Quyết định truy vấn của Cổng đọc và luồng đăng nhập |
 | 8 | Vật lý, Hóa học, Sinh học **"mặc định gắn THPT"** (mục 5) nghĩa là **chỉ** được chọn THPT, hay THCS vẫn chọn được? | Cây chuyên đề của ba môn này chỉ có lớp 10–12. Nếu chỉ là mặc định, bài THCS sẽ không có chuyên đề nào để chọn và không gửi duyệt được |
 | 9 | Thông báo cho **Biên tập viên và Admin** khi có việc mới: có làm không, qua web hay cả email? | `intent.md` ghi "có thể thêm"; phần mở đầu tài liệu đề xuất ghi Thông báo có "báo cáo bình luận". Hai chỗ chưa thống nhất |
 | 10 | "Bài xuất bản trong tháng" có **trừ bài về sau bị gỡ** không? | Ảnh hưởng số liệu báo cáo so với mục tiêu |
@@ -523,7 +534,7 @@ Ra mắt tháng 6/2027, đủ 9 phân hệ **[Chốt]**. Thứ tự dưới đâ
 ## 15. Việc còn chờ
 
 **Chờ An Yênnn**
-- Trả lời 13 câu ở mục 13; ưu tiên câu 1–4.
+- Trả lời 9 câu còn lại ở mục 13 (câu 5–13).
 - Duyệt hướng kiến trúc ở mục 3 (một ứng dụng chia mô-đun, PostgreSQL), độc lập với việc chọn ngôn ngữ.
 
 **Chờ IT**
