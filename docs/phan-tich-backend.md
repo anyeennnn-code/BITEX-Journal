@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Đề xuất backend
 
-Ngày 16/12/2026, cập nhật cùng ngày sau khi An Yênnn chốt câu 1–4 · Người nhận: An Yênnn · Bản để xem lại
+Ngày 16/12/2026, cập nhật cùng ngày sau khi An Yênnn chốt câu 1–13 · Người nhận: An Yênnn · Bản để xem lại
 
 Tài liệu này đề xuất phần máy chủ (backend) của BITEXEDU JOURNAL: chia mô-đun, dữ liệu, quy tắc nghiệp vụ, API, bảo mật và vận hành. Nguồn sự thật vẫn là `docs/de-xuat-tong-quan.html`. Nếu hai tài liệu khác nhau, theo tài liệu đề xuất.
 
@@ -31,7 +31,7 @@ Repo hiện **chưa có mã**. Tài liệu đề xuất ghi "Công nghệ: chố
   3. Bình luận, thích, đếm lượt đọc của khách không đăng nhập → dựa vào mã thiết bị, mà mã này giả mạo được; cần thêm lớp giới hạn theo IP (mục 9, 11).
   4. Đếm 3 chỉ số thành công đúng định nghĩa đã duyệt (mục 9).
   5. Không bao giờ để lộ số điện thoại và email ra trang công khai → tách hẳn kiểu dữ liệu công khai và nội bộ (mục 11).
-- **Bốn câu ảnh hưởng cấu trúc dữ liệu đã được An Yênnn chốt ngày 16/12/2026**: quên mật khẩu lấy lại qua email; tài khoản bị từ chối sửa hồ sơ và gửi lại; giáo viên rút được bài chờ duyệt khi chưa có Biên tập viên mở xem; Biên tập viên và Admin được tự duyệt bài của mình. Còn **9 câu** ở mục 13.
+- **Bốn câu ảnh hưởng cấu trúc dữ liệu đã được An Yênnn chốt ngày 16/12/2026**: quên mật khẩu lấy lại qua email; tài khoản bị từ chối sửa hồ sơ và gửi lại; giáo viên rút được bài chờ duyệt khi chưa có Biên tập viên mở xem; Biên tập viên và Admin được tự duyệt bài của mình. Các câu 5–13 cũng đã được chốt cùng ngày. Còn **2 câu** phát sinh (mục 13, câu 14–15), cùng danh sách 34 tỉnh và việc duyệt điều khoản.
 
 ---
 
@@ -205,6 +205,7 @@ taxonomy_nodes
   - Vật lí: chuyên đề nằm thẳng dưới lớp, không có nút `group`.
   - KHTN: chỉ lớp 6–9, nhóm là 1 trong 4 mạch.
   - Tiểu học chỉ có Toán và Khác.
+  - Vật lý, Hóa học, Sinh học **chỉ** gắn THPT (lớp 10–12) **[Chốt]** 16/12/2026; máy chủ từ chối cấp học khác.
   - Môn Khác: nút do Admin tạo (`source = admin`).
   - Chuyên đề chọn cho bài phải thuộc đúng môn và một trong các lớp đã chọn.
 - **Admin không xoá được chuyên đề đang có bài dùng**, chỉ ẩn (`is_active = false`). Lý do: xoá sẽ làm bài cũ mất phân loại và hỏng đường dẫn trang chuyên đề.
@@ -253,7 +254,9 @@ Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-�
   - Đặt lại xong thì huỷ mọi phiên đăng nhập cũ và gửi email báo "mật khẩu vừa được đổi".
   - Giới hạn số lần yêu cầu, ví dụ 3 lần mỗi giờ cho một số điện thoại.
   - **Hệ quả cần biết:** email khai sai thì giáo viên không tự lấy lại được tài khoản. Đề xuất form đăng ký bắt nhập email hai lần và trang hồ sơ hiện email để giáo viên tự kiểm tra.
-- **[Hỏi]** Tài khoản Từ chối có còn soạn nháp được không; tài khoản Tạm khóa xử lý thế nào trên Cổng đọc (mục 13, câu 7).
+- Tài khoản **Từ chối** vẫn soạn nháp được như tài khoản chờ duyệt **[Chốt]** 16/12/2026.
+- Tài khoản **Tạm khóa** **[Chốt]** 16/12/2026: bài đã xuất bản vẫn hiển thị; giáo viên không có trên bảng xếp hạng và không tính vào số giáo viên. Truy vấn bảng xếp hạng lọc theo trạng thái tài khoản; truy vấn trang bài thì không.
+- **Xoá tài khoản** **[Chốt]** 16/12/2026: bài đã xuất bản giữ nguyên cùng tên tác giả. **[Đề xuất]** Không xoá dòng `users` mà chuyển sang trạng thái "Đã xoá": xoá trắng số điện thoại, email, mật khẩu, huỷ phiên; giữ họ tên, trường, tỉnh để bài hiển thị đúng; số điện thoại được giải phóng. Tài khoản đã xoá cũng rời bảng xếp hạng như tài khoản tạm khóa. Ảnh trong bài và trang tác giả còn chờ (mục 13, câu 14).
 
 ### 5.2 Bài viết
 
@@ -274,7 +277,8 @@ Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-�
 - **Rút bài** **[Chốt]** 16/12/2026: giáo viên rút được bài đang Chờ duyệt về Nháp khi chưa có Biên tập viên mở xem bài; Biên tập viên đang xem thì phải chờ kết quả. Lần rút được ghi vào `review_events`.
 - **Đánh dấu bài đang được xem.** Quyết định rút bài ở trên cần máy chủ biết bài nào đang được Biên tập viên xem. **[Đề xuất]** Khi Biên tập viên mở bài trong hàng chờ, máy chủ ghi "đang được X xem" (người, thời điểm). Dấu này hết hiệu lực sau 30 phút không thao tác, hoặc khi Biên tập viên đóng bài mà chưa quyết định; khi đó giáo viên lại rút được. Dấu này cũng giúp hai Biên tập viên không duyệt cùng một bài. Lệnh rút và lệnh mở bài kiểm tra nhau trong cùng một giao dịch, nên không thể xảy ra chuyện giáo viên rút đúng lúc Biên tập viên vừa mở.
 - **Tự duyệt** **[Chốt]** 16/12/2026: Biên tập viên và Admin được tự duyệt bài của chính mình. **[Đề xuất]** Bài vẫn đi qua bước Chờ duyệt (để kiểm tra đủ trường bắt buộc); `review_events` có cờ `self_approved`; báo cáo "số bài theo từng biên tập viên" (mục 12 tài liệu đề xuất) tách riêng số bài tự duyệt.
-- **[Hỏi]** Bài "quá hạn duyệt" xuất hiện trong hàng chờ (mục 8 tài liệu đề xuất) nhưng chưa có mốc số ngày (mục 13, câu 5).
+- **Quá hạn duyệt** **[Chốt]** 16/12/2026: bài chờ quá 3 ngày làm việc (không tính thứ Bảy, Chủ nhật); con số lưu trong `settings` để Admin chỉnh. Tính từ `submitted_at`, theo giờ Việt Nam. Ngày nghỉ lễ chưa có quyết định (mục 13, câu 15).
+- **Thông báo cho nhân viên** **[Chốt]** 16/12/2026: Biên tập viên và Admin nhận thông báo trong web ngay khi có bài chờ duyệt, tài khoản chờ duyệt (chỉ Admin), bình luận bị báo cáo hoặc bị giữ lại. Một việc nền chạy mỗi sáng ngày làm việc gửi email tóm tắt việc còn tồn, kể cả bài quá hạn. **[Đề xuất]** Gửi lúc 7 giờ sáng giờ Việt Nam; không có việc tồn thì không gửi.
 
 ### 5.3 Bình luận
 
@@ -377,12 +381,12 @@ Kết luận:
 
 | Chỉ số | Định nghĩa đã duyệt | Cách máy chủ tính |
 |---|---|---|
-| Số bài xuất bản | Bài được duyệt và xuất bản trong tháng; bản sửa không tính là bài mới | Đếm `articles.first_published_at` trong tháng, trừ bài Đã gỡ |
+| Số bài xuất bản | Bài được duyệt và xuất bản trong tháng; bản sửa không tính là bài mới | Đếm `articles.first_published_at` trong tháng; bài về sau bị gỡ **vẫn tính** **[Chốt]** 16/12/2026 |
 | Giáo viên hoạt động | Có ít nhất 1 bài được xuất bản trong tháng | Đếm số tác giả khác nhau theo cùng điều kiện trên |
 | Lượt đọc | Lượt mở trang bài, không tính tác giả và nhân viên BITEX; mỗi thiết bị 1 lượt cho mỗi bài trong một ngày | Bảng `article_views` có khóa duy nhất (bài, thiết bị, ngày) |
 
 - **Múi giờ:** mọi mốc "tháng", "ngày" tính theo giờ Việt Nam (Asia/Ho_Chi_Minh). Nếu để giờ UTC, lượt đọc từ 0 giờ đến 7 giờ sáng sẽ bị tính sang ngày hôm trước.
-- **[Hỏi]** "Bài xuất bản trong tháng" có trừ bài về sau bị gỡ không. Tôi đề xuất trừ, cho khớp cách đếm của trang Cộng đồng (mục 8 tài liệu đề xuất: bài đã gỡ không tính).
+- **Bài bị gỡ** **[Chốt]** 16/12/2026: báo cáo mục tiêu **không trừ** bài về sau bị gỡ, nên số của mỗi tháng không đổi khi gỡ bài. Trang Cộng đồng thì không tính bài đã gỡ, nên hai nơi có thể lệch nhau. **[Đề xuất]** Báo cáo ghi thêm dòng "trong đó đã gỡ: N bài" để người xem hiểu vì sao lệch.
 
 ### 9.2 Cách ghi lượt đọc
 
@@ -398,7 +402,7 @@ Số liệu nhỏ (khoảng 30 giáo viên), nên tính trực tiếp bằng tru
 
 Xếp hạng khi bằng số bài: "ai đạt số đó sớm hơn đứng trước" (còn ở mức **đề xuất** trong tài liệu gốc). Máy chủ tính được bằng thời điểm xuất bản của bài thứ N của mỗi người.
 
-**[Hỏi]** Bộ lọc "năm học này" cần mốc bắt đầu năm học (mục 13, câu 6).
+Bộ lọc "năm học này" tính từ 01/8 đến 31/7 **[Chốt]** 16/12/2026, theo giờ Việt Nam. Bảng xếp hạng chỉ gồm tài khoản đang hoạt động (tạm khóa và đã xoá không có mặt).
 
 ---
 
@@ -486,7 +490,7 @@ Máy chủ đề xuất: 2 nhân CPU, 4GB RAM, 50GB đĩa là đủ cho năm đ�
 
 Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nhất. Tôi không tự chọn thay.
 
-**Đã chốt ngày 16/12/2026** (đã cập nhật vào mục 5, 6 và vào tài liệu đề xuất, `intent.md`)
+**Đã chốt ngày 16/12/2026** (đã cập nhật vào các mục liên quan của tài liệu này, tài liệu đề xuất và `intent.md`)
 
 | # | Câu hỏi | Trả lời của An Yênnn |
 |---|---|---|
@@ -494,25 +498,22 @@ Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nh�
 | 2 | Số điện thoại của tài khoản bị từ chối có đăng ký lại được không? | Không tạo tài khoản mới: giáo viên sửa hồ sơ và gửi duyệt lại |
 | 3 | Giáo viên có được rút bài đang Chờ duyệt về Nháp không? | Được, khi chưa có Biên tập viên mở xem bài |
 | 4 | Biên tập viên, Admin có tự duyệt bài của mình được không? | Được tự duyệt, vẫn ghi nhật ký. (Tôi từng đề xuất "không"; An Yênnn chọn cho phép) |
+| 5 | Bao lâu thì bài tính là quá hạn duyệt? | Chờ quá 3 ngày làm việc (không tính thứ Bảy, Chủ nhật); Admin chỉnh được |
+| 6 | "Năm học này" ở trang Cộng đồng tính từ ngày nào? | 01/8 đến 31/7 |
+| 7 | Tài khoản Tạm khóa, Từ chối xử lý thế nào? | Tạm khóa: bài đã xuất bản giữ nguyên, giáo viên rời bảng xếp hạng và không tính vào số giáo viên. Từ chối: vẫn soạn nháp được như tài khoản chờ duyệt |
+| 8 | Lý, Hóa, Sinh "mặc định gắn THPT" nghĩa là gì? | **Chỉ** THPT. Bài THCS về các nội dung này chọn môn KHTN |
+| 9 | Biên tập viên, Admin có nhận thông báo việc mới không? | Trong web ngay khi có việc; email tóm tắt việc còn tồn mỗi sáng ngày làm việc |
+| 10 | Báo cáo mục tiêu có trừ bài về sau bị gỡ không? | **Không trừ**. (Tôi từng đề xuất trừ; An Yênnn chọn không trừ) |
+| 11 | Nguồn danh sách 34 tỉnh thành | An Yênnn gửi tệp sau (còn chờ) |
+| 12 | Ai soạn điều khoản đăng ký? | Claude soạn nháp, An Yênnn và BITEX duyệt. Bản nháp: `docs/dieu-khoan-dang-ky-v1.md` (còn chờ duyệt) |
+| 13 | Xoá tài khoản: bài đã xuất bản xử lý thế nào? | Giữ bài cùng tên tác giả; xoá số điện thoại, email, mật khẩu |
 
-**Ảnh hưởng quy tắc và báo cáo**
-
-| # | Câu hỏi | Vì sao cần |
-|---|---|---|
-| 5 | Bài chờ bao nhiêu ngày thì tính là **"quá hạn duyệt"**? | Hàng chờ duyệt có mục này (mục 8 tài liệu đề xuất) nhưng chưa có mốc |
-| 6 | **"Năm học này"** ở bộ lọc trang Cộng đồng bắt đầu từ ngày nào (ví dụ 01/9)? | Cần mốc để tính |
-| 7 | Tài khoản **Tạm khóa**: bài đã xuất bản và tên trên bảng xếp hạng còn hiển thị không? Tài khoản **Từ chối** (đã chốt: đăng nhập được để sửa hồ sơ) có còn soạn nháp được như tài khoản chờ duyệt không? | Quyết định truy vấn của Cổng đọc và luồng đăng nhập |
-| 8 | Vật lý, Hóa học, Sinh học **"mặc định gắn THPT"** (mục 5) nghĩa là **chỉ** được chọn THPT, hay THCS vẫn chọn được? | Cây chuyên đề của ba môn này chỉ có lớp 10–12. Nếu chỉ là mặc định, bài THCS sẽ không có chuyên đề nào để chọn và không gửi duyệt được |
-| 9 | Thông báo cho **Biên tập viên và Admin** khi có việc mới: có làm không, qua web hay cả email? | `intent.md` ghi "có thể thêm"; phần mở đầu tài liệu đề xuất ghi Thông báo có "báo cáo bình luận". Hai chỗ chưa thống nhất |
-| 10 | "Bài xuất bản trong tháng" có **trừ bài về sau bị gỡ** không? | Ảnh hưởng số liệu báo cáo so với mục tiêu |
-
-**Dữ liệu cần cung cấp**
+**Còn mở, phát sinh từ các câu trả lời trên**
 
 | # | Câu hỏi | Vì sao cần |
 |---|---|---|
-| 11 | Nguồn chính thức của **danh sách 34 tỉnh thành** (văn bản hoặc tệp) | Repo chưa có danh sách này; tôi không tự gõ để tránh sai tên |
-| 12 | **Nội dung điều khoản** đăng ký bản đầu tiên | Lưu làm phiên bản 1 để ghi thời điểm đồng ý |
-| 13 | Khi giáo viên **xin xoá tài khoản**: bài đã xuất bản (thuộc BITEX) giữ lại với tên tác giả, hay ẩn tên? Bài nháp, bài bị từ chối và ảnh tự tải lên (thuộc giáo viên) xử lý thế nào? | Nguồn chưa nói; liên quan quyền sở hữu đã chốt |
+| 14 | Khi giáo viên xoá tài khoản: (a) ảnh giáo viên tự tải lên đang nằm trong bài đã xuất bản xử lý thế nào; (b) trang tác giả còn hiển thị không; (c) xác nhận nháp và bài bị từ chối bị xoá theo tài khoản | (a) Ảnh tự tải lên thuộc giáo viên **[Chốt]**, nhưng bài đã xuất bản được giữ **[Chốt]**. Xoá ảnh thì bài mất ảnh, có thể mất cả ảnh bìa bắt buộc. Ý (c) tôi nêu trong câu hỏi 13 như một tiền đề, chưa được An Yênnn xác nhận riêng |
+| 15 | "3 ngày làm việc" có trừ ngày nghỉ lễ (Tết, 30/4, 2/9) không? Tôi đề xuất Admin khai báo ngày nghỉ lễ trong Cài đặt | Không trừ thì sau Tết nhiều bài bị báo quá hạn dù Biên tập viên không có lỗi |
 
 ---
 
@@ -534,7 +535,8 @@ Ra mắt tháng 6/2027, đủ 9 phân hệ **[Chốt]**. Thứ tự dưới đâ
 ## 15. Việc còn chờ
 
 **Chờ An Yênnn**
-- Trả lời 9 câu còn lại ở mục 13 (câu 5–13).
+- Trả lời câu 14–15 ở mục 13.
+- Gửi danh sách 34 tỉnh thành; duyệt bản nháp điều khoản `docs/dieu-khoan-dang-ky-v1.md`.
 - Duyệt hướng kiến trúc ở mục 3 (một ứng dụng chia mô-đun, PostgreSQL), độc lập với việc chọn ngôn ngữ.
 
 **Chờ IT**
