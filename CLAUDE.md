@@ -56,6 +56,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
     - Kinh nghiệm dạy học: Bối cảnh, Cách làm, Kết quả, Bài học rút ra.
     - Đề và lời giải: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề.
   - `bridge.js` không trả lời khi danh sách origin trống, nên lệnh `hello` cần thời gian chờ. Trường `key` của keylog phải trùng tên phím mà `highlight` nhận, tức bộ tên phím của fx-580VN X cho cả hai máy. Máy 880BTG PLUS đổi bộ tên này sang phím 880 qua bảng `KEYMAP` (56 tên); tên không có trong bảng bị bỏ qua.
+  - Chốt 16/12/2026: khi "Bấm thử" tô thiếu phím (so số phím `highlight` trả về với số phím trong keylog), trang bài báo người đọc xem chuỗi phím trong bài. Bản bổ sung phương án C gửi kèm danh sách phím 880 còn thiếu trong `KEYMAP`.
 
 ## Cách làm việc
 

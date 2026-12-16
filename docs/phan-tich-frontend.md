@@ -132,7 +132,7 @@ Bản In/PDF giữ nguyên các font này.
 **[Đề xuất] Cách cài đặt phía tạp chí**
 - **Thời gian chờ.** Mọi lệnh gửi giả lập có thời gian chờ, ví dụ 3 giây cho `hello`. Hết thời gian thì báo "Chưa kết nối được giả lập" và gợi ý tải lại.
 - **Tên phím trong keylog.** Trường `key` phải dùng đúng tên phím mà `highlight` nhận, tức **bộ tên của fx-580VN X cho cả hai máy**. Ràng buộc này đã ghi vào mục 6 của tài liệu đề xuất. Nếu không, nút "Bấm thử" không tô đúng phím.
-- **Phím 880BTG PLUS chưa có trong bảng chuyển đổi.** Bài dùng máy 880 có thể có phím không nằm trong `KEYMAP`, khi đó "Bấm thử" bỏ qua phím đó và hướng dẫn bị thiếu bước. Đề xuất:
+- **Phím 880BTG PLUS chưa có trong bảng chuyển đổi.** Bài dùng máy 880 có thể có phím không nằm trong `KEYMAP`, khi đó "Bấm thử" bỏ qua phím đó và hướng dẫn bị thiếu bước. **[Chốt]** ngày 16/12/2026:
   - Trang so sánh số phím tô được (máy trả về) với số phím trong keylog. Thiếu thì báo người đọc "Một số phím chưa tô được, xem chuỗi phím trong bài".
   - Khi viết bản bổ sung (phương án C), kèm danh sách phím 880 còn thiếu trong `KEYMAP` để người giữ mã bổ sung.
 - **Ảnh màn hình.** Lệnh `screenshot` trả về `dataUrl`. Studio tải ảnh này lên máy chủ thành tệp riêng, không nhúng chuỗi base64 vào nội dung bài.
@@ -277,7 +277,6 @@ Tài liệu đề xuất ghi "Công nghệ: chốt sau khi IT cung cấp thông 
 **Chờ An Yênnn duyệt (đề xuất trong tài liệu này)**
 - Ô "Phần mềm" trong bảng thông tin bài (mục 3.4).
 - Các chỗ chưa thống nhất số 5 và 6 (mục 6).
-- Cách xử lý phím 880BTG PLUS chưa có trong bảng chuyển đổi (mục 4.1; đã ghi vào mục 6 tài liệu đề xuất dưới dạng đề xuất).
 - Kiến trúc frontend (mục 5), sau khi IT cung cấp thông tin máy chủ.
 
 **Bước tiếp theo đã thống nhất**

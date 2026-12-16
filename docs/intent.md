@@ -173,6 +173,7 @@ Cơ sở tính:
 **Ràng buộc:**
 - Máy tính giả lập là sản phẩm riêng của BITEX. Tạp chí không sửa trực tiếp mã giả lập.
 - Bộ hình phím của giả lập được chép về máy chủ tạp chí để vẽ chuỗi phím trên trang bài và bản In/PDF. **[Chốt]**
+- Máy 880BTG PLUS chỉ tô được các phím có trong bảng chuyển đổi `KEYMAP`. Khi "Bấm thử" tô thiếu phím, trang bài báo người đọc xem chuỗi phím trong bài; bản bổ sung gửi người giữ mã kèm danh sách phím còn thiếu. **[Chốt]**
 - Các lệnh còn thiếu do phía tạp chí viết, rồi gửi người giữ mã đưa vào (phương án C).
 - Các lệnh mới chắc chắn có trong giả lập trước tháng 6/2027. Không dùng phương án dự phòng B khi ra mắt. **[Chốt]**
 
@@ -254,6 +255,9 @@ Cơ sở tính:
 1. Tên miền chính thức của tạp chí. An Yênnn sẽ gửi sau.
 2. Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 3. Bản logo trắng hoặc bản cho nền tối: BITEX có, An Yênnn sẽ gửi sau.
+
+**Đã chốt ngày 16/12/2026:**
+- Phím máy 880BTG PLUS chưa có trong bảng chuyển đổi `KEYMAP`: trang bài báo người đọc khi "Bấm thử" tô thiếu phím; bản bổ sung gửi người giữ mã kèm danh sách phím còn thiếu.
 
 **Đã chốt ngày 15/12/2026:**
 - Chế độ tối làm sau khi ra mắt.
