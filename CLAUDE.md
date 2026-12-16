@@ -64,8 +64,8 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Tài khoản bị từ chối không tạo lại tài khoản mới: giáo viên sửa hồ sơ và gửi duyệt lại.
   - Giáo viên rút được bài đang Chờ duyệt về Nháp khi chưa có Biên tập viên mở xem bài.
   - Biên tập viên và Admin được tự duyệt bài của mình; nhật ký ghi rõ lần tự duyệt.
-  - Tài khoản bị từ chối vẫn soạn nháp được. Tài khoản tạm khóa: bài đã xuất bản giữ, rời bảng xếp hạng. Xoá tài khoản: giữ bài đã xuất bản cùng tên tác giả, xoá số điện thoại, email, mật khẩu.
-  - Bài quá hạn duyệt: chờ quá 3 ngày làm việc (Admin chỉnh được). "Năm học này" trên trang Cộng đồng: 01/8 đến 31/7.
+  - Tài khoản bị từ chối vẫn soạn nháp được. Tài khoản tạm khóa: bài đã xuất bản giữ, rời bảng xếp hạng. Xoá tài khoản: giữ bài đã xuất bản cùng tên tác giả và ảnh trong bài (ảnh chỉ dùng cho bài đó), giữ trang tác giả có dòng "Tác giả không còn hoạt động trên tạp chí", xoá số điện thoại, email, mật khẩu, nháp và bài chưa xuất bản.
+  - Bài quá hạn duyệt: chờ quá 3 ngày làm việc, không tính ngày nghỉ lễ do Admin khai báo (Admin chỉnh được số ngày). "Năm học này" trên trang Cộng đồng: 01/8 đến 31/7.
   - Vật lý, Hóa học, Sinh học **chỉ** gắn THPT; bài THCS về các nội dung này chọn môn KHTN.
   - Biên tập viên, Admin nhận thông báo việc mới trong web và email tóm tắt mỗi sáng ngày làm việc.
   - Báo cáo mục tiêu **không trừ** bài về sau bị gỡ (khác trang Cộng đồng, nơi bài đã gỡ không tính).

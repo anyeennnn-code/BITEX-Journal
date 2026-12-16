@@ -59,8 +59,9 @@ Tạp chí gửi thông báo trong website và qua email đã khai, gồm kết 
 
 1. Giáo viên có thể đề nghị xoá tài khoản. [Cần quyết định: giáo viên đề nghị qua kênh nào, ví dụ nút trong trang hồ sơ hoặc gửi email cho Tạp chí.]
 2. Khi xoá tài khoản, Tạp chí xoá số điện thoại, email và mật khẩu của giáo viên.
-3. Các bài đã xuất bản được giữ lại trên Tạp chí, kèm tên tác giả, trường, tỉnh như lúc xuất bản. Giáo viên không còn có tên trên bảng xếp hạng tác giả.
-4. [Cần quyết định: bài nháp, bài bị từ chối, ảnh tự tải lên và trang tác giả xử lý thế nào. Câu hỏi này đang mở ở mục 14 tài liệu đề xuất, câu 7.]
+3. Các bài đã xuất bản được giữ lại trên Tạp chí, kèm tên tác giả, trường, tỉnh như lúc xuất bản, và kèm các ảnh giáo viên đã tải lên trong bài đó (kể cả ảnh bìa). Các ảnh này tiếp tục chỉ được dùng cho bài đó.
+4. Trang tác giả vẫn liệt kê các bài đã xuất bản, kèm dòng "Tác giả không còn hoạt động trên tạp chí". Giáo viên không còn có tên trên bảng xếp hạng tác giả.
+5. Bài nháp, bài bị từ chối và bài chưa được xuất bản bị xoá cùng tài khoản. Ảnh tự tải lên không nằm trong bài đã xuất bản cũng bị xoá, trừ ảnh đã được đưa vào kho ảnh chung.
 
 ## Điều 9. Thay đổi điều khoản
 
@@ -91,6 +92,7 @@ Mọi thắc mắc về tài khoản và điều khoản, giáo viên liên hệ
 | 6.1–6.2, 6.4–6.5 | Duyệt bài, trả về, từ chối, duyệt lại bản sửa, gỡ bài | Đã chốt: mục 3, 4 |
 | 6.3 | Rút bài đang chờ duyệt | Đã chốt 16/12/2026 |
 | 7 | Ảnh tải lên dùng cho bài đó; Admin đưa vào kho chung không cần đồng ý | Đã chốt: mục 1, 4. Không ghi "ảnh thuộc giáo viên" vì đó là câu về quyền sở hữu, để người duyệt quyết định có nêu không |
-| 8.2–8.3 | Xoá tài khoản: giữ bài cùng tên tác giả, xoá số điện thoại, email, mật khẩu | Đã chốt 16/12/2026 |
-| 8.1, 8.4, 9.2, 10 | Kênh đề nghị xoá, phần còn lại khi xoá, đồng ý lại khi đổi điều khoản, thông tin liên hệ | **Chưa có quyết định** |
+| 8.2 | Xoá số điện thoại, email, mật khẩu | Đã chốt 16/12/2026 |
+| 8.3–8.5 | Giữ ảnh trong bài đã xuất bản; trang tác giả ghi ngừng hoạt động; xoá nháp và bài chưa xuất bản | Đã chốt 16/12/2026. Câu "trừ ảnh đã vào kho chung" ở 8.5 suy từ quyết định ảnh kho chung mọi thành viên dùng được |
+| 8.1, 9.2, 10 | Kênh đề nghị xoá, đồng ý lại khi đổi điều khoản, thông tin liên hệ | **Chưa có quyết định** |
 | Không có | Chuyển bản quyền bài viết cho BITEX | Đã chốt: điều khoản không cần ghi rõ việc chuyển bản quyền |

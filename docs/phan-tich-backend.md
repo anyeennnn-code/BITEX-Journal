@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Đề xuất backend
 
-Ngày 16/12/2026, cập nhật cùng ngày sau khi An Yênnn chốt câu 1–13 · Người nhận: An Yênnn · Bản để xem lại
+Ngày 16/12/2026, cập nhật cùng ngày sau khi An Yênnn chốt câu 1–15 · Người nhận: An Yênnn · Bản để xem lại
 
 Tài liệu này đề xuất phần máy chủ (backend) của BITEXEDU JOURNAL: chia mô-đun, dữ liệu, quy tắc nghiệp vụ, API, bảo mật và vận hành. Nguồn sự thật vẫn là `docs/de-xuat-tong-quan.html`. Nếu hai tài liệu khác nhau, theo tài liệu đề xuất.
 
@@ -31,7 +31,7 @@ Repo hiện **chưa có mã**. Tài liệu đề xuất ghi "Công nghệ: chố
   3. Bình luận, thích, đếm lượt đọc của khách không đăng nhập → dựa vào mã thiết bị, mà mã này giả mạo được; cần thêm lớp giới hạn theo IP (mục 9, 11).
   4. Đếm 3 chỉ số thành công đúng định nghĩa đã duyệt (mục 9).
   5. Không bao giờ để lộ số điện thoại và email ra trang công khai → tách hẳn kiểu dữ liệu công khai và nội bộ (mục 11).
-- **Bốn câu ảnh hưởng cấu trúc dữ liệu đã được An Yênnn chốt ngày 16/12/2026**: quên mật khẩu lấy lại qua email; tài khoản bị từ chối sửa hồ sơ và gửi lại; giáo viên rút được bài chờ duyệt khi chưa có Biên tập viên mở xem; Biên tập viên và Admin được tự duyệt bài của mình. Các câu 5–13 cũng đã được chốt cùng ngày. Còn **2 câu** phát sinh (mục 13, câu 14–15), cùng danh sách 34 tỉnh và việc duyệt điều khoản.
+- **Bốn câu ảnh hưởng cấu trúc dữ liệu đã được An Yênnn chốt ngày 16/12/2026**: quên mật khẩu lấy lại qua email; tài khoản bị từ chối sửa hồ sơ và gửi lại; giáo viên rút được bài chờ duyệt khi chưa có Biên tập viên mở xem; Biên tập viên và Admin được tự duyệt bài của mình. Các câu 5–13 cũng đã được chốt cùng ngày. Hai câu phát sinh (14–15) cũng đã chốt. Còn chờ: danh sách 34 tỉnh và việc duyệt bản nháp điều khoản.
 
 ---
 
@@ -256,7 +256,11 @@ Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-�
   - **Hệ quả cần biết:** email khai sai thì giáo viên không tự lấy lại được tài khoản. Đề xuất form đăng ký bắt nhập email hai lần và trang hồ sơ hiện email để giáo viên tự kiểm tra.
 - Tài khoản **Từ chối** vẫn soạn nháp được như tài khoản chờ duyệt **[Chốt]** 16/12/2026.
 - Tài khoản **Tạm khóa** **[Chốt]** 16/12/2026: bài đã xuất bản vẫn hiển thị; giáo viên không có trên bảng xếp hạng và không tính vào số giáo viên. Truy vấn bảng xếp hạng lọc theo trạng thái tài khoản; truy vấn trang bài thì không.
-- **Xoá tài khoản** **[Chốt]** 16/12/2026: bài đã xuất bản giữ nguyên cùng tên tác giả. **[Đề xuất]** Không xoá dòng `users` mà chuyển sang trạng thái "Đã xoá": xoá trắng số điện thoại, email, mật khẩu, huỷ phiên; giữ họ tên, trường, tỉnh để bài hiển thị đúng; số điện thoại được giải phóng. Tài khoản đã xoá cũng rời bảng xếp hạng như tài khoản tạm khóa. Ảnh trong bài và trang tác giả còn chờ (mục 13, câu 14).
+- **Xoá tài khoản** **[Chốt]** 16/12/2026: bài đã xuất bản giữ nguyên cùng tên tác giả. **[Đề xuất]** Không xoá dòng `users` mà chuyển sang trạng thái "Đã xoá": xoá trắng số điện thoại, email, mật khẩu, huỷ phiên; giữ họ tên, trường, tỉnh để bài hiển thị đúng; số điện thoại được giải phóng. Tài khoản đã xoá cũng rời bảng xếp hạng như tài khoản tạm khóa. Phần còn lại **[Chốt]** 16/12/2026:
+  - Ảnh giáo viên tự tải lên đang nằm trong bài đã xuất bản (kể cả ảnh bìa) được giữ, vẫn `scope = article`, chỉ dùng cho bài đó, không tự vào kho chung. Ảnh không nằm trong bài đã xuất bản thì xoá.
+  - Trang tác giả giữ, liệt kê các bài đã xuất bản, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
+  - Bài nháp, bài bị từ chối, bài đang chờ duyệt hoặc cần chỉnh sửa bị xoá theo tài khoản.
+  - **[Đề xuất]** Bài đã xuất bản mà đang có bản sửa chờ duyệt: chỉ xoá bản sửa, giữ bản đang hiển thị. `review_events` của bài bị xoá chỉ giữ dòng "bài đã xoá theo tài khoản", không giữ nội dung. Việc xoá chạy trong một giao dịch và ghi `audit_log`.
 
 ### 5.2 Bài viết
 
@@ -277,7 +281,7 @@ Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-�
 - **Rút bài** **[Chốt]** 16/12/2026: giáo viên rút được bài đang Chờ duyệt về Nháp khi chưa có Biên tập viên mở xem bài; Biên tập viên đang xem thì phải chờ kết quả. Lần rút được ghi vào `review_events`.
 - **Đánh dấu bài đang được xem.** Quyết định rút bài ở trên cần máy chủ biết bài nào đang được Biên tập viên xem. **[Đề xuất]** Khi Biên tập viên mở bài trong hàng chờ, máy chủ ghi "đang được X xem" (người, thời điểm). Dấu này hết hiệu lực sau 30 phút không thao tác, hoặc khi Biên tập viên đóng bài mà chưa quyết định; khi đó giáo viên lại rút được. Dấu này cũng giúp hai Biên tập viên không duyệt cùng một bài. Lệnh rút và lệnh mở bài kiểm tra nhau trong cùng một giao dịch, nên không thể xảy ra chuyện giáo viên rút đúng lúc Biên tập viên vừa mở.
 - **Tự duyệt** **[Chốt]** 16/12/2026: Biên tập viên và Admin được tự duyệt bài của chính mình. **[Đề xuất]** Bài vẫn đi qua bước Chờ duyệt (để kiểm tra đủ trường bắt buộc); `review_events` có cờ `self_approved`; báo cáo "số bài theo từng biên tập viên" (mục 12 tài liệu đề xuất) tách riêng số bài tự duyệt.
-- **Quá hạn duyệt** **[Chốt]** 16/12/2026: bài chờ quá 3 ngày làm việc (không tính thứ Bảy, Chủ nhật); con số lưu trong `settings` để Admin chỉnh. Tính từ `submitted_at`, theo giờ Việt Nam. Ngày nghỉ lễ chưa có quyết định (mục 13, câu 15).
+- **Quá hạn duyệt** **[Chốt]** 16/12/2026: bài chờ quá 3 ngày làm việc (không tính thứ Bảy, Chủ nhật); con số lưu trong `settings` để Admin chỉnh. Tính từ `submitted_at`, theo giờ Việt Nam. Ngày nghỉ lễ do Admin khai báo trong Cài đặt cũng không tính **[Chốt]** 16/12/2026 (bảng `holidays`); email tóm tắt buổi sáng không gửi vào ngày lễ.
 - **Thông báo cho nhân viên** **[Chốt]** 16/12/2026: Biên tập viên và Admin nhận thông báo trong web ngay khi có bài chờ duyệt, tài khoản chờ duyệt (chỉ Admin), bình luận bị báo cáo hoặc bị giữ lại. Một việc nền chạy mỗi sáng ngày làm việc gửi email tóm tắt việc còn tồn, kể cả bài quá hạn. **[Đề xuất]** Gửi lúc 7 giờ sáng giờ Việt Nam; không có việc tồn thì không gửi.
 
 ### 5.3 Bình luận
@@ -507,13 +511,8 @@ Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nh�
 | 11 | Nguồn danh sách 34 tỉnh thành | An Yênnn gửi tệp sau (còn chờ) |
 | 12 | Ai soạn điều khoản đăng ký? | Claude soạn nháp, An Yênnn và BITEX duyệt. Bản nháp: `docs/dieu-khoan-dang-ky-v1.md` (còn chờ duyệt) |
 | 13 | Xoá tài khoản: bài đã xuất bản xử lý thế nào? | Giữ bài cùng tên tác giả; xoá số điện thoại, email, mật khẩu |
-
-**Còn mở, phát sinh từ các câu trả lời trên**
-
-| # | Câu hỏi | Vì sao cần |
-|---|---|---|
-| 14 | Khi giáo viên xoá tài khoản: (a) ảnh giáo viên tự tải lên đang nằm trong bài đã xuất bản xử lý thế nào; (b) trang tác giả còn hiển thị không; (c) xác nhận nháp và bài bị từ chối bị xoá theo tài khoản | (a) Ảnh tự tải lên thuộc giáo viên **[Chốt]**, nhưng bài đã xuất bản được giữ **[Chốt]**. Xoá ảnh thì bài mất ảnh, có thể mất cả ảnh bìa bắt buộc. Ý (c) tôi nêu trong câu hỏi 13 như một tiền đề, chưa được An Yênnn xác nhận riêng |
-| 15 | "3 ngày làm việc" có trừ ngày nghỉ lễ (Tết, 30/4, 2/9) không? Tôi đề xuất Admin khai báo ngày nghỉ lễ trong Cài đặt | Không trừ thì sau Tết nhiều bài bị báo quá hạn dù Biên tập viên không có lỗi |
+| 14 | Xoá tài khoản: ảnh trong bài đã xuất bản, trang tác giả, nháp và bài chưa xuất bản? (phát sinh từ câu 13) | Giữ ảnh trong bài, chỉ dùng cho bài đó; giữ trang tác giả, ghi "Tác giả không còn hoạt động trên tạp chí"; nháp và bài chưa xuất bản xoá theo tài khoản |
+| 15 | Mốc 3 ngày làm việc có trừ ngày nghỉ lễ không? (phát sinh từ câu 5) | Trừ; Admin khai báo ngày nghỉ lễ trong Cài đặt |
 
 ---
 
@@ -535,7 +534,6 @@ Ra mắt tháng 6/2027, đủ 9 phân hệ **[Chốt]**. Thứ tự dưới đâ
 ## 15. Việc còn chờ
 
 **Chờ An Yênnn**
-- Trả lời câu 14–15 ở mục 13.
 - Gửi danh sách 34 tỉnh thành; duyệt bản nháp điều khoản `docs/dieu-khoan-dang-ky-v1.md`.
 - Duyệt hướng kiến trúc ở mục 3 (một ứng dụng chia mô-đun, PostgreSQL), độc lập với việc chọn ngôn ngữ.
 

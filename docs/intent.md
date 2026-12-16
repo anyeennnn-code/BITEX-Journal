@@ -133,7 +133,7 @@ Cơ sở tính:
 - Quên mật khẩu: chỉ lấy lại qua đường dẫn đặt lại gửi tới email đã khai. Email khai sai thì không tự lấy lại được tài khoản. **[Chốt]**
 - Tài khoản bị từ chối vẫn soạn nháp được như tài khoản chờ duyệt. **[Chốt]**
 - Tài khoản tạm khóa: bài đã xuất bản vẫn hiển thị; giáo viên không còn trên bảng xếp hạng, không tính vào số giáo viên. **[Chốt]**
-- Giáo viên xin xoá tài khoản: bài đã xuất bản giữ nguyên cùng tên tác giả; xoá số điện thoại, email, mật khẩu. **[Chốt]** Ảnh tự tải lên trong bài đã xuất bản xử lý thế nào thì **[Mở]**.
+- Giáo viên xin xoá tài khoản: bài đã xuất bản giữ nguyên cùng tên tác giả; xoá số điện thoại, email, mật khẩu. **[Chốt]** Ảnh tự tải lên trong bài đã xuất bản được giữ, chỉ dùng cho bài đó; trang tác giả giữ, ghi "Tác giả không còn hoạt động trên tạp chí"; nháp và bài chưa xuất bản bị xoá. **[Chốt]**
 
 **Ràng buộc:** số điện thoại và email bị ẩn ở mọi trang công khai.
 
@@ -217,7 +217,7 @@ Cơ sở tính:
 - Biên tập viên và Admin được tự duyệt bài của chính mình; nhật ký ghi rõ đó là lần tự duyệt. **[Chốt]**
 - Bài đã xuất bản mà được sửa thì phải duyệt lại. Trong lúc chờ, bản cũ vẫn hiển thị.
 - Mọi lần đổi trạng thái đều ghi lại người thao tác, thời điểm và nhận xét.
-- Bài chờ duyệt quá 3 ngày làm việc (không tính thứ Bảy, Chủ nhật) là bài quá hạn; Admin chỉnh được con số này. **[Chốt]**
+- Bài chờ duyệt quá 3 ngày làm việc (không tính thứ Bảy, Chủ nhật và ngày nghỉ lễ do Admin khai báo) là bài quá hạn; Admin chỉnh được con số này. **[Chốt]**
 
 ## 7. Tương tác
 
@@ -267,8 +267,6 @@ Cơ sở tính:
 3. Bản logo trắng hoặc bản cho nền tối: BITEX có, An Yênnn sẽ gửi sau.
 4. Danh sách chính thức 34 đơn vị hành chính cấp tỉnh: An Yênnn sẽ gửi tệp sau.
 5. Duyệt bản nháp điều khoản đăng ký phiên bản 1 (`docs/dieu-khoan-dang-ky-v1.md`, Claude soạn).
-6. Khi giáo viên xoá tài khoản: ảnh tự tải lên đang nằm trong bài đã xuất bản xử lý thế nào; trang tác giả còn hiển thị không; nháp và bài bị từ chối có bị xoá không.
-7. Mốc 3 ngày làm việc của bài quá hạn duyệt có trừ ngày nghỉ lễ không.
 
 **Đã chốt ngày 16/12/2026:**
 - Bài quá hạn duyệt: chờ quá 3 ngày làm việc.
@@ -277,7 +275,8 @@ Cơ sở tính:
 - Vật lý, Hóa học, Sinh học chỉ gắn THPT.
 - Biên tập viên, Admin nhận thông báo trong web và email tóm tắt mỗi sáng ngày làm việc.
 - Báo cáo mục tiêu không trừ bài về sau bị gỡ.
-- Xoá tài khoản: giữ bài đã xuất bản cùng tên tác giả.
+- Xoá tài khoản: giữ bài đã xuất bản cùng tên tác giả và ảnh trong bài; trang tác giả giữ, ghi ngừng hoạt động; nháp và bài chưa xuất bản bị xoá.
+- Mốc 3 ngày làm việc không tính ngày nghỉ lễ do Admin khai báo.
 - Claude soạn nháp điều khoản đăng ký; danh sách 34 tỉnh An Yênnn gửi sau.
 - Quên mật khẩu: chỉ lấy lại qua email đã khai.
 - Tài khoản bị từ chối: sửa hồ sơ và gửi duyệt lại, không tạo tài khoản mới.
