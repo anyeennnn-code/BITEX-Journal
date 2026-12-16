@@ -74,7 +74,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
 - **Công nghệ (chốt một phần 16/12/2026, chi tiết ở `docs/phan-tich-backend.md` mục 3):**
   - Máy chủ của công ty, IT vận hành (không dùng VPS 220 nghìn đồng/tháng).
   - PostgreSQL; Go + Gin cho API và việc nền; Asynq + Valkey (không dùng Redis) kèm bảng outbox; SeaweedFS (không dùng MinIO vì bản cộng đồng không còn bảo trì); Cloudflare + Nginx một cổng; Docker.
-  - Ứng dụng di động là PWA trên Next.js và React, không lên kho ứng dụng, không React Native; không thông báo đẩy. Desktop sau ra mắt.
+  - Ứng dụng di động là PWA trên Next.js và React, không lên kho ứng dụng, không React Native; không thông báo đẩy. Biểu tượng PWA dùng logo BITEX EDU (thu nhỏ từ `bitexedu-logo-goc.png`, không chỉnh logo). Desktop sau ra mắt.
   - Còn chờ IT: cấu hình máy chủ (tối thiểu 4GB RAM), quy định về giấy phép AGPLv3 (Grafana, Loki).
 
 ## Cách làm việc
