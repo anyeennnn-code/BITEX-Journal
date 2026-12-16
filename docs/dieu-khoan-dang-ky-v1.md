@@ -1,12 +1,11 @@
 # Điều khoản đăng ký tài khoản giáo viên – BITEXEDU JOURNAL
 
-**Bản nháp phiên bản 1** · Claude soạn ngày 16/12/2026 · Chờ An Yênnn và BITEX duyệt
+**Bản nháp phiên bản 1** · Claude soạn ngày 16/12/2026 · An Yênnn đã quyết các chỗ trống ngày 16/12/2026, trừ thông tin liên hệ và ngày hiệu lực
 
 > **Ghi chú cho người duyệt (không đưa lên web)**
 > - Bản này chỉ soạn từ các quyết định đã chốt trong `docs/de-xuat-tong-quan.html` và `docs/intent.md`. Bảng ở cuối tệp ghi nguồn của từng điều.
 > - Đây **không phải tư vấn pháp lý**. Trước khi dùng thật, nên nhờ bộ phận pháp chế của BITEX hoặc luật sư đọc lại.
 > - Theo quyết định đã chốt "Điều khoản không cần ghi rõ việc chuyển bản quyền", bản nháp **không** có điều nào nói giáo viên chuyển bản quyền bài viết cho BITEX.
-> - Những chỗ đánh dấu **[Cần quyết định]** là đề xuất của Claude, nguồn chưa nói tới.
 > - Các chỗ trong ngoặc vuông như `[ngày hiệu lực]` là thông tin cần điền.
 
 ---
@@ -57,7 +56,7 @@ Tạp chí gửi thông báo trong website và qua email đã khai, gồm kết 
 
 ## Điều 8. Xoá tài khoản
 
-1. Giáo viên có thể đề nghị xoá tài khoản. [Cần quyết định: giáo viên đề nghị qua kênh nào, ví dụ nút trong trang hồ sơ hoặc gửi email cho Tạp chí.]
+1. Giáo viên đề nghị xoá tài khoản bằng nút "Xoá tài khoản" trong trang hồ sơ, sau khi nhập lại mật khẩu. Admin xác nhận đề nghị rồi mới xoá.
 2. Khi xoá tài khoản, Tạp chí xoá số điện thoại, email và mật khẩu của giáo viên.
 3. Các bài đã xuất bản được giữ lại trên Tạp chí, kèm tên tác giả, trường, tỉnh như lúc xuất bản, và kèm các ảnh giáo viên đã tải lên trong bài đó (kể cả ảnh bìa). Các ảnh này tiếp tục chỉ được dùng cho bài đó.
 4. Trang tác giả vẫn liệt kê các bài đã xuất bản, kèm dòng "Tác giả không còn hoạt động trên tạp chí". Giáo viên không còn có tên trên bảng xếp hạng tác giả.
@@ -66,7 +65,7 @@ Tạp chí gửi thông báo trong website và qua email đã khai, gồm kết 
 ## Điều 9. Thay đổi điều khoản
 
 1. Tạp chí có thể cập nhật điều khoản này. Mỗi lần cập nhật có một số phiên bản mới.
-2. [Cần quyết định: khi có phiên bản mới, giáo viên có phải đồng ý lại ở lần đăng nhập tiếp theo không. Claude đề xuất: có, và chưa đồng ý thì chưa gửi bài đi duyệt được.]
+2. Khi có phiên bản mới, Tạp chí thông báo cho giáo viên trong website và qua email. Giáo viên tiếp tục sử dụng tài khoản sau khi được thông báo được coi là đồng ý với phiên bản mới.
 
 ## Điều 10. Liên hệ
 
@@ -91,8 +90,10 @@ Mọi thắc mắc về tài khoản và điều khoản, giáo viên liên hệ
 | 5 | Thông báo trong web và email; không SMS, Zalo | Đã chốt: mục 1, 2 |
 | 6.1–6.2, 6.4–6.5 | Duyệt bài, trả về, từ chối, duyệt lại bản sửa, gỡ bài | Đã chốt: mục 3, 4 |
 | 6.3 | Rút bài đang chờ duyệt | Đã chốt 16/12/2026 |
-| 7 | Ảnh tải lên dùng cho bài đó; Admin đưa vào kho chung không cần đồng ý | Đã chốt: mục 1, 4. Không ghi "ảnh thuộc giáo viên" vì đó là câu về quyền sở hữu, để người duyệt quyết định có nêu không |
+| 7 | Ảnh tải lên dùng cho bài đó; Admin đưa vào kho chung không cần đồng ý | Đã chốt: mục 1, 4. Không ghi "ảnh thuộc giáo viên": An Yênnn quyết định không ghi ngày 16/12/2026 |
 | 8.2 | Xoá số điện thoại, email, mật khẩu | Đã chốt 16/12/2026 |
-| 8.3–8.5 | Giữ ảnh trong bài đã xuất bản; trang tác giả ghi ngừng hoạt động; xoá nháp và bài chưa xuất bản | Đã chốt 16/12/2026. Câu "trừ ảnh đã vào kho chung" ở 8.5 suy từ quyết định ảnh kho chung mọi thành viên dùng được |
-| 8.1, 9.2, 10 | Kênh đề nghị xoá, đồng ý lại khi đổi điều khoản, thông tin liên hệ | **Chưa có quyết định** |
+| 8.1 | Nút xoá trong hồ sơ, nhập lại mật khẩu, Admin xác nhận | Đã chốt 16/12/2026 |
+| 8.3–8.5 | Giữ ảnh trong bài đã xuất bản; trang tác giả ghi ngừng hoạt động; xoá nháp và bài chưa xuất bản | Đã chốt 16/12/2026. Câu "trừ ảnh đã vào kho chung" ở 8.5 do Claude suy ra, An Yênnn duyệt 16/12/2026 |
+| 9.2 | Phiên bản mới: chỉ thông báo, tiếp tục dùng là đồng ý | Đã chốt 16/12/2026 |
+| 10, ngày hiệu lực | Thông tin liên hệ, ngày hiệu lực | **Chờ An Yênnn điền** |
 | Không có | Chuyển bản quyền bài viết cho BITEX | Đã chốt: điều khoản không cần ghi rõ việc chuyển bản quyền |

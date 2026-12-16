@@ -266,7 +266,7 @@ Cơ sở tính:
 2. Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 3. Bản logo trắng hoặc bản cho nền tối: BITEX có, An Yênnn sẽ gửi sau.
 4. Danh sách chính thức 34 đơn vị hành chính cấp tỉnh: An Yênnn sẽ gửi tệp sau.
-5. Duyệt bản nháp điều khoản đăng ký phiên bản 1 (`docs/dieu-khoan-dang-ky-v1.md`, Claude soạn).
+5. Điều khoản đăng ký phiên bản 1 (`docs/dieu-khoan-dang-ky-v1.md`): còn chờ thông tin liên hệ của BITEX và ngày hiệu lực.
 
 **Đã chốt ngày 16/12/2026:**
 - Bài quá hạn duyệt: chờ quá 3 ngày làm việc.
@@ -278,6 +278,7 @@ Cơ sở tính:
 - Xoá tài khoản: giữ bài đã xuất bản cùng tên tác giả và ảnh trong bài; trang tác giả giữ, ghi ngừng hoạt động; nháp và bài chưa xuất bản bị xoá.
 - Mốc 3 ngày làm việc không tính ngày nghỉ lễ do Admin khai báo.
 - Claude soạn nháp điều khoản đăng ký; danh sách 34 tỉnh An Yênnn gửi sau.
+- Điều khoản: xoá tài khoản bằng nút trong hồ sơ, Admin xác nhận; phiên bản mới chỉ cần thông báo, tiếp tục dùng là đồng ý; không ghi "ảnh thuộc giáo viên"; ảnh đã vào kho chung không bị xoá khi xoá tài khoản.
 - Quên mật khẩu: chỉ lấy lại qua email đã khai.
 - Tài khoản bị từ chối: sửa hồ sơ và gửi duyệt lại, không tạo tài khoản mới.
 - Giáo viên rút được bài đang chờ duyệt khi chưa có Biên tập viên mở xem.

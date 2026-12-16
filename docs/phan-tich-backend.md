@@ -256,6 +256,8 @@ Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-�
   - **Hệ quả cần biết:** email khai sai thì giáo viên không tự lấy lại được tài khoản. Đề xuất form đăng ký bắt nhập email hai lần và trang hồ sơ hiện email để giáo viên tự kiểm tra.
 - Tài khoản **Từ chối** vẫn soạn nháp được như tài khoản chờ duyệt **[Chốt]** 16/12/2026.
 - Tài khoản **Tạm khóa** **[Chốt]** 16/12/2026: bài đã xuất bản vẫn hiển thị; giáo viên không có trên bảng xếp hạng và không tính vào số giáo viên. Truy vấn bảng xếp hạng lọc theo trạng thái tài khoản; truy vấn trang bài thì không.
+- **Đề nghị xoá tài khoản** **[Chốt]** 16/12/2026: giáo viên bấm nút trong hồ sơ, nhập lại mật khẩu; đề nghị vào hàng chờ tài khoản; Admin xác nhận rồi mới xoá. Ảnh đã vào kho chung không bị xoá.
+- **Điều khoản phiên bản mới** **[Chốt]** 16/12/2026: chỉ thông báo trong web và qua email, tiếp tục dùng là đồng ý. **[Đề xuất]** Vì không có lượt bấm đồng ý, bảng `terms_notices` ghi thời điểm gửi thông báo phiên bản mới cho từng giáo viên, để có căn cứ khi cần đối chiếu.
 - **Xoá tài khoản** **[Chốt]** 16/12/2026: bài đã xuất bản giữ nguyên cùng tên tác giả. **[Đề xuất]** Không xoá dòng `users` mà chuyển sang trạng thái "Đã xoá": xoá trắng số điện thoại, email, mật khẩu, huỷ phiên; giữ họ tên, trường, tỉnh để bài hiển thị đúng; số điện thoại được giải phóng. Tài khoản đã xoá cũng rời bảng xếp hạng như tài khoản tạm khóa. Phần còn lại **[Chốt]** 16/12/2026:
   - Ảnh giáo viên tự tải lên đang nằm trong bài đã xuất bản (kể cả ảnh bìa) được giữ, vẫn `scope = article`, chỉ dùng cho bài đó, không tự vào kho chung. Ảnh không nằm trong bài đã xuất bản thì xoá.
   - Trang tác giả giữ, liệt kê các bài đã xuất bản, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
@@ -534,7 +536,7 @@ Ra mắt tháng 6/2027, đủ 9 phân hệ **[Chốt]**. Thứ tự dưới đâ
 ## 15. Việc còn chờ
 
 **Chờ An Yênnn**
-- Gửi danh sách 34 tỉnh thành; duyệt bản nháp điều khoản `docs/dieu-khoan-dang-ky-v1.md`.
+- Gửi danh sách 34 tỉnh thành; điền thông tin liên hệ và ngày hiệu lực cho `docs/dieu-khoan-dang-ky-v1.md`.
 - Duyệt hướng kiến trúc ở mục 3 (một ứng dụng chia mô-đun, PostgreSQL), độc lập với việc chọn ngôn ngữ.
 
 **Chờ IT**

@@ -69,7 +69,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Vật lý, Hóa học, Sinh học **chỉ** gắn THPT; bài THCS về các nội dung này chọn môn KHTN.
   - Biên tập viên, Admin nhận thông báo việc mới trong web và email tóm tắt mỗi sáng ngày làm việc.
   - Báo cáo mục tiêu **không trừ** bài về sau bị gỡ (khác trang Cộng đồng, nơi bài đã gỡ không tính).
-  - `docs/dieu-khoan-dang-ky-v1.md` là bản nháp điều khoản do Claude soạn, chờ duyệt; không ghi việc chuyển bản quyền. Danh sách 34 tỉnh An Yênnn sẽ gửi.
+  - `docs/dieu-khoan-dang-ky-v1.md` là bản nháp điều khoản do Claude soạn; không ghi việc chuyển bản quyền, không ghi "ảnh thuộc giáo viên". Xoá tài khoản bằng nút trong hồ sơ, Admin xác nhận. Điều khoản mới chỉ cần thông báo, tiếp tục dùng là đồng ý. Còn chờ thông tin liên hệ, ngày hiệu lực. Danh sách 34 tỉnh An Yênnn sẽ gửi.
 
 ## Cách làm việc
 
