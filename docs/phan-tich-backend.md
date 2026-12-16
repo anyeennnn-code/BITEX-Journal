@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Đề xuất backend
 
-Ngày 16/12/2026, cập nhật cùng ngày sau khi An Yênnn chốt câu 1–15 · Người nhận: An Yênnn · Bản để xem lại
+Ngày 16/12/2026, cập nhật cùng ngày sau khi An Yênnn chốt câu 1–15 và đưa ra bộ công nghệ (mục 3) · Người nhận: An Yênnn · Bản để xem lại
 
 Tài liệu này đề xuất phần máy chủ (backend) của BITEXEDU JOURNAL: chia mô-đun, dữ liệu, quy tắc nghiệp vụ, API, bảo mật và vận hành. Nguồn sự thật vẫn là `docs/de-xuat-tong-quan.html`. Nếu hai tài liệu khác nhau, theo tài liệu đề xuất.
 
@@ -22,9 +22,9 @@ Repo hiện **chưa có mã**. Tài liệu đề xuất ghi "Công nghệ: chố
 
 ## 1. Kết luận ngắn
 
-- **Một ứng dụng duy nhất, chia mô-đun bên trong** (modular monolith), chạy trên một máy chủ công ty, một cơ sở dữ liệu PostgreSQL, tệp lưu trên đĩa. Lý do: khoảng 30 giáo viên, khoảng 120 bài sau 6 tháng đầu, IT công ty vận hành. Tách thành nhiều dịch vụ chỉ làm tăng việc vận hành mà không có lợi ích ở quy mô này.
-- **Không cần thêm Redis, Elasticsearch hay dịch vụ ngoài trả phí.** PostgreSQL đảm nhận cả tìm kiếm tiếng Việt có dấu và không dấu (đã chạy thử, mục 8) lẫn hàng đợi việc nền (gửi email, nén ảnh).
-- **Đề xuất ngôn ngữ TypeScript (Node.js) cho backend**, vì ba phần cốt lõi phía máy chủ phải dùng chung mã với frontend: lược đồ nội dung bài (ProseMirror), hiển thị công thức (KaTeX) và vẽ chuỗi phím CASIO. Viết hai lần bằng hai ngôn ngữ dễ khiến trang bài, bản xem trước và hàng chờ duyệt hiển thị khác nhau.
+- **Một ứng dụng duy nhất, chia mô-đun bên trong** (modular monolith), chạy trên một máy, một cơ sở dữ liệu PostgreSQL. Lý do: khoảng 30 giáo viên, khoảng 120 bài sau 6 tháng đầu, IT công ty vận hành. Tách thành nhiều dịch vụ chỉ làm tăng việc vận hành mà không có lợi ích ở quy mô này.
+- **Không cần máy tìm kiếm riêng.** PostgreSQL đảm nhận tìm kiếm tiếng Việt có dấu và không dấu (đã chạy thử, mục 8).
+- **Bộ công nghệ** (cập nhật 16/12/2026 theo danh sách An Yênnn đưa ra): Go + Gin cho API và việc nền, Next.js cho Cổng đọc, React cho Studio và Admin, PostgreSQL, Valkey + Asynq, SeaweedFS, Cloudflare + Nginx, Docker. Đề nghị đổi MinIO (không còn bảo trì) và Redis (đổi giấy phép); hoãn Mobile, Desktop, Tempo. Chi tiết và 5 câu hỏi ở mục 3. Bản trước đề xuất TypeScript (Node.js); đề xuất đó đã được thay.
 - **Năm điểm nghiệp vụ khó nhất ở backend:**
   1. Bài đã xuất bản được sửa thì phải duyệt lại, trong lúc chờ bản cũ vẫn hiển thị → tách **bài** và **phiên bản bài** (mục 4.2).
   2. Góp ý của Biên tập viên bám theo từng khối, không lệch khi giáo viên sửa → gắn góp ý vào mã khối cố định (mục 4.2).
@@ -51,68 +51,166 @@ Repo hiện **chưa có mã**. Tài liệu đề xuất ghi "Công nghệ: chố
 
 ---
 
-## 3. Kiến trúc [Đề xuất]
+## 3. Kiến trúc và công nghệ
 
-### 3.1 Sơ đồ thành phần
+Ngày 16/12/2026, An Yênnn đưa ra bộ công nghệ: PostgreSQL, Redis, Cloudflare + Nginx (chỉ mở 1 cổng), MinIO, Docker, Go + Gin, React (Admin), Next.js (Landing), React Native hoặc Flutter (Mobile), Electron (Desktop), Prometheus + Grafana + Loki + Tempo, Go + Asynq (việc nền). Mục này đánh giá từng thành phần và đưa ra đề xuất mới. Bộ công nghệ **chưa được chốt**; các câu hỏi cần trả lời ở mục 3.6.
 
-```
-Trình duyệt (người đọc, giáo viên, BTV, Admin)
-        │ HTTPS
-        ▼
-Máy chủ web (Nginx hoặc Caddy): HTTPS, nén, phục vụ tệp tĩnh và tệp tải lên
-        │
-        ▼
-Ứng dụng (một tiến trình Node.js, chia mô-đun)
-  ├─ Cổng đọc (SSR)        ├─ Tài khoản, phiên    ├─ Studio, nội dung bài
-  ├─ Khối CASIO            ├─ Phân loại           ├─ Duyệt bài
-  ├─ Tương tác             ├─ Báo cáo, Admin      └─ Thông báo
-        │                                  │
-        ▼                                  ▼
-PostgreSQL                        Tiến trình việc nền (cùng mã nguồn)
-  dữ liệu, tìm kiếm,                nén ảnh, gửi email, tổng hợp số liệu,
-  hàng đợi việc nền                 dọn tệp mồ côi
-        │
-        ▼
-Thư mục tệp trên đĩa (ảnh, video, ảnh LCD, bộ hình phím) ── sao lưu hằng ngày
-        │
-        ▼
-Máy chủ email (SMTP) do IT cung cấp
-```
+Bản trước của mục này đề xuất TypeScript (Node.js) cho backend. Đề xuất đó được thay bằng đề xuất ở mục 3.5; lý do ở mục 3.3.
 
-Máy giả lập **không** đi qua máy chủ tạp chí: trình duyệt nhúng thẳng từ netlify.app và trao đổi qua `postMessage` **[Chốt]**. Máy chủ chỉ nhận kết quả (keylog JSON, ảnh PNG) khi giáo viên bấm Chèn.
+### 3.1 Kết luận ngắn
 
-### 3.2 Vì sao chọn một ứng dụng thay vì nhiều dịch vụ
+- **Giữ:** PostgreSQL, Docker, Go + Gin, Next.js, React, Prometheus + Grafana + Loki, Cloudflare + Nginx. Các lựa chọn này phù hợp, giấy phép miễn phí, cộng đồng lớn.
+- **Đổi:**
+  1. **MinIO → SeaweedFS** (hoặc lưu thẳng trên đĩa). **[Phát hiện]** Kho mã MinIO bản cộng đồng ghi "THIS REPOSITORY IS NO LONGER MAINTAINED", chỉ phát hành mã nguồn, không còn bản dựng sẵn; lần cập nhật mã cuối là 12/02/2026. Dùng phần mềm lưu trữ không còn được vá lỗi bảo mật cho tệp của giáo viên là rủi ro.
+  2. **Redis → Valkey** (bản tách từ Redis, giấy phép BSD-3, cùng giao thức). **[Phát hiện]** Redis từ bản 8 chuyển sang ba giấy phép RSALv2, SSPLv1 hoặc AGPLv3. Tôi đã chạy thử Asynq trên Valkey 9.2.2: hoạt động đúng (mục 3.4).
+  3. **Next.js phải phục vụ toàn bộ Cổng đọc**, không chỉ trang giới thiệu (landing). Trang bài, trang môn, lớp, chuyên đề, tác giả mới là các trang cần Google và Facebook, Zalo đọc được.
+- **Hoãn:** Mobile (React Native hoặc Flutter), Desktop (Electron) và Tempo. Ba phần này không nằm trong 9 phân hệ ra mắt tháng 6/2027 **[Chốt]**; cần An Yênnn xác nhận phạm vi (mục 3.6).
+- **Cần làm thêm vì đổi sang Go:** hàng đợi Asynq nằm ngoài PostgreSQL, nên phải thêm bảng "hộp thư đi" (outbox) để không mất thông báo khi đổi trạng thái bài (mục 3.4). Một số việc trước đây dùng thư viện Node.js phải tìm thư viện Go tương đương; làm sạch SVG chưa có thư viện Go tốt (mục 3.5).
+- **Mâu thuẫn cần làm rõ:** "VPS khoảng 220 nghìn đồng/tháng" khác với quyết định đã chốt "Máy chủ của công ty, do IT vận hành" (mục 3.6, câu A).
+
+### 3.2 Vì sao vẫn là một ứng dụng chia mô-đun
 
 | Tiêu chí | Một ứng dụng chia mô-đun | Nhiều dịch vụ |
 |---|---|---|
 | Quy mô 30 giáo viên, khoảng 120 bài sau 6 tháng | Thừa sức | Thừa rất nhiều |
-| IT công ty vận hành | Một tiến trình, một cơ sở dữ liệu | Nhiều tiến trình, cần điều phối |
-| Đổi trạng thái bài kèm ghi nhật ký, gửi thông báo | Một giao dịch cơ sở dữ liệu, không lệch dữ liệu | Phải xử lý lệch giữa các dịch vụ |
+| Vận hành trên một máy | Một tiến trình API, một tiến trình việc nền | Nhiều tiến trình, cần điều phối |
+| Đổi trạng thái bài kèm ghi nhật ký, gửi thông báo | Một giao dịch cơ sở dữ liệu | Phải xử lý lệch giữa các dịch vụ |
 | Mở rộng sau này | Mô-đun đã tách ranh giới, có thể tách ra khi cần | Sẵn |
 
-Ranh giới mô-đun đặt theo 9 phân hệ. Mô-đun chỉ gọi nhau qua hàm công khai, không đọc thẳng bảng của mô-đun khác, để sau này tách ra được.
+Bộ công nghệ mới vẫn giữ được cách này: **một chương trình Go** chia mô-đun theo 9 phân hệ, chạy ở hai chế độ (API và việc nền) từ cùng một mã nguồn.
 
-### 3.3 Công nghệ đề xuất (chờ IT)
+### 3.3 Đánh giá từng thành phần
 
-| Vai trò | Đề xuất | Giấy phép **[Phát hiện]** | Lý do |
+Giấy phép đọc trực tiếp từ tệp LICENSE trên GitHub; phiên bản và ngày phát hành tra trên proxy.golang.org, ngày 16/12/2026.
+
+| Thành phần | Đánh giá | Kết luận |
+|---|---|---|
+| **PostgreSQL** | Trùng với đề xuất trước. Đã chạy thử tìm kiếm tiếng Việt có dấu và không dấu (mục 8) | **Giữ** |
+| **Redis** (bộ nhớ đệm) | Lý do An Yênnn đưa ra là "tránh nghẽn khi dữ liệu lớn". Ở quy mô hiện tại (khoảng 120 bài sau 6 tháng), PostgreSQL trả lời các truy vấn trong vài mili giây; bộ nhớ đệm chưa cần cho tốc độ, và Cloudflare đã đệm sẵn trang công khai. Bộ nhớ đệm còn thêm rủi ro hiển thị số liệu cũ, trong khi bảng xếp hạng phải "cập nhật ngay khi một bài được duyệt" **[Chốt]**. Tuy vậy, **Asynq bắt buộc phải có Redis**, nên Redis vẫn cần. Giấy phép: Redis 8 trở đi dùng RSALv2, SSPLv1 hoặc AGPLv3; Redis 7.2 trở về trước là BSD-3 | **Giữ vai trò, đổi sang Valkey** (BSD-3). Dùng cho: hàng đợi Asynq, giới hạn tần suất (bình luận, đăng nhập), phiên đăng nhập nếu cần. Chỉ đệm dữ liệu khi đo thấy chậm |
+| **Cloudflare + Nginx** | Hợp lý: Cloudflare chặn tấn công, che địa chỉ máy chủ, đệm trang công khai; Nginx là cổng duy nhất vào các dịch vụ bên trong. Các điểm phải làm đúng nêu ở mục 3.4 | **Giữ** |
+| **MinIO** | **[Phát hiện]** README kho mã ghi "THIS REPOSITORY IS NO LONGER MAINTAINED", gợi ý chuyển sang bản AIStor (bản miễn phí có giấy phép riêng, tôi chưa đọc được điều khoản vì môi trường không truy cập được min.io). Bản cộng đồng "chỉ phát hành mã nguồn". Lần cập nhật mã cuối: 12/02/2026. Giấy phép AGPLv3 | **Đổi.** Xem phương án ở mục 3.5 |
+| **Docker** | Đóng gói mỗi thành phần một khối, IT dễ dựng lại máy. Hợp với yêu cầu sao lưu và khôi phục | **Giữ**, dùng Docker Compose |
+| **Go + Gin** | Gin 1.12.0 (28/02/2026), MIT. Go biên dịch ra một tệp chạy, tốn ít bộ nhớ, rất hợp chạy trong Docker trên máy nhỏ. Ở quy mô này tốc độ không phải điểm quyết định; lợi ích thật là ít tốn RAM và dễ vận hành. Cái giá: backend (Go) và frontend (TypeScript) khác ngôn ngữ, nên mất lý do "dùng chung mã" ở bản trước. Cách bù ở mục 3.4 | **Giữ** |
+| **React** (Admin) | Hợp cho khu vực sau đăng nhập. Đề xuất đặt cả **Studio, Biên tập và Admin** vào cùng ứng dụng React này, vì cả ba đều cần đăng nhập, không cần Google tìm thấy | **Giữ, mở rộng phạm vi** |
+| **Next.js** (Landing) | Cần cho SEO và thẻ xem trước khi chia sẻ, nhưng phải phục vụ **toàn bộ Cổng đọc**. Next.js chạy trên Node.js, tức là hệ thống vẫn có một tiến trình Node.js. Theo hiểu biết của tôi, Next.js và React Server Components đã có lỗi bảo mật nghiêm trọng (CVE-2025-29927 vượt qua middleware, tháng 3/2025; CVE-2025-55182 chạy mã từ xa, tháng 12/2025), nên phải cập nhật thường xuyên và **không** dựa vào Next.js để kiểm tra quyền | **Giữ, mở rộng phạm vi**; mọi kiểm tra quyền nằm ở Go |
+| **React Native / Flutter** | Cổng đọc đã chốt phải dùng tốt trên điện thoại, còn Studio đã chốt không soạn trên điện thoại. Ứng dụng di động không nằm trong 9 phân hệ ra mắt. Nếu làm, cần lưu ý khối CASIO: giả lập chỉ trả lời trang có tên miền nằm trong danh sách được phép (`bitex-export-origins`); ứng dụng nạp nội dung cục bộ sẽ không có tên miền hợp lệ | **Hoãn**, chờ An Yênnn xác nhận phạm vi |
+| **Electron** | Chưa rõ mục đích. Lưu ý giống trên: Electron nạp tệp cục bộ thì giả lập không trả lời | **Hoãn**, chờ An Yênnn xác nhận |
+| **Prometheus, Grafana, Loki** | Prometheus: Apache-2.0. Grafana, Loki: AGPLv3. Theo hiểu biết của tôi, chạy nội bộ không sửa mã thì không phát sinh nghĩa vụ công bố mã; nếu công ty có quy định riêng về AGPL thì cần hỏi IT. Bộ này tốn RAM đáng kể so với máy nhỏ (mục 3.4) | **Giữ**, cấu hình gọn |
+| **Tempo** (theo dõi lời gọi) | AGPLv3. Hữu ích khi có nhiều dịch vụ gọi nhau. Hệ thống này chỉ có một API Go và một Next.js, nên giá trị thấp so với RAM bỏ ra | **Hoãn** đến khi cần |
+| **Go + Asynq** | Asynq 0.26.0 (03/02/2026), MIT. README tự ghi trạng thái "phát triển vừa phải, ít thay đổi phá vỡ", chưa có bản 1.0. **[Phát hiện]** Chạy thử đạt trên Valkey (mục 3.4) | **Giữ**, kèm bảng outbox |
+
+### 3.4 Những điểm phải làm đúng khi dùng bộ công nghệ này
+
+**a. Chạy thử Asynq trên Valkey [Phát hiện]**
+
+Tôi biên dịch Valkey 9.2.2 từ mã nguồn trên GitHub và viết một chương trình Go dùng Asynq 0.26.0:
+- Xếp 20 việc gửi email, 1 việc nén ảnh cố ý lỗi 2 lần, 1 việc hẹn giờ sau 2 giây, 2 việc trùng mã.
+- Kết quả: xử lý đủ 23 việc; việc lỗi được thử lại đến khi xong; việc trùng mã bị từ chối ("task ID conflicts with another task").
+- Lần chạy đầu chỉ được 22 việc sau 8 giây, vì Asynq mặc định **5 giây** mới quét việc hẹn giờ và việc chờ thử lại một lần. Chạy lại với 20 giây thì đủ 23. Con số 5 giây chỉnh được, và không ảnh hưởng việc gửi email.
+- Chức năng chặn trùng mã dùng được cho email tóm tắt buổi sáng: mỗi ngày một mã, chạy lại cũng không gửi hai lần.
+
+**b. Bảng "hộp thư đi" (outbox) để không mất việc nền**
+
+Mục 5 yêu cầu: đổi trạng thái bài, ghi nhật ký và xếp thông báo trong **cùng một giao dịch**. Với Asynq, hàng đợi nằm ở Valkey, không nằm trong PostgreSQL, nên không gói chung vào một giao dịch được. Nếu ghi PostgreSQL xong mà chưa kịp xếp việc vào Valkey thì giáo viên không nhận được email báo kết quả duyệt.
+
+Cách làm **[Đề xuất]**: trong cùng giao dịch, ghi thêm một dòng vào bảng `outbox` của PostgreSQL. Một vòng lặp nhỏ đọc bảng này, xếp việc sang Asynq rồi đánh dấu đã gửi. Mã việc trong Asynq đặt bằng mã dòng outbox, nên gửi lặp cũng không thành hai việc.
+
+Phương án khác: dùng **River** (Go, hàng đợi nằm trong PostgreSQL, giấy phép MPL-2.0, bản 0.51.2 ngày 09/11/2026) thay Asynq. Khi đó không cần outbox, và có thể bỏ hẳn Valkey nếu không cần giới hạn tần suất bằng Valkey. Tôi nêu để An Yênnn cân nhắc (mục 3.6, câu D), không thay quyết định đã đưa ra.
+
+**c. Bù cho việc backend và frontend khác ngôn ngữ**
+
+| Việc | Bản trước (TypeScript) | Với Go + Next.js |
+|---|---|---|
+| Lược đồ nội dung bài | Một lược đồ dùng chung | Viết lược đồ một lần bằng **JSON Schema**. Go kiểm tra bằng `santhosh-tekuri/jsonschema` (Apache-2.0); TypeScript sinh kiểu từ cùng tệp |
+| Dựng HTML trang bài | Máy chủ Node.js dựng | **Next.js** dựng từ JSON do Go trả về, dùng chung bộ hiển thị khối với Studio và hàng chờ duyệt (một gói React dùng chung). Ba nơi vẫn hiển thị giống hệt nhau |
+| Kiểm tra công thức LaTeX | KaTeX chạy ở máy chủ | Go không chạy được KaTeX. Studio kiểm tra khi xem trước; Next.js dựng với KaTeX ở chế độ mặc định (không tin lệnh nguy hiểm như liên kết `javascript:`) |
+| Vẽ chuỗi phím CASIO | Mã chung | Nằm trong gói hiển thị khối của React |
+
+Như vậy lý do "dùng chung mã" ở bản trước vẫn được giữ, chỉ chuyển từ backend sang frontend.
+
+**d. Cloudflare và Nginx**
+
+- Tường lửa máy chủ chỉ mở cổng 443, và chỉ nhận kết nối từ dải địa chỉ của Cloudflare. Thêm xác thực hai chiều giữa Cloudflare và Nginx (authenticated origin pulls) để không ai gọi thẳng vào máy chủ.
+- Nginx lấy IP thật của người đọc từ tiêu đề `CF-Connecting-IP`. Nếu không, mọi bình luận đều mang IP của Cloudflare, và giới hạn "3 bình luận / 5 phút" **[Chốt]** chặn nhầm tất cả mọi người.
+- **"Chỉ mở 1 cổng"**: IT vẫn cần đường vào để quản trị (SSH). Theo hiểu biết của tôi, có hai cách không phải mở thêm cổng ra Internet: Cloudflare Tunnel (máy chủ tự kết nối ra Cloudflare, không mở cổng vào nào) hoặc mạng riêng ảo (VPN). Cần IT chọn.
+- Grafana, bảng quản trị lưu trữ, PostgreSQL, Valkey **không** mở ra ngoài; chỉ truy cập qua đường quản trị ở trên.
+- Trang công khai được Cloudflare đệm. Khi một bài được duyệt hoặc gỡ, máy chủ gọi Cloudflare xoá đệm của các trang liên quan, để đáp ứng "cập nhật ngay" **[Chốt]**. Người đã đăng nhập luôn đi thẳng, không qua đệm.
+- **Cần kiểm tra trước khi chốt** (tôi chưa xác minh được vì môi trường không truy cập được trang Cloudflare): theo hiểu biết của tôi, gói miễn phí giới hạn mỗi lần tải lên 100MB (đủ cho video 20MB **[Chốt]**), và điều khoản dịch vụ của Cloudflare hạn chế dùng CDN gói thường để phục vụ chủ yếu là video. Lượng video của tạp chí nhỏ, nhưng IT nên đọc lại điều khoản hiện hành.
+- Cloudflare Turnstile (mã kiểm tra miễn phí) có thể thay ALTCHA, vì dữ liệu đã đi qua Cloudflare. ALTCHA có thư viện Go chính thức (`altcha-lib-go`, MIT, bản 1.0.0 ngày 14/12/2025) nếu muốn tự chạy.
+
+**e. Ước lượng RAM [Đề xuất, chưa đo]**
+
+Các con số dưới đây là ước lượng theo cấu hình gọn thường gặp, **chưa đo** trên máy thật.
+
+| Thành phần | RAM khi chạy bình thường |
+|---|---|
+| PostgreSQL | 300–500MB |
+| Valkey | 50–100MB |
+| API Go + việc nền Go | 100–200MB; tăng thêm khi nén ảnh lớn |
+| Next.js | 200–400MB |
+| Lưu trữ tệp (SeaweedFS) | 100–300MB |
+| Nginx | dưới 50MB |
+| Prometheus + Grafana + Loki + bộ thu nhật ký | 500MB–1GB |
+| **Cộng** | **khoảng 1,4–2,6GB** |
+| Tempo (nếu bật) | thêm 200–400MB |
+
+Kết luận: cần máy **tối thiểu 4GB RAM**. Máy 2GB sẽ phải bỏ bớt phần quan sát hệ thống. Tôi không biết cấu hình của VPS 220 nghìn đồng/tháng, nên cần An Yênnn hoặc IT cho biết (mục 3.6, câu A).
+
+### 3.5 Bộ công nghệ đề xuất mới [Đề xuất]
+
+```
+Người đọc, giáo viên, BTV, Admin
+        │ HTTPS
+        ▼
+Cloudflare (chặn tấn công, đệm trang công khai)
+        │ cổng 443, chỉ nhận từ Cloudflare
+        ▼
+Nginx (cổng duy nhất)
+  ├─ /            → Next.js: Cổng đọc (dựng sẵn HTML)
+  ├─ /studio, /admin → React: Studio, Biên tập, Admin
+  ├─ /api         → Go + Gin: API, chia mô-đun theo 9 phân hệ
+  └─ /tep         → Lưu trữ tệp (SeaweedFS, chuẩn S3)
+                         │
+   Go (chế độ việc nền, Asynq) ◄── Valkey ◄── bảng outbox
+        │                              trong PostgreSQL
+        ▼
+PostgreSQL · SMTP của IT · Prometheus + Grafana + Loki (chỉ mạng nội bộ)
+```
+
+Máy giả lập **không** đi qua máy chủ tạp chí: trình duyệt nhúng thẳng từ netlify.app và trao đổi qua `postMessage` **[Chốt]**. Máy chủ chỉ nhận kết quả (keylog JSON, ảnh PNG) khi giáo viên bấm Chèn.
+
+| Vai trò | Đề xuất | Giấy phép **[Phát hiện]** | Ghi chú |
 |---|---|---|---|
-| Ngôn ngữ | TypeScript trên Node.js (bản LTS) | MIT | Dùng chung lược đồ ProseMirror, KaTeX, mã vẽ chuỗi phím với frontend |
-| Khung web | Framework SSR của frontend (chọn ở bước sau) cho Cổng đọc; `fastify` 5.12.10 cho API nếu tách | MIT | Fastify kiểm tra dữ liệu vào theo lược đồ, nhanh, ít phụ thuộc |
-| Cơ sở dữ liệu | PostgreSQL 16 trở lên | PostgreSQL License (miễn phí) | JSONB cho nội dung bài; `unaccent`, `pg_trgm` cho tìm kiếm tiếng Việt; ràng buộc duy nhất từng phần |
-| Truy vấn | `kysely` 0.29.9 (hoặc `drizzle-orm` 0.45.4) | MIT (drizzle: Apache-2.0) | Viết SQL có kiểm tra kiểu, dễ đọc, không giấu truy vấn |
-| Kiểm tra dữ liệu | `zod` 4.6.7 | MIT | Một lược đồ dùng cho cả form frontend và API |
-| Hàng đợi việc nền | `pg-boss` 12.42.1 | MIT | Hàng đợi nằm ngay trong PostgreSQL, không cần Redis |
-| Băm mật khẩu | `argon2` 0.45.3 (Argon2id) | MIT | Thuật toán băm mật khẩu được khuyến nghị hiện nay |
-| Ảnh | `sharp` 0.35.6 | Apache-2.0 | Nén, đổi cỡ, cắt 16:9, tạo bản WebP, xoá dữ liệu EXIF (có thể chứa vị trí GPS) |
-| Kiểm tra loại tệp | `file-type` 22.3.0 | MIT | Xác định loại tệp theo nội dung, không tin phần đuôi tên tệp |
-| Làm sạch SVG | `dompurify` 3.5.1 | MPL-2.0 hoặc Apache-2.0 | Hình minh họa giáo viên đề xuất là SVG, có thể chứa mã độc |
-| Chống máy gửi tự động | `altcha` 3.9.0 | MIT | Mã kiểm tra tự chạy trên máy chủ, không gửi dữ liệu người đọc ra Google như reCAPTCHA |
-| Gửi email | `nodemailer` 10.6.7 qua SMTP của công ty | MIT-0 | Miễn phí, không phụ thuộc dịch vụ email trả phí |
-| Xuất Excel | `exceljs` 4.4.0, font Arial | MIT | Báo cáo mục 12 yêu cầu xuất Excel, font Arial **[Chốt]** |
+| Cổng vào | Cloudflare (gói miễn phí) + Nginx | Nginx: BSD-2 | Như mục 3.4d |
+| Cổng đọc | Next.js | MIT | Toàn bộ trang công khai, dựng sẵn HTML |
+| Studio, Biên tập, Admin | React (một ứng dụng sau đăng nhập) | MIT | Dùng chung gói hiển thị khối với Next.js |
+| API và việc nền | Go + Gin 1.12.0 | MIT | Một mã nguồn, hai chế độ chạy |
+| Truy cập PostgreSQL | `pgx` v5.13.0 + `sqlc` | MIT | Viết SQL thuần, `sqlc` sinh mã Go có kiểm tra kiểu |
+| Đổi cấu trúc cơ sở dữ liệu | `golang-migrate` v4.20.1 | MIT | Tệp migration đánh số |
+| Cơ sở dữ liệu | PostgreSQL 16 trở lên | PostgreSQL License | |
+| Hàng đợi | Asynq 0.26.0 + Valkey 9 | MIT; Valkey BSD-3 | Kèm bảng outbox (mục 3.4b) |
+| Lưu trữ tệp | **SeaweedFS** (chuẩn S3) | Apache-2.0 | Còn được phát triển (bản ghi mã mới nhất 16/12/2026). Mã Go gọi qua chuẩn S3, nên đổi nơi lưu sau này không phải sửa mã |
+| Ảnh | `govips` v2.20.0 (dùng thư viện libvips) | govips: MIT; libvips: LGPL-2.1 | Thư viện chuẩn của Go không có bộ mã hoá WebP, nên cần libvips. Tệp chạy Go phải kèm libvips trong ảnh Docker |
+| Băm mật khẩu | `golang.org/x/crypto/argon2` (Argon2id) | BSD-3 | Thư viện mở rộng chính thức của Go |
+| Kiểm tra nội dung bài | `santhosh-tekuri/jsonschema` v6.0.3 | Apache-2.0 | Kiểm tra theo JSON Schema dùng chung với frontend |
+| Làm sạch SVG | Tự viết bộ lọc theo danh sách thẻ cho phép | | **Chưa có thư viện Go chuyên cho SVG.** `bluemonday` (BSD-3) là bộ lọc HTML, bản cuối 04/07/2024. Đề xuất: chỉ Admin được đưa SVG vào thư viện; SVG giáo viên đề xuất phải qua bộ lọc tự viết có kiểm thử, rồi Admin duyệt |
+| Chống máy gửi tự động | Cloudflare Turnstile, hoặc `altcha-lib-go` | ALTCHA: MIT | Mục 3.4d |
+| Gửi email | Thư viện SMTP của Go, qua SMTP do IT cung cấp | BSD-3 | |
+| Xuất Excel | `excelize` v2.11.1, font Arial | BSD-3 | **[Chốt]** font Arial |
+| Đóng gói | Docker Compose | Apache-2.0 | |
+| Quan sát hệ thống | Prometheus + Grafana + Loki | Apache-2.0; AGPLv3 | Cảnh báo qua email; Tempo để sau |
 
-Tất cả đều miễn phí, đúng ràng buộc "chỉ dùng thư viện miễn phí" **[Chốt]**. Số phiên bản là bản mới nhất trên npm ngày 16/12/2026; khi bắt đầu lập trình cần kiểm tra lại.
+**Phương án lưu trữ tệp khác:** lưu thẳng trên đĩa, Nginx phục vụ trực tiếp. Với khoảng 5GB tệp trong 6 tháng đầu (mục 12.2), cách này đơn giản nhất và ít tốn RAM nhất. Vì mã Go chỉ gọi qua một lớp lưu trữ chung, có thể bắt đầu bằng đĩa rồi chuyển sang SeaweedFS khi cần mà không sửa nghiệp vụ. Tôi xếp SeaweedFS lên trước vì An Yênnn đã muốn dùng chuẩn S3.
 
-**Phương án khác nếu IT quen ngôn ngữ khác:** PHP (Laravel) hoặc Python (Django) đều làm được phần dữ liệu và API. Cái giá là phải chạy thêm một tiến trình Node.js nhỏ để kiểm tra nội dung bài và dựng HTML theo lược đồ ProseMirror, hoặc chấp nhận để trình duyệt tự dựng trang bài (khi đó Facebook, Zalo và Google không đọc được nội dung). Tôi khuyên hỏi IT trước khi chọn (câu hỏi gửi IT ở mục 12.4).
+### 3.6 Câu hỏi cần An Yênnn trả lời về công nghệ
+
+| # | Câu hỏi | Vì sao cần |
+|---|---|---|
+| A | Hệ thống chạy trên **VPS khoảng 220 nghìn đồng/tháng** hay trên **máy chủ của công ty** do IT vận hành **[Chốt]**? Nếu là VPS: cấu hình bao nhiêu CPU, RAM, ổ đĩa; ai vận hành | Hai thông tin đang mâu thuẫn. Bộ công nghệ cần tối thiểu 4GB RAM (mục 3.4e). Sao lưu cũng phải nằm ngoài VPS |
+| B | **Ứng dụng di động và Desktop** có nằm trong phạm vi ra mắt tháng 6/2027 không? Nếu có, để làm gì (đọc bài, nhận thông báo, soạn bài)? | Ra mắt đã chốt là 9 phân hệ trên web. Studio đã chốt không soạn trên điện thoại. Khối CASIO trong ứng dụng cần xử lý riêng |
+| C | Đồng ý **đổi MinIO sang SeaweedFS** (hoặc lưu thẳng trên đĩa) không? | Bản cộng đồng MinIO không còn được bảo trì |
+| D | Giữ **Asynq + Valkey** (kèm bảng outbox) hay đổi sang **River** (hàng đợi trong PostgreSQL)? | Cả hai đều làm được. River ít thành phần hơn; Asynq có giao diện theo dõi riêng và cộng đồng lớn hơn |
+| E | Công ty có quy định gì về phần mềm giấy phép **AGPLv3** (Grafana, Loki) không? | Theo hiểu biết của tôi, chạy nội bộ không sửa mã thì không phải công bố mã, nhưng nên hỏi IT hoặc pháp chế |
 
 ---
 
@@ -231,7 +329,7 @@ media
 
 ## 5. Máy trạng thái và quy tắc máy chủ phải giữ
 
-Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-đun. Hàm này kiểm tra quyền, kiểm tra trạng thái hiện tại, ghi nhật ký và xếp thông báo vào hàng đợi trong cùng một giao dịch. Nhờ vậy không có đường nào đổi trạng thái mà thiếu nhật ký **[Chốt]**.
+Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-đun. Hàm này kiểm tra quyền, kiểm tra trạng thái hiện tại, ghi nhật ký và ghi việc cần làm (thông báo, email) vào bảng `outbox` trong cùng một giao dịch; việc nền đọc bảng này để xếp sang Asynq (mục 3.4b). Nhờ vậy không có đường nào đổi trạng thái mà thiếu nhật ký **[Chốt]**.
 
 ### 5.1 Tài khoản
 
@@ -473,22 +571,22 @@ Chưa có số liệu thực. Ước lượng dựa trên mức cơ bản đã d
 | Video | Giả định xấu: mỗi bài một video 20MB | Khoảng 2,4GB |
 | Sao lưu | 14 bản cơ sở dữ liệu, tệp sao lưu gia tăng | Khoảng 10–20GB |
 
-Máy chủ đề xuất: 2 nhân CPU, 4GB RAM, 50GB đĩa là đủ cho năm đầu, còn dư cho tăng trưởng. Việc tốn sức nhất là nén ảnh, chỉ chạy lúc tải lên.
+Máy chủ đề xuất: 2 nhân CPU, **tối thiểu 4GB RAM** (bộ công nghệ ở mục 3 cần khoảng 1,4–2,6GB khi chạy, chưa đo), 50GB đĩa cho năm đầu. Sao lưu phải đặt ngoài máy này. Việc tốn sức nhất là nén ảnh, chỉ chạy lúc tải lên.
 
 ### 12.3 Môi trường và triển khai
 
 - Ba môi trường: máy lập trình, máy thử (staging) dùng dữ liệu giả, máy thật.
 - Thay đổi cấu trúc cơ sở dữ liệu bằng tệp migration có đánh số, chạy tự động khi triển khai.
-- Đề xuất đóng gói bằng Docker Compose (ứng dụng, việc nền, PostgreSQL, máy chủ web) nếu IT dùng được; nếu không, chạy trực tiếp bằng systemd.
-- Theo dõi: ghi nhật ký ứng dụng ra tệp, có trang kiểm tra sức khoẻ `/healthz`, cảnh báo qua email khi việc nền gửi email lỗi nhiều lần hoặc đĩa gần đầy.
+- Đóng gói bằng Docker Compose: Nginx, Next.js, React (tệp tĩnh), API Go, việc nền Go, PostgreSQL, Valkey, SeaweedFS, Prometheus, Grafana, Loki.
+- Theo dõi: Prometheus thu số liệu, Loki gom nhật ký, Grafana hiển thị và gửi cảnh báo qua email khi việc nền lỗi nhiều lần, hàng đợi ứ lại hoặc đĩa gần đầy. Có trang kiểm tra sức khoẻ `/healthz`.
 
 ### 12.4 Thông tin cần IT cung cấp
 
-1. Hệ điều hành máy chủ; có dùng được Docker không.
+1. Hệ thống chạy trên VPS hay máy chủ công ty (mục 3.6, câu A); hệ điều hành.
 2. Cấu hình máy (CPU, RAM, đĩa) và chỗ đặt bản sao lưu ngoài máy chủ.
-3. Ngôn ngữ và cơ sở dữ liệu IT quen vận hành (để quyết định giữ TypeScript và PostgreSQL hay đổi).
+3. Đường vào quản trị khi chỉ mở một cổng: Cloudflare Tunnel hay VPN (mục 3.4d).
 4. Máy chủ email SMTP để gửi thông báo, và hạn mức gửi mỗi ngày.
-5. Cách cấp chứng chỉ HTTPS khi có tên miền.
+5. Quy định của công ty về phần mềm giấy phép AGPLv3 (mục 3.6, câu E).
 
 ---
 
@@ -537,10 +635,10 @@ Ra mắt tháng 6/2027, đủ 9 phân hệ **[Chốt]**. Thứ tự dưới đâ
 
 **Chờ An Yênnn**
 - Gửi danh sách 34 tỉnh thành; điền thông tin liên hệ và ngày hiệu lực cho `docs/dieu-khoan-dang-ky-v1.md`.
-- Duyệt hướng kiến trúc ở mục 3 (một ứng dụng chia mô-đun, PostgreSQL), độc lập với việc chọn ngôn ngữ.
+- Trả lời 5 câu về công nghệ ở mục 3.6.
 
 **Chờ IT**
-- Năm thông tin ở mục 12.4. Sau khi có, chốt ngôn ngữ và framework cùng lúc với kiến trúc frontend (mục 5 bản frontend).
+- Năm thông tin ở mục 12.4.
 
 **Sau khi các câu trên được trả lời**
 - Cập nhật các quyết định vào `docs/de-xuat-tong-quan.html` (mục 1, 13, 14) và `docs/intent.md`, rồi đăng lại artifact.

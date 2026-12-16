@@ -267,6 +267,8 @@ Cơ sở tính:
 3. Bản logo trắng hoặc bản cho nền tối: BITEX có, An Yênnn sẽ gửi sau.
 4. Danh sách chính thức 34 đơn vị hành chính cấp tỉnh: An Yênnn sẽ gửi tệp sau.
 5. Điều khoản đăng ký phiên bản 1 (`docs/dieu-khoan-dang-ky-v1.md`): còn chờ thông tin liên hệ của BITEX và ngày hiệu lực.
+6. Hệ thống chạy trên VPS (An Yênnn nêu khoảng 220 nghìn đồng/tháng ngày 16/12/2026) hay máy chủ công ty do IT vận hành như đã chốt.
+7. Ứng dụng di động và Desktop có nằm trong phạm vi ra mắt tháng 6/2027 không.
 
 **Đã chốt ngày 16/12/2026:**
 - Bài quá hạn duyệt: chờ quá 3 ngày làm việc.
