@@ -230,7 +230,7 @@ Máy giả lập **không** đi qua máy chủ tạp chí: trình duyệt nhúng
 
 Cách làm đề xuất:
 - Một PWA cho cả tên miền: Cổng đọc (Next.js) và các màn hình Bài của tôi, đọc góp ý (ứng dụng React) có giao diện cho điện thoại, đúng quyết định đã chốt về điện thoại.
-- Có tệp mô tả ứng dụng (manifest) và biểu tượng. Biểu tượng thu nhỏ từ logo gốc 1080 × 1080 (`assets/brand/bitexedu-logo-goc.png`), không chỉnh sửa logo; cần An Yênnn đồng ý dùng logo làm biểu tượng.
+- Có tệp mô tả ứng dụng (manifest) và biểu tượng. **Chốt 16/12/2026:** biểu tượng dùng logo BITEX EDU. Biểu tượng thu nhỏ từ logo gốc 1080 × 1080 (`assets/brand/bitexedu-logo-goc.png`), không chỉnh sửa logo. Đề xuất của Claude: logo có nền trong suốt, mà iPhone tô đen phần trong suốt của biểu tượng, nên đặt logo nguyên vẹn lên nền trắng; bản biểu tượng dạng "maskable" của Android chừa lề quanh logo để khi máy cắt tròn không mất chữ.
 - Bộ nhớ đệm ngoại tuyến (service worker) chỉ giữ khung giao diện và tệp tĩnh; **không** lưu dữ liệu cá nhân (Bài của tôi, góp ý), để máy dùng chung không lộ thông tin. Không làm đọc bài khi mất mạng ở bản ra mắt.
 - Android (Chrome) tự hiện lời mời cài. iPhone không tự mời: người dùng mở bằng Safari, bấm Chia sẻ → "Thêm vào MH chính". Cần một trang hướng dẫn ngắn.
 - "Bấm thử" CASIO vẫn chạy trong PWA, vì PWA chính là trang web cùng tên miền đã khai báo với giả lập. Cần thử trên điện thoại thật khi có tên miền.
@@ -659,7 +659,6 @@ Ra mắt tháng 6/2027, đủ 9 phân hệ **[Chốt]**. Thứ tự dưới đâ
 
 **Chờ An Yênnn**
 - Gửi danh sách 34 tỉnh thành; điền thông tin liên hệ và ngày hiệu lực cho `docs/dieu-khoan-dang-ky-v1.md`.
-- Đồng ý dùng logo làm biểu tượng ứng dụng PWA (mục 3.7).
 
 **Chờ IT**
 - Năm thông tin ở mục 12.4.

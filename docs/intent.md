@@ -113,7 +113,7 @@ Cơ sở tính:
 - Trang Cộng đồng tác giả công khai số giáo viên và số bài của từng người, xếp hạng theo số bài. Bộ lọc "năm học này" tính từ 01/8 đến 31/7. **[Chốt]**
 - Người đọc chia sẻ được đường dẫn bài, nhưng không được sao chép hay dùng lại nội dung.
 - Người đọc vẫn in hoặc lưu được bài dưới dạng PDF.
-- Có ứng dụng di động khi ra mắt, dạng ứng dụng web cài được (PWA), không đưa lên kho ứng dụng: đọc bài, tìm kiếm, lưu bài; giáo viên xem Bài của tôi và đọc góp ý. Không có thông báo đẩy. **[Chốt]**
+- Có ứng dụng di động khi ra mắt, dạng ứng dụng web cài được (PWA), không đưa lên kho ứng dụng: đọc bài, tìm kiếm, lưu bài; giáo viên xem Bài của tôi và đọc góp ý. Không có thông báo đẩy. Biểu tượng ứng dụng dùng logo BITEX EDU. **[Chốt]**
 
 **Ràng buộc:** bản quyền bài đã xuất bản thuộc BITEX.
 
