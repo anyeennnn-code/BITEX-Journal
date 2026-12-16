@@ -98,7 +98,7 @@ Bản In/PDF giữ nguyên các font này.
 - Khi giáo viên chọn thể loại, Studio chèn sẵn các tiêu đề phần của mẫu, kèm dòng gợi ý mờ. Giáo viên xoá được dòng gợi ý.
 - Đổi thể loại khi đã có nội dung thì hỏi lại trước khi thay mẫu, không tự xoá nội dung.
 
-**[Chốt]** ngày 16/12/2026: bảng thông tin bài có ô "Phần mềm" (tên, phiên bản), chỉ hiện khi thể loại là Ứng dụng phần mềm. Trang bài hiện tên phần mềm ở cột trái, cạnh thẻ. Mẫu bài vẫn không có phần giới thiệu phần mềm.
+**[Chốt]** ngày 16/12/2026: bảng thông tin bài có ô "Phần mềm" (tên, phiên bản, không bắt buộc khi gửi duyệt), chỉ hiện khi thể loại là Ứng dụng phần mềm. Trang bài hiện tên phần mềm ở cột trái, cạnh thẻ. Mẫu bài vẫn không có phần giới thiệu phần mềm.
 
 ---
 
