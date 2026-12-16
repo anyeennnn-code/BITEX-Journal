@@ -46,6 +46,18 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Màu theo môn: Toán `#1E3A8A` (đổi từ `#1D4ED8` để không trùng xanh logo `#0068B3`), Lý `#6D28D9`, Hóa `#A16207`, Sinh `#15803D`, KHTN `#0E7490`, Khác `#4B5563`.
 - **Hình minh họa** là hình vẽ kiểu sách giáo khoa, không phải ảnh chụp thực tế. Mỗi hình có hai kiểu nét và có thể chỉnh lớp chú thích.
 - **Tỉnh thành:** dùng 34 đơn vị hành chính cấp tỉnh áp dụng từ 01/7/2025.
+- **Frontend (chốt 15/12/2026):**
+  - Chế độ tối làm sau khi ra mắt; ra mắt chỉ có giao diện sáng.
+  - Studio dùng trên máy tính và máy tính bảng nằm ngang, không soạn trên điện thoại. Cổng đọc phải dùng tốt trên điện thoại.
+  - Không chặn sao chép bằng kỹ thuật; điều khoản bản quyền giữ nguyên.
+  - Bộ hình phím của giả lập chép về máy chủ tạp chí.
+  - Thanh đầu trang có đủ 6 môn (kể cả Khác), lối vào trang lớp, nút Đăng ký. Có mẫu bài cho cả 4 thể loại, dùng 3 bố cục:
+    - Hướng dẫn giải bằng CASIO và Ứng dụng phần mềm dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. Không có phần giới thiệu phần mềm. Các bước thực hiện: bài CASIO dùng khối CASIO, bài phần mềm dùng ảnh chụp hoặc video. Bài phần mềm có thêm ô "Phần mềm" (tên, phiên bản, không bắt buộc khi gửi duyệt) trong bảng thông tin bài.
+    - Kinh nghiệm dạy học: Bối cảnh, Cách làm, Kết quả, Bài học rút ra.
+    - Đề và lời giải: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề.
+  - `bridge.js` không trả lời khi danh sách origin trống, nên lệnh `hello` cần thời gian chờ. Trường `key` của keylog phải trùng tên phím mà `highlight` nhận, tức bộ tên phím của fx-580VN X cho cả hai máy. Máy 880BTG PLUS đổi bộ tên này sang phím 880 qua bảng `KEYMAP` (56 tên); tên không có trong bảng bị bỏ qua.
+  - Trạng thái bài bị Admin gỡ gọi là "Đã gỡ"; "Lưu trữ" chỉ dùng cho lưu trữ theo tháng ở Cổng đọc.
+  - Chốt 16/12/2026: khi "Bấm thử" tô thiếu phím (so số phím `highlight` trả về với số phím trong keylog), trang bài báo người đọc xem chuỗi phím trong bài. Bản bổ sung phương án C gửi kèm danh sách phím 880 còn thiếu trong `KEYMAP`.
 
 ## Cách làm việc
 

@@ -168,13 +168,13 @@ footer{color:var(--mute);font-size:14px}
     <tbody>
     <tr><td>Máy tính giả lập</td><td>Bản riêng của BITEX: fx-580VN X và fx-880BTG PLUS, chạy ngay trong trang soạn bài</td><td>Nhúng giả lập vào khung bên cạnh trình soạn thảo, trao đổi dữ liệu qua cổng kết nối (mục 6)</td></tr>
     <tr><td>Chụp màn hình giả lập</td><td>Giả lập chưa có</td><td>Phía tạp chí viết lệnh <code>screenshot</code> (kèm chức năng chụp LCD), người giữ mã đưa vào giả lập (mục 6, phương án C)</td></tr>
-    <tr><td>Bản quyền hình phím CASIO</td><td>Không cần xử lý thêm</td><td>Dùng bộ hình phím có sẵn trong giả lập</td></tr>
-    <tr><td>Công thức toán</td><td>Thư viện miễn phí, thao tác tương tự MathType</td><td>MathLive để soạn, KaTeX để hiển thị (chưa kiểm chứng giấy phép)</td></tr>
+    <tr><td>Bản quyền hình phím CASIO</td><td>Không cần xử lý thêm. Bộ hình phím của giả lập được <b>chép về máy chủ tạp chí</b></td><td>Trang bài và bản In/PDF không phụ thuộc giả lập trên netlify.app; khi giả lập đổi hình phím thì chép lại (mục 6)</td></tr>
+    <tr><td>Công thức toán</td><td>Thư viện miễn phí, thao tác tương tự MathType</td><td>MathLive để soạn, KaTeX để hiển thị; cả hai giấy phép MIT (đã kiểm tra trên npm ngày 15/12/2026)</td></tr>
     <tr><td>Duyệt</td><td>Duyệt cả tài khoản và bài viết; bài sửa phải duyệt lại; có biên tập viên, duyệt chung mọi môn</td><td>Hai hàng chờ; một vai trò Biên tập viên không phân môn</td></tr>
     <tr><td>Số điện thoại</td><td>Dùng làm tên đăng nhập, không cần xác minh; <b>không bao giờ hiển thị công khai</b></td><td>Không cần mã OTP, không phát sinh chi phí SMS; Admin duyệt tài khoản dựa trên thông tin hồ sơ</td></tr>
     <tr><td>Email và thông báo</td><td>Email <b>bắt buộc</b> khi đăng ký, không xác minh, không hiển thị công khai. Thông báo gửi trong web và <b>qua email</b>, không dùng SMS hay Zalo. Khách bình luận không nhận email khi được trả lời</td><td>Thêm trường email vào form đăng ký (mục 4) và phân hệ Thông báo</td></tr>
     <tr><td>Người dùng</td><td>Người đọc gồm cả <b>giáo viên và học sinh</b>; Biên tập viên là <b>nhân viên BITEX</b>. Bên liên quan ngoài website: người giữ mã giả lập, bộ phận IT</td><td>Bài viết phải dễ hiểu với học sinh, đủ sâu cho giáo viên</td></tr>
-    <tr><td>Bản quyền</td><td>Bài đã xuất bản <b>thuộc BITEX</b>: người đọc không được sao chép hay dùng lại, chỉ chia sẻ đường dẫn. Bài bị từ chối và ảnh giáo viên tự tải lên không thuộc BITEX. Điều khoản không cần ghi rõ việc chuyển bản quyền. Vẫn giữ In/PDF, tải keylog và ảnh màn hình, sao chép công thức</td><td>Ngoại lệ: Admin đưa ảnh giáo viên vào kho ảnh chung không cần giáo viên đồng ý (mục 4)</td></tr>
+    <tr><td>Bản quyền</td><td>Bài đã xuất bản <b>thuộc BITEX</b>: người đọc không được sao chép hay dùng lại, chỉ chia sẻ đường dẫn. Bài bị từ chối và ảnh giáo viên tự tải lên không thuộc BITEX. Điều khoản không cần ghi rõ việc chuyển bản quyền. Vẫn giữ In/PDF, tải keylog và ảnh màn hình, sao chép công thức. <b>Website không chặn sao chép bằng kỹ thuật</b>; điều khoản bản quyền giữ nguyên</td><td>Không chặn bôi đen, chuột phải hay Ctrl+C; cuối bài hiển thị dòng nhắc bản quyền. Ngoại lệ: Admin đưa ảnh giáo viên vào kho ảnh chung không cần giáo viên đồng ý (mục 4)</td></tr>
     <tr><td>Ra mắt và mục tiêu</td><td><b>Tháng 6/2027</b>, đủ 9 phân hệ. Đo thành công bằng số bài xuất bản mỗi tháng, số giáo viên hoạt động, lượt đọc; mức cơ bản giai đoạn đầu đã duyệt</td><td>Báo cáo đặt số liệu thực cạnh mức mục tiêu (mục 12)</td></tr>
     <tr><td>Phạm vi</td><td>Tiểu học, THCS, THPT (không có đại học); môn Toán, Lý, Hóa, Sinh, KHTN, Khác; 34 tỉnh thành theo đơn vị hành chính mới</td><td>Ràng buộc KHTN lớp 6–9 đã xác nhận đúng</td></tr>
     <tr><td>Chuyên đề</td><td>Admin quản lý; <b>một cây chuyên đề duy nhất</b> trích từ chương trình GDPT 2018 (thư mục References), gộp chủ đề theo lớp và chuyên đề học tập lớp 10–12</td><td>281 mục lá; bỏ trường Chủ đề riêng; quy tắc riêng cho Vật lí, KHTN, môn Khác đã đồng ý (mục 5)</td></tr>
@@ -182,6 +182,13 @@ footer{color:var(--mute);font-size:14px}
     <tr><td>Video</td><td>Tải trực tiếp tối đa 20MB và nhúng YouTube</td><td>Gợi ý dùng YouTube cho video dài</td></tr>
     <tr><td>Nhận diện</td><td>Tên chính thức <b>BITEXEDU JOURNAL</b>; logo BITEX EDU đã nhận (mục 10)</td><td>Bộ màu <b>Đỏ son tạp chí</b>; màu Toán đổi sang <code>#1E3A8A</code> để không trùng xanh logo; còn chờ bản logo cho nền tối</td></tr>
     <tr><td>Font</td><td>Tiêu đề Noto Serif Display, thân bài Merriweather, giao diện và nhãn dùng <b>Plus Jakarta Sans</b>; bản in/PDF giữ font như web</td><td>Cả ba font miễn phí, có tiếng Việt; không cần mua giấy phép</td></tr>
+    <tr><td>Chế độ tối</td><td>Có, nhưng <b>làm sau khi ra mắt</b>; tháng 6/2027 chỉ có giao diện sáng</td><td>Khai báo sẵn biến màu cho chế độ tối (màu nhấn <code>#FF7A6E</code>) để thêm sau; cần bản logo cho nền tối</td></tr>
+    <tr><td>Thiết bị dùng Studio</td><td>Soạn bài trên <b>máy tính và máy tính bảng nằm ngang</b>; không soạn trên điện thoại</td><td>Trên điện thoại, giáo viên chỉ xem Bài của tôi và đọc góp ý. Cổng đọc vẫn dùng tốt trên điện thoại</td></tr>
+    <tr><td>Thanh đầu trang</td><td>Thêm môn <b>Khác</b>, lối vào <b>trang lớp</b> và nút <b>Đăng ký</b></td><td>Bản phác mục 8 đã cập nhật</td></tr>
+    <tr><td>Phím 880BTG PLUS chưa có trong bảng chuyển đổi</td><td>Trang bài so số phím tô được với số phím trong keylog; thiếu thì báo người đọc "Một số phím chưa tô được, xem chuỗi phím trong bài". Bản bổ sung gửi người giữ mã kèm danh sách phím 880 còn thiếu trong <code>KEYMAP</code> (duyệt 16/12/2026)</td><td>Nút "Bấm thử" không âm thầm thiếu bước (mục 6)</td></tr>
+    <tr><td>Ô Phần mềm</td><td>Bảng thông tin bài có ô <b>Phần mềm</b> (tên, phiên bản), chỉ hiện khi thể loại là Ứng dụng phần mềm; <b>không bắt buộc</b> khi gửi duyệt (duyệt 16/12/2026)</td><td>Trang bài hiện tên phần mềm ở cột trái, cạnh thẻ (mục 4)</td></tr>
+    <tr><td>Tên trạng thái bài bị gỡ</td><td>Đổi từ "Lưu trữ" thành <b>Đã gỡ</b> (duyệt 16/12/2026)</td><td>"Lưu trữ" chỉ còn nghĩa lưu trữ theo tháng ở Cổng đọc (mục 4)</td></tr>
+    <tr><td>Mẫu bài theo thể loại</td><td>Ba bố cục cho bốn thể loại. <b>Hướng dẫn giải bằng CASIO</b> và <b>Ứng dụng phần mềm</b> dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. <b>Kinh nghiệm dạy học</b>: Bối cảnh, Cách làm, Kết quả, Bài học rút ra. <b>Đề và lời giải</b>: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề</td><td>Không có phần giới thiệu phần mềm. Các bước thực hiện: bài CASIO dùng khối CASIO, bài phần mềm dùng ảnh chụp hoặc video (mục 4)</td></tr>
     <tr><td>Hạ tầng</td><td>Khoảng 30 giáo viên ban đầu, máy chủ công ty, IT vận hành; ra mắt tháng 6/2027; tên miền và ngân sách để sau</td><td>Một máy chủ là đủ; cần HTTPS và sao lưu</td></tr>
     </tbody>
   </table></div>
@@ -193,7 +200,7 @@ footer{color:var(--mute);font-size:14px}
     <thead><tr><th>#</th><th>Phân hệ</th><th>Chức năng chính</th><th>Yêu cầu</th></tr></thead>
     <tbody>
     <tr><td>1</td><td><b>Cổng đọc</b></td><td>Trang chủ, trang môn, trang lớp, trang chuyên đề, trang bài viết, trang tác giả, <b>trang Cộng đồng tác giả</b> (thống kê và xếp hạng công khai), tìm kiếm, lưu trữ theo tháng, chế độ In/PDF</td><td>8</td></tr>
-    <tr><td>2</td><td><b>Tài khoản</b></td><td>Đăng ký bằng số điện thoại và email (không cần xác minh), chờ Admin duyệt, hồ sơ (họ tên, trường, tỉnh thành, khối dạy, môn), đổi mật khẩu</td><td>4, 7</td></tr>
+    <tr><td>2</td><td><b>Tài khoản</b></td><td>Đăng ký bằng số điện thoại và email (không cần xác minh), chờ Admin duyệt, hồ sơ (họ tên, trường, tỉnh thành, cấp học, khối dạy, môn), đổi mật khẩu</td><td>4, 7</td></tr>
     <tr><td>3</td><td><b>Studio soạn bài</b></td><td>Trình soạn thảo theo khối, mẫu bài theo thể loại, công thức toán, ảnh tải lên, <b>thư viện hình minh họa</b> (chỉnh được nhãn, số đo, góc), video 20MB, nhúng YouTube, lưu nháp tự động, xem trước, kiểm tra trước khi gửi</td><td>1, 3, 6</td></tr>
     <tr><td>4</td><td><b>Khối CASIO</b></td><td>Mở giả lập 580VN X hoặc 880BTG PLUS bên cạnh trình soạn thảo, chèn keylog và ảnh màn hình, "Bấm thử" cho người đọc</td><td>2</td></tr>
     <tr><td>5</td><td><b>Phân loại</b></td><td>Cấp học, lớp, môn, cây chuyên đề theo chương trình, thể loại, thẻ tự do; <b>kho ảnh bìa</b> theo môn và chuyên đề; <b>thư viện hình minh họa</b> theo chủ đề hình</td><td>5, 6</td></tr>
@@ -237,7 +244,7 @@ footer{color:var(--mute);font-size:14px}
       <div class="flow"><span class="st">Nháp</span><span class="ar">→</span><span class="st">Chờ duyệt</span><span class="ar">→</span><span class="st on">Đã xuất bản</span></div>
       <div class="flow"><span class="st alt">Cần chỉnh sửa</span><span class="ar">↔</span><span class="st">Chờ duyệt</span><span class="ar">·</span><span class="st alt">Từ chối</span></div>
       <div class="flow"><span class="st on">Đã xuất bản</span><span class="ar">→ sửa →</span><span class="st">Chờ duyệt lại</span><span class="ar">→</span><span class="st on">Xuất bản bản mới</span></div>
-      <p>Trong lúc bản sửa chờ duyệt, <b>bản cũ vẫn hiển thị</b>, nên bài không biến mất khỏi trang. Admin có thể gỡ bài đã đăng (chuyển sang Lưu trữ).</p>
+      <p>Trong lúc bản sửa chờ duyệt, <b>bản cũ vẫn hiển thị</b>, nên bài không biến mất khỏi trang. Admin có thể gỡ bài đã đăng (chuyển sang trạng thái <b>Đã gỡ</b>). Từ "Lưu trữ" chỉ dùng cho trang lưu trữ theo tháng ở Cổng đọc.</p>
     </div>
   </div>
   <h3>Kiểm tra trước khi gửi duyệt (định dạng chuẩn, yêu cầu 6)</h3>
@@ -324,11 +331,12 @@ footer{color:var(--mute);font-size:14px}
     </tbody>
   </table></div>
   <p style="margin-top:12px"><b>Quy trình đưa hình vào thư viện:</b> Admin chọn từng hình, chuyển về chuẩn vẽ BITEX nếu cần (chỉnh nét, tạo kiểu thứ hai), gắn chủ đề và từ khóa, lưu nguồn, giấy phép, tác giả. Giáo viên được đề xuất hình tự vẽ, Admin duyệt rồi mới dùng chung. Thư viện hình minh họa tách riêng với kho ảnh bìa. Một số chi tiết giấy phép lấy từ trang tổng hợp, cần đọc lại văn bản gốc trước khi dùng.</p>
-  <h3>Mẫu bài theo thể loại (đề xuất)</h3>
+  <h3>Mẫu bài theo thể loại (đã chốt 15/12/2026)</h3>
+  <p>Bốn thể loại dùng ba bố cục. Hướng dẫn giải bằng CASIO và Ứng dụng phần mềm dùng chung một bố cục.</p>
   <div class="grid3">
-    <div class="card"><b>Hướng dẫn giải bằng CASIO</b><br>Đề bài, Hướng dẫn bấm máy (khối CASIO), Giải thích, Lưu ý sai lầm, Bài tập tương tự</div>
+    <div class="card"><b>Hướng dẫn giải bằng CASIO, Ứng dụng phần mềm</b><br>Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. Phần Các bước thực hiện: bài CASIO trình bày bằng khối CASIO; bài phần mềm dùng ảnh chụp hoặc video. Bài Ứng dụng phần mềm có thêm ô <b>Phần mềm</b> (tên, phiên bản, không bắt buộc) trong bảng thông tin bài; trang bài hiện tên phần mềm ở cột trái, cạnh thẻ.</div>
     <div class="card"><b>Kinh nghiệm dạy học</b><br>Bối cảnh, Cách làm, Kết quả, Bài học rút ra</div>
-    <div class="card"><b>Đề và lời giải</b><br>Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết (có thể kèm khối CASIO)</div>
+    <div class="card"><b>Đề và lời giải</b><br>Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết (có thể kèm khối CASIO), Nhận xét đề (độ khó, câu phân loại, lỗi học sinh hay mắc)</div>
   </div>
 </div></section>
 
@@ -372,7 +380,7 @@ footer{color:var(--mute);font-size:14px}
     <tr><td>Danh sách tên miền được phép</td><td>Đang trống</td><td>Đang trống</td><td>Thêm tên miền của tạp chí</td></tr>
     <tr><td>Nhật ký phím (keylog)</td><td>Có: sao chép Word (font ES03), ký hiệu, PNG, JSON</td><td>Có: sao chép Word (font CW01), ký hiệu, PNG, JSON</td><td><b>Thiếu lệnh lấy keylog qua cổng</b></td></tr>
     <tr><td>Chụp màn hình LCD</td><td>Chưa có</td><td>Chưa có</td><td><b>Thiếu, cần bổ sung</b></td></tr>
-    <tr><td>Tô sáng phím hướng dẫn</td><td>Có (<code>highlight</code>)</td><td>Có</td><td>Dùng cho nút "Bấm thử" của người đọc</td></tr>
+    <tr><td>Tô sáng phím hướng dẫn</td><td>Có (<code>highlight</code>); tên phím theo bàn phím của máy</td><td>Có; nhận <b>bộ tên phím của fx-580VN X</b> rồi đổi sang phím 880 qua bảng <code>KEYMAP</code> (56 tên: 46 phím và 10 chữ số). Tên không có trong bảng bị bỏ qua, không báo lỗi</td><td>Dùng cho nút "Bấm thử" của người đọc; phím 880 chưa có trong bảng thì "Bấm thử" thiếu bước</td></tr>
     </tbody>
   </table></div>
   <div class="grid2" style="margin-top:20px">
@@ -384,7 +392,7 @@ footer{color:var(--mute);font-size:14px}
         <li>Bấm <b>Chèn keylog</b>, <b>Chèn ảnh màn hình</b> hoặc <b>Chèn khối CASIO</b> (cả hai) vào vị trí con trỏ.</li>
         <li>Khối đã chèn vẫn sửa được: thêm chú thích, kết quả, hoặc lấy lại keylog mới.</li>
       </ol>
-      <p><b>Keylog lưu dạng dữ liệu JSON, không lưu dạng ảnh.</b> Khi hiển thị, trang vẽ chuỗi phím bằng bộ hình phím có sẵn của giả lập. Nhờ vậy chữ sắc nét, tìm kiếm được, sửa được sau khi chèn và dùng được cho chức năng "Bấm thử".</p>
+      <p><b>Keylog lưu dạng dữ liệu JSON, không lưu dạng ảnh.</b> Khi hiển thị, trang vẽ chuỗi phím bằng bộ hình phím của giả lập, <b>chép về máy chủ tạp chí</b> (đã chốt), nên trang bài và bản In/PDF vẫn hiển thị khi giả lập không truy cập được. Nhờ vậy chữ sắc nét, tìm kiếm được, sửa được sau khi chèn và dùng được cho chức năng "Bấm thử".</p>
     </div>
     <div>
       <h3 style="margin-top:0">Đặc tả lệnh bổ sung cho cổng (phương án C, đã chọn)</h3>
@@ -402,6 +410,12 @@ máy → trang:  { bitex: 'screenshot', id, ok: true,
 máy → trang:  { bitex: 'keylog-changed', count }
               (máy tự báo khi có phím mới)</pre>
       <p>Dữ liệu trả về của <code>keylog</code> trùng định dạng nút "Tải JSON" hiện có, nên đội giả lập chỉ cần nối hàm sẵn có vào cổng. Lệnh <code>screenshot</code> cần viết mới.</p>
+      <p><b>Lưu ý khi viết lệnh (đề xuất, từ việc đọc <code>bridge.js</code> ngày 15/12/2026):</b></p>
+      <ul>
+        <li>Trường <code>key</code> trong keylog phải dùng đúng tên phím mà lệnh <code>highlight</code> nhận, tức <b>bộ tên phím của fx-580VN X cho cả hai máy</b> (thuộc tính <code>data-action</code> hoặc <code>data-digit</code> của bàn phím 580, ví dụ <code>cursor-left</code>, <code>delete</code>, <code>equals</code>). Máy 880BTG PLUS cũng nhận bộ tên này và báo <code>keys: 'fx580'</code> trong lệnh <code>hello</code>. Nếu khác tên, nút "Bấm thử" không tô đúng phím.</li>
+        <li><b>Đã duyệt 16/12/2026:</b> máy 880BTG PLUS chỉ tô được các phím có trong bảng <code>KEYMAP</code>. Lệnh <code>highlight</code> trả về số phím tô được: trang bài so với số phím trong keylog, thiếu thì báo người đọc "Một số phím chưa tô được, xem chuỗi phím trong bài". Khi gửi bản bổ sung (phương án C), kèm danh sách phím 880 còn thiếu trong <code>KEYMAP</code> để người giữ mã bổ sung.</li>
+        <li>Khi danh sách tên miền được phép còn trống, hoặc giả lập mở riêng không nằm trong khung, cổng không trả lời gì, kể cả báo lỗi. Trang soạn bài phải tự đặt thời gian chờ cho lệnh <code>hello</code> (ví dụ 3 giây) rồi báo "Chưa kết nối được giả lập".</li>
+      </ul>
     </div>
   </div>
   <h3>So sánh ba phương án kết nối</h3>
@@ -444,7 +458,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
 <section id="giaodien" class="band"><div class="wrap">
   <div class="sec-h"><h2>8. Giao diện chính</h2><p>Bản phác trang bài viết dùng đúng font đề xuất và đổi màu theo bộ màu chọn ở mục 10. Nội dung bài là ví dụ.</p></div>
   <div class="mock" id="mock">
-    <div class="mk-top"><span class="mk-logo">BITEXEDU JOURNAL</span><span>Toán</span><span>Vật lý</span><span>Hóa học</span><span>Sinh học</span><span>KHTN</span><span>Chuyên đề</span><span class="r"><span>Tìm kiếm</span><span class="mk-btn">Đăng nhập</span></span></div>
+    <div class="mk-top"><span class="mk-logo">BITEXEDU JOURNAL</span><span>Toán</span><span>Vật lý</span><span>Hóa học</span><span>Sinh học</span><span>KHTN</span><span>Khác</span><span>Lớp</span><span>Chuyên đề</span><span class="r"><span>Tìm kiếm</span><span>Đăng ký</span><span class="mk-btn">Đăng nhập</span></span></div>
     <div class="mk-hero"></div>
     <div class="mk-art">
       <div class="mk-side"><b>Nguyễn Thị Lan</b>THPT Lê Quý Đôn<br>TP. Đà Nẵng<br>Toán · Khối 10, 11<br><br>Đăng 08/12/2026<br>Đọc trong 6 phút<br><br><span class="chip">Hàm số</span><span class="chip">Lớp 10</span><span class="chip">CASIO</span><br><br><b>In / PDF</b></div>
@@ -466,7 +480,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
 
   <div class="wf">
     <div class="wfb"><h4>Trang chủ</h4>
-      <div class="row"><div class="box">Thanh đầu: logo · Môn · Chuyên đề · Tìm kiếm · Đăng nhập</div></div>
+      <div class="row"><div class="box">Thanh đầu: logo · Môn (cả Khác) · Lớp · Chuyên đề · Tìm kiếm · Đăng ký · Đăng nhập</div></div>
       <div class="row r2"><div class="box a">Bài nổi bật: ảnh lớn, nhãn, tiêu đề, sa-pô, tác giả</div><div class="box">3 bài mới</div></div>
       <div class="row r4"><div class="box">Toán</div><div class="box">Vật lý</div><div class="box">Hóa học</div><div class="box">Sinh, KHTN</div></div>
       <div class="row r2"><div class="box">Lưới bài mới nhất</div><div class="box">Đọc nhiều tuần này</div></div>
@@ -476,7 +490,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <div class="wfb"><h4>Studio soạn bài</h4>
       <div class="row"><div class="box">Thanh công cụ: Đoạn · Tiêu đề · Công thức · <b>Máy tính</b> · Ảnh · <b>Hình minh họa</b> · Video · Bảng · Hộp ghi nhớ</div></div>
       <div class="row r3"><div class="box">Bài của tôi theo trạng thái</div><div class="box a">Trình soạn thảo theo khối</div><div class="box a">Máy giả lập + keylog + nút Chèn</div></div>
-      <div class="row"><div class="box">Bảng thông tin bài: phân loại, sa-pô, ảnh bìa (tải lên hoặc chọn từ kho) · Xem trước · Gửi duyệt</div></div>
+      <div class="row"><div class="box">Bảng thông tin bài: phân loại, sa-pô, ảnh bìa (tải lên hoặc chọn từ kho), ô Phần mềm (chỉ với bài Ứng dụng phần mềm) · Xem trước · Gửi duyệt</div></div>
       <div class="row"><div class="box">Góp ý của biên tập viên hiển thị ngay cạnh đoạn được góp ý</div></div>
     </div>
     <div class="wfb"><h4>Hàng chờ duyệt</h4>
@@ -611,7 +625,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     </ul>
     <ul>
       <li><b>Bảo mật</b>: mật khẩu mã hóa, giới hạn số lần đăng nhập sai, phân quyền theo vai trò, nhật ký thao tác quản trị.</li>
-      <li><b>Hiển thị</b>: dùng tốt trên điện thoại; bản In/PDF giữ font web.</li>
+      <li><b>Hiển thị</b>: Cổng đọc dùng tốt trên điện thoại; Studio dùng trên máy tính và máy tính bảng nằm ngang; bản In/PDF giữ font web. Chế độ tối làm sau khi ra mắt.</li>
       <li><b>Tìm kiếm</b> tiếng Việt có dấu và không dấu.</li>
       <li><b>Công nghệ</b>: chốt sau khi IT cung cấp thông tin máy chủ.</li>
     </ul>
@@ -624,7 +638,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <thead><tr><th>#</th><th>Câu hỏi</th><th>Vì sao cần</th></tr></thead>
     <tbody>
     <tr><td>1</td><td>Tên miền chính thức của tạp chí (để người giữ mã khai báo trong danh sách được phép của giả lập). <b>An Yênnn sẽ cung cấp sau.</b></td><td>Không chặn việc viết lệnh bổ sung; chỉ cần trước khi chạy thật khối CASIO</td></tr>
-    <tr><td>2</td><td><b>Đã chốt:</b> tên chính thức BITEXEDU JOURNAL, logo BITEX EDU đã nhận. <b>Còn chờ</b> bản logo trắng hoặc bản cho nền tối, An Yênnn sẽ gửi sau.</td><td>Chế độ tối và chân trang nền đậm</td></tr>
+    <tr><td>2</td><td><b>Đã chốt:</b> tên chính thức BITEXEDU JOURNAL, logo BITEX EDU đã nhận. <b>Còn chờ</b> bản logo trắng hoặc bản cho nền tối, An Yênnn sẽ gửi sau.</td><td>Chế độ tối (làm sau khi ra mắt) và chân trang nền đậm</td></tr>
     <tr><td>3</td><td><b>Đã chốt:</b> gộp thành một cây chuyên đề duy nhất, 281 mục (mục 5).</td><td>Nạp danh mục ban đầu</td></tr>
     <tr><td>4</td><td>Ai sẽ vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX (nguồn và chủ đề hình đã chốt)?</td><td>Lập kế hoạch vẽ bổ sung sau giai đoạn đầu</td></tr>
     </tbody>
