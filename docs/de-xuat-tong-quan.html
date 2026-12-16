@@ -186,6 +186,8 @@ footer{color:var(--mute);font-size:14px}
     <tr><td>Thiết bị dùng Studio</td><td>Soạn bài trên <b>máy tính và máy tính bảng nằm ngang</b>; không soạn trên điện thoại</td><td>Trên điện thoại, giáo viên chỉ xem Bài của tôi và đọc góp ý. Cổng đọc vẫn dùng tốt trên điện thoại</td></tr>
     <tr><td>Thanh đầu trang</td><td>Thêm môn <b>Khác</b>, lối vào <b>trang lớp</b> và nút <b>Đăng ký</b></td><td>Bản phác mục 8 đã cập nhật</td></tr>
     <tr><td>Phím 880BTG PLUS chưa có trong bảng chuyển đổi</td><td>Trang bài so số phím tô được với số phím trong keylog; thiếu thì báo người đọc "Một số phím chưa tô được, xem chuỗi phím trong bài". Bản bổ sung gửi người giữ mã kèm danh sách phím 880 còn thiếu trong <code>KEYMAP</code> (duyệt 16/12/2026)</td><td>Nút "Bấm thử" không âm thầm thiếu bước (mục 6)</td></tr>
+    <tr><td>Ô Phần mềm</td><td>Bảng thông tin bài có ô <b>Phần mềm</b> (tên, phiên bản), chỉ hiện khi thể loại là Ứng dụng phần mềm (duyệt 16/12/2026)</td><td>Trang bài hiện tên phần mềm ở cột trái, cạnh thẻ (mục 4)</td></tr>
+    <tr><td>Tên trạng thái bài bị gỡ</td><td>Đổi từ "Lưu trữ" thành <b>Đã gỡ</b> (duyệt 16/12/2026)</td><td>"Lưu trữ" chỉ còn nghĩa lưu trữ theo tháng ở Cổng đọc (mục 4)</td></tr>
     <tr><td>Mẫu bài theo thể loại</td><td>Ba bố cục cho bốn thể loại. <b>Hướng dẫn giải bằng CASIO</b> và <b>Ứng dụng phần mềm</b> dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. <b>Kinh nghiệm dạy học</b>: Bối cảnh, Cách làm, Kết quả, Bài học rút ra. <b>Đề và lời giải</b>: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề</td><td>Không có phần giới thiệu phần mềm. Các bước thực hiện: bài CASIO dùng khối CASIO, bài phần mềm dùng ảnh chụp hoặc video (mục 4)</td></tr>
     <tr><td>Hạ tầng</td><td>Khoảng 30 giáo viên ban đầu, máy chủ công ty, IT vận hành; ra mắt tháng 6/2027; tên miền và ngân sách để sau</td><td>Một máy chủ là đủ; cần HTTPS và sao lưu</td></tr>
     </tbody>
@@ -198,7 +200,7 @@ footer{color:var(--mute);font-size:14px}
     <thead><tr><th>#</th><th>Phân hệ</th><th>Chức năng chính</th><th>Yêu cầu</th></tr></thead>
     <tbody>
     <tr><td>1</td><td><b>Cổng đọc</b></td><td>Trang chủ, trang môn, trang lớp, trang chuyên đề, trang bài viết, trang tác giả, <b>trang Cộng đồng tác giả</b> (thống kê và xếp hạng công khai), tìm kiếm, lưu trữ theo tháng, chế độ In/PDF</td><td>8</td></tr>
-    <tr><td>2</td><td><b>Tài khoản</b></td><td>Đăng ký bằng số điện thoại và email (không cần xác minh), chờ Admin duyệt, hồ sơ (họ tên, trường, tỉnh thành, khối dạy, môn), đổi mật khẩu</td><td>4, 7</td></tr>
+    <tr><td>2</td><td><b>Tài khoản</b></td><td>Đăng ký bằng số điện thoại và email (không cần xác minh), chờ Admin duyệt, hồ sơ (họ tên, trường, tỉnh thành, cấp học, khối dạy, môn), đổi mật khẩu</td><td>4, 7</td></tr>
     <tr><td>3</td><td><b>Studio soạn bài</b></td><td>Trình soạn thảo theo khối, mẫu bài theo thể loại, công thức toán, ảnh tải lên, <b>thư viện hình minh họa</b> (chỉnh được nhãn, số đo, góc), video 20MB, nhúng YouTube, lưu nháp tự động, xem trước, kiểm tra trước khi gửi</td><td>1, 3, 6</td></tr>
     <tr><td>4</td><td><b>Khối CASIO</b></td><td>Mở giả lập 580VN X hoặc 880BTG PLUS bên cạnh trình soạn thảo, chèn keylog và ảnh màn hình, "Bấm thử" cho người đọc</td><td>2</td></tr>
     <tr><td>5</td><td><b>Phân loại</b></td><td>Cấp học, lớp, môn, cây chuyên đề theo chương trình, thể loại, thẻ tự do; <b>kho ảnh bìa</b> theo môn và chuyên đề; <b>thư viện hình minh họa</b> theo chủ đề hình</td><td>5, 6</td></tr>
@@ -242,7 +244,7 @@ footer{color:var(--mute);font-size:14px}
       <div class="flow"><span class="st">Nháp</span><span class="ar">→</span><span class="st">Chờ duyệt</span><span class="ar">→</span><span class="st on">Đã xuất bản</span></div>
       <div class="flow"><span class="st alt">Cần chỉnh sửa</span><span class="ar">↔</span><span class="st">Chờ duyệt</span><span class="ar">·</span><span class="st alt">Từ chối</span></div>
       <div class="flow"><span class="st on">Đã xuất bản</span><span class="ar">→ sửa →</span><span class="st">Chờ duyệt lại</span><span class="ar">→</span><span class="st on">Xuất bản bản mới</span></div>
-      <p>Trong lúc bản sửa chờ duyệt, <b>bản cũ vẫn hiển thị</b>, nên bài không biến mất khỏi trang. Admin có thể gỡ bài đã đăng (chuyển sang Lưu trữ).</p>
+      <p>Trong lúc bản sửa chờ duyệt, <b>bản cũ vẫn hiển thị</b>, nên bài không biến mất khỏi trang. Admin có thể gỡ bài đã đăng (chuyển sang trạng thái <b>Đã gỡ</b>). Từ "Lưu trữ" chỉ dùng cho trang lưu trữ theo tháng ở Cổng đọc.</p>
     </div>
   </div>
   <h3>Kiểm tra trước khi gửi duyệt (định dạng chuẩn, yêu cầu 6)</h3>
@@ -332,7 +334,7 @@ footer{color:var(--mute);font-size:14px}
   <h3>Mẫu bài theo thể loại (đã chốt 15/12/2026)</h3>
   <p>Bốn thể loại dùng ba bố cục. Hướng dẫn giải bằng CASIO và Ứng dụng phần mềm dùng chung một bố cục.</p>
   <div class="grid3">
-    <div class="card"><b>Hướng dẫn giải bằng CASIO, Ứng dụng phần mềm</b><br>Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. Phần Các bước thực hiện: bài CASIO trình bày bằng khối CASIO; bài phần mềm dùng ảnh chụp hoặc video.</div>
+    <div class="card"><b>Hướng dẫn giải bằng CASIO, Ứng dụng phần mềm</b><br>Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. Phần Các bước thực hiện: bài CASIO trình bày bằng khối CASIO; bài phần mềm dùng ảnh chụp hoặc video. Bài Ứng dụng phần mềm có thêm ô <b>Phần mềm</b> (tên, phiên bản) trong bảng thông tin bài; trang bài hiện tên phần mềm ở cột trái, cạnh thẻ.</div>
     <div class="card"><b>Kinh nghiệm dạy học</b><br>Bối cảnh, Cách làm, Kết quả, Bài học rút ra</div>
     <div class="card"><b>Đề và lời giải</b><br>Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết (có thể kèm khối CASIO), Nhận xét đề (độ khó, câu phân loại, lỗi học sinh hay mắc)</div>
   </div>
@@ -488,7 +490,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <div class="wfb"><h4>Studio soạn bài</h4>
       <div class="row"><div class="box">Thanh công cụ: Đoạn · Tiêu đề · Công thức · <b>Máy tính</b> · Ảnh · <b>Hình minh họa</b> · Video · Bảng · Hộp ghi nhớ</div></div>
       <div class="row r3"><div class="box">Bài của tôi theo trạng thái</div><div class="box a">Trình soạn thảo theo khối</div><div class="box a">Máy giả lập + keylog + nút Chèn</div></div>
-      <div class="row"><div class="box">Bảng thông tin bài: phân loại, sa-pô, ảnh bìa (tải lên hoặc chọn từ kho) · Xem trước · Gửi duyệt</div></div>
+      <div class="row"><div class="box">Bảng thông tin bài: phân loại, sa-pô, ảnh bìa (tải lên hoặc chọn từ kho), ô Phần mềm (chỉ với bài Ứng dụng phần mềm) · Xem trước · Gửi duyệt</div></div>
       <div class="row"><div class="box">Góp ý của biên tập viên hiển thị ngay cạnh đoạn được góp ý</div></div>
     </div>
     <div class="wfb"><h4>Hàng chờ duyệt</h4>

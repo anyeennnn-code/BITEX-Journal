@@ -146,7 +146,7 @@ Cơ sở tính:
   - video tối đa 20MB và video nhúng từ YouTube.
 - Soạn bài trên máy tính và máy tính bảng nằm ngang; trên điện thoại giáo viên chỉ xem Bài của tôi và đọc góp ý. **[Chốt]**
 - Có mẫu bài cho cả 4 thể loại, dùng 3 bố cục **[Chốt]**:
-  - Hướng dẫn giải bằng CASIO và Ứng dụng phần mềm dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. Không có phần giới thiệu phần mềm. Các bước thực hiện: bài CASIO dùng khối CASIO, bài phần mềm dùng ảnh chụp hoặc video.
+  - Hướng dẫn giải bằng CASIO và Ứng dụng phần mềm dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. Không có phần giới thiệu phần mềm. Các bước thực hiện: bài CASIO dùng khối CASIO, bài phần mềm dùng ảnh chụp hoặc video. Bài phần mềm có thêm ô "Phần mềm" (tên, phiên bản) trong bảng thông tin bài.
   - Kinh nghiệm dạy học: Bối cảnh, Cách làm, Kết quả, Bài học rút ra.
   - Đề và lời giải: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề (độ khó, câu phân loại, lỗi học sinh hay mắc).
 - Bài nháp được lưu tự động; xem trước được bài như người đọc sẽ thấy.
@@ -257,6 +257,8 @@ Cơ sở tính:
 3. Bản logo trắng hoặc bản cho nền tối: BITEX có, An Yênnn sẽ gửi sau.
 
 **Đã chốt ngày 16/12/2026:**
+- Bảng thông tin bài có ô "Phần mềm" (tên, phiên bản), chỉ hiện với thể loại Ứng dụng phần mềm.
+- Trạng thái bài bị Admin gỡ gọi là "Đã gỡ"; "Lưu trữ" chỉ dùng cho lưu trữ theo tháng ở Cổng đọc.
 - Phím máy 880BTG PLUS chưa có trong bảng chuyển đổi `KEYMAP`: trang bài báo người đọc khi "Bấm thử" tô thiếu phím; bản bổ sung gửi người giữ mã kèm danh sách phím còn thiếu.
 
 **Đã chốt ngày 15/12/2026:**

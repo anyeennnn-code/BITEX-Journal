@@ -97,9 +97,8 @@ Bản In/PDF giữ nguyên các font này.
 **[Đề xuất]**
 - Khi giáo viên chọn thể loại, Studio chèn sẵn các tiêu đề phần của mẫu, kèm dòng gợi ý mờ. Giáo viên xoá được dòng gợi ý.
 - Đổi thể loại khi đã có nội dung thì hỏi lại trước khi thay mẫu, không tự xoá nội dung.
-- Mẫu không có phần giới thiệu phần mềm, nên tên và phiên bản phần mềm không có chỗ bắt buộc. Có hai cách:
-  - Tác giả tự nhắc trong phần Các bước thực hiện.
-  - Hoặc thêm ô "Phần mềm" vào bảng thông tin bài. Ô này chỉ hiện khi thể loại là Ứng dụng phần mềm.
+
+**[Chốt]** ngày 16/12/2026: bảng thông tin bài có ô "Phần mềm" (tên, phiên bản), chỉ hiện khi thể loại là Ứng dụng phần mềm. Trang bài hiện tên phần mềm ở cột trái, cạnh thẻ. Mẫu bài vẫn không có phần giới thiệu phần mềm.
 
 ---
 
@@ -263,8 +262,8 @@ Tài liệu đề xuất ghi "Công nghệ: chốt sau khi IT cung cấp thông 
 | 3 | MathLive, KaTeX ghi "chưa kiểm chứng giấy phép" | **Đã sửa**: MIT |
 | 4 | Đặc tả `keylog` chưa ràng buộc tên phím trùng với `highlight` | **Đã bổ sung** vào mục 6 tài liệu đề xuất. Đã ghi rõ cả hai máy dùng bộ tên của fx-580VN X |
 | 4a | CLAUDE.md và tài liệu đề xuất ghi "hai máy có lệnh `hello`, `export`, `highlight`" nhưng chưa nói máy 880 chỉ tô được các phím có trong `KEYMAP` | **Đã bổ sung** vào mục 6 ngày 15/12/2026 |
-| 5 | Hồ sơ giáo viên: mục 2 của tài liệu đề xuất không có "cấp học"; mục 4 và intent.md thì có | **Chưa sửa**. Đề xuất thêm "cấp học" vào mục 2 cho thống nhất |
-| 6 | Từ "Lưu trữ" có hai nghĩa: lưu trữ theo tháng ở Cổng đọc, và trạng thái bài bị Admin gỡ | **Chưa sửa**. Đề xuất đổi trạng thái thành "Đã gỡ" |
+| 5 | Hồ sơ giáo viên: mục 2 của tài liệu đề xuất không có "cấp học"; mục 4 và intent.md thì có | **Đã sửa** ngày 16/12/2026: thêm "cấp học" vào mục 2 |
+| 6 | Từ "Lưu trữ" có hai nghĩa: lưu trữ theo tháng ở Cổng đọc, và trạng thái bài bị Admin gỡ | **Đã sửa** ngày 16/12/2026: trạng thái đổi thành "Đã gỡ" |
 
 ---
 
@@ -275,8 +274,6 @@ Tài liệu đề xuất ghi "Công nghệ: chốt sau khi IT cung cấp thông 
 - Bản logo cho nền tối (cần khi làm chế độ tối).
 
 **Chờ An Yênnn duyệt (đề xuất trong tài liệu này)**
-- Ô "Phần mềm" trong bảng thông tin bài (mục 3.4).
-- Các chỗ chưa thống nhất số 5 và 6 (mục 6).
 - Kiến trúc frontend (mục 5), sau khi IT cung cấp thông tin máy chủ.
 
 **Bước tiếp theo đã thống nhất**
