@@ -197,9 +197,10 @@ footer{color:var(--mute);font-size:14px}
     <tr><td>Năm học trên trang Cộng đồng</td><td>Bộ lọc "năm học này" tính từ <b>01/8 đến 31/7</b> (duyệt 16/12/2026)</td><td>Mục 8</td></tr>
     <tr><td>Bài bị gỡ trong báo cáo mục tiêu</td><td>Không trừ: số bài và số giáo viên hoạt động của mỗi tháng tính theo thời điểm xuất bản, bài về sau bị gỡ vẫn tính (duyệt 16/12/2026)</td><td>Báo cáo mục tiêu có thể lệch với trang Cộng đồng (trang này không tính bài đã gỡ); báo cáo ghi chú số bài đã gỡ (mục 12)</td></tr>
     <tr><td>Điều khoản đăng ký</td><td>Claude soạn bản nháp phiên bản 1 (<code>docs/dieu-khoan-dang-ky-v1.md</code>). Đã quyết 16/12/2026: xoá tài khoản bằng nút trong hồ sơ, Admin xác nhận; điều khoản mới chỉ cần thông báo, tiếp tục dùng là đồng ý; không ghi câu "ảnh thuộc giáo viên"; ảnh đã vào kho chung không bị xoá khi xoá tài khoản</td><td>Hàng chờ tài khoản có thêm đề nghị xoá. Còn chờ thông tin liên hệ, ngày hiệu lực (mục 14)</td></tr>
+    <tr><td>Ứng dụng di động</td><td>Có khi ra mắt, dạng <b>ứng dụng web cài được (PWA)</b>, không đưa lên kho ứng dụng. Phạm vi: đọc bài, tìm kiếm, lưu bài, Bài của tôi, đọc góp ý; không thông báo đẩy. Desktop làm sau ra mắt (duyệt 16/12/2026)</td><td>Không cần React Native; dùng lại Next.js. iPhone cài qua Safari "Thêm vào MH chính" (mục 13)</td></tr>
     <tr><td>Tên trạng thái bài bị gỡ</td><td>Đổi từ "Lưu trữ" thành <b>Đã gỡ</b> (duyệt 16/12/2026)</td><td>"Lưu trữ" chỉ còn nghĩa lưu trữ theo tháng ở Cổng đọc (mục 4)</td></tr>
     <tr><td>Mẫu bài theo thể loại</td><td>Ba bố cục cho bốn thể loại. <b>Hướng dẫn giải bằng CASIO</b> và <b>Ứng dụng phần mềm</b> dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. <b>Kinh nghiệm dạy học</b>: Bối cảnh, Cách làm, Kết quả, Bài học rút ra. <b>Đề và lời giải</b>: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề</td><td>Không có phần giới thiệu phần mềm. Các bước thực hiện: bài CASIO dùng khối CASIO, bài phần mềm dùng ảnh chụp hoặc video (mục 4)</td></tr>
-    <tr><td>Hạ tầng</td><td>Khoảng 30 giáo viên ban đầu, máy chủ công ty, IT vận hành; ra mắt tháng 6/2027; tên miền và ngân sách để sau</td><td>Một máy chủ là đủ; cần HTTPS và sao lưu</td></tr>
+    <tr><td>Hạ tầng</td><td>Khoảng 30 giáo viên ban đầu, máy chủ công ty, IT vận hành (xác nhận lại 16/12/2026); ra mắt tháng 6/2027; tên miền và ngân sách để sau</td><td>Một máy chủ là đủ; cần HTTPS và sao lưu</td></tr>
     </tbody>
   </table></div>
 </div></section>
@@ -637,7 +638,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
       <li><b>Bảo mật</b>: mật khẩu mã hóa, giới hạn số lần đăng nhập sai, phân quyền theo vai trò, nhật ký thao tác quản trị.</li>
       <li><b>Hiển thị</b>: Cổng đọc dùng tốt trên điện thoại; Studio dùng trên máy tính và máy tính bảng nằm ngang; bản In/PDF giữ font web. Chế độ tối làm sau khi ra mắt.</li>
       <li><b>Tìm kiếm</b> tiếng Việt có dấu và không dấu.</li>
-      <li><b>Công nghệ</b>: chốt sau khi IT cung cấp thông tin máy chủ.</li>
+      <li><b>Công nghệ</b> (chốt một phần 16/12/2026): PostgreSQL, Cloudflare + Nginx (một cổng), Docker, Go + Gin cho API và việc nền, Asynq + Valkey (thay Redis) kèm bảng outbox, SeaweedFS (thay MinIO, vì bản cộng đồng MinIO không còn được bảo trì), React, Next.js, Prometheus + Grafana + Loki. Ứng dụng di động làm dạng ứng dụng web cài được (PWA), không lên kho ứng dụng. Desktop làm sau ra mắt. Chi tiết và phần còn là đề xuất ở <code>docs/phan-tich-backend.md</code> mục 3. Còn chờ IT trả lời về giấy phép AGPLv3 (Grafana, Loki) và cấu hình máy chủ.</li>
     </ul>
   </div>
 </div></section>
@@ -655,6 +656,8 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <tr><td>6</td><td>Điều khoản đăng ký phiên bản 1 (<code>docs/dieu-khoan-dang-ky-v1.md</code>): các chỗ trống đã quyết ngày 16/12/2026. <b>Còn chờ</b> thông tin liên hệ của BITEX và ngày hiệu lực. Bản nháp chưa phải tư vấn pháp lý; nên nhờ pháp chế đọc lại.</td><td>Lưu làm phiên bản 1 để ghi thời điểm đồng ý</td></tr>
     <tr><td>7</td><td><b>Đã chốt</b> 16/12/2026: khi giáo viên xoá tài khoản, ảnh tự tải lên trong bài đã xuất bản được giữ, chỉ dùng cho bài đó; trang tác giả giữ, ghi "Tác giả không còn hoạt động trên tạp chí"; nháp và bài chưa xuất bản bị xoá theo tài khoản (mục 1, 4).</td><td>Bài đã xuất bản hiển thị nguyên vẹn</td></tr>
     <tr><td>8</td><td><b>Đã chốt</b> 16/12/2026: mốc 3 ngày làm việc không tính ngày nghỉ lễ do Admin khai báo trong Cài đặt (mục 1).</td><td>Sau Tết không báo quá hạn sai</td></tr>
+    <tr><td>9</td><td><b>Đã chốt</b> 16/12/2026: chạy trên máy chủ của công ty do IT vận hành. <b>Còn chờ</b> IT cho biết cấu hình (tối thiểu 4GB RAM) và quy định về giấy phép AGPLv3 (Grafana, Loki).</td><td>Bộ công nghệ mới cần tối thiểu 4GB RAM; sao lưu phải nằm ngoài máy</td></tr>
+    <tr><td>10</td><td><b>Đã chốt</b> 16/12/2026: có ứng dụng di động khi ra mắt, dạng ứng dụng web cài được (PWA), không lên kho ứng dụng; đọc bài, tìm kiếm, lưu bài, Bài của tôi, đọc góp ý; không thông báo đẩy. Desktop sau ra mắt.</td><td>Dùng lại Next.js; chạy được trên cả iPhone và Android</td></tr>
     </tbody>
   </table></div>
   <h3>Bước tiếp theo đề xuất</h3>

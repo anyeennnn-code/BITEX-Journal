@@ -239,6 +239,10 @@ Bản In/PDF giữ nguyên các font này.
 
 Tài liệu đề xuất ghi "Công nghệ: chốt sau khi IT cung cấp thông tin máy chủ". Mục này chỉ nêu tiêu chí, chưa chọn framework.
 
+**Cập nhật 16/12/2026:** An Yênnn đưa ra React (Admin) và Next.js (Landing). Đánh giá ở `docs/phan-tich-backend.md` mục 3: đề xuất Next.js phục vụ **toàn bộ Cổng đọc**, React chứa cả Studio, Biên tập và Admin, hai bên dùng chung một gói hiển thị khối. Như vậy tiêu chí 1–4 dưới đây vẫn đáp ứng, chỉ khác là dùng hai ứng dụng thay vì một framework.
+
+**Chốt 16/12/2026:** có ứng dụng di động khi ra mắt, làm dạng ứng dụng web cài được (PWA) trên chính Next.js và React, không đưa lên kho ứng dụng, không dùng React Native (cách làm ở `docs/phan-tich-backend.md` mục 3.7). Desktop sau ra mắt.
+
 1. **Cổng đọc cần dựng sẵn HTML trên máy chủ (SSR) hoặc tạo trang tĩnh.** Lý do:
    - Bài được chia sẻ qua Facebook và Zalo, cần ảnh bìa và tiêu đề xem trước.
    - Cần Google tìm thấy bài.
