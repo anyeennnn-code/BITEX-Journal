@@ -59,6 +59,17 @@ Bản trước của mục này đề xuất TypeScript (Node.js) cho backend. �
 
 ### 3.1 Kết luận ngắn
 
+**Đã chốt ngày 16/12/2026** (trả lời mục 3.6):
+- Hệ thống chạy trên **máy chủ của công ty**, IT vận hành (giữ quyết định cũ; con số VPS 220 nghìn đồng/tháng không dùng).
+- **Có ứng dụng di động khi ra mắt**, làm dưới dạng **ứng dụng web cài được (PWA)**, không đưa lên kho ứng dụng, không dùng React Native hay Flutter. Phạm vi: đọc bài, tìm kiếm, lưu bài; Bài của tôi và đọc góp ý. Không có thông báo đẩy. Desktop làm sau ra mắt (mục 3.7).
+- Lưu trữ tệp: **SeaweedFS** thay MinIO.
+- Hàng đợi: **Asynq + Valkey**, kèm bảng outbox.
+- Giấy phép AGPLv3 (Grafana, Loki): **chưa biết, hỏi IT**; tạm thiết kế theo Grafana, Loki.
+
+Các điểm còn lại của mục 3 (Next.js phục vụ toàn bộ Cổng đọc, React chứa Studio và Admin, hoãn Tempo, làm sạch SVG) vẫn là **đề xuất**, An Yênnn chưa trả lời riêng.
+
+Phần dưới đây là đánh giá ban đầu, giữ lại làm căn cứ.
+
 - **Giữ:** PostgreSQL, Docker, Go + Gin, Next.js, React, Prometheus + Grafana + Loki, Cloudflare + Nginx. Các lựa chọn này phù hợp, giấy phép miễn phí, cộng đồng lớn.
 - **Đổi:**
   1. **MinIO → SeaweedFS** (hoặc lưu thẳng trên đĩa). **[Phát hiện]** Kho mã MinIO bản cộng đồng ghi "THIS REPOSITORY IS NO LONGER MAINTAINED", chỉ phát hành mã nguồn, không còn bản dựng sẵn; lần cập nhật mã cuối là 12/02/2026. Dùng phần mềm lưu trữ không còn được vá lỗi bảo mật cho tệp của giáo viên là rủi ro.
@@ -66,7 +77,7 @@ Bản trước của mục này đề xuất TypeScript (Node.js) cho backend. �
   3. **Next.js phải phục vụ toàn bộ Cổng đọc**, không chỉ trang giới thiệu (landing). Trang bài, trang môn, lớp, chuyên đề, tác giả mới là các trang cần Google và Facebook, Zalo đọc được.
 - **Hoãn:** Mobile (React Native hoặc Flutter), Desktop (Electron) và Tempo. Ba phần này không nằm trong 9 phân hệ ra mắt tháng 6/2027 **[Chốt]**; cần An Yênnn xác nhận phạm vi (mục 3.6).
 - **Cần làm thêm vì đổi sang Go:** hàng đợi Asynq nằm ngoài PostgreSQL, nên phải thêm bảng "hộp thư đi" (outbox) để không mất thông báo khi đổi trạng thái bài (mục 3.4). Một số việc trước đây dùng thư viện Node.js phải tìm thư viện Go tương đương; làm sạch SVG chưa có thư viện Go tốt (mục 3.5).
-- **Mâu thuẫn cần làm rõ:** "VPS khoảng 220 nghìn đồng/tháng" khác với quyết định đã chốt "Máy chủ của công ty, do IT vận hành" (mục 3.6, câu A).
+- **Mâu thuẫn đã làm rõ:** chạy trên máy chủ của công ty (câu A).
 
 ### 3.2 Vì sao vẫn là một ứng dụng chia mô-đun
 
@@ -93,8 +104,8 @@ Giấy phép đọc trực tiếp từ tệp LICENSE trên GitHub; phiên bản 
 | **Go + Gin** | Gin 1.12.0 (28/02/2026), MIT. Go biên dịch ra một tệp chạy, tốn ít bộ nhớ, rất hợp chạy trong Docker trên máy nhỏ. Ở quy mô này tốc độ không phải điểm quyết định; lợi ích thật là ít tốn RAM và dễ vận hành. Cái giá: backend (Go) và frontend (TypeScript) khác ngôn ngữ, nên mất lý do "dùng chung mã" ở bản trước. Cách bù ở mục 3.4 | **Giữ** |
 | **React** (Admin) | Hợp cho khu vực sau đăng nhập. Đề xuất đặt cả **Studio, Biên tập và Admin** vào cùng ứng dụng React này, vì cả ba đều cần đăng nhập, không cần Google tìm thấy | **Giữ, mở rộng phạm vi** |
 | **Next.js** (Landing) | Cần cho SEO và thẻ xem trước khi chia sẻ, nhưng phải phục vụ **toàn bộ Cổng đọc**. Next.js chạy trên Node.js, tức là hệ thống vẫn có một tiến trình Node.js. Theo hiểu biết của tôi, Next.js và React Server Components đã có lỗi bảo mật nghiêm trọng (CVE-2025-29927 vượt qua middleware, tháng 3/2025; CVE-2025-55182 chạy mã từ xa, tháng 12/2025), nên phải cập nhật thường xuyên và **không** dựa vào Next.js để kiểm tra quyền | **Giữ, mở rộng phạm vi**; mọi kiểm tra quyền nằm ở Go |
-| **React Native / Flutter** | Cổng đọc đã chốt phải dùng tốt trên điện thoại, còn Studio đã chốt không soạn trên điện thoại. Ứng dụng di động không nằm trong 9 phân hệ ra mắt. Nếu làm, cần lưu ý khối CASIO: giả lập chỉ trả lời trang có tên miền nằm trong danh sách được phép (`bitex-export-origins`); ứng dụng nạp nội dung cục bộ sẽ không có tên miền hợp lệ | **Hoãn**, chờ An Yênnn xác nhận phạm vi |
-| **Electron** | Chưa rõ mục đích. Lưu ý giống trên: Electron nạp tệp cục bộ thì giả lập không trả lời | **Hoãn**, chờ An Yênnn xác nhận |
+| **React Native / Flutter** (đã thay bằng PWA, xem 3.7) | Cổng đọc đã chốt phải dùng tốt trên điện thoại, còn Studio đã chốt không soạn trên điện thoại. Ứng dụng di động không nằm trong 9 phân hệ ra mắt. Nếu làm, cần lưu ý khối CASIO: giả lập chỉ trả lời trang có tên miền nằm trong danh sách được phép (`bitex-export-origins`); ứng dụng nạp nội dung cục bộ sẽ không có tên miền hợp lệ | **Không dùng.** Mobile làm bằng PWA **[Chốt]** |
+| **Electron** | Chưa rõ mục đích. Lưu ý giống trên: Electron nạp tệp cục bộ thì giả lập không trả lời | **Sau ra mắt** **[Chốt]** |
 | **Prometheus, Grafana, Loki** | Prometheus: Apache-2.0. Grafana, Loki: AGPLv3. Theo hiểu biết của tôi, chạy nội bộ không sửa mã thì không phát sinh nghĩa vụ công bố mã; nếu công ty có quy định riêng về AGPL thì cần hỏi IT. Bộ này tốn RAM đáng kể so với máy nhỏ (mục 3.4) | **Giữ**, cấu hình gọn |
 | **Tempo** (theo dõi lời gọi) | AGPLv3. Hữu ích khi có nhiều dịch vụ gọi nhau. Hệ thống này chỉ có một API Go và một Next.js, nên giá trị thấp so với RAM bỏ ra | **Hoãn** đến khi cần |
 | **Go + Asynq** | Asynq 0.26.0 (03/02/2026), MIT. README tự ghi trạng thái "phát triển vừa phải, ít thay đổi phá vỡ", chưa có bản 1.0. **[Phát hiện]** Chạy thử đạt trên Valkey (mục 3.4) | **Giữ**, kèm bảng outbox |
@@ -154,7 +165,7 @@ Các con số dưới đây là ước lượng theo cấu hình gọn thường
 | **Cộng** | **khoảng 1,4–2,6GB** |
 | Tempo (nếu bật) | thêm 200–400MB |
 
-Kết luận: cần máy **tối thiểu 4GB RAM**. Máy 2GB sẽ phải bỏ bớt phần quan sát hệ thống. Tôi không biết cấu hình của VPS 220 nghìn đồng/tháng, nên cần An Yênnn hoặc IT cho biết (mục 3.6, câu A).
+Kết luận: cần máy **tối thiểu 4GB RAM**. Máy 2GB sẽ phải bỏ bớt phần quan sát hệ thống. Đã chốt chạy trên máy chủ công ty; cần IT cho biết cấu hình (mục 12.4).
 
 ### 3.5 Bộ công nghệ đề xuất mới [Đề xuất]
 
@@ -183,6 +194,7 @@ Máy giả lập **không** đi qua máy chủ tạp chí: trình duyệt nhúng
 |---|---|---|---|
 | Cổng vào | Cloudflare (gói miễn phí) + Nginx | Nginx: BSD-2 | Như mục 3.4d |
 | Cổng đọc | Next.js | MIT | Toàn bộ trang công khai, dựng sẵn HTML |
+| Ứng dụng di động | PWA trên Next.js và React **[Chốt]** | | Không lên kho ứng dụng (mục 3.7) |
 | Studio, Biên tập, Admin | React (một ứng dụng sau đăng nhập) | MIT | Dùng chung gói hiển thị khối với Next.js |
 | API và việc nền | Go + Gin 1.12.0 | MIT | Một mã nguồn, hai chế độ chạy |
 | Truy cập PostgreSQL | `pgx` v5.13.0 + `sqlc` | MIT | Viết SQL thuần, `sqlc` sinh mã Go có kiểm tra kiểu |
@@ -202,15 +214,27 @@ Máy giả lập **không** đi qua máy chủ tạp chí: trình duyệt nhúng
 
 **Phương án lưu trữ tệp khác:** lưu thẳng trên đĩa, Nginx phục vụ trực tiếp. Với khoảng 5GB tệp trong 6 tháng đầu (mục 12.2), cách này đơn giản nhất và ít tốn RAM nhất. Vì mã Go chỉ gọi qua một lớp lưu trữ chung, có thể bắt đầu bằng đĩa rồi chuyển sang SeaweedFS khi cần mà không sửa nghiệp vụ. Tôi xếp SeaweedFS lên trước vì An Yênnn đã muốn dùng chuẩn S3.
 
-### 3.6 Câu hỏi cần An Yênnn trả lời về công nghệ
+### 3.6 Câu hỏi về công nghệ và câu trả lời
 
-| # | Câu hỏi | Vì sao cần |
+| # | Câu hỏi | Trả lời của An Yênnn (16/12/2026) |
 |---|---|---|
-| A | Hệ thống chạy trên **VPS khoảng 220 nghìn đồng/tháng** hay trên **máy chủ của công ty** do IT vận hành **[Chốt]**? Nếu là VPS: cấu hình bao nhiêu CPU, RAM, ổ đĩa; ai vận hành | Hai thông tin đang mâu thuẫn. Bộ công nghệ cần tối thiểu 4GB RAM (mục 3.4e). Sao lưu cũng phải nằm ngoài VPS |
-| B | **Ứng dụng di động và Desktop** có nằm trong phạm vi ra mắt tháng 6/2027 không? Nếu có, để làm gì (đọc bài, nhận thông báo, soạn bài)? | Ra mắt đã chốt là 9 phân hệ trên web. Studio đã chốt không soạn trên điện thoại. Khối CASIO trong ứng dụng cần xử lý riêng |
-| C | Đồng ý **đổi MinIO sang SeaweedFS** (hoặc lưu thẳng trên đĩa) không? | Bản cộng đồng MinIO không còn được bảo trì |
-| D | Giữ **Asynq + Valkey** (kèm bảng outbox) hay đổi sang **River** (hàng đợi trong PostgreSQL)? | Cả hai đều làm được. River ít thành phần hơn; Asynq có giao diện theo dõi riêng và cộng đồng lớn hơn |
-| E | Công ty có quy định gì về phần mềm giấy phép **AGPLv3** (Grafana, Loki) không? | Theo hiểu biết của tôi, chạy nội bộ không sửa mã thì không phải công bố mã, nhưng nên hỏi IT hoặc pháp chế |
+| A | Chạy trên VPS khoảng 220 nghìn đồng/tháng hay máy chủ công ty? | **Máy chủ công ty**, IT vận hành. Cần IT cho biết cấu hình (tối thiểu 4GB RAM, mục 3.4e) và chỗ đặt sao lưu |
+| B | Mobile, Desktop có trong phạm vi ra mắt không? | **Có Mobile**, dạng ứng dụng web cài được (PWA), không lên kho ứng dụng. Phạm vi: đọc bài, tìm kiếm, lưu bài; Bài của tôi, đọc góp ý. Không thông báo đẩy. Desktop sau ra mắt |
+| C | Thay MinIO bằng gì? | **SeaweedFS** |
+| D | Asynq + Valkey hay River? | **Asynq + Valkey**, kèm bảng outbox |
+| E | Quy định về AGPLv3? | **Chưa biết, hỏi IT** (còn chờ) |
+
+### 3.7 Ứng dụng di động dạng web cài được (PWA) [Đề xuất cách làm]
+
+**Vì sao không dùng React Native:** An Yênnn quyết định không đưa ứng dụng lên kho. Theo hiểu biết của tôi, iPhone gần như không cài được ứng dụng React Native nếu không qua App Store, còn Android chỉ cài được tệp APK tải tay kèm cảnh báo "nguồn không xác định". PWA chạy trên cả hai, miễn phí, và dùng lại chính Next.js nên không phải viết bộ hiển thị khối lần nữa.
+
+Cách làm đề xuất:
+- Một PWA cho cả tên miền: Cổng đọc (Next.js) và các màn hình Bài của tôi, đọc góp ý (ứng dụng React) có giao diện cho điện thoại, đúng quyết định đã chốt về điện thoại.
+- Có tệp mô tả ứng dụng (manifest) và biểu tượng. Biểu tượng thu nhỏ từ logo gốc 1080 × 1080 (`assets/brand/bitexedu-logo-goc.png`), không chỉnh sửa logo; cần An Yênnn đồng ý dùng logo làm biểu tượng.
+- Bộ nhớ đệm ngoại tuyến (service worker) chỉ giữ khung giao diện và tệp tĩnh; **không** lưu dữ liệu cá nhân (Bài của tôi, góp ý), để máy dùng chung không lộ thông tin. Không làm đọc bài khi mất mạng ở bản ra mắt.
+- Android (Chrome) tự hiện lời mời cài. iPhone không tự mời: người dùng mở bằng Safari, bấm Chia sẻ → "Thêm vào MH chính". Cần một trang hướng dẫn ngắn.
+- "Bấm thử" CASIO vẫn chạy trong PWA, vì PWA chính là trang web cùng tên miền đã khai báo với giả lập. Cần thử trên điện thoại thật khi có tên miền.
+- Backend không phải làm thêm API riêng cho ứng dụng.
 
 ---
 
@@ -582,11 +606,11 @@ Máy chủ đề xuất: 2 nhân CPU, **tối thiểu 4GB RAM** (bộ công ngh�
 
 ### 12.4 Thông tin cần IT cung cấp
 
-1. Hệ thống chạy trên VPS hay máy chủ công ty (mục 3.6, câu A); hệ điều hành.
+1. Hệ điều hành của máy chủ công ty (đã chốt chạy trên máy chủ công ty).
 2. Cấu hình máy (CPU, RAM, đĩa) và chỗ đặt bản sao lưu ngoài máy chủ.
 3. Đường vào quản trị khi chỉ mở một cổng: Cloudflare Tunnel hay VPN (mục 3.4d).
 4. Máy chủ email SMTP để gửi thông báo, và hạn mức gửi mỗi ngày.
-5. Quy định của công ty về phần mềm giấy phép AGPLv3 (mục 3.6, câu E).
+5. Quy định của công ty về phần mềm giấy phép AGPLv3 (mục 3.6, câu E; An Yênnn sẽ hỏi).
 
 ---
 
@@ -635,7 +659,7 @@ Ra mắt tháng 6/2027, đủ 9 phân hệ **[Chốt]**. Thứ tự dưới đâ
 
 **Chờ An Yênnn**
 - Gửi danh sách 34 tỉnh thành; điền thông tin liên hệ và ngày hiệu lực cho `docs/dieu-khoan-dang-ky-v1.md`.
-- Trả lời 5 câu về công nghệ ở mục 3.6.
+- Đồng ý dùng logo làm biểu tượng ứng dụng PWA (mục 3.7).
 
 **Chờ IT**
 - Năm thông tin ở mục 12.4.

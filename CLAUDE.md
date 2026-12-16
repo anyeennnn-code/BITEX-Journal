@@ -71,6 +71,12 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Báo cáo mục tiêu **không trừ** bài về sau bị gỡ (khác trang Cộng đồng, nơi bài đã gỡ không tính).
   - `docs/dieu-khoan-dang-ky-v1.md` là bản nháp điều khoản do Claude soạn; không ghi việc chuyển bản quyền, không ghi "ảnh thuộc giáo viên". Xoá tài khoản bằng nút trong hồ sơ, Admin xác nhận. Điều khoản mới chỉ cần thông báo, tiếp tục dùng là đồng ý. Còn chờ thông tin liên hệ, ngày hiệu lực. Danh sách 34 tỉnh An Yênnn sẽ gửi.
 
+- **Công nghệ (chốt một phần 16/12/2026, chi tiết ở `docs/phan-tich-backend.md` mục 3):**
+  - Máy chủ của công ty, IT vận hành (không dùng VPS 220 nghìn đồng/tháng).
+  - PostgreSQL; Go + Gin cho API và việc nền; Asynq + Valkey (không dùng Redis) kèm bảng outbox; SeaweedFS (không dùng MinIO vì bản cộng đồng không còn bảo trì); Cloudflare + Nginx một cổng; Docker.
+  - Ứng dụng di động là PWA trên Next.js và React, không lên kho ứng dụng, không React Native; không thông báo đẩy. Desktop sau ra mắt.
+  - Còn chờ IT: cấu hình máy chủ (tối thiểu 4GB RAM), quy định về giấy phép AGPLv3 (Grafana, Loki).
+
 ## Cách làm việc
 
 - **Xuất bản artifact:** tài liệu đề xuất được đăng thành artifact (slug `2bc3027c-cdc4-4275-bc03-9f21cd842633`).

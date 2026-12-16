@@ -113,6 +113,7 @@ Cơ sở tính:
 - Trang Cộng đồng tác giả công khai số giáo viên và số bài của từng người, xếp hạng theo số bài. Bộ lọc "năm học này" tính từ 01/8 đến 31/7. **[Chốt]**
 - Người đọc chia sẻ được đường dẫn bài, nhưng không được sao chép hay dùng lại nội dung.
 - Người đọc vẫn in hoặc lưu được bài dưới dạng PDF.
+- Có ứng dụng di động khi ra mắt, dạng ứng dụng web cài được (PWA), không đưa lên kho ứng dụng: đọc bài, tìm kiếm, lưu bài; giáo viên xem Bài của tôi và đọc góp ý. Không có thông báo đẩy. **[Chốt]**
 
 **Ràng buộc:** bản quyền bài đã xuất bản thuộc BITEX.
 
@@ -267,10 +268,11 @@ Cơ sở tính:
 3. Bản logo trắng hoặc bản cho nền tối: BITEX có, An Yênnn sẽ gửi sau.
 4. Danh sách chính thức 34 đơn vị hành chính cấp tỉnh: An Yênnn sẽ gửi tệp sau.
 5. Điều khoản đăng ký phiên bản 1 (`docs/dieu-khoan-dang-ky-v1.md`): còn chờ thông tin liên hệ của BITEX và ngày hiệu lực.
-6. Hệ thống chạy trên VPS (An Yênnn nêu khoảng 220 nghìn đồng/tháng ngày 16/12/2026) hay máy chủ công ty do IT vận hành như đã chốt.
-7. Ứng dụng di động và Desktop có nằm trong phạm vi ra mắt tháng 6/2027 không.
+6. IT cho biết cấu hình máy chủ công ty và quy định về phần mềm giấy phép AGPLv3.
 
 **Đã chốt ngày 16/12/2026:**
+- Chạy trên máy chủ công ty do IT vận hành (xác nhận lại).
+- Có ứng dụng di động khi ra mắt, dạng ứng dụng web cài được (PWA), không lên kho ứng dụng; Desktop sau ra mắt.
 - Bài quá hạn duyệt: chờ quá 3 ngày làm việc.
 - Năm học trên trang Cộng đồng: 01/8 đến 31/7.
 - Tài khoản tạm khóa: bài giữ, rời bảng xếp hạng. Tài khoản bị từ chối vẫn soạn nháp được.
