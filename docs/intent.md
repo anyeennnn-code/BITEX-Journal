@@ -59,7 +59,7 @@ Giai đoạn đầu là 6 tháng sau ra mắt, từ tháng 7/2027 đến tháng 
 | Chỉ số | Cách đếm | Tháng 1–3 | Tháng 4–6 |
 |---|---|---|---|
 | Giáo viên hoạt động | Giáo viên có ít nhất 1 bài được xuất bản trong tháng | ≥ 10 người | ≥ 15 người |
-| Số bài xuất bản | Bài được duyệt và xuất bản trong tháng; bản sửa của bài cũ không tính là bài mới | ≥ 15 bài/tháng | ≥ 25 bài/tháng |
+| Số bài xuất bản | Bài được duyệt và xuất bản trong tháng; bản sửa của bài cũ không tính là bài mới; bài về sau bị gỡ vẫn tính vào tháng xuất bản | ≥ 15 bài/tháng | ≥ 25 bài/tháng |
 | Lượt đọc | Lượt mở trang bài, không tính tác giả và nhân viên BITEX; mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày | Trung bình ≥ 100 lượt/bài trong 30 ngày đầu | ≥ 3.000 lượt/tháng vào tháng thứ 6 |
 
 Nếu đạt các mức trên, kho bài mẫu có khoảng 120 bài sau 6 tháng (15 × 3 + 25 × 3).
@@ -110,7 +110,7 @@ Cơ sở tính:
 - Ai cũng đọc được bài đã xuất bản, không cần đăng nhập.
 - Người đọc tìm bài theo môn, lớp và chuyên đề trong cây chương trình. Ngoài ra có tìm kiếm theo từ khóa và lưu trữ theo tháng.
 - Mỗi bài hiển thị tác giả gồm họ tên, trường, tỉnh, môn, khối dạy. Không hiển thị số điện thoại.
-- Trang Cộng đồng tác giả công khai số giáo viên và số bài của từng người, xếp hạng theo số bài.
+- Trang Cộng đồng tác giả công khai số giáo viên và số bài của từng người, xếp hạng theo số bài. Bộ lọc "năm học này" tính từ 01/8 đến 31/7. **[Chốt]**
 - Người đọc chia sẻ được đường dẫn bài, nhưng không được sao chép hay dùng lại nội dung.
 - Người đọc vẫn in hoặc lưu được bài dưới dạng PDF.
 
@@ -129,6 +129,11 @@ Cơ sở tính:
 - Khi đăng ký, giáo viên bắt buộc đồng ý điều khoản cho phép công khai thông tin hồ sơ (trừ số điện thoại). Hệ thống lưu lại thời điểm đồng ý và phiên bản điều khoản.
 - Tài khoản chờ duyệt vẫn soạn nháp được, nhưng chưa gửi duyệt được.
 - Admin duyệt, từ chối (kèm lý do) hoặc tạm khóa tài khoản.
+- Tài khoản bị từ chối không tạo lại tài khoản mới: giáo viên đăng nhập, xem lý do, sửa hồ sơ rồi gửi duyệt lại. **[Chốt]**
+- Quên mật khẩu: chỉ lấy lại qua đường dẫn đặt lại gửi tới email đã khai. Email khai sai thì không tự lấy lại được tài khoản. **[Chốt]**
+- Tài khoản bị từ chối vẫn soạn nháp được như tài khoản chờ duyệt. **[Chốt]**
+- Tài khoản tạm khóa: bài đã xuất bản vẫn hiển thị; giáo viên không còn trên bảng xếp hạng, không tính vào số giáo viên. **[Chốt]**
+- Giáo viên xin xoá tài khoản: bài đã xuất bản giữ nguyên cùng tên tác giả; xoá số điện thoại, email, mật khẩu. **[Chốt]** Ảnh tự tải lên trong bài đã xuất bản được giữ, chỉ dùng cho bài đó; trang tác giả giữ, ghi "Tác giả không còn hoạt động trên tạp chí"; nháp và bài chưa xuất bản bị xoá. **[Chốt]**
 
 **Ràng buộc:** số điện thoại và email bị ẩn ở mọi trang công khai.
 
@@ -193,6 +198,7 @@ Cơ sở tính:
   - Vật lí không có tầng Nhóm.
   - KHTN dùng 4 mạch làm nhóm.
   - Môn Khác do Admin tự tạo chuyên đề.
+- Vật lý, Hóa học, Sinh học chỉ gắn THPT (lớp 10–12); bài THCS về các nội dung này chọn môn KHTN. **[Chốt]**
 - Ngoài cây chuyên đề còn có thể loại và thẻ tự do.
 - Kho ảnh bìa gắn nhãn theo môn và chuyên đề. Thư viện hình minh họa phân loại theo chủ đề hình.
 
@@ -207,8 +213,11 @@ Cơ sở tính:
 **Hành vi mong muốn:**
 - Mọi bài phải qua duyệt mới được xuất bản. Biên tập viên duyệt chung cho mọi môn.
 - Biên tập viên có thể duyệt, góp ý ngay trên bài, trả bài về để sửa, hoặc từ chối kèm lý do.
+- Giáo viên rút được bài đang chờ duyệt về Nháp khi chưa có Biên tập viên mở xem bài; Biên tập viên đang xem thì phải chờ kết quả. **[Chốt]**
+- Biên tập viên và Admin được tự duyệt bài của chính mình; nhật ký ghi rõ đó là lần tự duyệt. **[Chốt]**
 - Bài đã xuất bản mà được sửa thì phải duyệt lại. Trong lúc chờ, bản cũ vẫn hiển thị.
 - Mọi lần đổi trạng thái đều ghi lại người thao tác, thời điểm và nhận xét.
+- Bài chờ duyệt quá 3 ngày làm việc (không tính thứ Bảy, Chủ nhật và ngày nghỉ lễ do Admin khai báo) là bài quá hạn; Admin chỉnh được con số này. **[Chốt]**
 
 ## 7. Tương tác
 
@@ -238,11 +247,12 @@ Cơ sở tính:
 
 ## 9. Thông báo
 
-**Ai:** giáo viên (kết quả duyệt tài khoản và bài); có thể thêm Biên tập viên và Admin (việc mới cần xử lý).
+**Ai:** giáo viên (kết quả duyệt tài khoản và bài); Biên tập viên và Admin (việc mới cần xử lý). **[Chốt]**
 
 **Hành vi mong muốn:**
 - Thông báo trong web.
 - Kết quả duyệt gửi qua **email**.
+- Biên tập viên và Admin nhận thông báo trong web ngay khi có việc mới, và một email tóm tắt việc còn tồn mỗi sáng ngày làm việc. **[Chốt]**
 - Khách bình luận không có tài khoản không nhận email khi được trả lời. **[Chốt]**
 
 **Ràng buộc:** dùng email, không dùng SMS hay Zalo. Email lấy từ hồ sơ đăng ký (bắt buộc, không xác minh).
@@ -255,8 +265,24 @@ Cơ sở tính:
 1. Tên miền chính thức của tạp chí. An Yênnn sẽ gửi sau.
 2. Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 3. Bản logo trắng hoặc bản cho nền tối: BITEX có, An Yênnn sẽ gửi sau.
+4. Danh sách chính thức 34 đơn vị hành chính cấp tỉnh: An Yênnn sẽ gửi tệp sau.
+5. Điều khoản đăng ký phiên bản 1 (`docs/dieu-khoan-dang-ky-v1.md`): còn chờ thông tin liên hệ của BITEX và ngày hiệu lực.
 
 **Đã chốt ngày 16/12/2026:**
+- Bài quá hạn duyệt: chờ quá 3 ngày làm việc.
+- Năm học trên trang Cộng đồng: 01/8 đến 31/7.
+- Tài khoản tạm khóa: bài giữ, rời bảng xếp hạng. Tài khoản bị từ chối vẫn soạn nháp được.
+- Vật lý, Hóa học, Sinh học chỉ gắn THPT.
+- Biên tập viên, Admin nhận thông báo trong web và email tóm tắt mỗi sáng ngày làm việc.
+- Báo cáo mục tiêu không trừ bài về sau bị gỡ.
+- Xoá tài khoản: giữ bài đã xuất bản cùng tên tác giả và ảnh trong bài; trang tác giả giữ, ghi ngừng hoạt động; nháp và bài chưa xuất bản bị xoá.
+- Mốc 3 ngày làm việc không tính ngày nghỉ lễ do Admin khai báo.
+- Claude soạn nháp điều khoản đăng ký; danh sách 34 tỉnh An Yênnn gửi sau.
+- Điều khoản: xoá tài khoản bằng nút trong hồ sơ, Admin xác nhận; phiên bản mới chỉ cần thông báo, tiếp tục dùng là đồng ý; không ghi "ảnh thuộc giáo viên"; ảnh đã vào kho chung không bị xoá khi xoá tài khoản.
+- Quên mật khẩu: chỉ lấy lại qua email đã khai.
+- Tài khoản bị từ chối: sửa hồ sơ và gửi duyệt lại, không tạo tài khoản mới.
+- Giáo viên rút được bài đang chờ duyệt khi chưa có Biên tập viên mở xem.
+- Biên tập viên và Admin được tự duyệt bài của mình, có ghi nhật ký.
 - Bảng thông tin bài có ô "Phần mềm" (tên, phiên bản), chỉ hiện với thể loại Ứng dụng phần mềm, không bắt buộc khi gửi duyệt.
 - Trạng thái bài bị Admin gỡ gọi là "Đã gỡ"; "Lưu trữ" chỉ dùng cho lưu trữ theo tháng ở Cổng đọc.
 - Phím máy 880BTG PLUS chưa có trong bảng chuyển đổi `KEYMAP`: trang bài báo người đọc khi "Bấm thử" tô thiếu phím; bản bổ sung gửi người giữ mã kèm danh sách phím còn thiếu.
