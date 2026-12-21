@@ -65,11 +65,18 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Giáo viên rút được bài đang Chờ duyệt về Nháp khi chưa có Biên tập viên mở xem bài.
   - Biên tập viên và Admin được tự duyệt bài của mình; nhật ký ghi rõ lần tự duyệt.
   - Tài khoản bị từ chối vẫn soạn nháp được. Tài khoản tạm khóa: bài đã xuất bản giữ, rời bảng xếp hạng. Xoá tài khoản: giữ bài đã xuất bản cùng tên tác giả và ảnh trong bài (ảnh chỉ dùng cho bài đó), giữ trang tác giả có dòng "Tác giả không còn hoạt động trên tạp chí", xoá số điện thoại, email, mật khẩu, nháp và bài chưa xuất bản.
-  - Bài quá hạn duyệt: chờ quá 3 ngày làm việc, không tính ngày nghỉ lễ do Admin khai báo (Admin chỉnh được số ngày). "Năm học này" trên trang Cộng đồng: 01/8 đến 31/7.
+  - Bài quá hạn duyệt: chờ quá 3 ngày làm việc, không tính thứ Bảy, Chủ nhật và ngày nghỉ lễ do Admin khai báo (Admin chỉnh được số ngày). "Năm học này" trên trang Cộng đồng: 01/8 đến 31/7.
   - Vật lý, Hóa học, Sinh học **chỉ** gắn THPT; bài THCS về các nội dung này chọn môn KHTN.
   - Biên tập viên, Admin nhận thông báo việc mới trong web và email tóm tắt mỗi sáng ngày làm việc.
   - Báo cáo mục tiêu **không trừ** bài về sau bị gỡ (khác trang Cộng đồng, nơi bài đã gỡ không tính).
   - `docs/dieu-khoan-dang-ky-v1.md` là bản nháp điều khoản do Claude soạn; không ghi việc chuyển bản quyền, không ghi "ảnh thuộc giáo viên". Xoá tài khoản bằng nút trong hồ sơ, Admin xác nhận. Điều khoản mới chỉ cần thông báo, tiếp tục dùng là đồng ý. Còn chờ thông tin liên hệ, ngày hiệu lực. Danh sách 34 tỉnh An Yênnn sẽ gửi.
+
+- **Người dùng và quy mô (chốt 21/12/2026):**
+  - Có 3–5 Biên tập viên.
+  - Giáo viên có hai nhóm. **Giáo viên nhận tin** đăng ký chỉ để nhận tin, không cần Admin duyệt, chọn môn và lớp quan tâm, mỗi tuần nhận một email tóm tắt bài mới. **Giáo viên tác giả** viết bài và phải được Admin duyệt. Giáo viên nhận tin muốn viết bài thì nâng lên ngay trên tài khoản đó (bổ sung hồ sơ, gửi duyệt). Email tuần chỉ có đường dẫn đổi môn, lớp; nút hủy do hòm thư tự hiện (cần List-Unsubscribe một lần bấm theo quy định gửi số lượng lớn của Gmail). Trang Cộng đồng: xếp hạng chỉ gồm tác giả, thêm con số tổng giáo viên đã đăng ký.
+  - Mục tiêu và quy mô: 15.000 tài khoản giáo viên từ khi ra mắt đến hết 2027. Thêm chỉ số duyệt đúng hạn (≥ 90% bài có kết quả trong 3 ngày làm việc). Đếm 15.000 gồm cả nhận tin và tác giả, không tính nhân viên BITEX. Email tuần không gửi khi không có bài mới; tác giả nhận nếu chọn môn, lớp. Môn, lớp quan tâm chọn từ chính danh mục môn, lớp của tạp chí. Giáo viên nhận tin không cần đồng ý điều khoản; điều khoản chỉ áp dụng khi đăng ký viết bài hoặc nâng lên tác giả. Mức lượt đọc nâng lên ≥ 150 lượt/bài trong 30 ngày đầu (tháng 1–3) và ≥ 5.000 lượt/tháng vào tháng thứ 6.
+  - Email không bao giờ hiển thị công khai (đã chốt).
+  - `docs/intent.md` chỉ ghi hành vi và mục đích. Chi tiết cài đặt ghi ở `docs/phan-tich-*` và tài liệu đề xuất.
 
 - **Công nghệ (chốt một phần 16/12/2026, chi tiết ở `docs/phan-tich-backend.md` mục 3):**
   - Máy chủ của công ty, IT vận hành (không dùng VPS 220 nghìn đồng/tháng).
