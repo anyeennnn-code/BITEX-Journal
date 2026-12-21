@@ -107,7 +107,8 @@ Ra mắt **tháng 6/2027**, đủ 9 phân hệ ở mục 7.
 | Bình luận, thích, lưu bài | ✓ | ✓ | ✓ |
 | Email tóm tắt bài mới hằng tuần | | ✓ | ✓ nếu chọn **[Đề xuất]** |
 | Viết bài, gửi duyệt | | | ✓ |
-| Có hồ sơ công khai | | | ✓ |
+| Có hồ sơ công khai, có tên trên bảng xếp hạng | | | ✓ |
+| Được tính vào tổng số giáo viên đăng ký trên trang Cộng đồng | | ✓ | ✓ |
 | Cần Admin duyệt | | Không | Có |
 
 Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó**: bổ sung hồ sơ tác giả, đồng ý điều khoản công khai hồ sơ, rồi gửi Admin duyệt quyền viết bài. Không phải đăng ký lại.
@@ -125,7 +126,8 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - Công khai số tác giả và số bài của từng người, xếp hạng theo số bài.
   - Bộ lọc "năm học này" tính từ 01/8 đến 31/7.
   - Bài đã gỡ không tính.
-  - Giáo viên nhận tin không tính vào số tác giả. **[Đề xuất]**
+  - Số tác giả và bảng xếp hạng chỉ gồm giáo viên tác giả.
+  - Trang hiện thêm một con số riêng: tổng số giáo viên đã đăng ký, gồm cả giáo viên nhận tin.
 - Người đọc chia sẻ được đường dẫn bài, in hoặc lưu bài thành PDF.
 - **Trên điện thoại** cài được như ứng dụng:
   - Người đọc đọc bài, tìm kiếm, lưu bài.
@@ -269,7 +271,8 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - **Giáo viên nhận tin:**
   - Mỗi tuần nhận một email liệt kê các bài mới thuộc môn và lớp đã chọn.
   - Tuần không có bài mới phù hợp thì không gửi. **[Đề xuất]**
-  - Mỗi email có đường dẫn để ngừng nhận tin hoặc đổi môn, lớp. **[Đề xuất]**
+  - Trong nội dung email chỉ có đường dẫn để đổi môn, lớp.
+  - Việc ngừng nhận tin do hòm thư của người nhận đảm nhận: Gmail và các hòm thư khác tự hiện nút "Hủy đăng ký" cạnh tên người gửi. Google bắt buộc điều này khi gửi khoảng 5.000 thư trở lên mỗi ngày tới Gmail; thiếu thì thư có thể vào mục Spam hoặc bị từ chối.
 - **Khách bình luận** không có tài khoản nên không nhận email khi được trả lời.
 
 ---
