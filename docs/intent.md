@@ -149,17 +149,18 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - Email bắt buộc, không xác minh. Email dùng để nhận thông báo và lấy lại mật khẩu.
 - Quên mật khẩu chỉ lấy lại qua đường dẫn gửi tới email đã khai. Email khai sai thì không tự lấy lại được tài khoản.
 - Xoá tài khoản bằng nút trong hồ sơ, Admin xác nhận.
-- Khi có phiên bản điều khoản mới, chỉ cần thông báo; người dùng tiếp tục dùng là đồng ý.
 
 **Giáo viên nhận tin:**
 - Đăng ký xong là nhận tin ngay, không cần Admin duyệt.
 - Chọn môn và lớp quan tâm, đổi được về sau.
 - Thông tin khai khi đăng ký: họ tên, số điện thoại, email, mật khẩu, môn và lớp quan tâm. Không có hồ sơ công khai.
+- Không phải đồng ý điều khoản khi đăng ký. Nội quy bình luận vẫn hiện ở khung bình luận như với khách.
 
 **Giáo viên tác giả:**
 - **Hồ sơ:** họ tên, trường, tỉnh, cấp học, khối dạy, môn.
   - Phải đồng ý điều khoản cho phép công khai hồ sơ (trừ số điện thoại và email).
   - Hệ thống lưu lại thời điểm đồng ý và phiên bản điều khoản.
+  - Khi có phiên bản điều khoản mới, chỉ cần thông báo; tác giả tiếp tục dùng là đồng ý.
 - **Duyệt tài khoản:** Admin duyệt, từ chối kèm lý do, hoặc tạm khóa.
 - **Đang chờ duyệt hoặc bị từ chối:** vẫn soạn nháp được, nhưng chưa gửi bài duyệt được. Bị từ chối thì sửa hồ sơ rồi gửi duyệt lại, không tạo tài khoản mới.
 - **Tạm khóa:** bài đã xuất bản vẫn hiển thị. Giáo viên rời bảng xếp hạng và không được tính vào số tác giả.
@@ -295,4 +296,3 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 **Phát sinh ngày 21/12/2026** (từ mục tiêu 15.000 tài khoản và nhóm giáo viên nhận tin):
 
 7. **Gửi email ở quy mô lớn.** 15.000 người nhận tin tương ứng khoảng 15.000 email mỗi tuần. Cần IT xác nhận máy chủ công ty gửi được khối lượng này mà không bị coi là thư rác. Nếu phải dùng dịch vụ gửi email bên ngoài, khối lượng này có thể vượt giới hạn gói miễn phí, tức là va với ràng buộc "chỉ dùng tài nguyên miễn phí".
-8. **Điều khoản cho giáo viên nhận tin.** Điều khoản phiên bản 1 viết cho tác giả (công khai hồ sơ). Người chỉ nhận tin cần đồng ý những gì: nhận email, nội quy bình luận? Dùng chung một điều khoản hay tách phần riêng?

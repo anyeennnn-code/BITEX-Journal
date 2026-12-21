@@ -13,8 +13,8 @@
 ## Điều 1. Phạm vi
 
 1. BITEXEDU JOURNAL (sau đây gọi là "Tạp chí") là tạp chí trực tuyến do BITEX vận hành, nơi giáo viên viết và chia sẻ bài về ứng dụng máy tính CASIO và phần mềm dạy học.
-2. Điều khoản này áp dụng cho giáo viên đăng ký tài khoản để viết bài trên Tạp chí.
-3. Giáo viên phải đánh dấu đồng ý điều khoản này mới đăng ký được. Tạp chí lưu lại thời điểm giáo viên đồng ý và số phiên bản điều khoản.
+2. Điều khoản này áp dụng cho giáo viên đăng ký tài khoản để viết bài trên Tạp chí, kể cả giáo viên đang nhận tin muốn chuyển sang viết bài. Giáo viên chỉ đăng ký nhận tin bài mới không phải đồng ý điều khoản này.
+3. Giáo viên phải đánh dấu đồng ý điều khoản này mới đăng ký viết bài được (khi đăng ký mới, hoặc khi chuyển tài khoản nhận tin sang tác giả). Tạp chí lưu lại thời điểm giáo viên đồng ý và số phiên bản điều khoản.
 
 ## Điều 2. Tài khoản
 
