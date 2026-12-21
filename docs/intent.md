@@ -225,7 +225,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - Kho ảnh bìa gắn nhãn theo môn và chuyên đề.
   - Thư viện hình minh họa phân loại theo chủ đề hình.
 - **Quản lý:** Admin quản lý danh mục. Danh mục trích từ thư mục `References/`.
-- Môn và lớp quan tâm của giáo viên nhận tin chọn từ chính danh mục môn và lớp này. **[Đề xuất]**
+- Môn và lớp quan tâm của giáo viên nhận tin chọn từ chính danh mục môn và lớp này.
 
 ### 7.6 Duyệt bài
 
