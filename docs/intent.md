@@ -55,7 +55,7 @@ Ra mắt **tháng 6/2027**, đủ 9 phân hệ ở mục 7.
 | Giáo viên đăng ký | Tài khoản giáo viên, gồm cả nhận tin và tác giả, đăng ký từ khi ra mắt. Không tính nhân viên BITEX. | **15.000 tài khoản** tính đến hết 31/12/2027 |
 | Giáo viên hoạt động | Tác giả có ít nhất 1 bài xuất bản trong tháng | Tháng 1–3: ≥ 10 người. Tháng 4–6: ≥ 15 người |
 | Số bài xuất bản | Bài được duyệt và xuất bản trong tháng. Bản sửa của bài cũ không tính là bài mới. Bài về sau bị gỡ vẫn tính vào tháng xuất bản | Tháng 1–3: ≥ 15 bài/tháng. Tháng 4–6: ≥ 25 bài/tháng |
-| Lượt đọc | Lượt mở trang bài, không tính tác giả và nhân viên BITEX. Mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày | Tháng 1–3: trung bình ≥ 100 lượt/bài trong 30 ngày đầu. Tháng thứ 6: ≥ 3.000 lượt/tháng **[Mở]** |
+| Lượt đọc | Lượt mở trang bài, không tính tác giả và nhân viên BITEX. Mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày | Tháng 1–3: trung bình ≥ 150 lượt/bài trong 30 ngày đầu. Tháng thứ 6: ≥ 5.000 lượt/tháng |
 | Duyệt đúng hạn | Bài có kết quả duyệt (xuất bản, trả về hoặc từ chối) trong vòng 3 ngày làm việc kể từ khi gửi | ≥ 90% số bài gửi duyệt mỗi tháng |
 
 **Cơ sở các mức:**
@@ -63,7 +63,11 @@ Ra mắt **tháng 6/2027**, đủ 9 phân hệ ở mục 7.
 - Các mức khác do Claude đề xuất và đã được duyệt. Chưa có dữ liệu thực tế, nên các mức này suy ra từ khoảng 30 tác giả ban đầu, với giả định mỗi tác giả hoạt động viết 1–2 bài mỗi tháng.
 - Nếu đạt các mức trên, kho có khoảng 120 bài sau 6 tháng.
 - 25 bài mỗi tháng chia cho 3–5 Biên tập viên là khoảng 5–8 bài mỗi người mỗi tháng.
-- Lượt đọc: 25 bài mới × 100 lượt là khoảng 2.500 lượt, cộng thêm lượt đọc của bài cũ, nên đặt khoảng 3.000 lượt mỗi tháng.
+- Lượt đọc (An Yênnn nâng mức ngày 21/12/2026, trước đây là 100 lượt/bài và 3.000 lượt/tháng):
+  - Người đọc tự tìm đến: 25 bài mới × 100 lượt là khoảng 2.500 lượt, cộng lượt đọc bài cũ, khoảng 3.000 lượt mỗi tháng.
+  - Từ email tuần: tỉ lệ bấm trung bình của email ngành giáo dục khoảng 3% (số liệu Mailchimp đến 12/2023). Với 15.000 người nhận, mỗi tháng khoảng 4 email, ra khoảng 1.800 lượt bấm, tức 1.800–2.700 lượt đọc.
+  - Cộng lại khoảng 4.800–5.700 lượt, nên đặt ≥ 5.000 lượt vào tháng thứ 6.
+  - Mức 150 lượt/bài ở tháng 1–3 tính thêm phần lượt đọc từ email tuần ngay từ đầu. Đây là mức cao vì lúc đó số người nhận tin còn ít, cần đối chiếu sau 3 tháng đầu.
 - Sau 3 tháng đầu, đối chiếu với số liệu thật rồi điều chỉnh mức của 3 tháng sau.
 
 ## 5. Ràng buộc chung
@@ -291,5 +295,4 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 **Phát sinh ngày 21/12/2026** (từ mục tiêu 15.000 tài khoản và nhóm giáo viên nhận tin):
 
 7. **Gửi email ở quy mô lớn.** 15.000 người nhận tin tương ứng khoảng 15.000 email mỗi tuần. Cần IT xác nhận máy chủ công ty gửi được khối lượng này mà không bị coi là thư rác. Nếu phải dùng dịch vụ gửi email bên ngoài, khối lượng này có thể vượt giới hạn gói miễn phí, tức là va với ràng buộc "chỉ dùng tài nguyên miễn phí".
-8. **Mức lượt đọc.** Với 15.000 người nhận email mỗi tuần, mức ≥ 3.000 lượt đọc/tháng có thể quá thấp. Có nâng mức này không, hay giữ nguyên và chỉnh sau 3 tháng đầu?
-9. **Điều khoản cho giáo viên nhận tin.** Điều khoản phiên bản 1 viết cho tác giả (công khai hồ sơ). Người chỉ nhận tin cần đồng ý những gì: nhận email, nội quy bình luận? Dùng chung một điều khoản hay tách phần riêng?
+8. **Điều khoản cho giáo viên nhận tin.** Điều khoản phiên bản 1 viết cho tác giả (công khai hồ sơ). Người chỉ nhận tin cần đồng ý những gì: nhận email, nội quy bình luận? Dùng chung một điều khoản hay tách phần riêng?
