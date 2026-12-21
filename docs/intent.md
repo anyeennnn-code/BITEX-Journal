@@ -52,14 +52,14 @@ Ra mắt **tháng 6/2027**, đủ 9 phân hệ ở mục 7.
 
 | Chỉ số | Cách đếm | Mức mục tiêu |
 |---|---|---|
-| Giáo viên đăng ký | Tài khoản giáo viên, gồm cả nhận tin và tác giả, đăng ký từ khi ra mắt. Không tính nhân viên BITEX. **[Đề xuất]** cách đếm | **15.000 tài khoản** tính đến hết 31/12/2027 |
+| Giáo viên đăng ký | Tài khoản giáo viên, gồm cả nhận tin và tác giả, đăng ký từ khi ra mắt. Không tính nhân viên BITEX. | **15.000 tài khoản** tính đến hết 31/12/2027 |
 | Giáo viên hoạt động | Tác giả có ít nhất 1 bài xuất bản trong tháng | Tháng 1–3: ≥ 10 người. Tháng 4–6: ≥ 15 người |
 | Số bài xuất bản | Bài được duyệt và xuất bản trong tháng. Bản sửa của bài cũ không tính là bài mới. Bài về sau bị gỡ vẫn tính vào tháng xuất bản | Tháng 1–3: ≥ 15 bài/tháng. Tháng 4–6: ≥ 25 bài/tháng |
 | Lượt đọc | Lượt mở trang bài, không tính tác giả và nhân viên BITEX. Mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày | Tháng 1–3: trung bình ≥ 100 lượt/bài trong 30 ngày đầu. Tháng thứ 6: ≥ 3.000 lượt/tháng **[Mở]** |
-| Duyệt đúng hạn | Bài có kết quả duyệt (xuất bản, trả về hoặc từ chối) trong vòng 3 ngày làm việc kể từ khi gửi | ≥ 90% số bài gửi duyệt mỗi tháng **[Đề xuất]** mức |
+| Duyệt đúng hạn | Bài có kết quả duyệt (xuất bản, trả về hoặc từ chối) trong vòng 3 ngày làm việc kể từ khi gửi | ≥ 90% số bài gửi duyệt mỗi tháng |
 
 **Cơ sở các mức:**
-- Mức 15.000 do An Yênnn đặt.
+- Mức 15.000 do An Yênnn đặt. Mức duyệt đúng hạn 90% do Claude đề xuất, An Yênnn duyệt ngày 21/12/2026.
 - Các mức khác do Claude đề xuất và đã được duyệt. Chưa có dữ liệu thực tế, nên các mức này suy ra từ khoảng 30 tác giả ban đầu, với giả định mỗi tác giả hoạt động viết 1–2 bài mỗi tháng.
 - Nếu đạt các mức trên, kho có khoảng 120 bài sau 6 tháng.
 - 25 bài mỗi tháng chia cho 3–5 Biên tập viên là khoảng 5–8 bài mỗi người mỗi tháng.
@@ -105,7 +105,7 @@ Ra mắt **tháng 6/2027**, đủ 9 phân hệ ở mục 7.
 |---|---|---|---|
 | Đọc, tìm bài, bấm thử | ✓ | ✓ | ✓ |
 | Bình luận, thích, lưu bài | ✓ | ✓ | ✓ |
-| Email tóm tắt bài mới hằng tuần | | ✓ | ✓ nếu chọn **[Đề xuất]** |
+| Email tóm tắt bài mới hằng tuần | | ✓ | ✓ nếu chọn |
 | Viết bài, gửi duyệt | | | ✓ |
 | Có hồ sơ công khai, có tên trên bảng xếp hạng | | | ✓ |
 | Được tính vào tổng số giáo viên đăng ký trên trang Cộng đồng | | ✓ | ✓ |
@@ -150,7 +150,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 **Giáo viên nhận tin:**
 - Đăng ký xong là nhận tin ngay, không cần Admin duyệt.
 - Chọn môn và lớp quan tâm, đổi được về sau.
-- Thông tin khai khi đăng ký: họ tên, số điện thoại, email, mật khẩu, môn và lớp quan tâm. Không có hồ sơ công khai. **[Đề xuất]**
+- Thông tin khai khi đăng ký: họ tên, số điện thoại, email, mật khẩu, môn và lớp quan tâm. Không có hồ sơ công khai.
 
 **Giáo viên tác giả:**
 - **Hồ sơ:** họ tên, trường, tỉnh, cấp học, khối dạy, môn.
@@ -270,7 +270,8 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - Mỗi sáng ngày làm việc nhận một email tóm tắt các việc còn tồn.
 - **Giáo viên nhận tin:**
   - Mỗi tuần nhận một email liệt kê các bài mới thuộc môn và lớp đã chọn.
-  - Tuần không có bài mới phù hợp thì không gửi. **[Đề xuất]**
+  - Tuần không có bài mới phù hợp thì không gửi.
+  - Tác giả cũng nhận email này nếu chọn môn, lớp quan tâm.
   - Trong nội dung email chỉ có đường dẫn để đổi môn, lớp.
   - Việc ngừng nhận tin do hòm thư của người nhận đảm nhận: Gmail và các hòm thư khác tự hiện nút "Hủy đăng ký" cạnh tên người gửi. Google bắt buộc điều này khi gửi khoảng 5.000 thư trở lên mỗi ngày tới Gmail; thiếu thì thư có thể vào mục Spam hoặc bị từ chối.
 - **Khách bình luận** không có tài khoản nên không nhận email khi được trả lời.
