@@ -11,6 +11,7 @@ Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tê
 ## Cấu trúc
 
 - `docs/phan-tich-frontend.md`, `docs/phan-tich-backend.md`: bản phân tích frontend và backend để An Yênnn xem lại; nếu khác tài liệu đề xuất thì theo tài liệu đề xuất.
+- `docs/dac-ta-he-thong.md`: đặc tả hệ thống (Spec) tổng hợp từ các tài liệu trên: chức năng có mã (CD, TK, ST, CA, PL, DB, TT, AD, TB, QT), máy trạng thái, dữ liệu, quyền, câu hỏi mở M1–M26, kiểm thử chấp nhận. Nếu khác tài liệu đề xuất thì theo tài liệu đề xuất. Khi một câu hỏi được chốt, cập nhật cả tệp này.
 - `docs/de-xuat-tong-quan.html`: tài liệu đề xuất tổng quan, một tệp HTML tự chứa (CSS nội tuyến, SVG nội tuyến, không có tệp phụ). Đây là **nguồn sự thật** cho mọi quyết định.
   - Mục 1 liệt kê các quyết định đã chốt.
   - Mục 14 liệt kê các câu hỏi còn mở.
