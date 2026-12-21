@@ -357,6 +357,12 @@ Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-�
 
 ### 5.1 Tài khoản
 
+**Cập nhật 21/12/2026 [Chốt]:** An Yênnn duyệt tách hai trường, vì giáo viên nhận tin (21/12/2026) dùng ngay không cần duyệt và nâng lên tác giả trên chính tài khoản đó:
+- **Trạng thái tài khoản** (`users.account_status`): Hoạt động, Tạm khóa, Đã xoá. Quyết định có đăng nhập được không.
+- **Trạng thái quyền viết bài** (`users.author_status`): Chưa xin, Chờ duyệt, Đã duyệt, Từ chối. Quyết định có gửi bài duyệt được không.
+
+Tài khoản nhận tin tạo ra ở trạng thái Hoạt động, quyền viết bài Chưa xin, không cần đồng ý điều khoản. Bảng dưới (viết 16/12/2026) mô tả **quyền viết bài**: đọc "Hoạt động" trong bảng là quyền viết bài "Đã duyệt"; riêng hai dòng Tạm khóa thuộc trạng thái tài khoản. Bảng chuyển trạng thái đầy đủ ở `docs/dac-ta-he-thong.md` mục 5.1. Tên cột trong ngoặc là [Đề xuất].
+
 | Từ | Sang | Ai | Điều kiện, hệ quả |
 |---|---|---|---|
 | (mới) | Chờ duyệt | Giáo viên | Số điện thoại chưa dùng; email có; đã đồng ý điều khoản bản hiện hành |

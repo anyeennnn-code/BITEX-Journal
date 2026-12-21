@@ -158,7 +158,7 @@ Ra mắt **tháng 6/2027**, đủ 9 phân hệ:
 
 ### 2.4 Ảnh hưởng của trạng thái tài khoản lên quyền
 
-**[Đề xuất]** Tách hai trường: **trạng thái tài khoản** và **trạng thái quyền viết bài** (lý do ở mục 5.1).
+Tách hai trường: **trạng thái tài khoản** và **trạng thái quyền viết bài** (An Yênnn duyệt 21/12/2026; lý do ở mục 5.1).
 
 | Trạng thái | Đăng nhập | Soạn nháp | Gửi duyệt | Nhận email tuần | Có trên bảng xếp hạng, tính vào số tác giả | Bài đã xuất bản |
 |---|---|---|---|---|---|---|
@@ -207,7 +207,7 @@ Mục này mô tả **dữ liệu nghiệp vụ** hệ thống phải lưu. Tên
 | Họ tên | Bắt buộc | Có (với tác giả) | |
 | Vai trò | Giáo viên, BTV, Admin | – | |
 | Trạng thái tài khoản | Hoạt động, Tạm khóa, Đã xoá | – | Mục 5.1 |
-| Trạng thái quyền viết bài | Chưa xin, Chờ duyệt, Đã duyệt, Từ chối **[Đề xuất]** | – | Mục 5.1 |
+| Trạng thái quyền viết bài | Chưa xin, Chờ duyệt, Đã duyệt, Từ chối | – | Mục 5.1 |
 | Lý do từ chối gần nhất | Chữ | – | Lịch sử giữ ở nhật ký tài khoản |
 | Thời điểm đăng ký | | – | Đếm chỉ số 15.000 |
 
@@ -356,7 +356,7 @@ Mọi lần đổi trạng thái ghi nhật ký theo QT-27. **[Đề xuất]** M
 
 ### 5.1 Tài khoản
 
-**Vì sao tách hai trường [Đề xuất].** Bản backend (16/12/2026) dùng một máy trạng thái: Chờ duyệt → Hoạt động → Tạm khóa, có nhánh Từ chối. Ngày 21/12/2026 có thêm giáo viên nhận tin: dùng ngay không cần duyệt, và nâng lên tác giả **trên chính tài khoản đó**. Một trường duy nhất không diễn tả được "đang nhận tin bình thường, đồng thời đang chờ duyệt quyền viết bài". Vì vậy đề xuất tách:
+**Vì sao tách hai trường** (An Yênnn duyệt 21/12/2026). Bản backend (16/12/2026) dùng một máy trạng thái: Chờ duyệt → Hoạt động → Tạm khóa, có nhánh Từ chối. Ngày 21/12/2026 có thêm giáo viên nhận tin: dùng ngay không cần duyệt, và nâng lên tác giả **trên chính tài khoản đó**. Một trường duy nhất không diễn tả được "đang nhận tin bình thường, đồng thời đang chờ duyệt quyền viết bài". Vì vậy tách:
 - **Trạng thái tài khoản**: Hoạt động, Tạm khóa, Đã xoá. Quyết định có đăng nhập được không.
 - **Trạng thái quyền viết bài**: Chưa xin, Chờ duyệt, Đã duyệt, Từ chối. Quyết định có gửi bài duyệt được không.
 
@@ -1195,7 +1195,7 @@ Nguồn chưa nói, hoặc nói chưa đủ để lập trình. Claude không t�
 
 | # | Câu hỏi | Chỗ liên quan | Gợi ý của Claude |
 |---|---|---|---|
-| M8 | Hai bản phân tích (15–16/12) chưa cập nhật nhóm giáo viên nhận tin: máy trạng thái tài khoản của bản backend bắt mọi tài khoản đồng ý điều khoản và chờ duyệt; ước lượng tài nguyên dựa trên khoảng 30 giáo viên. Có cập nhật hai bản phân tích theo đặc tả này không? | 5.1, 10.3 | Duyệt cách tách hai trường ở mục 5.1, rồi cập nhật bản backend |
+| M8 | Hai bản phân tích (15–16/12) chưa cập nhật nhóm giáo viên nhận tin. **Đã xong một phần 21/12/2026:** An Yênnn duyệt tách hai trường trạng thái (mục 5.1); bản backend mục 5.1 đã cập nhật. **Còn mở:** ước lượng tài nguyên (bản backend mục 3.4e, 12.2) vẫn dựa trên khoảng 30 giáo viên, chưa tính 15.000 tài khoản và email tuần. Có cập nhật phần này không? | 10.3 | Cập nhật sau khi IT trả lời M6, M7 |
 | M9 | Bài bị **Từ chối**: tác giả có sửa và gửi lại được không, hay phải tạo bài mới? Có xoá được không? | 5.2 | |
 | M10 | Bài **Đã gỡ**: Admin có khôi phục được không? Tác giả có thấy bài và lý do gỡ trong Bài của tôi không? | 5.2, DB-07 | |
 | M11 | Bản sửa của bài đã xuất bản bị trả về hoặc từ chối: bản đang hiển thị giữ nguyên, đúng không? | 5.2 | Giữ nguyên bản đang hiển thị |
@@ -1219,9 +1219,9 @@ Nguồn chưa nói, hoặc nói chưa đủ để lập trình. Claude không t�
 
 | # | Nội dung | Đề nghị |
 |---|---|---|
-| C1 | Đầu tài liệu đề xuất ghi "Ngày 10/12/2026, cập nhật 16/12/2026", nhưng mục 1 và 14 đã có quyết định ngày 21/12/2026 | Sửa dòng ngày cập nhật thành 21/12/2026 |
+| C1 | Đầu tài liệu đề xuất ghi "Ngày 10/12/2026, cập nhật 16/12/2026", nhưng mục 1 và 14 đã có quyết định ngày 21/12/2026 | **Đã sửa** 21/12/2026 khi cập nhật tài liệu đề xuất |
 | C2 | Tên môn: thanh đầu trang và bảng phân loại dùng "Vật lý"; cây chuyên đề và chương trình dùng "Vật lí" | Giao diện dùng "Vật lý" như thanh đầu trang; dữ liệu cây giữ tên theo chương trình. Cần An Yênnn xác nhận |
-| C3 | Bản backend mục 5.1 ghi "(mới) → Chờ duyệt: đã đồng ý điều khoản" cho mọi tài khoản; quyết định 21/12/2026 cho giáo viên nhận tin không cần điều khoản và không cần duyệt | Theo quyết định 21/12/2026 (đặc tả này đã theo). Xem M8 |
+| C3 | Bản backend mục 5.1 ghi "(mới) → Chờ duyệt: đã đồng ý điều khoản" cho mọi tài khoản; quyết định 21/12/2026 cho giáo viên nhận tin không cần điều khoản và không cần duyệt | **Đã sửa** 21/12/2026: bản backend mục 5.1 theo cách tách hai trường |
 
 ---
 
