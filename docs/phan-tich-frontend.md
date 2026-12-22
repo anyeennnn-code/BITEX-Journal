@@ -274,7 +274,7 @@ Tài liệu đề xuất ghi "Công nghệ: chốt sau khi IT cung cấp thông 
 ## 7. Việc còn chờ
 
 **Chờ thông tin từ An Yênnn**
-- Tên miền chính thức của tạp chí, để người giữ mã khai báo vào `bitex-export-origins`.
+- Tên miền đã chốt là `bitexedujournal.com` (22/12/2026), còn phải đăng ký; người giữ mã khai báo vào `bitex-export-origins` của cả hai máy.
 - Bản logo cho nền tối (cần khi làm chế độ tối).
 
 **Chờ An Yênnn duyệt (đề xuất trong tài liệu này)**

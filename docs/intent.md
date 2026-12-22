@@ -210,7 +210,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 
 **Ràng buộc:**
 - Máy tính giả lập là sản phẩm riêng của BITEX. Tạp chí không sửa trực tiếp mã giả lập.
-- Phía tạp chí viết các lệnh còn thiếu, rồi gửi người giữ mã đưa vào giả lập. Cam kết hiện có là xong trước tháng 6/2027; ra mắt dời lên cuối tháng 4/2027 nên cần xác nhận lại (**[Mở]** câu 8). Khi ra mắt không có phương án dự phòng.
+- Phía tạp chí viết các lệnh còn thiếu, rồi gửi người giữ mã đưa vào giả lập. Người giữ mã đưa vào giả lập hiện có, không ra phiên bản riêng. Cam kết hiện có là xong trước tháng 6/2027; ra mắt cuối tháng 4/2027 nên cần ngày cụ thể (**[Mở]** câu 8). Khi ra mắt không có phương án dự phòng.
 - Chuỗi phím trên trang bài và bản In/PDF vẫn hiển thị đúng khi trang giả lập bên ngoài không truy cập được.
 
 **[Mở]** câu 1.
@@ -294,10 +294,10 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 ## 8. Câu hỏi chưa có lời giải
 
 **Đang chờ.** Tính đến 21/12/2026 chưa có thay đổi.
-1. Tên miền chính thức của tạp chí. Người giữ mã cần tên miền này để khai báo trang được phép nhúng giả lập. An Yênnn sẽ gửi sau.
+1. Tên miền chính thức: **đã chốt** `bitexedujournal.com` (22/12/2026), còn phải đăng ký.
 2. Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 3. Bản logo trắng hoặc bản dùng trên nền tối. BITEX đã có, An Yênnn sẽ gửi sau.
-4. Danh sách chính thức 34 đơn vị hành chính cấp tỉnh. An Yênnn sẽ gửi tệp sau.
+4. Danh sách 34 đơn vị hành chính cấp tỉnh: **đã có** (22/12/2026), ở `References/danh-sach-34-tinh-thanh.md`.
 5. Điều khoản đăng ký phiên bản 1 (`docs/dieu-khoan-dang-ky-v1.md`): còn chờ thông tin liên hệ của BITEX và ngày hiệu lực.
 6. IT cho biết cấu hình máy chủ công ty và quy định về phần mềm có giấy phép AGPLv3.
 
@@ -307,4 +307,4 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 
 **Phát sinh ngày 22/12/2026** (ra mắt dời lên cuối tháng 4/2027):
 
-8. Người giữ mã có phát hành bản giả lập mới trước 31/3/2027 được không? Bản này phải cho phép nhúng máy fx-880BTG PLUS, vì máy này hiện chưa nhúng được.
+8. Người giữ mã đưa các lệnh mới lên trước 31/3/2027 được không? Đã chốt 22/12/2026: giữ phương án C, không ra phiên bản giả lập riêng; người giữ mã bỏ lệnh cấm nhúng máy 880 và khai báo tên miền ở cả hai máy. Chỉ còn thiếu **ngày hoàn thành**.

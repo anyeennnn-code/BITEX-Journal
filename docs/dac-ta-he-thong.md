@@ -247,7 +247,7 @@ Thông tin công khai của tác giả gồm: họ tên, trường, tỉnh thàn
 
 | Dữ liệu | Nội dung |
 |---|---|
-| Tỉnh thành | 34 đơn vị hành chính cấp tỉnh từ 01/7/2025. **[Mở]** M4: chờ danh sách chính thức |
+| Tỉnh thành | 34 đơn vị hành chính cấp tỉnh từ 01/7/2025. Danh sách ở `References/danh-sach-34-tinh-thanh.md` |
 | Cây chuyên đề | Mỗi nút: nút cha, loại (Môn, Lớp, Nhóm, Chuyên đề), mã x.y với chuyên đề học tập, tên, thứ tự, đang dùng hay đã ẩn, nguồn (GDPT 2018 hoặc Admin tạo). Mục 6.5 |
 | Cấp học | Tiểu học (lớp 1–5), THCS (6–9), THPT (10–12) |
 | Thể loại | 4 loại: Hướng dẫn giải bằng CASIO, Ứng dụng phần mềm, Kinh nghiệm dạy học, Đề và lời giải |
@@ -748,7 +748,7 @@ Studio dùng trên máy tính và máy tính bảng nằm ngang. Trên điện t
 - fx-580VN X: https://bitex-calculator-beta.netlify.app/
 - fx-880BTG PLUS: https://fx880btgplus.netlify.app/
 
-Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage` qua `bridge.js`. Giả lập hiện có 3 lệnh `hello`, `export`, `highlight`. Đã chọn **phương án C**: phía tạp chí viết thêm lệnh `keylog`, `screenshot` và sự kiện `keylog-changed`, rồi gửi người giữ mã đưa vào. Cam kết hiện có là các lệnh mới xong trước tháng 6/2027; ra mắt dời lên cuối tháng 4/2027 nên cần xác nhận lại (**[Mở]** M27). Khi ra mắt không có phương án dự phòng.
+Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage` qua `bridge.js`. Giả lập hiện có 3 lệnh `hello`, `export`, `highlight`. Đã chọn **phương án C**: phía tạp chí viết thêm lệnh `keylog`, `screenshot` và sự kiện `keylog-changed`, rồi gửi người giữ mã đưa vào. Người giữ mã đưa lệnh mới vào giả lập hiện có, không ra phiên bản riêng (chốt 22/12/2026). Cam kết thời gian hiện có là trước tháng 6/2027; ra mắt cuối tháng 4/2027 nên cần ngày cụ thể (**[Mở]** M27). Khi ra mắt không có phương án dự phòng.
 
 **CA-01 Mở giả lập trong Studio**
 - **Ai:** người đang soạn bài.
@@ -813,9 +813,9 @@ máy → trang: { bitex: 'keylog-changed', count }   (máy tự báo khi có ph�
 
 - Hai máy đang xuất JSON khác định dạng (kiểm tra 22/12/2026), nên lệnh `keylog` phải đổi cả hai về định dạng trên. `keys` chỉ ghi phím vật lý; SHIFT là một bước riêng, để so được với số phím `highlight` trả về.
 - Tám phím 880 chưa có trong `KEYMAP` giữ tên máy 880 (chốt 22/12/2026, cần người giữ mã đồng ý): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
-- Máy 880BTG PLUS đang cấm nhúng khung (`X-Frame-Options: DENY`, `frame-ancestors 'none'`); người giữ mã phải đổi.
+- Máy 880BTG PLUS đang cấm nhúng khung (`X-Frame-Options: DENY`, `frame-ancestors 'none'`); người giữ mã sẽ bỏ (chốt 22/12/2026).
 - Trường `key` phải trùng tên phím mà `highlight` nhận, tức **bộ tên phím của fx-580VN X cho cả hai máy** (ví dụ `cursor-left`, `delete`, `equals`).
-- Origin được phép khai báo trong meta `bitex-export-origins` của cả hai máy. Cần tên miền chính thức (**[Mở]** M1).
+- Origin được phép khai báo trong meta `bitex-export-origins` của cả hai máy. Người giữ mã khai báo `https://bitexedujournal.com` ở cả hai máy (chốt 22/12/2026).
 - **Bộ bàn giao cho người giữ mã:** bản mô tả thay đổi, tệp sửa đổi cho cả hai máy, trang thử nghiệm, danh sách phím 880 còn thiếu trong `KEYMAP`.
 - **[Đề xuất]** Phía trang kiểm tra origin của mọi tin nhắn nhận về; gom việc gửi lệnh, chờ, kiểm tra origin vào một mô-đun `casio-bridge`.
 
@@ -858,7 +858,7 @@ Một cây duy nhất: **Môn → Lớp → Nhóm → Chuyên đề**, 281 mục
 - Thẻ: tự do, chọn nhiều. **[Đề xuất]** Chuẩn hoá NFC để không sinh thẻ trùng.
 
 **PL-03 Tỉnh thành**
-- 34 đơn vị hành chính cấp tỉnh từ 01/7/2025, dùng trong hồ sơ tác giả, bộ lọc Cộng đồng, báo cáo. **[Mở]** M4.
+- 34 đơn vị hành chính cấp tỉnh từ 01/7/2025, dùng trong hồ sơ tác giả, bộ lọc Cộng đồng, báo cáo. Danh sách ở `References/danh-sach-34-tinh-thanh.md`.
 
 ### 6.6 Duyệt bài
 
@@ -1234,14 +1234,14 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 
 | # | Câu hỏi | Ảnh hưởng tới đặc tả |
 |---|---|---|
-| M1 | Tên miền chính thức của tạp chí | CA-01, CA-05, CA-07: giả lập chỉ trả lời tên miền đã khai báo |
+| M1 | **Đã chốt** 22/12/2026: `bitexedujournal.com`. Còn phải đăng ký | CA-01, CA-05, CA-07: giả lập chỉ trả lời tên miền đã khai báo |
 | M2 | Ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX | AD-06 |
 | M3 | Bản logo trắng hoặc cho nền tối | Chế độ tối (sau ra mắt), chân trang nền đậm |
-| M4 | Danh sách chính thức 34 tỉnh thành | PL-03, hồ sơ tác giả, báo cáo |
+| M4 | **Đã có** 22/12/2026: `References/danh-sach-34-tinh-thanh.md` | PL-03, hồ sơ tác giả, báo cáo |
 | M5 | Điều khoản v1: thông tin liên hệ, ngày hiệu lực | TK-02, TK-03, AD-12 |
 | M6 | IT: cấu hình máy chủ, quy định AGPLv3 | 10.7 |
 | M7 | Gửi khoảng 15.000 email mỗi tuần mà không bị coi là thư rác; nếu dùng dịch vụ ngoài có thể vượt gói miễn phí | QT-02, QT-03, TB-07 |
-| M27 | Người giữ mã có phát hành bản giả lập mới (gồm việc bỏ cấm nhúng máy 880) trước 31/3/2027 được không? Phát sinh 22/12/2026 vì ra mắt dời lên tháng 4 | CA-01, CA-05, CA-07 |
+| M27 | Người giữ mã đưa các lệnh mới lên trước 31/3/2027 được không? Đã chốt 22/12/2026: giữ phương án C, không ra phiên bản giả lập riêng; người giữ mã bỏ lệnh cấm nhúng máy 880 và khai báo tên miền ở cả hai máy. Chỉ còn thiếu **ngày hoàn thành** | CA-01, CA-05, CA-07 |
 
 ### 12.2 Câu hỏi mới phát hiện khi viết đặc tả
 

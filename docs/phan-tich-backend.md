@@ -31,7 +31,7 @@ Repo hiện **chưa có mã**. Tài liệu đề xuất ghi "Công nghệ: chố
   3. Bình luận, thích, đếm lượt đọc của khách không đăng nhập → dựa vào mã thiết bị, mà mã này giả mạo được; cần thêm lớp giới hạn theo IP (mục 9, 11).
   4. Đếm 3 chỉ số thành công đúng định nghĩa đã duyệt (mục 9).
   5. Không bao giờ để lộ số điện thoại và email ra trang công khai → tách hẳn kiểu dữ liệu công khai và nội bộ (mục 11).
-- **Bốn câu ảnh hưởng cấu trúc dữ liệu đã được An Yênnn chốt ngày 16/12/2026**: quên mật khẩu lấy lại qua email; tài khoản bị từ chối sửa hồ sơ và gửi lại; giáo viên rút được bài chờ duyệt khi chưa có Biên tập viên mở xem; Biên tập viên và Admin được tự duyệt bài của mình. Các câu 5–13 cũng đã được chốt cùng ngày. Hai câu phát sinh (14–15) cũng đã chốt. Còn chờ: danh sách 34 tỉnh và việc duyệt bản nháp điều khoản.
+- **Bốn câu ảnh hưởng cấu trúc dữ liệu đã được An Yênnn chốt ngày 16/12/2026**: quên mật khẩu lấy lại qua email; tài khoản bị từ chối sửa hồ sơ và gửi lại; giáo viên rút được bài chờ duyệt khi chưa có Biên tập viên mở xem; Biên tập viên và Admin được tự duyệt bài của mình. Các câu 5–13 cũng đã được chốt cùng ngày. Hai câu phát sinh (14–15) cũng đã chốt. Danh sách 34 tỉnh đã có (22/12/2026). Còn chờ việc duyệt bản nháp điều khoản.
 
 ---
 
@@ -648,7 +648,7 @@ Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nh�
 | 8 | Lý, Hóa, Sinh "mặc định gắn THPT" nghĩa là gì? | **Chỉ** THPT. Bài THCS về các nội dung này chọn môn KHTN |
 | 9 | Biên tập viên, Admin có nhận thông báo việc mới không? | Trong web ngay khi có việc; email tóm tắt việc còn tồn mỗi sáng ngày làm việc |
 | 10 | Báo cáo mục tiêu có trừ bài về sau bị gỡ không? | **Không trừ**. (Tôi từng đề xuất trừ; An Yênnn chọn không trừ) |
-| 11 | Nguồn danh sách 34 tỉnh thành | An Yênnn gửi tệp sau (còn chờ) |
+| 11 | Nguồn danh sách 34 tỉnh thành | Đã có 22/12/2026: `References/danh-sach-34-tinh-thanh.md` |
 | 12 | Ai soạn điều khoản đăng ký? | Claude soạn nháp, An Yênnn và BITEX duyệt. Bản nháp: `docs/dieu-khoan-dang-ky-v1.md` (còn chờ duyệt) |
 | 13 | Xoá tài khoản: bài đã xuất bản xử lý thế nào? | Giữ bài cùng tên tác giả; xoá số điện thoại, email, mật khẩu |
 | 14 | Xoá tài khoản: ảnh trong bài đã xuất bản, trang tác giả, nháp và bài chưa xuất bản? (phát sinh từ câu 13) | Giữ ảnh trong bài, chỉ dùng cho bài đó; giữ trang tác giả, ghi "Tác giả không còn hoạt động trên tạp chí"; nháp và bài chưa xuất bản xoá theo tài khoản |
@@ -674,7 +674,7 @@ Ra mắt cuối tháng 4/2027 (đổi từ tháng 6/2027, 22/12/2026), đủ 9 p
 ## 15. Việc còn chờ
 
 **Chờ An Yênnn**
-- Gửi danh sách 34 tỉnh thành; điền thông tin liên hệ và ngày hiệu lực cho `docs/dieu-khoan-dang-ky-v1.md`.
+- Điền thông tin liên hệ và ngày hiệu lực cho `docs/dieu-khoan-dang-ky-v1.md`.
 
 **Chờ IT**
 - Năm thông tin ở mục 12.4.

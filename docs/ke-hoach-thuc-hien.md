@@ -37,23 +37,23 @@ Tài liệu này chia việc xây dựng BITEXEDU JOURNAL thành giai đoạn, m
 
 ### 1.1 Mức khả thi
 
-**Mốc này rất gấp với 2–3 người.** G2–G5 có 52 task, từ 04/01 đến 09/04 còn khoảng 13 tuần làm việc sau khi trừ một tuần Tết. Như vậy mỗi task chỉ có trung bình **khoảng 2,5–4 ngày công**, gồm cả kiểm thử và sửa lỗi. Các task lớn như trình soạn thảo, hình minh họa và báo cáo có thể cần nhiều hơn. Đây là phép chia trung bình, chưa phải ước lượng từng task.
+**Mốc này rất gấp với 2–3 người.** G2–G5 có 52 task, từ 04/01 đến 09/04 còn khoảng 13 tuần làm việc sau khi trừ một tuần Tết. Như vậy mỗi task chỉ có trung bình **khoảng 2,5–4 ngày công**, gồm cả kiểm thử và sửa lỗi. Các task lớn như trình soạn thảo, hình minh họa và báo cáo có thể cần nhiều hơn. Phép tính lấy 2–3 người toàn thời gian, 5 ngày mỗi tuần; đây là trung bình, chưa phải ước lượng từng task.
 
 Vì vậy kế hoạch đặt ba mốc kiểm tra. Mốc nào không đạt thì An Yênnn quyết định ngay, không đợi tới tháng 4:
 
 | Mốc | Phải đạt | Nếu không đạt |
 |---|---|---|
-| **29/01/2027** | Điều kiện kết thúc G2; đã có ngày phát hành từ người giữ mã | Thêm người, hoặc hoãn các điểm ở mục 7 |
+| **29/01/2027** | Điều kiện kết thúc G2; đã có ngày đưa lệnh mới lên từ người giữ mã | Thêm người, hoặc hoãn các điểm ở mục 7 |
 | **05/03/2027** | Điều kiện kết thúc G3 | Chọn: ra mắt hai đợt (phần cốt lõi trước), hoặc lùi ngày |
-| **31/03/2027** | Giả lập đã phát hành; G4 đã kết thúc | Chọn lại ngày ra mắt |
+| **31/03/2027** | Giả lập đã có lệnh mới; G4 đã kết thúc | Chọn lại ngày ra mắt |
 
 Khi chậm, **không rút ngắn G6**: đây là lúc duy nhất kiểm tra bảo mật, sao lưu và cho giáo viên thật dùng trước khi mở công khai.
 
 **Bốn việc cần làm ngay, vì phải chờ người ngoài đội:**
-1. Hỏi người giữ mã có phát hành trước **31/03/2027** được không. Cam kết hiện có chỉ là "trước tháng 6/2027" (câu M27).
-2. Báo người giữ mã: **máy fx-880BTG PLUS hiện không nhúng được vào trang nào** (mục 2, P1).
+1. Xin người giữ mã **ngày hoàn thành** (trước 31/03/2027) cho ba việc đã chốt: đưa lệnh mới của phương án C vào, bỏ lệnh cấm nhúng của máy fx-880BTG PLUS (mục 2, P1), khai báo `https://bitexedujournal.com` ở cả hai máy. Cam kết hiện có chỉ là "trước tháng 6/2027" (M27).
+2. **Đăng ký tên miền `bitexedujournal.com`** (T0.04). Tên miền chặn HTTPS, xác thực email và khai báo với giả lập.
 3. Gửi IT bộ câu hỏi về máy chủ và email (T0.03).
-4. Chốt tên miền (T0.04). Tên miền chặn HTTPS, xác thực email và khai báo với giả lập.
+4. Phân công 2–3 người vào các luồng việc ở mục 5 (T0.01).
 
 ---
 
@@ -113,11 +113,11 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 
 | Mã | Module | Công việc | Đặc tả | Sau | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|
-| T0.01 | Điều kiện | Chốt nhân sự: ai làm giao diện, máy chủ, nội dung, kiểm thử | K1 | – | Mỗi module ở mục 3 có một người chịu trách nhiệm. Biết từng người làm toàn thời gian hay không; mức khả thi ở mục 1.1 được tính lại |
+| T0.01 | Điều kiện | Chốt nhân sự: ai làm giao diện, máy chủ, nội dung, kiểm thử | K1 | – | Mỗi module ở mục 3 có một người chịu trách nhiệm. Biết từng người giữ luồng nào; mức khả thi ở mục 1.1 được tính lại |
 | T0.02 | Điều kiện | Duyệt các điểm [Đề xuất] trong đặc tả (khoảng 140 chỗ), chia theo lô: tài khoản, Studio, duyệt bài, Cổng đọc, tương tác, Admin | K7 | – | Mỗi điểm được ghi duyệt, sửa hoặc bỏ trong đặc tả. Mỗi lô xong trước khi giai đoạn dùng lô đó bắt đầu |
 | T0.03 | Điều kiện | Gửi IT bộ câu hỏi: hệ điều hành, CPU, RAM, đĩa; chỗ đặt sao lưu; đường quản trị; SMTP và hạn mức gửi; giấy phép AGPLv3 | M6, M7 | – | Có trả lời bằng văn bản cho từng câu. Máy có tối thiểu 4GB RAM. Biết có gửi được khoảng 15.000 thư mỗi tuần hay không |
-| T0.04 | Điều kiện | Chốt tên miền chính thức và tên miền máy thử | M1 | – | Tên miền đã đăng ký; người phụ trách sửa được bản ghi DNS |
-| T0.05 | Điều kiện | Nhận danh sách 34 tỉnh thành | M4 | – | Có tệp trong repo, đúng 34 dòng, không trùng |
+| T0.04 | Điều kiện | Đăng ký `bitexedujournal.com` (tên đã chốt 22/12/2026, chưa đăng ký); chọn tên miền máy thử | M1 | – | Tên miền đã đăng ký; người phụ trách sửa được bản ghi DNS |
+| T0.05 | Điều kiện | Nhận danh sách 34 tỉnh thành. **Xong 22/12/2026** | M4 | – | `References/danh-sach-34-tinh-thanh.md`: đúng 34 dòng, không trùng (đã kiểm tra) |
 | T0.06 | Điều kiện | Hoàn tất điều khoản phiên bản 1 | M5 | – | Đã điền thông tin liên hệ, ngày hiệu lực; pháp chế đã đọc, hoặc An Yênnn ghi rõ là không cần |
 | T0.07 | Điều kiện | Quyết định ai vẽ bổ sung hình minh họa | M2 | – | Có tên người vẽ, hoặc quyết định ra mắt chỉ dùng hình từ nguồn miễn phí |
 | T0.08 | Điều kiện | Cập nhật tài liệu còn lại theo trả lời của IT: bản backend mục 3.4e, 6, 12.2; cách nhập cấp học ở TK-02, TK-03 (nay tự điền từ khối dạy) | M8 | T0.03 | Không còn chỗ mâu thuẫn đã nêu; tài liệu đề xuất đã đăng lại artifact |
@@ -139,7 +139,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T1.07 | Giả lập | Viết lệnh `keylog`, sự kiện `keylog-changed` cho cả hai máy | CA-07 | T1.06 | Hai máy trả về cùng định dạng theo CA-07, chỉ dùng tên phím vật lý (P2, P4). Gửi lại chuỗi `key` vào `highlight` thì số phím trả về bằng số phím trong keylog |
 | T1.08 | Giả lập | Viết lệnh `screenshot` cho cả hai máy | CA-07 | T1.06 | Ảnh PNG khớp màn hình LCD ở ít nhất: phép tính thường, phân số, bảng giá trị, màn hình báo lỗi |
 | T1.09 | Giả lập | Mô-đun `casio-bridge` và trang thử nghiệm | CA-07 | T1.07, T1.08 | Trang thử chạy đủ 5 lệnh và sự kiện trên bản sao hai máy. Sai origin bị bỏ qua. Máy không trả lời sau 3 giây thì báo, không treo |
-| T1.10 | Giả lập | An Yênnn gửi bộ bàn giao cho người giữ mã | CA-07 | T1.09 | Người giữ mã xác nhận đã chạy được trang thử và **hẹn ngày phát hành** (chậm nhất 31/03/2027) |
+| T1.10 | Giả lập | An Yênnn gửi bộ bàn giao cho người giữ mã | CA-07 | T1.09 | Người giữ mã xác nhận đã chạy được trang thử và **hẹn ngày đưa lên** (chậm nhất 31/03/2027) |
 | T1.11 | Studio | Thử nghiệm trình soạn thảo: mã khối và góp ý theo khối | ST-12, DB-03 | – | Tách, gộp, kéo, chép dán, hoàn tác: mã khối không trùng, góp ý vẫn bám đúng khối. Không đạt thì đổi thư viện trước khi vào G3 |
 | T1.12 | Cổng đọc | Thử nghiệm in: công thức trong hình minh họa, chuỗi phím | CD-08, ST-07 | – | In ra PDF trên Chrome, Safari, Firefox không mất hoặc lệch công thức. Chỗ không đạt có cách thay thế |
 
@@ -243,7 +243,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T6.02 | Nghiệm thu | Rà soát bảo mật | 10.1 | T6.01 | Không còn lỗi mức nghiêm trọng hoặc cao. Thư viện, nhất là Next.js, đã cập nhật bản vá |
 | T6.03 | Nghiệm thu | Thử tải với 15.000 tài khoản và một đợt email tuần | QT-03, 10.3 | T6.01 | Gửi hết đợt thư trong thời gian đã định mà trang vẫn dùng được. Ghi lại RAM và thời gian đo được, thay cho số ước lượng ở bản backend |
 | T6.04 | Hạ tầng | Máy thật, sao lưu, giám sát | 10.7 | T0.03, T2.02 | Khôi phục được cả dữ liệu và tệp lên một máy khác từ bản sao lưu nằm ngoài máy chủ. Cảnh báo thử tới được IT |
-| T6.05 | Giả lập | Người giữ mã phát hành và khai báo tên miền | M1, CA-07 | T0.04, T1.10, T6.04 | Trên tên miền thật, **cả hai máy** nhúng được, chèn được khối và bấm thử được |
+| T6.05 | Giả lập | Người giữ mã đưa lệnh mới lên, bỏ cấm nhúng máy 880, khai báo tên miền | M1, CA-07 | T0.04, T1.10, T6.04 | Trên tên miền thật, **cả hai máy** nhúng được, chèn được khối và bấm thử được |
 | T6.06 | Nghiệm thu | Thử trên thiết bị thật | 10.4 | T6.01 | Đạt trên iPhone, Android, máy tính bảng nằm ngang, máy tính. Danh sách thiết bị và trình duyệt được ghi lại |
 | T6.07 | Nội dung | Tài liệu hướng dẫn cho giáo viên, BTV, Admin, IT | – | T5.13, T5.11 | Người chưa dùng lần nào làm theo được. Tệp docx, pptx dùng font Arial |
 | T6.08 | Nội dung | Tập huấn 3–5 BTV và Admin | – | T6.07 | Mỗi người tự duyệt, trả về, từ chối một bài và xử lý một bình luận trên máy thử |
@@ -338,10 +338,10 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 | # | Rủi ro | Dấu hiệu nhận biết | Cách giảm |
 |---|---|---|---|
 | R1 | Không kịp mốc tháng 4/2027 với 2–3 người (**khả năng cao**) | Không đạt một trong ba mốc kiểm tra ở mục 1.1 | Quyết định tại mốc kiểm tra; dùng danh sách hoãn dưới đây |
-| R2 | Giả lập phát hành muộn hoặc thiếu | Người giữ mã chưa hẹn ngày vào 29/01 | Bàn giao sớm (T1.10). An Yênnn đã chốt không có phương án dự phòng, nên nếu tới 31/03 chưa phát hành thì cần báo ngay để quyết định lại |
+| R2 | Lệnh mới lên giả lập muộn hoặc thiếu | Người giữ mã chưa hẹn ngày vào 29/01 | Bàn giao sớm (T1.10). An Yênnn đã chốt không có phương án dự phòng, nên nếu tới 31/03 chưa có thì cần báo ngay để quyết định lại. **[Đề xuất]** Khi đó xét phương án A (bản sao giả lập trên tên miền tạp chí): đã thử 22/12/2026, lấy được keylog của cả hai máy mà không sửa mã; phần chụp LCD thành ảnh chưa thử, và cần người giữ mã cho phép chép |
 | R3 | Không gửi được 15.000 thư/tuần miễn phí | IT không xác nhận hạn mức; thư thử vào mục Spam | Kiểm tra từ G2 (T2.13), không đợi G5. Nếu phải trả phí thì An Yênnn quyết định, vì khác ràng buộc "chỉ dùng tài nguyên miễn phí" |
 | R4 | Trình soạn thảo khó hơn dự kiến | T1.11 không đạt | Thử nghiệm trước G3; tách thành nhiều task nhỏ |
-| R5 | Chưa có tên miền | T0.04 chưa xong vào 08/01 | Lập trình trên máy cá nhân vẫn làm được. T2.02, T2.13, T6.05 thì phải chờ |
+| R5 | Tên miền chưa đăng ký, hoặc đã có người khác đăng ký | T0.04 chưa xong vào 08/01 | Đăng ký ngay. Lập trình trên máy cá nhân vẫn làm được; T2.02, T2.13, T6.05 thì phải chờ |
 | R6 | Thiếu ảnh bìa, hình minh họa, bài khi ra mắt | T3.13 chưa đạt vào cuối tháng 3 | Luồng D chạy song song. Ảnh bìa là bắt buộc khi gửi duyệt, nên thiếu kho ảnh sẽ cản giáo viên |
 
 **Danh sách có thể hoãn sau ra mắt nếu chậm tiến độ.** Chỉ gồm các điểm còn là [Đề xuất], nên hoãn không trái quyết định nào đã chốt. Việc hoãn vẫn cần An Yênnn đồng ý:
@@ -357,14 +357,14 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 
 | # | Cần gì | Ai | Hạn đề xuất | Chặn task |
 |---|---|---|---|---|
-| M1 | Tên miền | An Yênnn | 08/01/2027 | T2.02, T2.13, T6.05 |
+| M1 | Đăng ký tên miền `bitexedujournal.com` (tên đã chốt) | An Yênnn | 08/01/2027 | T2.02, T2.13, T6.05 |
 | M2 | Ai vẽ hình minh họa | An Yênnn | 29/01/2027 | T3.13 |
 | M3 | Logo cho nền tối | An Yênnn | Sau ra mắt; sớm hơn nếu chân trang dùng nền đậm | Chế độ tối |
-| M4 | Danh sách 34 tỉnh | An Yênnn | 08/01/2027 | T2.10, kéo theo T2.05 |
+| M4 | Danh sách 34 tỉnh | An Yênnn | **Đã có 22/12/2026** | – |
 | M5 | Thông tin liên hệ, ngày hiệu lực của điều khoản | An Yênnn | 31/03/2027. Trước đó dùng bản nháp trên máy thử | T6.09 |
 | M6, M7 | Máy chủ, AGPLv3, email | IT | 08/01/2027 | T2.02, T2.13, T6.04 |
 | M8 | Cập nhật ước lượng tài nguyên | Claude, sau khi có M6, M7 | 1 tuần sau khi IT trả lời | T0.08 |
-| M27 | Xác nhận phát hành giả lập trước 31/03/2027 | Người giữ mã, An Yênnn hỏi | 08/01/2027 | T1.10, T6.05, T6.09 |
+| M27 | Ngày người giữ mã hoàn thành ba việc ở giả lập, trước 31/03/2027 | Người giữ mã, An Yênnn hỏi | 08/01/2027 | T1.10, T6.05, T6.09 |
 
 ---
 
@@ -372,7 +372,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 
 | # | Câu hỏi | Trả lời |
 |---|---|---|
-| K1 | Số người lập trình | 2–3 người. Chưa rõ ai làm phần nào, toàn thời gian hay không: làm rõ ở T0.01 |
+| K1 | Số người lập trình | 2–3 người, **toàn thời gian**. Chưa rõ ai làm phần nào: làm rõ ở T0.01 |
 | K2 | Ngày ra mắt | Càng sớm càng tốt: **tháng 4/2027, đủ 9 phân hệ** (đổi quyết định tháng 6/2027; Claude đã nêu rủi ro cao). Mức mục tiêu vẫn tính cho tháng 7–12/2027. Claude đặt vào 26–29/4 |
 | K3 | Thí điểm | Có. Tài khoản thí điểm **tính vào** 15.000. Bài được giữ, tính theo tháng xuất bản |
 | K4 | Số bài có sẵn khi ra mắt | Khoảng 10 bài |
