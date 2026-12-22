@@ -46,13 +46,13 @@ Giáo viên đang chia sẻ cách dùng máy tính CASIO rải rác trên Facebo
 
 ## 4. Kết quả mong muốn
 
-Ra mắt **tháng 6/2027**, đủ 9 phân hệ ở mục 7.
+Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ ở mục 7 (đổi từ tháng 6/2027, chốt 22/12/2026). Trước đó thí điểm với một nhóm nhỏ tác giả; khi ra mắt có sẵn khoảng 10 bài.
 
 **Chỉ số thành công.** Giai đoạn đầu là tháng 7–12/2027. "Tháng 1–3" là tháng 7–9/2027, "tháng 4–6" là tháng 10–12/2027.
 
 | Chỉ số | Cách đếm | Mức mục tiêu |
 |---|---|---|
-| Giáo viên đăng ký | Tài khoản giáo viên, gồm cả nhận tin và tác giả, đăng ký từ khi ra mắt. Không tính nhân viên BITEX. | **15.000 tài khoản** tính đến hết 31/12/2027 |
+| Giáo viên đăng ký | Tài khoản giáo viên, gồm cả nhận tin và tác giả, đăng ký từ khi ra mắt, cộng tài khoản thí điểm trước ra mắt. Không tính nhân viên BITEX. | **15.000 tài khoản** tính đến hết 31/12/2027 |
 | Giáo viên hoạt động | Tác giả có ít nhất 1 bài xuất bản trong tháng | Tháng 1–3: ≥ 10 người. Tháng 4–6: ≥ 15 người |
 | Số bài xuất bản | Bài được duyệt và xuất bản trong tháng. Bản sửa của bài cũ không tính là bài mới. Bài về sau bị gỡ vẫn tính vào tháng xuất bản | Tháng 1–3: ≥ 15 bài/tháng. Tháng 4–6: ≥ 25 bài/tháng |
 | Lượt đọc | Lượt mở trang bài, không tính tác giả và nhân viên BITEX. Mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày | Tháng 1–3: trung bình ≥ 150 lượt/bài trong 30 ngày đầu. Tháng thứ 6: ≥ 5.000 lượt/tháng |
@@ -210,7 +210,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 
 **Ràng buộc:**
 - Máy tính giả lập là sản phẩm riêng của BITEX. Tạp chí không sửa trực tiếp mã giả lập.
-- Phía tạp chí viết các lệnh còn thiếu, rồi gửi người giữ mã đưa vào giả lập. Việc này chắc chắn xong trước tháng 6/2027, nên khi ra mắt không có phương án dự phòng.
+- Phía tạp chí viết các lệnh còn thiếu, rồi gửi người giữ mã đưa vào giả lập. Cam kết hiện có là xong trước tháng 6/2027; ra mắt dời lên cuối tháng 4/2027 nên cần xác nhận lại (**[Mở]** câu 8). Khi ra mắt không có phương án dự phòng.
 - Chuỗi phím trên trang bài và bản In/PDF vẫn hiển thị đúng khi trang giả lập bên ngoài không truy cập được.
 
 **[Mở]** câu 1.
@@ -285,7 +285,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - Mỗi tuần (sáng thứ Bảy, Admin chỉnh được) nhận một email liệt kê các bài mới thuộc môn và lớp đã chọn.
   - Tuần không có bài mới phù hợp thì không gửi.
   - Tác giả cũng nhận email này nếu chọn môn, lớp quan tâm.
-  - Trong nội dung email chỉ có đường dẫn để đổi môn, lớp.
+  - Trong nội dung email có đường dẫn mở từng bài và đường dẫn đổi môn, lớp. Hiệu quả đo bằng lượt bấm vào bài.
   - Việc ngừng nhận tin do hòm thư của người nhận đảm nhận: Gmail và các hòm thư khác tự hiện nút "Hủy đăng ký" cạnh tên người gửi. Google bắt buộc điều này khi gửi khoảng 5.000 thư trở lên mỗi ngày tới Gmail; thiếu thì thư có thể vào mục Spam hoặc bị từ chối.
 - **Khách bình luận** không có tài khoản nên không nhận email khi được trả lời.
 
@@ -304,3 +304,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 **Phát sinh ngày 21/12/2026** (từ mục tiêu 15.000 tài khoản và nhóm giáo viên nhận tin):
 
 7. **Gửi email ở quy mô lớn.** 15.000 người nhận tin tương ứng khoảng 15.000 email mỗi tuần. Cần IT xác nhận máy chủ công ty gửi được khối lượng này mà không bị coi là thư rác. Nếu phải dùng dịch vụ gửi email bên ngoài, khối lượng này có thể vượt giới hạn gói miễn phí, tức là va với ràng buộc "chỉ dùng tài nguyên miễn phí".
+
+**Phát sinh ngày 22/12/2026** (ra mắt dời lên cuối tháng 4/2027):
+
+8. Người giữ mã có phát hành bản giả lập mới trước 31/3/2027 được không? Bản này phải cho phép nhúng máy fx-880BTG PLUS, vì máy này hiện chưa nhúng được.

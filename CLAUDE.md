@@ -12,7 +12,7 @@ Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tê
 
 - `docs/phan-tich-frontend.md`, `docs/phan-tich-backend.md`: bản phân tích frontend và backend để An Yênnn xem lại; nếu khác tài liệu đề xuất thì theo tài liệu đề xuất.
 - `docs/dac-ta-he-thong.md`: đặc tả hệ thống (Spec) tổng hợp từ các tài liệu trên: chức năng có mã (CD, TK, ST, CA, PL, DB, TT, AD, TB, QT), máy trạng thái, dữ liệu, quyền, câu hỏi mở M1–M26, kiểm thử chấp nhận. Nếu khác tài liệu đề xuất thì theo tài liệu đề xuất. Khi một câu hỏi được chốt, cập nhật cả tệp này.
-- `docs/ke-hoach-thuc-hien.md`: kế hoạch thực hiện (chờ An Yênnn duyệt): giai đoạn G0–G7, task mã `Tx.yy`, thứ tự, tiêu chí hoàn thành, câu hỏi K1–K9. Mốc ngày tính lùi từ tháng 6/2027, chưa dựa trên nhân sự. Khi một câu K được trả lời, cập nhật cả tệp này.
+- `docs/ke-hoach-thuc-hien.md`: kế hoạch thực hiện (chờ An Yênnn duyệt): giai đoạn G0–G7, task mã `Tx.yy`, thứ tự, tiêu chí hoàn thành, mốc kiểm tra tiến độ. K1–K9 đã trả lời 22/12/2026 (mục 9). Mốc ngày tính lùi từ cuối tháng 4/2027.
 - `docs/de-xuat-tong-quan.html`: tài liệu đề xuất tổng quan, một tệp HTML tự chứa (CSS nội tuyến, SVG nội tuyến, không có tệp phụ). Đây là **nguồn sự thật** cho mọi quyết định.
   - Mục 1 liệt kê các quyết định đã chốt.
   - Mục 14 liệt kê các câu hỏi còn mở.
@@ -76,7 +76,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
 
 - **Người dùng và quy mô (chốt 21/12/2026):**
   - Có 3–5 Biên tập viên.
-  - Giáo viên có hai nhóm. **Giáo viên nhận tin** đăng ký chỉ để nhận tin, không cần Admin duyệt, chọn môn và lớp quan tâm, mỗi tuần nhận một email tóm tắt bài mới. **Giáo viên tác giả** viết bài và phải được Admin duyệt. Giáo viên nhận tin muốn viết bài thì nâng lên ngay trên tài khoản đó (bổ sung hồ sơ, gửi duyệt). Email tuần chỉ có đường dẫn đổi môn, lớp; nút hủy do hòm thư tự hiện (cần List-Unsubscribe một lần bấm theo quy định gửi số lượng lớn của Gmail). Trang Cộng đồng: xếp hạng chỉ gồm tác giả, thêm con số tổng giáo viên đã đăng ký.
+  - Giáo viên có hai nhóm. **Giáo viên nhận tin** đăng ký chỉ để nhận tin, không cần Admin duyệt, chọn môn và lớp quan tâm, mỗi tuần nhận một email tóm tắt bài mới. **Giáo viên tác giả** viết bài và phải được Admin duyệt. Giáo viên nhận tin muốn viết bài thì nâng lên ngay trên tài khoản đó (bổ sung hồ sơ, gửi duyệt). Email tuần có đường dẫn mở từng bài và đường dẫn đổi môn, lớp; đo bằng lượt bấm, không đo tỉ lệ mở; nút hủy do hòm thư tự hiện (cần List-Unsubscribe một lần bấm theo quy định gửi số lượng lớn của Gmail). Trang Cộng đồng: xếp hạng chỉ gồm tác giả, thêm con số tổng giáo viên đã đăng ký.
   - Mục tiêu và quy mô: 15.000 tài khoản giáo viên từ khi ra mắt đến hết 2027. Thêm chỉ số duyệt đúng hạn (≥ 90% bài có kết quả trong 3 ngày làm việc). Đếm 15.000 gồm cả nhận tin và tác giả, không tính nhân viên BITEX. Email tuần không gửi khi không có bài mới; tác giả nhận nếu chọn môn, lớp. Môn, lớp quan tâm chọn từ chính danh mục môn, lớp của tạp chí. Giáo viên nhận tin không cần đồng ý điều khoản; điều khoản chỉ áp dụng khi đăng ký viết bài hoặc nâng lên tác giả. Mức lượt đọc nâng lên ≥ 150 lượt/bài trong 30 ngày đầu (tháng 1–3) và ≥ 5.000 lượt/tháng vào tháng thứ 6.
   - Email không bao giờ hiển thị công khai (đã chốt).
   - Tài khoản có hai trạng thái tách riêng: **trạng thái tài khoản** (Hoạt động, Tạm khóa, Đã xoá) quyết định đăng nhập; **quyền viết bài** (Chưa xin, Chờ duyệt, Đã duyệt, Từ chối) quyết định gửi bài duyệt. Chi tiết ở `docs/dac-ta-he-thong.md` mục 5.1.
@@ -90,6 +90,11 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Email tuần: sáng thứ Bảy từ 8 giờ, Admin chỉnh được; "bài mới" tính từ lần gửi trước. Duyệt đúng hạn: cùng số ngày với mốc quá hạn, hạn lưu lúc gửi, mỗi lần gửi tính riêng, không tính lần rút về.
   - `docs/intent.md` chỉ ghi hành vi và mục đích. Chi tiết cài đặt ghi ở `docs/phan-tich-*` và tài liệu đề xuất.
 
+- **Ra mắt và kế hoạch (chốt 22/12/2026):**
+  - Ra mắt **cuối tháng 4/2027, đủ 9 phân hệ** (đổi từ tháng 6/2027). Mức mục tiêu vẫn tính cho tháng 7–12/2027. Đội lập trình 2–3 người.
+  - Có thí điểm trước ra mắt: tài khoản tính vào 15.000, bài được giữ và tính theo tháng xuất bản. Khi ra mắt có sẵn khoảng 10 bài.
+  - Tám phím 880 chưa có trong `KEYMAP` giữ tên máy 880. Các điểm [Đề xuất] trong đặc tả duyệt theo từng lô.
+  - Còn mở M27: người giữ mã có phát hành trước 31/3/2027 được không (cam kết cũ là trước tháng 6/2027).
 - **Công nghệ (chốt một phần 16/12/2026, chi tiết ở `docs/phan-tich-backend.md` mục 3):**
   - Máy chủ của công ty, IT vận hành (không dùng VPS 220 nghìn đồng/tháng).
   - PostgreSQL; Go + Gin cho API và việc nền; Asynq + Valkey (không dùng Redis) kèm bảng outbox; SeaweedFS (không dùng MinIO vì bản cộng đồng không còn bảo trì); Cloudflare + Nginx một cổng; Docker.

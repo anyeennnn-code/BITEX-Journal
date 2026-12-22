@@ -58,7 +58,7 @@ BITEXEDU JOURNAL là tạp chí trực tuyến. Giáo viên viết và chia sẻ
 
 ### 1.2 Phạm vi ra mắt
 
-Ra mắt **tháng 6/2027**, đủ 9 phân hệ:
+Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027, chốt 22/12/2026):
 
 | # | Phân hệ | Chức năng chính |
 |---|---|---|
@@ -748,7 +748,7 @@ Studio dùng trên máy tính và máy tính bảng nằm ngang. Trên điện t
 - fx-580VN X: https://bitex-calculator-beta.netlify.app/
 - fx-880BTG PLUS: https://fx880btgplus.netlify.app/
 
-Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage` qua `bridge.js`. Giả lập hiện có 3 lệnh `hello`, `export`, `highlight`. Đã chọn **phương án C**: phía tạp chí viết thêm lệnh `keylog`, `screenshot` và sự kiện `keylog-changed`, rồi gửi người giữ mã đưa vào. Các lệnh mới chắc chắn có trước tháng 6/2027, nên khi ra mắt không có phương án dự phòng.
+Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage` qua `bridge.js`. Giả lập hiện có 3 lệnh `hello`, `export`, `highlight`. Đã chọn **phương án C**: phía tạp chí viết thêm lệnh `keylog`, `screenshot` và sự kiện `keylog-changed`, rồi gửi người giữ mã đưa vào. Cam kết hiện có là các lệnh mới xong trước tháng 6/2027; ra mắt dời lên cuối tháng 4/2027 nên cần xác nhận lại (**[Mở]** M27). Khi ra mắt không có phương án dự phòng.
 
 **CA-01 Mở giả lập trong Studio**
 - **Ai:** người đang soạn bài.
@@ -811,7 +811,9 @@ máy → trang: { bitex: 'screenshot', id, ok: true,
 máy → trang: { bitex: 'keylog-changed', count }   (máy tự báo khi có phím mới)
 ```
 
-- Dữ liệu `keylog` trùng định dạng nút "Tải JSON" hiện có của giả lập.
+- Hai máy đang xuất JSON khác định dạng (kiểm tra 22/12/2026), nên lệnh `keylog` phải đổi cả hai về định dạng trên. `keys` chỉ ghi phím vật lý; SHIFT là một bước riêng, để so được với số phím `highlight` trả về.
+- Tám phím 880 chưa có trong `KEYMAP` giữ tên máy 880 (chốt 22/12/2026, cần người giữ mã đồng ý): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
+- Máy 880BTG PLUS đang cấm nhúng khung (`X-Frame-Options: DENY`, `frame-ancestors 'none'`); người giữ mã phải đổi.
 - Trường `key` phải trùng tên phím mà `highlight` nhận, tức **bộ tên phím của fx-580VN X cho cả hai máy** (ví dụ `cursor-left`, `delete`, `equals`).
 - Origin được phép khai báo trong meta `bitex-export-origins` của cả hai máy. Cần tên miền chính thức (**[Mở]** M1).
 - **Bộ bàn giao cho người giữ mã:** bản mô tả thay đổi, tệp sửa đổi cho cả hai máy, trang thử nghiệm, danh sách phím 880 còn thiếu trong `KEYMAP`.
@@ -1082,9 +1084,9 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
   - "Bài mới" là bài xuất bản lần đầu kể từ lần gửi trước (chốt 22/12/2026); **[Đề xuất]** bản sửa không tính; bài đã gỡ không có.
   - **[Đề xuất]** Bài khớp khi cùng môn và có ít nhất một lớp nằm trong lớp đã chọn.
 - **Tuần không có bài mới phù hợp:** không gửi.
-- **Liên kết trong thư:** chỉ có đường dẫn đổi môn, lớp (TK-09).
+- **Liên kết trong thư** (chốt 22/12/2026): đường dẫn mở từng bài và đường dẫn đổi môn, lớp (TK-09). Không có đường dẫn hủy đăng ký.
 - **Hủy đăng ký:** do hòm thư tự hiện nút "Hủy đăng ký" cạnh tên người gửi. Thư phải có tiêu đề `List-Unsubscribe` hỗ trợ hủy một lần bấm (Google bắt buộc với người gửi khoảng 5.000 thư/ngày trở lên tới Gmail; thiếu thì thư có thể vào Spam hoặc bị từ chối).
-- **Thời điểm gửi** (chốt 22/12/2026): sáng **thứ Bảy**, bắt đầu lúc 8 giờ, gửi rải trong vài giờ. Admin chỉnh được ngày và giờ. Đây là giả định chưa có số liệu; đo tỉ lệ mở thư trong 3 tháng đầu rồi chỉnh.
+- **Thời điểm gửi** (chốt 22/12/2026): sáng **thứ Bảy**, bắt đầu lúc 8 giờ, gửi rải trong vài giờ. Admin chỉnh được ngày và giờ. Đây là giả định chưa có số liệu; đo lượt bấm vào bài từ thư trong 3 tháng đầu rồi chỉnh (chốt 22/12/2026, không đo tỉ lệ mở thư).
 - **Khả năng gửi 15.000 thư/tuần:** **[Mở]** M7.
 
 ---
@@ -1095,7 +1097,7 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 
 | Chỉ số | Cách đếm | Mức mục tiêu |
 |---|---|---|
-| Giáo viên đăng ký | Tài khoản giáo viên (nhận tin và tác giả) đăng ký từ khi ra mắt; không tính nhân viên BITEX | 15.000 đến hết 31/12/2027 |
+| Giáo viên đăng ký | Tài khoản giáo viên (nhận tin và tác giả) đăng ký từ khi ra mắt, cộng tài khoản thí điểm trước ra mắt (chốt 22/12/2026); không tính nhân viên BITEX | 15.000 đến hết 31/12/2027 |
 | Giáo viên hoạt động | Giáo viên tác giả có ít nhất 1 bài xuất bản lần đầu trong tháng; không tính BTV, Admin | Tháng 1–3: ≥ 10. Tháng 4–6: ≥ 15 |
 | Số bài xuất bản | Bài xuất bản lần đầu trong tháng; bản sửa không tính; bài về sau bị gỡ **vẫn tính**; gồm cả bài của BTV, Admin (báo cáo tách riêng) | Tháng 1–3: ≥ 15 bài/tháng. Tháng 4–6: ≥ 25 bài/tháng |
 | Lượt đọc | Theo QT-20 | Tháng 1–3: trung bình ≥ 150 lượt/bài trong 30 ngày đầu. Tháng thứ 6: ≥ 5.000 lượt/tháng |
@@ -1222,7 +1224,7 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 | Máy chủ email | Máy chủ → hòm thư | Thông báo, tóm tắt buổi sáng, tóm tắt hằng tuần, đặt lại mật khẩu | **[Mở]** M7. Cần `List-Unsubscribe` một lần bấm cho email tuần |
 | YouTube | Trình duyệt | Nhúng video | **[Đề xuất]** Chỉ lưu mã video |
 | Cloudflare | Người dùng → máy chủ | Chặn tấn công, đệm trang công khai | **[Đề xuất]** Xoá đệm khi bài được duyệt, gỡ |
-| Người giữ mã giả lập | Ngoài hệ thống | Bộ bàn giao phương án C (CA-07) | Có trước tháng 6/2027 |
+| Người giữ mã giả lập | Ngoài hệ thống | Bộ bàn giao phương án C (CA-07) | Cần trước 31/3/2027 (**[Mở]** M27) |
 
 ---
 
@@ -1239,6 +1241,7 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 | M5 | Điều khoản v1: thông tin liên hệ, ngày hiệu lực | TK-02, TK-03, AD-12 |
 | M6 | IT: cấu hình máy chủ, quy định AGPLv3 | 10.7 |
 | M7 | Gửi khoảng 15.000 email mỗi tuần mà không bị coi là thư rác; nếu dùng dịch vụ ngoài có thể vượt gói miễn phí | QT-02, QT-03, TB-07 |
+| M27 | Người giữ mã có phát hành bản giả lập mới (gồm việc bỏ cấm nhúng máy 880) trước 31/3/2027 được không? Phát sinh 22/12/2026 vì ra mắt dời lên tháng 4 | CA-01, CA-05, CA-07 |
 
 ### 12.2 Câu hỏi mới phát hiện khi viết đặc tả
 
@@ -1375,7 +1378,7 @@ Claude soạn đề xuất ngày 22/12/2026; An Yênnn duyệt cả 18 câu, M12
 
 **M25. Ngày giờ gửi email tuần**
 - **Đề xuất:** sáng thứ Bảy, bắt đầu lúc 8 giờ, gửi rải trong vài giờ. Admin chỉnh được ngày và giờ. "Bài mới" tính từ lần gửi trước, để không sót hay trùng bài khi đổi lịch.
-- **Căn cứ:** **chưa có số liệu** về giờ mở thư của giáo viên Việt Nam; Claude chọn cuối tuần vì giáo viên thường có thời gian đọc và chuẩn bị bài cho tuần sau. Đây là giả định, cần đo tỉ lệ mở thư trong 3 tháng đầu rồi chỉnh. Gửi rải để không vượt hạn mức gửi của máy chủ email (liên quan M7).
+- **Căn cứ:** **chưa có số liệu** về giờ mở thư của giáo viên Việt Nam; Claude chọn cuối tuần vì giáo viên thường có thời gian đọc và chuẩn bị bài cho tuần sau. Đây là giả định, cần đo trong 3 tháng đầu rồi chỉnh (cách đo chốt sau đó: lượt bấm vào bài, mục 7.3). Gửi rải để không vượt hạn mức gửi của máy chủ email (liên quan M7).
 
 **M26. Cách tính chỉ số duyệt đúng hạn**
 - **Đề xuất:**
@@ -1425,7 +1428,7 @@ Mỗi dòng là một tình huống phải đạt trước khi ra mắt. Mã tro
 24. Chặn mạng tới netlify.app: chuỗi phím trên trang bài và bản In/PDF vẫn hiển thị đủ (CA-04).
 
 **Thông báo**
-25. Tuần không có bài mới thuộc môn, lớp đã chọn: người nhận tin không nhận email tuần. Email tuần có tiêu đề `List-Unsubscribe` một lần bấm và chỉ có đường dẫn đổi môn, lớp (TB-07).
+25. Tuần không có bài mới thuộc môn, lớp đã chọn: người nhận tin không nhận email tuần. Email tuần có tiêu đề `List-Unsubscribe` một lần bấm, có đường dẫn mở từng bài và đường dẫn đổi môn, lớp (TB-07).
 26. Ngày nghỉ lễ: không có email tóm tắt buổi sáng (TB-06).
 
 **Bổ sung theo quyết định 22/12/2026**

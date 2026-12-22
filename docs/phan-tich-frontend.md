@@ -70,7 +70,7 @@ Bản In/PDF giữ nguyên các font này.
 - Màu nhấn `#C8322A`, chữ `#1A1A1A`.
 - Đỏ logo `#EE2E24` không dùng cho chữ cỡ thường (chỉ đạt 4,16:1 trên nền trắng).
 - Màu môn: Toán `#1E3A8A`, Vật lý `#6D28D9`, Hóa học `#A16207`, Sinh học `#15803D`, KHTN `#0E7490`, Khác `#4B5563`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo.
-- **Chế độ tối làm sau khi ra mắt.** Tháng 6/2027 chỉ có giao diện sáng.
+- **Chế độ tối làm sau khi ra mắt.** Khi ra mắt chỉ có giao diện sáng.
 
 **[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn `#FF7A6E`). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Chế độ tối vẫn cần bản logo cho nền tối, An Yênnn sẽ gửi sau.
 

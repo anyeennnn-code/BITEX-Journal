@@ -66,7 +66,7 @@ Bản trước của mục này đề xuất TypeScript (Node.js) cho backend. �
 - Hàng đợi: **Asynq + Valkey**, kèm bảng outbox.
 - Giấy phép AGPLv3 (Grafana, Loki): **chưa biết, hỏi IT**; tạm thiết kế theo Grafana, Loki.
 
-Các điểm còn lại của mục 3 (Next.js phục vụ toàn bộ Cổng đọc, React chứa Studio và Admin, hoãn Tempo, làm sạch SVG) vẫn là **đề xuất**, An Yênnn chưa trả lời riêng.
+**Chốt 22/12/2026:** Next.js phục vụ toàn bộ Cổng đọc; React chứa Studio, Biên tập và Admin. Hoãn Tempo và cách làm sạch SVG vẫn là **đề xuất**.
 
 Phần dưới đây là đánh giá ban đầu, giữ lại làm căn cứ.
 
@@ -75,7 +75,7 @@ Phần dưới đây là đánh giá ban đầu, giữ lại làm căn cứ.
   1. **MinIO → SeaweedFS** (hoặc lưu thẳng trên đĩa). **[Phát hiện]** Kho mã MinIO bản cộng đồng ghi "THIS REPOSITORY IS NO LONGER MAINTAINED", chỉ phát hành mã nguồn, không còn bản dựng sẵn; lần cập nhật mã cuối là 12/02/2026. Dùng phần mềm lưu trữ không còn được vá lỗi bảo mật cho tệp của giáo viên là rủi ro.
   2. **Redis → Valkey** (bản tách từ Redis, giấy phép BSD-3, cùng giao thức). **[Phát hiện]** Redis từ bản 8 chuyển sang ba giấy phép RSALv2, SSPLv1 hoặc AGPLv3. Tôi đã chạy thử Asynq trên Valkey 9.2.2: hoạt động đúng (mục 3.4).
   3. **Next.js phải phục vụ toàn bộ Cổng đọc**, không chỉ trang giới thiệu (landing). Trang bài, trang môn, lớp, chuyên đề, tác giả mới là các trang cần Google và Facebook, Zalo đọc được.
-- **Hoãn:** Mobile (React Native hoặc Flutter), Desktop (Electron) và Tempo. Ba phần này không nằm trong 9 phân hệ ra mắt tháng 6/2027 **[Chốt]**; cần An Yênnn xác nhận phạm vi (mục 3.6).
+- **Hoãn:** Mobile (React Native hoặc Flutter), Desktop (Electron) và Tempo. Ba phần này không nằm trong 9 phân hệ ra mắt **[Chốt]**; cần An Yênnn xác nhận phạm vi (mục 3.6).
 - **Cần làm thêm vì đổi sang Go:** hàng đợi Asynq nằm ngoài PostgreSQL, nên phải thêm bảng "hộp thư đi" (outbox) để không mất thông báo khi đổi trạng thái bài (mục 3.4). Một số việc trước đây dùng thư viện Node.js phải tìm thư viện Go tương đương; làm sạch SVG chưa có thư viện Go tốt (mục 3.5).
 - **Mâu thuẫn đã làm rõ:** chạy trên máy chủ của công ty (câu A).
 
@@ -658,7 +658,7 @@ Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nh�
 
 ## 14. Thứ tự xây dựng [Đề xuất]
 
-Ra mắt tháng 6/2027, đủ 9 phân hệ **[Chốt]**. Thứ tự dưới đây xếp theo phụ thuộc giữa các phần, chưa phải lịch chi tiết vì chưa có thông tin máy chủ và nhân sự.
+Ra mắt cuối tháng 4/2027 (đổi từ tháng 6/2027, 22/12/2026), đủ 9 phân hệ **[Chốt]**. Thứ tự chi tiết nay theo `docs/ke-hoach-thuc-hien.md`. Thứ tự dưới đây xếp theo phụ thuộc giữa các phần, chưa phải lịch chi tiết vì chưa có thông tin máy chủ và nhân sự.
 
 1. **Nền tảng:** cơ sở dữ liệu, migration, tài khoản, phiên, phân quyền, nhật ký, nạp cây chuyên đề và tỉnh thành.
 2. **Nội dung:** lược đồ khối dùng chung, Studio lưu nháp, tệp và ảnh, kho ảnh bìa.
