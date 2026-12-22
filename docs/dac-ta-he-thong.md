@@ -1207,9 +1207,9 @@ Nguồn chưa nói, hoặc nói chưa đủ để lập trình. Claude không t�
 | M17 | Bài nổi bật trên trang chủ do ai chọn: BTV, Admin chọn tay hay tự lấy bài mới nhất? | CD-01 | |
 | M18 | Tác giả bị tạm khóa: trang tác giả còn mở được không? | CD-06 | |
 | M19 | Tác giả đã duyệt sửa hồ sơ (đổi trường, tỉnh, môn): có phải Admin duyệt lại không? Bài cũ hiển thị thông tin cũ hay mới? | TK-08 | |
-| M20 | Giáo viên có tự xoá bài nháp không? | ST-14 | Được xoá nháp chưa từng gửi duyệt |
+| M20 | Giáo viên có tự xoá bài nháp không? | ST-14 | Được xoá bài chưa từng xuất bản |
 | M21 | Tác giả có nhận thông báo khi bài bị Admin gỡ không? (Danh sách thông báo đã chốt chỉ có kết quả duyệt tài khoản và duyệt bài.) | DB-07, TB-10 | Có, kèm lý do |
-| M22 | Nhãn bình luận "Giáo viên, Tác giả, Biên tập viên": Admin mang nhãn gì? "Tác giả" là tác giả của chính bài đó? Người đã đăng nhập có phải nhập tên hiển thị không? | TT-01 | "Tác giả" là tác giả bài; Admin mang nhãn Biên tập viên; lấy họ tên tài khoản |
+| M22 | Nhãn bình luận "Giáo viên, Tác giả, Biên tập viên": Admin mang nhãn gì? "Tác giả" là tác giả của chính bài đó? Người đã đăng nhập có phải nhập tên hiển thị không? | TT-01 | "Tác giả" là tác giả bài; Admin mang nhãn Biên tập viên; tên điền sẵn họ tên, sửa được |
 | M23 | Có trả lời bình luận không? Nếu có, mấy tầng? | TT-01 | Một tầng |
 | M24 | Khách đã lưu bài trên trình duyệt rồi đăng nhập: có gộp vào tài khoản không? | TT-06 | Gộp |
 | M25 | Email tuần gửi vào ngày nào, giờ nào? | 7.3 | |
