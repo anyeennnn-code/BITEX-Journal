@@ -12,6 +12,7 @@ Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tê
 
 - `docs/phan-tich-frontend.md`, `docs/phan-tich-backend.md`: bản phân tích frontend và backend để An Yênnn xem lại; nếu khác tài liệu đề xuất thì theo tài liệu đề xuất.
 - `docs/dac-ta-he-thong.md`: đặc tả hệ thống (Spec) tổng hợp từ các tài liệu trên: chức năng có mã (CD, TK, ST, CA, PL, DB, TT, AD, TB, QT), máy trạng thái, dữ liệu, quyền, câu hỏi mở M1–M26, kiểm thử chấp nhận. Nếu khác tài liệu đề xuất thì theo tài liệu đề xuất. Khi một câu hỏi được chốt, cập nhật cả tệp này.
+- `docs/ke-hoach-thuc-hien.md`: kế hoạch thực hiện (chờ An Yênnn duyệt): giai đoạn G0–G7, task mã `Tx.yy`, thứ tự, tiêu chí hoàn thành, câu hỏi K1–K9. Mốc ngày tính lùi từ tháng 6/2027, chưa dựa trên nhân sự. Khi một câu K được trả lời, cập nhật cả tệp này.
 - `docs/de-xuat-tong-quan.html`: tài liệu đề xuất tổng quan, một tệp HTML tự chứa (CSS nội tuyến, SVG nội tuyến, không có tệp phụ). Đây là **nguồn sự thật** cho mọi quyết định.
   - Mục 1 liệt kê các quyết định đã chốt.
   - Mục 14 liệt kê các câu hỏi còn mở.
@@ -36,6 +37,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - fx-580VN X: https://bitex-calculator-beta.netlify.app/
   - fx-880BTG PLUS: https://fx880btgplus.netlify.app/
   - Hai máy hiện có các lệnh `hello`, `export`, `highlight`. Origin được phép khai báo trong meta `bitex-export-origins`.
+  - Kiểm tra ngày 22/12/2026: máy 880BTG PLUS trả header `X-Frame-Options: DENY` và `frame-ancestors 'none'` nên **chưa nhúng được vào trang nào**; máy 580 nhúng được. Keylog máy 880 khác định dạng máy 580 (tên phím 880, trường `shift`, `app`). Chi tiết ở `docs/ke-hoach-thuc-hien.md` mục 2.
   - Đã chọn **phương án C**: phía tạp chí viết thêm lệnh `keylog`, `screenshot` (kèm chụp LCD) và sự kiện `keylog-changed`, rồi gửi cho người giữ mã giả lập đưa vào. Không sửa trực tiếp mã giả lập.
 - **Font web:**
   - Tiêu đề: Noto Serif Display.
