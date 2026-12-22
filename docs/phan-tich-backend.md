@@ -353,9 +353,25 @@ media
 
 ## 5. Máy trạng thái và quy tắc máy chủ phải giữ
 
+**Cập nhật 22/12/2026 [Chốt]:** An Yênnn duyệt 18 câu M9–M26 của `docs/dac-ta-he-thong.md` (mục 12.4). Các điểm làm thay đổi mục 5 và 9 dưới đây:
+- **Xoá tài khoản (thay một phần quyết định 16/12/2026):** tài khoản chưa có bài nào được xuất bản và chưa từng xin quyền viết bài xoá ngay sau khi nhập lại mật khẩu, không qua Admin. Các tài khoản khác vẫn chờ Admin xác nhận; giáo viên huỷ được đề nghị; Admin được từ chối kèm lý do.
+- **Bài viết:** Từ chối là trạng thái cuối (tác giả chép được thành nháp mới). Admin khôi phục được bài Đã gỡ (bắt buộc lý do, giữ `first_published_at`). Bản sửa bị trả về hay từ chối thì `published_revision_id` giữ nguyên. Tác giả xoá được bài chưa từng xuất bản.
+- **Bản chụp tác giả:** khi một phiên bản được xuất bản, lưu họ tên, trường, tỉnh của tác giả vào phiên bản đó; trang bài hiện bản chụp. Sửa hồ sơ có hiệu lực ngay, không chờ duyệt lại.
+- **Bài của BTV, Admin:** không lên bảng xếp hạng, không tính vào số tác giả, giáo viên hoạt động và chỉ số duyệt đúng hạn; vẫn tính vào số bài.
+- **Duyệt đúng hạn:** hạn của mỗi lần gửi tính và lưu lúc gửi theo số ngày quá hạn đang cài; mỗi lần gửi tính riêng; lần gửi bị rút về không tính.
+- **Thông báo mới:** tác giả nhận thông báo trong web khi bài có bình luận hoặc trả lời mới; tác giả nhận thông báo trong web và email khi bài bị gỡ hoặc được khôi phục. Email tuần gửi sáng thứ Bảy, "bài mới" tính từ lần gửi trước.
+
+Các bảng dưới viết ngày 16/12/2026; chỗ nào khác các điểm trên thì theo các điểm trên.
+
 Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-đun. Hàm này kiểm tra quyền, kiểm tra trạng thái hiện tại, ghi nhật ký và ghi việc cần làm (thông báo, email) vào bảng `outbox` trong cùng một giao dịch; việc nền đọc bảng này để xếp sang Asynq (mục 3.4b). Nhờ vậy không có đường nào đổi trạng thái mà thiếu nhật ký **[Chốt]**.
 
 ### 5.1 Tài khoản
+
+**Cập nhật 21/12/2026 [Chốt]:** An Yênnn duyệt tách hai trường, vì giáo viên nhận tin (21/12/2026) dùng ngay không cần duyệt và nâng lên tác giả trên chính tài khoản đó:
+- **Trạng thái tài khoản** (`users.account_status`): Hoạt động, Tạm khóa, Đã xoá. Quyết định có đăng nhập được không.
+- **Trạng thái quyền viết bài** (`users.author_status`): Chưa xin, Chờ duyệt, Đã duyệt, Từ chối. Quyết định có gửi bài duyệt được không.
+
+Tài khoản nhận tin tạo ra ở trạng thái Hoạt động, quyền viết bài Chưa xin, không cần đồng ý điều khoản. Bảng dưới (viết 16/12/2026) mô tả **quyền viết bài**: đọc "Hoạt động" trong bảng là quyền viết bài "Đã duyệt"; riêng hai dòng Tạm khóa thuộc trạng thái tài khoản. Bảng chuyển trạng thái đầy đủ ở `docs/dac-ta-he-thong.md` mục 5.1. Tên cột trong ngoặc là [Đề xuất].
 
 | Từ | Sang | Ai | Điều kiện, hệ quả |
 |---|---|---|---|

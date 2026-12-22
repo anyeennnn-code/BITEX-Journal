@@ -11,6 +11,7 @@ Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tê
 ## Cấu trúc
 
 - `docs/phan-tich-frontend.md`, `docs/phan-tich-backend.md`: bản phân tích frontend và backend để An Yênnn xem lại; nếu khác tài liệu đề xuất thì theo tài liệu đề xuất.
+- `docs/dac-ta-he-thong.md`: đặc tả hệ thống (Spec) tổng hợp từ các tài liệu trên: chức năng có mã (CD, TK, ST, CA, PL, DB, TT, AD, TB, QT), máy trạng thái, dữ liệu, quyền, câu hỏi mở M1–M26, kiểm thử chấp nhận. Nếu khác tài liệu đề xuất thì theo tài liệu đề xuất. Khi một câu hỏi được chốt, cập nhật cả tệp này.
 - `docs/de-xuat-tong-quan.html`: tài liệu đề xuất tổng quan, một tệp HTML tự chứa (CSS nội tuyến, SVG nội tuyến, không có tệp phụ). Đây là **nguồn sự thật** cho mọi quyết định.
   - Mục 1 liệt kê các quyết định đã chốt.
   - Mục 14 liệt kê các câu hỏi còn mở.
@@ -76,6 +77,15 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Giáo viên có hai nhóm. **Giáo viên nhận tin** đăng ký chỉ để nhận tin, không cần Admin duyệt, chọn môn và lớp quan tâm, mỗi tuần nhận một email tóm tắt bài mới. **Giáo viên tác giả** viết bài và phải được Admin duyệt. Giáo viên nhận tin muốn viết bài thì nâng lên ngay trên tài khoản đó (bổ sung hồ sơ, gửi duyệt). Email tuần chỉ có đường dẫn đổi môn, lớp; nút hủy do hòm thư tự hiện (cần List-Unsubscribe một lần bấm theo quy định gửi số lượng lớn của Gmail). Trang Cộng đồng: xếp hạng chỉ gồm tác giả, thêm con số tổng giáo viên đã đăng ký.
   - Mục tiêu và quy mô: 15.000 tài khoản giáo viên từ khi ra mắt đến hết 2027. Thêm chỉ số duyệt đúng hạn (≥ 90% bài có kết quả trong 3 ngày làm việc). Đếm 15.000 gồm cả nhận tin và tác giả, không tính nhân viên BITEX. Email tuần không gửi khi không có bài mới; tác giả nhận nếu chọn môn, lớp. Môn, lớp quan tâm chọn từ chính danh mục môn, lớp của tạp chí. Giáo viên nhận tin không cần đồng ý điều khoản; điều khoản chỉ áp dụng khi đăng ký viết bài hoặc nâng lên tác giả. Mức lượt đọc nâng lên ≥ 150 lượt/bài trong 30 ngày đầu (tháng 1–3) và ≥ 5.000 lượt/tháng vào tháng thứ 6.
   - Email không bao giờ hiển thị công khai (đã chốt).
+  - Tài khoản có hai trạng thái tách riêng: **trạng thái tài khoản** (Hoạt động, Tạm khóa, Đã xoá) quyết định đăng nhập; **quyền viết bài** (Chưa xin, Chờ duyệt, Đã duyệt, Từ chối) quyết định gửi bài duyệt. Chi tiết ở `docs/dac-ta-he-thong.md` mục 5.1.
+- **Chốt 22/12/2026 (câu M9–M26 của đặc tả, chi tiết ở `docs/dac-ta-he-thong.md` mục 12.4):**
+  - Bài bị từ chối là trạng thái cuối, chép được thành nháp mới. Admin khôi phục được bài Đã gỡ (giữ đường dẫn, không tính là bài mới). Bản sửa bị trả về hay từ chối thì bản đang hiển thị giữ nguyên. Tác giả xoá được bài chưa từng xuất bản.
+  - Xoá tài khoản: tài khoản chưa có bài xuất bản và chưa từng xin quyền viết bài xoá ngay, không qua Admin; các tài khoản khác vẫn Admin xác nhận (giáo viên huỷ được, Admin từ chối được kèm lý do).
+  - Bài của BTV, Admin: có trang tác giả, không lên bảng xếp hạng, không tính vào số tác giả, giáo viên hoạt động và duyệt đúng hạn; vẫn tính số bài. Nhân viên mặc định không nhận email tuần.
+  - BTV xem báo cáo Duyệt bài, Nội dung, Người đọc, Bình luận, Mục tiêu, lịch sử phiên bản, nhật ký của bài và bình luận; không xem báo cáo Giáo viên và nhật ký quản trị.
+  - Cấp học tự điền từ khối dạy, không hiện công khai. Sửa hồ sơ có hiệu lực ngay; mỗi bài chụp lại họ tên, trường, tỉnh lúc xuất bản. Trang tác giả bị tạm khóa vẫn mở, không ghi bị khóa.
+  - BTV, Admin ghim bài nổi bật. Nhãn bình luận: Tác giả (của chính bài), Biên tập viên (BTV và Admin), Giáo viên; tên hiển thị sửa được. Trả lời một tầng. Tác giả nhận thông báo trong web khi có bình luận mới, và trong web và email khi bài bị gỡ hoặc khôi phục. Bài đã lưu trên trình duyệt gộp vào tài khoản khi đăng nhập.
+  - Email tuần: sáng thứ Bảy từ 8 giờ, Admin chỉnh được; "bài mới" tính từ lần gửi trước. Duyệt đúng hạn: cùng số ngày với mốc quá hạn, hạn lưu lúc gửi, mỗi lần gửi tính riêng, không tính lần rút về.
   - `docs/intent.md` chỉ ghi hành vi và mục đích. Chi tiết cài đặt ghi ở `docs/phan-tich-*` và tài liệu đề xuất.
 
 - **Công nghệ (chốt một phần 16/12/2026, chi tiết ở `docs/phan-tich-backend.md` mục 3):**
