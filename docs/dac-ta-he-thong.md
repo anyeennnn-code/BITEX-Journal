@@ -1193,7 +1193,7 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 
 Nguồn chưa nói, hoặc nói chưa đủ để lập trình. Claude không tự chọn; phần **[Đề xuất]** trong tài liệu chỉ là gợi ý.
 
-| # | Câu hỏi | Chỗ liên quan | Gợi ý của Claude |
+| # | Câu hỏi | Chỗ liên quan | Gợi ý ngắn (đề xuất đầy đủ ở 12.4) |
 |---|---|---|---|
 | M8 | Hai bản phân tích (15–16/12) chưa cập nhật nhóm giáo viên nhận tin. **Đã xong một phần 21/12/2026:** An Yênnn duyệt tách hai trường trạng thái (mục 5.1); bản backend mục 5.1 đã cập nhật. **Còn mở:** ước lượng tài nguyên (bản backend mục 3.4e, 12.2) vẫn dựa trên khoảng 30 giáo viên, chưa tính 15.000 tài khoản và email tuần. Có cập nhật phần này không? | 10.3 | Cập nhật sau khi IT trả lời M6, M7 |
 | M9 | Bài bị **Từ chối**: tác giả có sửa và gửi lại được không, hay phải tạo bài mới? Có xoá được không? | 5.2 | |
@@ -1222,6 +1222,118 @@ Nguồn chưa nói, hoặc nói chưa đủ để lập trình. Claude không t�
 | C1 | Đầu tài liệu đề xuất ghi "Ngày 10/12/2026, cập nhật 16/12/2026", nhưng mục 1 và 14 đã có quyết định ngày 21/12/2026 | **Đã sửa** 21/12/2026 khi cập nhật tài liệu đề xuất |
 | C2 | Tên môn: thanh đầu trang và bảng phân loại dùng "Vật lý"; cây chuyên đề và chương trình dùng "Vật lí" | Giao diện dùng "Vật lý" như thanh đầu trang; dữ liệu cây giữ tên theo chương trình. Cần An Yênnn xác nhận |
 | C3 | Bản backend mục 5.1 ghi "(mới) → Chờ duyệt: đã đồng ý điều khoản" cho mọi tài khoản; quyết định 21/12/2026 cho giáo viên nhận tin không cần điều khoản và không cần duyệt | **Đã sửa** 21/12/2026: bản backend mục 5.1 theo cách tách hai trường |
+
+### 12.4 Đề xuất trả lời M9–M26 (Claude soạn 22/12/2026, chờ An Yênnn duyệt)
+
+Toàn bộ mục này là **[Đề xuất]**. Mỗi câu ghi đề xuất, căn cứ trong nguồn, và việc cần An Yênnn lưu ý. Câu nào được duyệt thì chuyển vào các mục liên quan và bỏ nhãn.
+
+**M9. Bài bị Từ chối**
+- **Đề xuất:** Từ chối là trạng thái cuối. Tác giả không gửi lại chính bài đó, nhưng có nút "Chép thành nháp mới" để viết lại, và được xoá bài.
+- **Căn cứ:** sơ đồ ở tài liệu đề xuất mục 4 vẽ "Cần chỉnh sửa ↔ Chờ duyệt · Từ chối": vòng sửa đi qua "Cần chỉnh sửa", còn Từ chối tách riêng. Nếu bài còn sửa được thì BTV đã chọn "Trả về". Bài bị từ chối không thuộc BITEX (mục 1), nên tác giả được giữ nội dung hoặc xoá.
+- **Lưu ý:** bài chép ra là bài mới, gửi duyệt như bài mới.
+
+**M10. Bài Đã gỡ**
+- **Đề xuất:**
+  - Admin khôi phục được (Đã gỡ → Đã xuất bản), bắt buộc ghi lý do. Đường dẫn bài giữ nguyên.
+  - Khôi phục không tính là bài mới: thời điểm xuất bản lần đầu giữ nguyên.
+  - Tác giả thấy bài trong Bài của tôi với trạng thái Đã gỡ và lý do; không tự sửa hay gửi lại. Muốn đăng lại thì trao đổi với Admin.
+- **Căn cứ:** gỡ là thao tác một người (Admin) quyết định, nên cần đường sửa khi gỡ nhầm. Đường dẫn đã chia sẻ là cách dùng lại duy nhất được phép, nên không đổi. Báo cáo đã chốt không trừ bài gỡ, nên khôi phục cũng không cộng thêm.
+
+**M11. Bản sửa của bài đã xuất bản bị trả về hoặc từ chối**
+- **Đề xuất:** bản đang hiển thị giữ nguyên trong mọi trường hợp.
+  - Bị trả về: tác giả sửa tiếp bản sửa rồi gửi lại.
+  - Bị từ chối: bản sửa đóng lại. Tác giả muốn sửa nữa thì tạo bản sửa mới từ bản đang hiển thị.
+- **Căn cứ:** đã chốt "trong lúc chờ, bản cũ vẫn hiển thị". Từ chối bản sửa không phải là gỡ bài; gỡ bài là quyền riêng của Admin.
+
+**M12. Đề nghị xoá tài khoản**
+- **Đề xuất:**
+  - Giáo viên huỷ được đề nghị khi Admin chưa xác nhận.
+  - Admin xác nhận hoặc từ chối kèm lý do (ví dụ nghi người khác dùng tài khoản để xin xoá).
+  - Tài khoản đang Tạm khóa không đăng nhập được, nên xin xoá qua thông tin liên hệ ở điều khoản Điều 10. Admin xác minh rồi xoá trong trang quản trị.
+- **Phương án cần An Yênnn chọn** (vì quy mô 15.000 tài khoản):
+  - **A. Giữ như đã chốt:** mọi đề nghị xoá đều chờ Admin xác nhận.
+  - **B. Đổi quyết định đã chốt:** tài khoản chưa có bài nào được xuất bản và chưa từng xin quyền viết bài (phần lớn là giáo viên nhận tin) được xoá ngay sau khi nhập lại mật khẩu, không qua Admin. Lý do: Admin xác nhận để giữ đúng phần bài và ảnh cần giữ; tài khoản nhận tin không có phần đó. Với hàng nghìn tài khoản nhận tin, hàng chờ có thể lấn át việc duyệt tác giả.
+  - Claude nghiêng về **B**, nhưng B thay đổi một quyết định ngày 16/12/2026, nên cần An Yênnn quyết.
+
+**M13. Bài của Biên tập viên, Admin**
+- **Đề xuất:**
+  - Bài hiện tên nhân viên và có trang tác giả như giáo viên (bài cần người chịu trách nhiệm nội dung).
+  - Không lên bảng xếp hạng, không tính vào "số tác giả" trên trang Cộng đồng, không tính vào chỉ số "giáo viên hoạt động".
+  - Vẫn tính vào "số bài" ở trang Cộng đồng và báo cáo, vì đó là số bài của kho. Báo cáo tách riêng số bài của nhân viên.
+- **Căn cứ:** hai chỉ số đã chốt (15.000 tài khoản, lượt đọc) đều loại nhân viên. Trang Cộng đồng tên là "Cộng đồng tác giả", gồm giáo viên. Mục tiêu "giáo viên hoạt động" đo cộng đồng giáo viên, nên tính nhân viên vào sẽ làm sai chỉ số.
+
+**M14. Email tuần cho BTV, Admin**
+- **Đề xuất:** mặc định không nhận. Nhân viên được tự chọn môn, lớp quan tâm như tác giả nếu muốn xem thư thật.
+- **Căn cứ:** bảng vai trò mục 3 để trống ô này. Email tuần nhằm đưa người đọc quay lại tạp chí; nhân viên đã thấy bài mới trong hàng chờ.
+
+**M15. Phần Biên tập viên được xem**
+- **Đề xuất:**
+
+| Hạng mục | BTV | Lý do |
+|---|---|---|
+| Báo cáo Duyệt bài, Nội dung, Người đọc, Bình luận | Xem, xuất Excel | Phục vụ đúng việc của BTV |
+| Báo cáo Mục tiêu giai đoạn đầu | Xem | Số tổng, không có dữ liệu cá nhân |
+| Báo cáo Giáo viên (số theo tỉnh, theo trường, danh sách tác giả tích cực, đăng ký mới) | Không | Dữ liệu tài khoản; BTV không duyệt tài khoản |
+| Lịch sử phiên bản của bài | Xem | Cần để so sánh bản sửa (đã chốt) |
+| Nhật ký của bài và bình luận | Xem | Biết ai đã xử lý trước đó |
+| Nhật ký quản trị (tài khoản, vai trò, danh mục, cài đặt) | Không | Việc của Admin |
+
+**M16. Cấp học trong hồ sơ tác giả**
+- **Đề xuất:**
+  - Cấp học chọn nhiều, và **tự điền từ khối dạy** (khối 1–5 → Tiểu học, 6–9 → THCS, 10–12 → THPT); giáo viên không nhập riêng.
+  - Cấp học không hiện riêng trên trang công khai, chỉ dùng cho bộ lọc trang Cộng đồng.
+- **Căn cứ:** khối dạy và môn ghi rõ "chọn nhiều"; giáo viên trường liên cấp dạy cả hai cấp. Nếu cấp học và khối dạy nhập riêng thì có thể mâu thuẫn (ví dụ chọn THPT nhưng khối 7). Điều khoản Điều 4 không có cấp học; bộ lọc theo cấp học không lộ thêm thông tin, vì khối dạy đã công khai và suy ra được cấp học.
+
+**M17. Bài nổi bật trên trang chủ**
+- **Đề xuất:** BTV hoặc Admin chọn và ghim bài nổi bật. Không có bài ghim thì tự lấy bài xuất bản gần nhất có ảnh bìa.
+- **Căn cứ:** tạp chí cần người biên tập chọn bài tiêu biểu; tự lấy bài mới nhất làm dự phòng để trang chủ không trống. Mọi bài đều có ảnh bìa (bắt buộc khi gửi duyệt), nên dự phòng luôn có ảnh.
+
+**M18. Trang tác giả của tài khoản Tạm khóa**
+- **Đề xuất:** trang vẫn mở, liệt kê bài đã xuất bản, **không** ghi tài khoản bị khóa. Không có trên bảng xếp hạng.
+- **Căn cứ:** bài đã xuất bản vẫn hiển thị và dẫn tới trang tác giả; ẩn trang thì các liên kết đó hỏng. Ghi "bị khóa" là công khai việc xử lý một người, nguồn không yêu cầu.
+
+**M19. Tác giả sửa hồ sơ**
+- **Đề xuất:**
+  - Thay đổi có hiệu lực ngay, không chờ duyệt lại. Nhật ký ghi lại; Admin thấy dòng "đã sửa hồ sơ" trong hàng chờ tài khoản để xem sau, sai thì tạm khóa.
+  - Khi bài xuất bản, hệ thống **chụp lại** họ tên, trường, tỉnh của tác giả vào phiên bản đó. Trang bài hiện bản chụp; trang tác giả hiện hồ sơ hiện tại.
+- **Căn cứ:** bắt duyệt lại mỗi lần đổi trường sẽ khóa quyền viết bài của giáo viên trong lúc chờ. Bản nháp điều khoản Điều 8.3 đã ghi bài giữ "tên tác giả, trường, tỉnh **như lúc xuất bản**"; chụp lại khi xuất bản làm đúng câu đó cho mọi tài khoản, không riêng tài khoản đã xoá.
+
+**M20. Xoá bài nháp**
+- **Đề xuất:** tác giả xoá được bài **chưa từng xuất bản** ở trạng thái Nháp, Cần chỉnh sửa hoặc Từ chối. Bài đã từng xuất bản không xoá được; chỉ xoá được bản sửa đang soạn, bản đang hiển thị giữ nguyên. Hỏi xác nhận trước khi xoá; nhật ký giữ dòng "tác giả xoá bài".
+- **Căn cứ:** bài chưa xuất bản không thuộc BITEX; bài đã xuất bản thuộc BITEX và chỉ Admin gỡ được.
+
+**M21. Thông báo khi bài bị gỡ**
+- **Đề xuất:** có, trong web và email, kèm lý do. Khôi phục bài (M10) cũng thông báo.
+- **Căn cứ:** mục 4 đã chốt mọi lần đổi trạng thái ghi nhận xét; tác giả cần biết vì sao bài biến mất. Kênh trong web và email đều đã chốt, không phát sinh kênh mới.
+
+**M22. Nhãn và tên khi bình luận đã đăng nhập**
+- **Đề xuất:**
+  - "Tác giả": tác giả của chính bài đó.
+  - "Biên tập viên": cả BTV và Admin (người đọc không cần phân biệt vai trò nội bộ).
+  - "Giáo viên": mọi giáo viên đã đăng nhập khác (nhận tin, hoặc tác giả bình luận bài người khác).
+  - Tên hiển thị điền sẵn họ tên tài khoản, sửa được. Nhãn do hệ thống gắn, người dùng không sửa được.
+- **Căn cứ:** giáo viên nhận tin không có hồ sơ công khai và không đồng ý điều khoản công khai, nên không bắt hiện họ tên thật. Nhãn đặt theo tài khoản nên người khác không giả được nhãn, kể cả khi đặt tên giống.
+
+**M23. Trả lời bình luận**
+- **Đề xuất:** có, **một tầng** (trả lời nằm dưới bình luận gốc). Cùng giới hạn tần suất, độ dài, ba lớp kiểm duyệt như bình luận gốc. Tác giả bài nhận thông báo **trong web** (không email) khi bài có bình luận hoặc trả lời mới.
+- **Căn cứ:** nguồn có câu "khách bình luận không nhận email khi được trả lời", tức là có trả lời. Một tầng đủ cho hỏi và đáp, dễ kiểm duyệt trên điện thoại. Thông báo cho tác giả phục vụ đúng vấn đề ở `intent.md` mục 7.7: "người đọc phải trao đổi được với tác giả". Đây là thông báo mới, ngoài danh sách đã chốt, nên cần An Yênnn duyệt riêng.
+
+**M24. Gộp bài đã lưu khi đăng nhập**
+- **Đề xuất:** khi đăng nhập, danh sách lưu trên trình duyệt gộp vào tài khoản (bỏ trùng), rồi xoá khỏi trình duyệt. Đăng xuất thì trình duyệt không giữ danh sách của tài khoản.
+- **Căn cứ:** người dùng không mất bài đã lưu khi đăng ký. Không để danh sách của tài khoản trên máy dùng chung, giống nguyên tắc PWA không lưu dữ liệu cá nhân (bản backend mục 3.7).
+
+**M25. Ngày giờ gửi email tuần**
+- **Đề xuất:** sáng thứ Bảy, bắt đầu lúc 8 giờ, gửi rải trong vài giờ. Admin chỉnh được ngày và giờ. "Bài mới" tính từ lần gửi trước, để không sót hay trùng bài khi đổi lịch.
+- **Căn cứ:** **chưa có số liệu** về giờ mở thư của giáo viên Việt Nam; Claude chọn cuối tuần vì giáo viên thường có thời gian đọc và chuẩn bị bài cho tuần sau. Đây là giả định, cần đo tỉ lệ mở thư trong 3 tháng đầu rồi chỉnh. Gửi rải để không vượt hạn mức gửi của máy chủ email (liên quan M7).
+
+**M26. Cách tính chỉ số duyệt đúng hạn**
+- **Đề xuất:**
+  - Dùng **cùng một con số** với mốc quá hạn Admin cài (mặc định 3), để hàng chờ và báo cáo không lệch nhau. Hạn của mỗi lần gửi được tính và lưu lúc gửi; Admin đổi con số thì chỉ áp dụng cho lần gửi sau đó. Báo cáo ghi rõ số ngày đã dùng.
+  - Mỗi lần gửi là một lần tính riêng, kể cả gửi lại sau Cần chỉnh sửa và bản sửa của bài đã xuất bản. Thời gian giáo viên sửa bài không tính vào thời gian duyệt.
+  - Lần gửi bị tác giả rút về không có kết quả duyệt, nên không tính vào cả tử số lẫn mẫu số.
+  - Bài của nhân viên (tự duyệt) không tính, vì chỉ số đo việc phục vụ giáo viên.
+  - Lần gửi tính vào tháng gửi. Lần gửi cuối tháng chưa có kết quả và chưa hết hạn thì số của tháng đó chốt khi có kết quả hoặc khi quá hạn.
+- **Căn cứ:** định nghĩa đã chốt: "bài có kết quả duyệt trong vòng 3 ngày làm việc kể từ khi gửi", và mốc quá hạn Admin chỉnh được. Nếu hai con số khác nhau, bài có thể "chưa quá hạn" ở hàng chờ nhưng đã "trễ" trong báo cáo.
 
 ---
 
