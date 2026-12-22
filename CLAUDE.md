@@ -78,6 +78,14 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Mục tiêu và quy mô: 15.000 tài khoản giáo viên từ khi ra mắt đến hết 2027. Thêm chỉ số duyệt đúng hạn (≥ 90% bài có kết quả trong 3 ngày làm việc). Đếm 15.000 gồm cả nhận tin và tác giả, không tính nhân viên BITEX. Email tuần không gửi khi không có bài mới; tác giả nhận nếu chọn môn, lớp. Môn, lớp quan tâm chọn từ chính danh mục môn, lớp của tạp chí. Giáo viên nhận tin không cần đồng ý điều khoản; điều khoản chỉ áp dụng khi đăng ký viết bài hoặc nâng lên tác giả. Mức lượt đọc nâng lên ≥ 150 lượt/bài trong 30 ngày đầu (tháng 1–3) và ≥ 5.000 lượt/tháng vào tháng thứ 6.
   - Email không bao giờ hiển thị công khai (đã chốt).
   - Tài khoản có hai trạng thái tách riêng: **trạng thái tài khoản** (Hoạt động, Tạm khóa, Đã xoá) quyết định đăng nhập; **quyền viết bài** (Chưa xin, Chờ duyệt, Đã duyệt, Từ chối) quyết định gửi bài duyệt. Chi tiết ở `docs/dac-ta-he-thong.md` mục 5.1.
+- **Chốt 22/12/2026 (câu M9–M26 của đặc tả, chi tiết ở `docs/dac-ta-he-thong.md` mục 12.4):**
+  - Bài bị từ chối là trạng thái cuối, chép được thành nháp mới. Admin khôi phục được bài Đã gỡ (giữ đường dẫn, không tính là bài mới). Bản sửa bị trả về hay từ chối thì bản đang hiển thị giữ nguyên. Tác giả xoá được bài chưa từng xuất bản.
+  - Xoá tài khoản: tài khoản chưa có bài xuất bản và chưa từng xin quyền viết bài xoá ngay, không qua Admin; các tài khoản khác vẫn Admin xác nhận (giáo viên huỷ được, Admin từ chối được kèm lý do).
+  - Bài của BTV, Admin: có trang tác giả, không lên bảng xếp hạng, không tính vào số tác giả, giáo viên hoạt động và duyệt đúng hạn; vẫn tính số bài. Nhân viên mặc định không nhận email tuần.
+  - BTV xem báo cáo Duyệt bài, Nội dung, Người đọc, Bình luận, Mục tiêu, lịch sử phiên bản, nhật ký của bài và bình luận; không xem báo cáo Giáo viên và nhật ký quản trị.
+  - Cấp học tự điền từ khối dạy, không hiện công khai. Sửa hồ sơ có hiệu lực ngay; mỗi bài chụp lại họ tên, trường, tỉnh lúc xuất bản. Trang tác giả bị tạm khóa vẫn mở, không ghi bị khóa.
+  - BTV, Admin ghim bài nổi bật. Nhãn bình luận: Tác giả (của chính bài), Biên tập viên (BTV và Admin), Giáo viên; tên hiển thị sửa được. Trả lời một tầng. Tác giả nhận thông báo trong web khi có bình luận mới, và trong web và email khi bài bị gỡ hoặc khôi phục. Bài đã lưu trên trình duyệt gộp vào tài khoản khi đăng nhập.
+  - Email tuần: sáng thứ Bảy từ 8 giờ, Admin chỉnh được; "bài mới" tính từ lần gửi trước. Duyệt đúng hạn: cùng số ngày với mốc quá hạn, hạn lưu lúc gửi, mỗi lần gửi tính riêng, không tính lần rút về.
   - `docs/intent.md` chỉ ghi hành vi và mục đích. Chi tiết cài đặt ghi ở `docs/phan-tich-*` và tài liệu đề xuất.
 
 - **Công nghệ (chốt một phần 16/12/2026, chi tiết ở `docs/phan-tich-backend.md` mục 3):**

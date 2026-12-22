@@ -9,7 +9,7 @@ Tài liệu này mô tả **ai dùng hệ thống, họ đang gặp vấn đề 
 - **[Đề xuất]**: Claude đề xuất, chờ An Yênnn duyệt.
 - **[Mở]**: chưa có lời giải, xem mục 8.
 
-Rà soát lần cuối: 21/12/2026.
+Rà soát lần cuối: 22/12/2026.
 
 ---
 
@@ -56,7 +56,7 @@ Ra mắt **tháng 6/2027**, đủ 9 phân hệ ở mục 7.
 | Giáo viên hoạt động | Tác giả có ít nhất 1 bài xuất bản trong tháng | Tháng 1–3: ≥ 10 người. Tháng 4–6: ≥ 15 người |
 | Số bài xuất bản | Bài được duyệt và xuất bản trong tháng. Bản sửa của bài cũ không tính là bài mới. Bài về sau bị gỡ vẫn tính vào tháng xuất bản | Tháng 1–3: ≥ 15 bài/tháng. Tháng 4–6: ≥ 25 bài/tháng |
 | Lượt đọc | Lượt mở trang bài, không tính tác giả và nhân viên BITEX. Mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày | Tháng 1–3: trung bình ≥ 150 lượt/bài trong 30 ngày đầu. Tháng thứ 6: ≥ 5.000 lượt/tháng |
-| Duyệt đúng hạn | Bài có kết quả duyệt (xuất bản, trả về hoặc từ chối) trong vòng 3 ngày làm việc kể từ khi gửi | ≥ 90% số bài gửi duyệt mỗi tháng |
+| Duyệt đúng hạn | Bài có kết quả duyệt (xuất bản, trả về hoặc từ chối) trong vòng 3 ngày làm việc kể từ khi gửi | ≥ 90% số bài gửi duyệt mỗi tháng. Mỗi lần gửi tính riêng; không tính lần gửi bị rút về và bài của nhân viên BITEX |
 
 **Cơ sở các mức:**
 - Mức 15.000 do An Yênnn đặt. Mức duyệt đúng hạn 90% do Claude đề xuất, An Yênnn duyệt ngày 21/12/2026.
@@ -130,7 +130,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - Công khai số tác giả và số bài của từng người, xếp hạng theo số bài.
   - Bộ lọc "năm học này" tính từ 01/8 đến 31/7.
   - Bài đã gỡ không tính.
-  - Số tác giả và bảng xếp hạng chỉ gồm giáo viên tác giả.
+  - Số tác giả và bảng xếp hạng chỉ gồm giáo viên tác giả, không gồm Biên tập viên, Admin. Bài của nhân viên vẫn tính vào số bài.
   - Trang hiện thêm một con số riêng: tổng số giáo viên đã đăng ký, gồm cả giáo viên nhận tin.
 - Người đọc chia sẻ được đường dẫn bài, in hoặc lưu bài thành PDF.
 - **Trên điện thoại** cài được như ứng dụng:
@@ -148,7 +148,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - Đăng ký bằng số điện thoại. Không xác minh số; mỗi số chỉ đăng ký được một tài khoản.
 - Email bắt buộc, không xác minh. Email dùng để nhận thông báo và lấy lại mật khẩu.
 - Quên mật khẩu chỉ lấy lại qua đường dẫn gửi tới email đã khai. Email khai sai thì không tự lấy lại được tài khoản.
-- Xoá tài khoản bằng nút trong hồ sơ, Admin xác nhận.
+- Xoá tài khoản bằng nút trong hồ sơ. Tài khoản chưa có bài xuất bản và chưa từng xin quyền viết bài xoá ngay; các tài khoản khác chờ Admin xác nhận.
 
 **Giáo viên nhận tin:**
 - Đăng ký xong là nhận tin ngay, không cần Admin duyệt.
@@ -157,13 +157,14 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - Không phải đồng ý điều khoản khi đăng ký. Nội quy bình luận vẫn hiện ở khung bình luận như với khách.
 
 **Giáo viên tác giả:**
-- **Hồ sơ:** họ tên, trường, tỉnh, cấp học, khối dạy, môn.
+- **Hồ sơ:** họ tên, trường, tỉnh, cấp học (tự suy ra từ khối dạy), khối dạy, môn.
+  - Sửa hồ sơ có hiệu lực ngay, không phải chờ duyệt lại. Mỗi bài giữ tên, trường, tỉnh của tác giả lúc xuất bản.
   - Phải đồng ý điều khoản cho phép công khai hồ sơ (trừ số điện thoại và email).
   - Hệ thống lưu lại thời điểm đồng ý và phiên bản điều khoản.
   - Khi có phiên bản điều khoản mới, chỉ cần thông báo; tác giả tiếp tục dùng là đồng ý.
 - **Duyệt tài khoản:** Admin duyệt, từ chối kèm lý do, hoặc tạm khóa.
 - **Đang chờ duyệt hoặc bị từ chối:** vẫn soạn nháp được, nhưng chưa gửi bài duyệt được. Bị từ chối thì sửa hồ sơ rồi gửi duyệt lại, không tạo tài khoản mới.
-- **Tạm khóa:** bài đã xuất bản vẫn hiển thị. Giáo viên rời bảng xếp hạng và không được tính vào số tác giả.
+- **Tạm khóa:** bài đã xuất bản vẫn hiển thị, trang tác giả vẫn mở và không ghi việc bị khóa. Giáo viên rời bảng xếp hạng và không được tính vào số tác giả.
 - **Xoá tài khoản:**
   - Giữ bài đã xuất bản cùng tên tác giả và ảnh trong bài; ảnh này chỉ dùng cho bài đó.
   - Giữ trang tác giả, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
@@ -241,7 +242,9 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - Giáo viên rút được bài đang chờ duyệt về Nháp khi chưa có Biên tập viên mở xem bài. Biên tập viên đang xem thì giáo viên phải chờ kết quả.
 - Biên tập viên và Admin được tự duyệt bài của mình; nhật ký ghi rõ đó là lần tự duyệt.
 - Bài đã xuất bản mà được sửa thì phải duyệt lại. Trong lúc chờ, bản cũ vẫn hiển thị.
-- Admin gỡ được bài đã xuất bản; trạng thái của bài là "Đã gỡ". Từ "Lưu trữ" chỉ dùng cho lưu trữ theo tháng ở Cổng đọc.
+- Admin gỡ được bài đã xuất bản; trạng thái của bài là "Đã gỡ". Từ "Lưu trữ" chỉ dùng cho lưu trữ theo tháng ở Cổng đọc. Admin khôi phục được bài đã gỡ; đường dẫn giữ nguyên.
+- Bài bị từ chối không gửi lại được, nhưng tác giả chép được thành bài nháp mới. Bản sửa của bài đã xuất bản bị trả về hay từ chối thì bản đang hiển thị giữ nguyên.
+- Tác giả xoá được bài chưa từng xuất bản. Bài đã xuất bản thuộc BITEX, chỉ Admin gỡ được.
 - Mọi lần đổi trạng thái đều ghi lại người thao tác, thời điểm và nhận xét.
 - Bài chờ duyệt quá 3 ngày làm việc là bài quá hạn. Admin chỉnh được số ngày này.
 
@@ -253,6 +256,9 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - Bình luận hiện ngay, được kiểm duyệt sau theo nội quy Q1–Q5 (tài liệu đề xuất, mục 11).
 - Người đọc báo cáo được bình luận vi phạm.
 - Tác giả ẩn tạm được bình luận trên bài của mình.
+- Trả lời bình luận được, một tầng.
+- Bình luận của người đã đăng nhập có nhãn Tác giả, Biên tập viên hoặc Giáo viên để người đọc phân biệt.
+- Bài khách đã lưu trên trình duyệt được gộp vào tài khoản khi đăng nhập.
 
 ### 7.8 Admin Dashboard
 
@@ -269,12 +275,14 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 
 **Vấn đề:** người dùng cần biết kết quả và việc mới mà không phải liên tục vào web kiểm tra.
 
-- **Tác giả:** nhận kết quả duyệt tài khoản và duyệt bài, trong web và qua email.
+- **Tác giả:**
+  - Nhận kết quả duyệt tài khoản và duyệt bài, và biết khi bài bị gỡ hoặc được khôi phục, trong web và qua email.
+  - Nhận thông báo trong web khi bài có bình luận mới.
 - **Biên tập viên, Admin:**
   - Nhận thông báo trong web ngay khi có việc mới.
   - Mỗi sáng ngày làm việc nhận một email tóm tắt các việc còn tồn.
 - **Giáo viên nhận tin:**
-  - Mỗi tuần nhận một email liệt kê các bài mới thuộc môn và lớp đã chọn.
+  - Mỗi tuần (sáng thứ Bảy, Admin chỉnh được) nhận một email liệt kê các bài mới thuộc môn và lớp đã chọn.
   - Tuần không có bài mới phù hợp thì không gửi.
   - Tác giả cũng nhận email này nếu chọn môn, lớp quan tâm.
   - Trong nội dung email chỉ có đường dẫn để đổi môn, lớp.
