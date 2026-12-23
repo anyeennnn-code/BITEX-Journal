@@ -1274,7 +1274,7 @@ Nguồn chưa nói, hoặc nói chưa đủ để lập trình. **M9–M26 đã 
 | # | Nội dung | Đề nghị |
 |---|---|---|
 | C1 | Đầu tài liệu đề xuất ghi "Ngày 10/12/2026, cập nhật 16/12/2026", nhưng mục 1 và 14 đã có quyết định ngày 21/12/2026 | **Đã sửa** 21/12/2026 khi cập nhật tài liệu đề xuất |
-| C2 | Tên môn: thanh đầu trang và bảng phân loại dùng "Vật lý"; cây chuyên đề và chương trình dùng "Vật lí" | **Đã chốt** 23/12/2026: tên môn là **"Vật lý"** ở mọi chỗ của tạp chí, kể cả nhánh môn trong cây chuyên đề. Tệp chương trình gốc (`References/chuong-trinh-*.md`) giữ nguyên. Tên chuyên đề trích từ chương trình (ví dụ "Vật lí nhiệt") tạm giữ như chương trình, chờ An Yênnn xác nhận |
+| C2 | Tên môn: thanh đầu trang và bảng phân loại dùng "Vật lý"; cây chuyên đề và chương trình dùng "Vật lí" | **Đã chốt** 23/12/2026: tên môn là **"Vật lý"** ở mọi chỗ của tạp chí, kể cả nhánh môn trong cây chuyên đề. Tệp chương trình gốc (`References/chuong-trinh-*.md`) giữ nguyên. Tên chuyên đề cũng dùng "Vật lý" (ví dụ chương trình ghi "Vật lí nhiệt", tạp chí ghi "Vật lý nhiệt") |
 | C3 | Bản backend mục 5.1 ghi "(mới) → Chờ duyệt: đã đồng ý điều khoản" cho mọi tài khoản; quyết định 21/12/2026 cho giáo viên nhận tin không cần điều khoản và không cần duyệt | **Đã sửa** 21/12/2026: bản backend mục 5.1 theo cách tách hai trường |
 
 ### 12.4 Trả lời M9–M26 (An Yênnn duyệt 22/12/2026)

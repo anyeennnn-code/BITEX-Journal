@@ -29,7 +29,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
 
 - **Phân loại** dùng **một cây chuyên đề duy nhất**: Môn → Lớp → Nhóm → Chuyên đề, gồm 281 mục lá (245 chủ đề theo lớp và 36 chuyên đề học tập lớp 10–12). Không có trường "Chủ đề" riêng.
   - Nhóm là mạch nội dung của chương trình. Lớp 10–12 có thêm nhóm "Chuyên đề học tập", đánh mã x.y.
-  - Vật lý không có tầng Nhóm. Tên môn thống nhất là "Vật lý" ở mọi chỗ của tạp chí, kể cả cây chuyên đề (chốt 23/12/2026); tệp chương trình gốc giữ nguyên "Vật lí".
+  - Vật lý không có tầng Nhóm. Tên môn thống nhất là "Vật lý" ở mọi chỗ của tạp chí, kể cả cây chuyên đề và tên chuyên đề, ví dụ "Vật lý nhiệt" (chốt 23/12/2026); tệp chương trình gốc giữ nguyên "Vật lí".
   - KHTN chỉ có lớp 6–9 và dùng 4 mạch làm nhóm.
   - Môn Khác do Admin tự tạo chuyên đề.
   - Tiểu học chỉ có Toán và Khác.

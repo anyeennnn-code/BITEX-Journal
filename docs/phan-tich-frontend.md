@@ -396,7 +396,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 | 6 | Từ "Lưu trữ" có hai nghĩa | **Đã sửa** ngày 16/12/2026: trạng thái đổi thành "Đã gỡ" |
 | 7 | **Mới.** CA-07 ghi trường `key` dùng "bộ tên phím của fx-580VN X cho cả hai máy", nhưng cũng chốt 8 phím 880 giữ tên máy 880. CA-05 ghi `KEYMAP` có 56 tên | **Đã sửa** 23/12/2026: CA-05, CA-07, mục 6 tài liệu đề xuất và CLAUDE.md ghi rõ bộ tên là tên 580 cộng 8 tên 880; "56 tên" là số hiện tại, thêm 8 tên thì 64 |
 | 8 | **Mới.** Đặc tả mục 1.3 (khu vực giao diện) chép từ bản cũ của tệp này, chưa có các màn hình mới ở mục 2 | **Đã sửa** 23/12/2026: đặc tả 1.3 theo mục 2 |
-| 9 | Đặc tả 12.3 C2: giao diện dùng "Vật lý", cây chuyên đề và chương trình dùng "Vật lí" | **Đã chốt** 23/12/2026: tên môn là "Vật lý" ở mọi chỗ, kể cả nhánh môn trong bộ chọn cây. Tệp chương trình gốc giữ "Vật lí". **Còn hỏi:** tên chuyên đề trích từ chương trình ("Vật lí nhiệt", "Vật lí hạt nhân và phóng xạ", "Chuyên đề 12.3: Vật lí lượng tử"…) có đổi theo không; hiện giữ như chương trình |
+| 9 | Đặc tả 12.3 C2: giao diện dùng "Vật lý", cây chuyên đề và chương trình dùng "Vật lí" | **Đã chốt** 23/12/2026: tên môn là "Vật lý" ở mọi chỗ, kể cả nhánh môn trong bộ chọn cây. Tệp chương trình gốc giữ "Vật lí". Tên chuyên đề cũng đổi theo (ví dụ "Vật lý nhiệt", "Chuyên đề 12.3: Vật lý lượng tử") |
 | 10 | **Mới.** Bản backend mục 6 ghi Cổng đọc "gọi thẳng hàm của mô-đun, không cần đi qua HTTP" | Đã ghi nhận ở kế hoạch (P5): với Next.js và Go thì cần API công khai (T4.06). Bản backend mục 6 vẫn còn câu cũ |
 
 ---
@@ -410,7 +410,6 @@ máy → trang: { bitex: 'keylog-changed', count }
 - M2: ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 
 **Chờ An Yênnn quyết định (từ tài liệu này)**
-- Mục 6, dòng 9: tên chuyên đề có chữ "Vật lí" có đổi thành "Vật lý" không.
 - Các điểm [Đề xuất] ở mục 4.8, 4.9 và 5. Theo kế hoạch, các điểm [Đề xuất] được duyệt theo từng lô.
 
 ---
