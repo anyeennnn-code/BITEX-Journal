@@ -52,7 +52,7 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ ở mục 7 (đổi từ t
 
 | Chỉ số | Cách đếm | Mức mục tiêu |
 |---|---|---|
-| Giáo viên đăng ký | Tài khoản giáo viên, gồm cả nhận tin và tác giả, đăng ký từ khi ra mắt, cộng tài khoản thí điểm trước ra mắt. Không tính nhân viên BITEX. | **15.000 tài khoản** tính đến hết 31/12/2027 |
+| Giáo viên đăng ký | Tài khoản giáo viên, gồm cả nhận tin và tác giả, đăng ký từ khi ra mắt, cộng tài khoản thí điểm trước ra mắt. Không tính nhân viên BITEX. Chỉ tính tài khoản chưa xoá (23/12/2026). | **15.000 tài khoản** tính đến hết 31/12/2027 |
 | Giáo viên hoạt động | Tác giả có ít nhất 1 bài xuất bản trong tháng | Tháng 1–3: ≥ 10 người. Tháng 4–6: ≥ 15 người |
 | Số bài xuất bản | Bài được duyệt và xuất bản trong tháng. Bản sửa của bài cũ không tính là bài mới. Bài về sau bị gỡ vẫn tính vào tháng xuất bản | Tháng 1–3: ≥ 15 bài/tháng. Tháng 4–6: ≥ 25 bài/tháng |
 | Lượt đọc | Lượt mở trang bài, không tính tác giả và nhân viên BITEX. Mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày | Tháng 1–3: trung bình ≥ 150 lượt/bài trong 30 ngày đầu. Tháng thứ 6: ≥ 5.000 lượt/tháng |
@@ -131,7 +131,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - Bộ lọc "năm học này" tính từ 01/8 đến 31/7.
   - Bài đã gỡ không tính.
   - Số tác giả và bảng xếp hạng chỉ gồm giáo viên tác giả, không gồm Biên tập viên, Admin. Bài của nhân viên vẫn tính vào số bài.
-  - Trang hiện thêm một con số riêng: tổng số giáo viên đã đăng ký, gồm cả giáo viên nhận tin.
+  - Trang hiện thêm một con số riêng: tổng số giáo viên đã đăng ký, gồm cả giáo viên nhận tin, không tính tài khoản đã xoá (23/12/2026).
 - Người đọc chia sẻ được đường dẫn bài, in hoặc lưu bài thành PDF.
 - **Trên điện thoại** cài được như ứng dụng:
   - Người đọc đọc bài, tìm kiếm, lưu bài.

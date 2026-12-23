@@ -179,7 +179,7 @@ Tách hai trường: **trạng thái tài khoản** và **trạng thái quyền 
 |---|---|---|
 | QT-15 | Múi giờ | **[Đề xuất]** Mọi mốc ngày, tháng, năm học tính theo giờ Việt Nam (Asia/Ho_Chi_Minh). Nếu tính theo giờ UTC, lượt đọc từ 0 giờ đến 7 giờ sáng sẽ rơi sang ngày hôm trước. |
 | QT-16 | Ngày làm việc | Thứ Hai đến thứ Sáu, trừ ngày nghỉ lễ Admin khai báo. |
-| QT-17 | Bài quá hạn duyệt | Bài Chờ duyệt quá **N ngày làm việc** kể từ lúc gửi. N mặc định 3, Admin chỉnh được. |
+| QT-17 | Bài quá hạn duyệt | Bài Chờ duyệt quá **N ngày làm việc** kể từ lúc gửi. N mặc định 3, Admin chỉnh được. Hạn tính và lưu lúc gửi; Admin đổi N hay khai báo thêm ngày nghỉ lễ về sau đều không tính lại (chốt 23/12/2026, M29). |
 | QT-18 | Năm học (trang Cộng đồng) | 01/8 đến 31/7 năm sau. |
 | QT-19 | Giai đoạn đầu | Tháng 7–12/2027. "Tháng 1–3" là 7–9/2027; "tháng 4–6" là 10–12/2027. |
 | QT-20 | Lượt đọc | Lượt mở trang bài. Không tính tác giả bài và nhân viên BITEX. Mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày. |
@@ -522,7 +522,7 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 - **Ba con số:**
   - Số tác giả: giáo viên có quyền viết bài Đã duyệt và đang Hoạt động. Tạm khóa, Đã xoá, BTV, Admin không tính (chốt 22/12/2026).
   - Số bài đã đăng: bài Đã xuất bản (không gồm Nháp, Chờ duyệt, Từ chối, Đã gỡ). Bài của tác giả tạm khóa hoặc đã xoá, và bài của BTV, Admin, vẫn tính. Bài sửa và duyệt lại vẫn là một bài.
-  - Số giáo viên đã đăng ký: gồm nhận tin và tác giả, không tính nhân viên BITEX.
+  - Số giáo viên đã đăng ký: gồm nhận tin và tác giả, không tính nhân viên BITEX. Chỉ tính tài khoản chưa xoá (Hoạt động, Tạm khóa) (chốt 23/12/2026, M28).
 - **Bảng xếp hạng:**
   - Chỉ gồm giáo viên tác giả đang Hoạt động; không có BTV, Admin.
   - Xếp theo số bài đã xuất bản, cao xuống thấp. **[Đề xuất]** Bằng số bài thì ai đạt số đó sớm hơn đứng trước.
@@ -1097,7 +1097,7 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 
 | Chỉ số | Cách đếm | Mức mục tiêu |
 |---|---|---|
-| Giáo viên đăng ký | Tài khoản giáo viên (nhận tin và tác giả) đăng ký từ khi ra mắt, cộng tài khoản thí điểm trước ra mắt (chốt 22/12/2026); không tính nhân viên BITEX | 15.000 đến hết 31/12/2027 |
+| Giáo viên đăng ký | Tài khoản giáo viên (nhận tin và tác giả) đăng ký từ khi ra mắt, cộng tài khoản thí điểm trước ra mắt (chốt 22/12/2026); không tính nhân viên BITEX; chỉ tính tài khoản chưa xoá (Hoạt động, Tạm khóa) (chốt 23/12/2026, M28) | 15.000 đến hết 31/12/2027 |
 | Giáo viên hoạt động | Giáo viên tác giả có ít nhất 1 bài xuất bản lần đầu trong tháng; không tính BTV, Admin | Tháng 1–3: ≥ 10. Tháng 4–6: ≥ 15 |
 | Số bài xuất bản | Bài xuất bản lần đầu trong tháng; bản sửa không tính; bài về sau bị gỡ **vẫn tính**; gồm cả bài của BTV, Admin (báo cáo tách riêng) | Tháng 1–3: ≥ 15 bài/tháng. Tháng 4–6: ≥ 25 bài/tháng |
 | Lượt đọc | Theo QT-20 | Tháng 1–3: trung bình ≥ 150 lượt/bài trong 30 ngày đầu. Tháng thứ 6: ≥ 5.000 lượt/tháng |
@@ -1268,6 +1268,13 @@ Nguồn chưa nói, hoặc nói chưa đủ để lập trình. **M9–M26 đã 
 | M24 | Khách đã lưu bài trên trình duyệt rồi đăng nhập: có gộp vào tài khoản không? | TT-06 | Gộp |
 | M25 | Email tuần gửi vào ngày nào, giờ nào? | 7.3 | |
 | M26 | Chỉ số duyệt đúng hạn: mốc 3 ngày cố định hay theo số ngày quá hạn Admin chỉnh? Bài gửi lại sau "Cần chỉnh sửa" tính là một lần gửi mới? Bài tác giả rút về có tính vào mẫu số không? | 8.1 | Theo số ngày Admin chỉnh; mỗi lần gửi tính riêng; bài rút về không tính |
+
+**Phát sinh ngày 23/12/2026** khi cập nhật bản backend (câu 16, 17 ở `docs/phan-tich-backend.md` mục 13):
+
+| # | Câu hỏi | Chỗ liên quan | Trả lời |
+|---|---|---|---|
+| M28 | Tài khoản đã xoá có tính vào chỉ số 15.000 và "số giáo viên đã đăng ký" trên trang Cộng đồng không? | 8.1, CD-07 | **Đã chốt** 23/12/2026: chỉ tính tài khoản chưa xoá (Hoạt động, Tạm khóa) |
+| M29 | Admin khai báo ngày nghỉ lễ sau khi bài đã gửi: hạn duyệt đã lưu lúc gửi có tính lại không? | QT-17, 8.1 | **Đã chốt** 23/12/2026: giữ hạn đã lưu lúc gửi, không tính lại (giống khi Admin đổi N) |
 
 ### 12.3 Chỗ chưa thống nhất trong nguồn
 
