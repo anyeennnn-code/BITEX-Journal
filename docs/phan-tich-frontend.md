@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Phân tích frontend
 
-Ngày 15/12/2026 · Người nhận: An Yênnn · Bản để xem lại
+Ngày 15/12/2026, cập nhật 23/12/2026 · Người nhận: An Yênnn · Bản để xem lại
 
 Tài liệu này tổng hợp phân tích phần giao diện (frontend) của BITEXEDU JOURNAL. Nguồn sự thật vẫn là `docs/de-xuat-tong-quan.html`. Nếu hai tài liệu khác nhau, theo tài liệu đề xuất.
 
@@ -10,28 +10,41 @@ Tài liệu này tổng hợp phân tích phần giao diện (frontend) của BI
 - **[Phát hiện]**: Claude tự kiểm tra và tìm thấy; ghi rõ cách kiểm tra.
 
 **Căn cứ**
-- `docs/de-xuat-tong-quan.html` và `docs/intent.md`.
+- `docs/de-xuat-tong-quan.html`, `docs/intent.md`.
+- `docs/dac-ta-he-thong.md` (đặc tả). Mã chức năng trong tài liệu này (CD-03, CA-07…) và số kiểm thử chấp nhận lấy theo đặc tả.
+- `docs/Plan.md` (kế hoạch, An Yênnn duyệt 23/12/2026). Mã task (T1.09…) và phát hiện P1–P7 lấy theo kế hoạch.
+- `docs/phan-tich-backend.md` mục 3 (công nghệ, PWA).
 - Mã `bridge.js` đang chạy trên hai máy giả lập, tải về đọc ngày 15/12/2026:
   - fx-580VN X: https://bitex-calculator-beta.netlify.app/bridge.js
   - fx-880BTG PLUS: https://fx880btgplus.netlify.app/bridge.js
 - Thông tin giấy phép trên npm (registry.npmjs.org), tra ngày 15/12/2026.
 
-Repo hiện **chưa có mã frontend**. Mọi nội dung về cách cài đặt dưới đây là đề xuất.
+Repo hiện **chưa có mã frontend**. Mọi nội dung về cách cài đặt dưới đây là đề xuất, trừ chỗ ghi [Chốt].
+
+**Thay đổi so với bản 15–16/12/2026**
+- Khối CASIO (mục 4.1): sửa theo các phát hiện ngày 22/12/2026. Máy 880 chưa nhúng được; keylog hai máy khác định dạng; 8 phím 880 giữ tên máy 880; keylog chỉ ghi phím vật lý. Bản cũ ghi "cả hai máy dùng bộ tên 580" là chưa đủ.
+- Thêm nhóm giáo viên nhận tin và tài khoản có hai trạng thái (mục 2, 4.8).
+- Thêm các quyết định giao diện ngày 22/12/2026 (M9–M26): bài nổi bật, trả lời bình luận một tầng, nhãn bình luận, gộp bài đã lưu, xoá tài khoản, chép bài bị từ chối, bài Đã gỡ (mục 2, 4.6, 4.8, 4.9).
+- Kiến trúc (mục 5): Next.js cho Cổng đọc, React cho Studio, Biên tập và Admin, PWA. Nay là [Chốt], không còn chờ duyệt.
+- Ra mắt cuối tháng 4/2027 (trước ghi tháng 6/2027). Thêm lịch việc frontend theo kế hoạch (mục 8).
 
 ---
 
 ## 1. Kết luận ngắn
 
-- Frontend gồm **4 khu vực, khoảng 25 màn hình**: Cổng đọc, Tài khoản, Studio, Biên tập và Admin.
+- Frontend gồm **4 khu vực, khoảng 45 màn hình và khung** (bảng ở mục 2; bản cũ ghi khoảng 25 là đếm thiếu): Cổng đọc, Tài khoản, Studio, Biên tập và Admin. Chia làm **hai ứng dụng**: Next.js cho Cổng đọc, React cho phần sau đăng nhập, dùng chung một gói hiển thị khối **[Chốt]** 22/12/2026.
 - Bốn thành phần khó nhất:
   1. Khối CASIO
   2. Trình soạn thảo theo khối, có góp ý trên từng đoạn
   3. Hình minh họa có lớp chú thích
   4. Bộ chọn cây chuyên đề
-- Phần còn lại (trang đọc, form, bảng quản trị) là giao diện thông thường.
-- Hai điểm phải xử lý ngay khi lập trình khối CASIO **[Phát hiện]**:
-  - Cổng nối giả lập không trả lời khi chưa khai báo tên miền, nên trang phải tự đặt thời gian chờ.
-  - Tên phím trong keylog phải trùng tên phím mà lệnh `highlight` nhận.
+- Phần còn lại (trang đọc, form, bảng quản trị) là giao diện thông thường. Riêng phần tài khoản phức tạp hơn trước vì có hai nhánh đăng ký và hai trường trạng thái.
+- Rủi ro lớn nhất nằm ngoài đội lập trình: máy fx-880BTG PLUS **chưa nhúng được vào trang nào** cho tới khi người giữ mã bỏ lệnh cấm nhúng (P1). Trong lúc chờ, frontend làm trên bản sao hai máy (T1.09).
+- Bốn điểm phải làm đúng ở khối CASIO:
+  - Cổng nối giả lập không trả lời khi chưa khai báo tên miền, nên trang phải tự đặt thời gian chờ **[Phát hiện]** 15/12.
+  - Tên phím trong keylog phải trùng tên phím mà lệnh `highlight` nhận **[Phát hiện]** 15/12.
+  - Keylog chỉ ghi phím vật lý, SHIFT là một bước riêng (P4).
+  - Hai máy đang xuất keylog khác định dạng; lệnh `keylog` mới phải đưa cả hai về một định dạng (P2).
 
 ---
 
@@ -39,14 +52,18 @@ Repo hiện **chưa có mã frontend**. Mọi nội dung về cách cài đặt 
 
 | Khu vực | Màn hình | Ai dùng | Thiết bị |
 |---|---|---|---|
-| **Cổng đọc** | Trang chủ, trang môn, trang lớp, trang chuyên đề, trang bài, trang tác giả, Cộng đồng tác giả, tìm kiếm, lưu trữ theo tháng, bài đã lưu, bản In/PDF | Mọi người, không cần đăng nhập | Điện thoại, máy tính bảng, máy tính **[Chốt]** |
-| **Tài khoản** | Đăng ký (có ô đồng ý điều khoản), đăng nhập, hồ sơ, đổi mật khẩu, thông báo trong web | Giáo viên | Mọi thiết bị **[Đề xuất]** |
-| **Studio** | Bài của tôi (lọc theo trạng thái), trình soạn thảo, khung giả lập, khung hình minh họa, kho ảnh bìa, bảng thông tin bài, xem trước, kiểm tra trước khi gửi | Giáo viên | Máy tính và máy tính bảng nằm ngang. Trên điện thoại chỉ xem Bài của tôi và đọc góp ý **[Chốt]** |
-| **Biên tập và Admin** | Hàng chờ bài (xem trước, so sánh bản cũ, góp ý theo đoạn), hàng chờ bình luận, hàng chờ tài khoản, người dùng, danh mục (cây chuyên đề), kho ảnh bìa, thư viện hình, báo cáo, nhật ký, cài đặt | Biên tập viên (một phần), Admin | Máy tính **[Đề xuất]** |
+| **Cổng đọc** (Next.js) | Trang chủ (có bài nổi bật được ghim), trang môn, trang lớp, trang chuyên đề, trang bài, trang tác giả, Cộng đồng tác giả, tìm kiếm, lưu trữ theo tháng, bài đã lưu, bản In/PDF, trang "Bài đã được gỡ", trang hướng dẫn cài ứng dụng trên iPhone | Mọi người, không cần đăng nhập | Điện thoại, máy tính bảng, máy tính **[Chốt]** |
+| **Tài khoản** | Đăng ký hai nhánh (Nhận tin, Viết bài), đăng nhập, quên mật khẩu, đặt lại mật khẩu, hồ sơ, nâng lên tác giả, đổi môn và lớp quan tâm, đổi mật khẩu, xoá tài khoản, thông báo trong web | Giáo viên nhận tin, giáo viên tác giả, nhân viên | Mọi thiết bị **[Đề xuất]** |
+| **Studio** (React) | Bài của tôi (lọc theo trạng thái), trình soạn thảo, khung giả lập, khung hình minh họa, kho ảnh bìa, bảng thông tin bài, xem trước, kiểm tra trước khi gửi | Giáo viên đã xin quyền viết bài, BTV, Admin | Máy tính và máy tính bảng nằm ngang. Trên điện thoại chỉ xem Bài của tôi và đọc góp ý **[Chốt]** |
+| **Biên tập và Admin** (React) | Hàng chờ bài (xem trước, so sánh bản cũ, góp ý theo đoạn, ghim bài nổi bật), hàng chờ bình luận, hàng chờ tài khoản, người dùng, danh mục (cây chuyên đề), kho ảnh bìa, thư viện hình, báo cáo, nhật ký, cài đặt, ngày nghỉ lễ, từ cấm, phiên bản điều khoản | BTV (một phần, đặc tả 8.3), Admin | Máy tính **[Đề xuất]** |
+
+So với bản cũ, các màn hình thêm đều xuất phát từ chức năng đã chốt trong đặc tả: TK-01 đến TK-03, TK-06, TK-09, TK-10 (tài khoản); CD-01 (ghim bài), CD-03 (bài đã gỡ), CD-10 (cài PWA); AD-10 đến AD-12. Cách gộp chúng thành màn hình là đề xuất. Đặc tả mục 1.3 chưa có các màn hình này (xem mục 6).
 
 **Thanh đầu trang** **[Chốt]**: logo · Toán · Vật lý · Hóa học · Sinh học · KHTN · Khác · Lớp · Chuyên đề · Tìm kiếm · Đăng ký · Đăng nhập.
 
-**[Đề xuất]** Trên điện thoại, các mục môn, Lớp và Chuyên đề gộp vào một nút menu; Tìm kiếm và Đăng nhập vẫn hiện.
+**[Đề xuất]**
+- Trên điện thoại, các mục môn, Lớp và Chuyên đề gộp vào một nút menu; Tìm kiếm và Đăng nhập vẫn hiện.
+- Khi đã đăng nhập, Đăng ký và Đăng nhập thay bằng nút thông báo và menu tài khoản. Giáo viên nhận tin thấy mục "Đăng ký viết bài" (TK-03) thay cho "Bài của tôi", vì quyền viết bài "Chưa xin" thì chưa tạo được bài (ST-01).
 
 ---
 
@@ -60,10 +77,10 @@ Repo hiện **chưa có mã frontend**. Mọi nội dung về cách cài đặt 
 | Thân bài | Merriweather 400 | 17px, giãn dòng 1,85, cột 640px |
 | Giao diện, nhãn | Plus Jakarta Sans | Nhãn chuyên mục 10px, đậm 800, viết hoa, giãn chữ |
 
-Bản In/PDF giữ nguyên các font này.
+Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví dụ báo cáo Excel) dùng Arial.
 
 - **[Phát hiện]** Trên npm, cả ba gói `@fontsource/noto-serif-display`, `@fontsource/merriweather`, `@fontsource/plus-jakarta-sans` đều có giấy phép OFL-1.1.
-- **[Đề xuất]** Đặt tệp font trên máy chủ công ty, không tải từ Google Fonts. Chỉ nạp bộ chữ Latin và tiếng Việt, và chỉ các độ đậm thật sự dùng. Ba font dễ làm trang tải chậm trên điện thoại.
+- **[Đề xuất]** Đặt tệp font trên máy chủ công ty, không tải từ Google Fonts. Chỉ nạp bộ chữ Latin và tiếng Việt, và chỉ các độ đậm thật sự dùng. Ba font dễ làm trang tải chậm trên điện thoại. Đặc tả đã ghi ý này ở mục 10.3; kế hoạch giao ở T1.01 (tiêu chí: dấu tiếng Việt hiển thị đúng ở cả ba font, mọi độ đậm dùng tới).
 
 ### 3.2 Màu [Chốt]
 
@@ -72,14 +89,16 @@ Bản In/PDF giữ nguyên các font này.
 - Màu môn: Toán `#1E3A8A`, Vật lý `#6D28D9`, Hóa học `#A16207`, Sinh học `#15803D`, KHTN `#0E7490`, Khác `#4B5563`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo.
 - **Chế độ tối làm sau khi ra mắt.** Khi ra mắt chỉ có giao diện sáng.
 
-**[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn `#FF7A6E`). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Chế độ tối vẫn cần bản logo cho nền tối, An Yênnn sẽ gửi sau.
+**[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn `#FF7A6E`). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Đặc tả 10.6 và kế hoạch T1.01 đã nhận đề xuất này. Chế độ tối vẫn cần bản logo cho nền tối (M3), An Yênnn sẽ gửi sau.
 
 ### 3.3 Bố cục trang bài
 
 - **[Chốt]** Ba cột theo kiểu Quanta:
-  - Trái: tác giả, trường, tỉnh, môn, khối dạy, thẻ, nút In/PDF.
+  - Trái: tác giả, trường, tỉnh, môn, khối dạy, thẻ, tên phần mềm (bài Ứng dụng phần mềm), nút In/PDF.
   - Giữa: thân bài.
   - Phải: mục lục, bài cùng chuyên đề.
+- **[Chốt]** 22/12/2026: tên, trường, tỉnh ở cột trái là **bản chụp lúc xuất bản**, không phải hồ sơ hiện tại. Trang tác giả mới hiện hồ sơ hiện tại (kiểm thử 31). Frontend lấy hai nguồn khác nhau cho hai trang này.
+- **[Chốt]** Không bao giờ hiện số điện thoại, email của tác giả. Cấp học không hiện công khai.
 - **[Đề xuất]** Trên điện thoại gộp thành một cột:
   - Thông tin tác giả đưa lên ngay dưới tiêu đề.
   - Mục lục thu gọn thành nút mở.
@@ -90,15 +109,15 @@ Bản In/PDF giữ nguyên các font này.
 | Thể loại | Bố cục | Phần Các bước thực hiện |
 |---|---|---|
 | Hướng dẫn giải bằng CASIO | Đề bài hoặc tình huống dạy học · Mục tiêu dùng trong bài dạy · Các bước thực hiện · Ví dụ áp dụng vào một chuyên đề · Lưu ý khi dùng trên lớp | Khối CASIO |
-| Ứng dụng phần mềm | Như trên | Ảnh chụp hoặc video |
+| Ứng dụng phần mềm | Như trên. Không có phần giới thiệu phần mềm | Ảnh chụp hoặc video |
 | Kinh nghiệm dạy học | Bối cảnh · Cách làm · Kết quả · Bài học rút ra | – |
 | Đề và lời giải | Thông tin đề · Đề bài · Đáp án · Lời giải chi tiết (có thể kèm khối CASIO) · Nhận xét đề (độ khó, câu phân loại, lỗi học sinh hay mắc) | – |
 
-**[Đề xuất]**
+**[Chốt]** ngày 16/12/2026: bảng thông tin bài có ô "Phần mềm" (tên, phiên bản, không bắt buộc khi gửi duyệt), chỉ hiện khi thể loại là Ứng dụng phần mềm. Trang bài hiện tên phần mềm ở cột trái, cạnh thẻ.
+
+**[Đề xuất]** (đặc tả ST-02 ghi là đề xuất)
 - Khi giáo viên chọn thể loại, Studio chèn sẵn các tiêu đề phần của mẫu, kèm dòng gợi ý mờ. Giáo viên xoá được dòng gợi ý.
 - Đổi thể loại khi đã có nội dung thì hỏi lại trước khi thay mẫu, không tự xoá nội dung.
-
-**[Chốt]** ngày 16/12/2026: bảng thông tin bài có ô "Phần mềm" (tên, phiên bản, không bắt buộc khi gửi duyệt), chỉ hiện khi thể loại là Ứng dụng phần mềm. Trang bài hiện tên phần mềm ở cột trái, cạnh thẻ. Mẫu bài vẫn không có phần giới thiệu phần mềm.
 
 ---
 
@@ -107,12 +126,16 @@ Bản In/PDF giữ nguyên các font này.
 ### 4.1 Khối CASIO
 
 **Đã chốt**
-- Giả lập là sản phẩm riêng của BITEX, nhúng bằng iframe và trao đổi qua `postMessage` (`bridge.js`).
-- Phương án C: phía tạp chí viết lệnh `keylog`, `screenshot` và sự kiện `keylog-changed`, gửi người giữ mã đưa vào.
+- Giả lập là sản phẩm riêng của BITEX, nhúng bằng iframe và trao đổi qua `postMessage` (`bridge.js`). Máy giả lập không đi qua máy chủ tạp chí.
+- **Phương án C:** phía tạp chí viết lệnh `keylog`, `screenshot` và sự kiện `keylog-changed`, gửi người giữ mã đưa vào. Chốt 22/12/2026: người giữ mã đưa lệnh mới vào giả lập hiện có (không ra phiên bản riêng), bỏ lệnh cấm nhúng của máy 880, khai báo `https://bitexedujournal.com` ở cả hai máy. Khi ra mắt **không có phương án dự phòng**.
 - Keylog lưu dạng JSON, không lưu dạng ảnh.
-- Bộ hình phím của giả lập **chép về máy chủ tạp chí** để vẽ chuỗi phím trên trang bài và bản In/PDF.
+- Bộ hình phím của giả lập **chép về máy chủ tạp chí** để vẽ chuỗi phím trên trang bài và bản In/PDF (CA-04, kiểm thử 24).
+- Thiếu phím khi "Bấm thử" (16/12/2026): trang so số phím `highlight` trả về với số phím trong keylog; thiếu thì báo "Một số phím chưa tô được, xem chuỗi phím trong bài" (CA-05, kiểm thử 23).
+- Tám phím 880 chưa có trong `KEYMAP` **giữ tên máy 880** (22/12/2026, còn chờ người giữ mã đồng ý): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
 
-**[Phát hiện] Từ việc đọc `bridge.js` của cả hai máy**
+**Còn mở:** M27, ngày người giữ mã hoàn thành. Cần trước 31/3/2027; cam kết hiện có chỉ là "trước tháng 6/2027".
+
+**[Phát hiện] Từ việc đọc `bridge.js` của cả hai máy (15/12/2026)**
 
 1. **Cổng im lặng khi chưa khai báo tên miền.**
    - Mã có dòng `if (!allowedOrigins.size) return;`. Meta `bitex-export-origins` của cả hai máy hiện đang rỗng.
@@ -123,32 +146,60 @@ Bản In/PDF giữ nguyên các font này.
    - Điều này khớp với tài liệu đề xuất: phải viết thêm lệnh `keylog`.
 4. **Lệnh `highlight` nhận tên phím theo bộ tên của fx-580VN X**, ví dụ `cursor-left`, `delete`, `equals`.
    - Trên fx-580VN X, tên phím là thuộc tính `data-action` hoặc `data-digit` của bàn phím. Phím nằm ở tầng SHIFT thì tự tô SHIFT trước.
-   - Trên fx-880BTG PLUS, máy dùng **cùng bộ tên của 580VN X** rồi đổi sang phím của 880 qua bảng `KEYMAP` (ví dụ `menu` → phím `home`, `equals` → phím `exe`). Ghi chú trong mã nói rõ mục đích: để trang chứa dùng chung một bộ tên cho hai máy.
+   - Trên fx-880BTG PLUS, máy nhận **cùng bộ tên của 580VN X** rồi đổi sang phím của 880 qua bảng `KEYMAP` (ví dụ `menu` → phím `home`, `equals` → phím `exe`). Ghi chú trong mã nói rõ mục đích: để trang chứa dùng chung một bộ tên cho hai máy.
    - Bảng `KEYMAP` hiện có 56 tên: 46 phím tính toán thường dùng và 10 chữ số. **Tên không có trong bảng bị bỏ qua, không báo lỗi.** Số phím tô được trả về trong kết quả.
    - Cả hai máy: người dùng bấm đúng phím đang sáng thì chuyển sang phím kế tiếp; tên phím chỉ chấp nhận chữ thường, số và dấu gạch ngang.
 5. **Lệnh `hello` trả về** `model` và `features`. Máy 880BTG PLUS trả thêm `version` và `keys: 'fx580'` (cho biết dùng bộ tên phím của 580). Có thể dùng để kiểm tra đúng đời máy trước khi chèn khối.
 
+**Phát hiện ngày 22/12/2026 (kế hoạch mục 2, đã đưa vào đặc tả CA-07)**
+
+| # | Phát hiện | Ảnh hưởng tới frontend |
+|---|---|---|
+| P1 | Máy 880 trả `X-Frame-Options: DENY` và `frame-ancestors 'none'`. Thử nhúng bằng Chromium: máy 580 hiện đủ bàn phím, máy 880 bị trình duyệt chặn | Chưa thử được khối CASIO máy 880 trên trang thật. Studio và trang bài làm trên bản sao hai máy cho tới khi người giữ mã đưa thay đổi lên (T6.05) |
+| P2 | Keylog hai máy khác định dạng. Máy 580 xuất `calculator`, `mode`, `modifier` và tên phím 580. Máy 880 xuất `model`, `shift`, `app` và tên phím 880 (ví dụ `exe`, `home`) | Frontend chỉ đọc một định dạng (CA-07). Lệnh `keylog` mới của máy 880 phải tự đổi tên trường và tên phím (T1.07) |
+| P3 | Máy 880 có 48 phím, 8 phím không có tên nào trong `KEYMAP` dẫn tới | Bộ hình phím và bản vẽ chuỗi phím phải có cả 8 phím này (T3.07: "vẽ đủ mọi phím vật lý của hai máy") |
+| P4 | Số `highlight` trả về đếm cả SHIFT tự thêm: tên `asin` cho ra 2 phím | Phép so số phím ở "Bấm thử" chỉ đúng khi keylog ghi phím vật lý, SHIFT là một bước riêng. Cần kiểm thử chuỗi có SHIFT (T4.12) |
+
+Hệ quả: câu "trường `key` dùng bộ tên của fx-580VN X cho cả hai máy" ở bản cũ nay phải hiểu là **bộ tên 580 cộng 8 tên phím 880**. Chi tiết ở mục 6, dòng 7.
+
+**Giao thức đã ghi vào đặc tả (CA-07)**
+
+```
+trang → máy: { bitex: 'keylog', id }
+máy → trang: { bitex: 'keylog', id, ok: true,
+               data: { model, exportedAt,
+                       keys: [{ step, key, label, mode, modifier }] } }
+
+trang → máy: { bitex: 'screenshot', id }
+máy → trang: { bitex: 'screenshot', id, ok: true,
+               data: { mime: 'image/png', width, height, dataUrl } }
+
+máy → trang: { bitex: 'keylog-changed', count }
+```
+
 **[Đề xuất] Cách cài đặt phía tạp chí**
-- **Thời gian chờ.** Mọi lệnh gửi giả lập có thời gian chờ, ví dụ 3 giây cho `hello`. Hết thời gian thì báo "Chưa kết nối được giả lập" và gợi ý tải lại.
-- **Tên phím trong keylog.** Trường `key` phải dùng đúng tên phím mà `highlight` nhận, tức **bộ tên của fx-580VN X cho cả hai máy**. Ràng buộc này đã ghi vào mục 6 của tài liệu đề xuất. Nếu không, nút "Bấm thử" không tô đúng phím.
-- **Phím 880BTG PLUS chưa có trong bảng chuyển đổi.** Bài dùng máy 880 có thể có phím không nằm trong `KEYMAP`, khi đó "Bấm thử" bỏ qua phím đó và hướng dẫn bị thiếu bước. **[Chốt]** ngày 16/12/2026:
-  - Trang so sánh số phím tô được (máy trả về) với số phím trong keylog. Thiếu thì báo người đọc "Một số phím chưa tô được, xem chuỗi phím trong bài".
-  - Khi viết bản bổ sung (phương án C), kèm danh sách phím 880 còn thiếu trong `KEYMAP` để người giữ mã bổ sung.
+- **Mô-đun `casio-bridge`** (T1.09). Gom việc gửi lệnh, chờ trả lời, kiểm tra origin và thời gian chờ vào một mô-đun. Mô-đun này dùng cho Studio, trang bài, và trang thử nghiệm gửi kèm người giữ mã.
+  - Thời gian chờ 3 giây cho `hello`. Hết thời gian thì báo "Chưa kết nối được giả lập" và gợi ý tải lại, không treo (CA-01, kiểm thử 22).
+  - Bỏ qua mọi tin nhắn không đến từ đúng origin của giả lập.
+  - Dùng kết quả `hello` để kiểm tra đúng đời máy trước khi chèn.
+- **Keylog trực tiếp trong Studio.** Studio nghe `keylog-changed` để hiện keylog ngay dưới máy, rồi gửi `keylog` khi giáo viên bấm Chèn (CA-01, CA-02).
 - **Ảnh màn hình.** Lệnh `screenshot` trả về `dataUrl`. Studio tải ảnh này lên máy chủ thành tệp riêng, không nhúng chuỗi base64 vào nội dung bài.
 - **Bấm thử trên trang bài.**
   - Chỉ nạp khung giả lập khi người đọc bấm nút. Mỗi máy nạp hơn 10 tệp mã, nạp sẵn trên mọi bài sẽ rất nặng.
-  - Sau khi nạp, gửi `highlight` với chuỗi phím của khối.
+  - Sau khi nạp, gửi `highlight` với chuỗi phím của khối, rồi so số phím như đã chốt.
+  - Giả lập không phản hồi: báo như CA-01; chuỗi phím trong bài vẫn đọc được.
 - **Bản In/PDF.** Khung giả lập không in được. Bản in thay bằng chuỗi phím vẽ từ bộ hình phím và ảnh màn hình.
-- **Mô-đun riêng `casio-bridge`.** Gom việc gửi lệnh, chờ trả lời, kiểm tra origin và thời gian chờ vào một mô-đun. Mô-đun này cũng dùng cho trang thử nghiệm gửi kèm người giữ mã giả lập.
+- **Bộ hình phím lưu theo phiên bản.** Giả lập đổi hình phím thì chép thêm bộ mới, không ghi đè, để bài cũ hiển thị như lúc được duyệt.
+- **[Đề xuất] Kiểm tra trong PWA.** "Bấm thử" vẫn chạy trong PWA vì cùng tên miền đã khai báo, nhưng cần thử trên điện thoại thật khi có tên miền (bản backend mục 3.7).
 
 ### 4.2 Trình soạn thảo theo khối
 
 **Yêu cầu đã chốt**
-- Các khối: đoạn văn, tiêu đề, công thức, khối CASIO, ảnh, hình minh họa, video, bảng, hộp ghi nhớ.
+- Các khối: đoạn văn, tiêu đề, công thức, khối CASIO, ảnh, hình minh họa, video (tải lên tối đa 20MB hoặc YouTube), bảng, hộp ghi nhớ.
 - Mẫu bài theo thể loại.
 - Lưu nháp tự động.
 - Xem trước bài như người đọc.
-- Kiểm tra trước khi gửi duyệt: tiêu đề tối đa 120 ký tự, sa-pô tối đa 300 ký tự, cấp học, lớp, môn, ít nhất một chuyên đề, thể loại, ảnh bìa.
+- Kiểm tra trước khi gửi duyệt: tiêu đề tối đa 120 ký tự, sa-pô tối đa 300 ký tự, cấp học, lớp, môn, ít nhất một chuyên đề, thể loại, ảnh bìa. Ô Phần mềm không bắt buộc.
 - Góp ý của Biên tập viên hiện ngay cạnh đoạn được góp ý.
 - Biên tập viên so sánh bản sửa với bản cũ.
 
@@ -158,22 +209,25 @@ Bản In/PDF giữ nguyên các font này.
 - Dùng ProseMirror, có thể kèm phần lõi của Tiptap.
   - Nội dung lưu dạng JSON có cấu trúc, hợp với khối CASIO vốn lưu JSON.
   - Mỗi khối tùy biến là một "node" riêng.
+  - Lược đồ nội dung viết một lần bằng JSON Schema, Go và TypeScript cùng dùng (T3.01, bản backend mục 3.4c).
 - Tính năng bình luận và cộng tác của Tiptap là bản trả phí, nên phải tự viết phần góp ý theo đoạn:
   - Mỗi khối có mã định danh cố định.
   - Góp ý gắn vào mã định danh đó, không gắn vào vị trí ký tự.
   - Giáo viên sửa đoạn thì góp ý vẫn bám đúng chỗ.
-- So sánh phiên bản theo từng khối: khối thêm, khối xoá, khối sửa. Trong khối văn bản thì tô phần chữ thay đổi.
-- Lưu nháp tự động sau khoảng 2 giây ngừng gõ. Hiện trạng thái "Đã lưu" hoặc "Đang lưu"; mất mạng thì giữ tạm trong trình duyệt.
-- Phần này phức tạp nhất Studio, nên ước lượng công riêng.
+  - Kế hoạch đặt thử nghiệm riêng trước G3 (T1.11): tách, gộp, kéo, chép dán, hoàn tác mà mã khối không trùng và góp ý vẫn bám đúng khối. Không đạt thì đổi thư viện.
+- So sánh phiên bản theo từng khối: khối thêm, khối xoá, khối sửa. Trong khối văn bản thì tô phần chữ thay đổi. Phần tô chữ nằm trong danh sách có thể hoãn sau ra mắt (kế hoạch mục 7).
+- Lưu nháp tự động sau khoảng 2 giây ngừng gõ. Hiện trạng thái "Đã lưu" hoặc "Đang lưu"; mất mạng thì giữ tạm trong trình duyệt. Mỗi lần lưu gửi số khóa phiên bản; lệch thì báo "Bài đang được sửa ở nơi khác" (ST-04).
+- Phần này phức tạp nhất Studio, nên ước lượng công riêng (rủi ro R4 của kế hoạch).
 
 ### 4.3 Công thức toán
 
 - **[Chốt]** Thư viện miễn phí, thao tác tương tự MathType: MathLive để soạn, KaTeX để hiển thị.
-- **[Phát hiện]** Trên npm, `mathlive` (0.111.4) và `katex` (0.19.1) đều có giấy phép MIT. Tài liệu đề xuất đã bỏ ghi chú "chưa kiểm chứng giấy phép".
+- **[Phát hiện]** Trên npm, `mathlive` (0.111.4) và `katex` (0.19.1) đều có giấy phép MIT.
 - **[Chốt]** Người đọc sao chép được công thức.
 - **[Đề xuất]**
-  - Có nút "Sao chép LaTeX" trên mỗi công thức.
+  - Có nút "Sao chép LaTeX" trên mỗi công thức. Nằm trong danh sách có thể hoãn sau ra mắt; người đọc vẫn phải sao chép được công thức.
   - KaTeX hiển thị kèm MathML, nên trình đọc màn hình đọc được công thức.
+  - Go không chạy được KaTeX, nên Studio kiểm tra công thức khi xem trước; Next.js dựng KaTeX ở chế độ mặc định, không tin lệnh nguy hiểm (bản backend mục 3.4c).
 
 ### 4.4 Hình minh họa có lớp chú thích
 
@@ -187,43 +241,53 @@ Bản In/PDF giữ nguyên các font này.
 **[Đề xuất]**
 - Tự viết bằng SVG, không vẽ trên canvas, để bản in và PDF sắc nét.
 - Chú thích lưu tọa độ tương đối theo khung hình (0 đến 1), nên tự bám theo khi đổi cỡ.
-- Ô chữ có công thức dùng `foreignObject` chứa KaTeX. Cần thử kỹ khi in trên các trình duyệt.
+- Ô chữ có công thức dùng `foreignObject` chứa KaTeX. Kế hoạch đặt thử nghiệm in riêng (T1.12): in ra PDF trên Chrome, Safari, Firefox không mất hoặc lệch công thức.
 
 ### 4.5 Bộ chọn cây chuyên đề
 
-**Ràng buộc đã chốt**
+**Ràng buộc đã chốt** (đặc tả PL-R1 đến PL-R9)
 - Một cây duy nhất: Môn → Lớp → Nhóm → Chuyên đề, 281 mục lá.
-- Chọn một môn, nhiều lớp, nhiều chuyên đề.
+- Chọn một cấp học, một môn, nhiều lớp thuộc cấp học đã chọn, nhiều chuyên đề.
 - KHTN chỉ có lớp 6–9, dùng 4 mạch làm nhóm.
+- Vật lý, Hóa học, Sinh học **chỉ** gắn THPT; bài THCS về các nội dung này chọn KHTN. Giao diện và máy chủ đều kiểm tra (kiểm thử 11).
 - Vật lí không có tầng Nhóm.
 - Tiểu học chỉ có Toán và Khác.
 - Môn Khác có chuyên đề do Admin tạo.
 - Cây chỉ hiện các nhánh khớp với môn và lớp đã chọn.
 
 **[Đề xuất]**
-- Dùng chung một thành phần cho ba nơi: Studio (chọn), Cổng đọc (lọc) và Admin (quản lý).
+- Dùng chung một thành phần cho ba nơi: Studio (chọn), Cổng đọc (lọc) và Admin (quản lý) (T2.11).
 - Có ô tìm chuyên đề, gõ có dấu hay không dấu đều tìm được.
 - Chuyên đề đã chọn hiện thành thẻ phía trên cây, bấm dấu × để bỏ.
+- Dùng được bằng bàn phím và trên điện thoại (tiêu chí của T2.11).
 
-### 4.6 Bình luận, thích, lưu bài của khách
+**Dùng lại cho chỗ khác [Đề xuất]:** form đăng ký và trang đổi môn, lớp quan tâm (TK-01, TK-09) chọn từ chính danh mục môn, lớp **[Chốt]**. Hai màn hình này chỉ cần tầng Môn và Lớp, nên dùng bản rút gọn của cùng thành phần, không làm bộ chọn riêng.
+
+### 4.6 Bình luận, thích, lưu bài
 
 **Đã chốt**
 - Bình luận, thích, lưu bài không cần đăng nhập.
-- Bình luận hiện ngay; tối đa 3 bình luận trong 5 phút trên mỗi thiết bị, tối đa 2.000 ký tự.
-- Bẫy chống máy gửi tự động bằng trường ẩn.
+- Bình luận hiện ngay; tối đa 3 bình luận trong 5 phút trên mỗi thiết bị, tối đa 2.000 ký tự. Nội quy Q1–Q5 hiện ở đầu khung bình luận.
+- Bẫy chống máy gửi tự động bằng trường ẩn; mã kiểm tra khi gửi dồn dập.
 - Thích tính theo thiết bị.
-- Khách lưu bài chỉ lưu trên trình duyệt đang dùng.
+- Chốt 22/12/2026:
+  - **Trả lời bình luận một tầng**, nằm dưới bình luận gốc, cùng giới hạn như bình luận gốc.
+  - **Nhãn do hệ thống gắn**, người dùng không sửa được: Tác giả (của chính bài đó), Biên tập viên (cả BTV và Admin), Giáo viên (giáo viên đã đăng nhập khác).
+  - Người đã đăng nhập: tên hiển thị điền sẵn họ tên, sửa được.
+  - Khách lưu bài chỉ trên trình duyệt đang dùng. Khi đăng nhập, danh sách đó **gộp vào tài khoản** (bỏ trùng) rồi xoá khỏi trình duyệt; đăng xuất thì trình duyệt không giữ danh sách của tài khoản (kiểm thử 32).
+  - Tác giả nhận thông báo trong web khi bài có bình luận hoặc trả lời mới.
 
 **[Đề xuất]**
 - Frontend tạo một mã định danh thiết bị ngẫu nhiên, lưu trong trình duyệt. Mã này dùng để đếm lượt thích, giới hạn tần suất và chặn thiết bị.
 - Trang "Bài đã lưu" ghi rõ cho khách: đổi máy hoặc xoá dữ liệu trình duyệt thì mất danh sách.
 - Hiện số ký tự còn lại khi gõ bình luận.
+- Nhãn hiển thị bằng chữ kèm màu, không chỉ bằng màu, để người mù màu và bản in vẫn phân biệt được.
 
 ### 4.7 Sao chép và In/PDF
 
 **[Chốt]**
 - Website không chặn sao chép bằng kỹ thuật: không chặn bôi đen, chuột phải hay Ctrl+C.
-- Điều khoản bản quyền giữ nguyên: bài đã xuất bản thuộc BITEX, người đọc chỉ chia sẻ đường dẫn.
+- Điều khoản bản quyền giữ nguyên: bài đã xuất bản thuộc BITEX, người đọc chỉ chia sẻ đường dẫn (CD-09).
 - Cuối bài hiển thị dòng nhắc bản quyền.
 - Vẫn có In/PDF, tải keylog và ảnh màn hình, sao chép công thức.
 
@@ -233,27 +297,89 @@ Bản In/PDF giữ nguyên các font này.
 - Khối CASIO in chuỗi phím và ảnh màn hình.
 - Cuối trang in ghi đường dẫn bài và dòng bản quyền.
 
+### 4.8 Tài khoản hai nhánh và hai trạng thái
+
+Đây là phần mới so với bản cũ. Giao diện không khó, nhưng nhiều trường hợp nên dễ hiện sai nút.
+
+**Đã chốt** (21–22/12/2026, đặc tả mục 5.1, TK-01 đến TK-10)
+- Form đăng ký có **hai nhánh**:
+  - **Nhận tin:** họ tên, số điện thoại, email, mật khẩu, môn và lớp quan tâm. Không có ô đồng ý điều khoản. Dùng ngay, không cần duyệt (kiểm thử 2).
+  - **Viết bài:** thêm trường, tỉnh thành (34 đơn vị theo `References/danh-sach-34-tinh-thanh.md`), khối dạy, môn, và **bắt buộc** đánh dấu đồng ý điều khoản (kiểm thử 3). Môn, lớp quan tâm không bắt buộc.
+  - Cả hai nhánh nhắc kiểm tra kỹ email, vì đây là cách duy nhất lấy lại mật khẩu.
+- **Cấp học tự điền từ khối dạy**, giáo viên không nhập riêng.
+- Giáo viên nhận tin **nâng lên tác giả ngay trên tài khoản đó**: bổ sung hồ sơ, đồng ý điều khoản, gửi duyệt.
+- Tài khoản có **hai trường trạng thái**:
+  - Trạng thái tài khoản (Hoạt động, Tạm khóa, Đã xoá): quyết định có đăng nhập được không.
+  - Quyền viết bài (Chưa xin, Chờ duyệt, Đã duyệt, Từ chối): quyết định có tạo bài, gửi duyệt được không.
+- Quyền viết bài Chờ duyệt hoặc Từ chối vẫn soạn nháp được, nhưng Gửi duyệt bị từ chối kèm lý do (kiểm thử 4).
+- Đổi môn, lớp quan tâm từ trang hồ sơ hoặc từ đường dẫn trong email tuần.
+- **Xoá tài khoản** bằng nút trong hồ sơ, nhập lại mật khẩu:
+  - Chưa có bài xuất bản và chưa từng xin quyền viết bài: xoá ngay.
+  - Còn lại: đề nghị vào hàng chờ Admin; giáo viên huỷ được khi Admin chưa xác nhận; Admin từ chối được kèm lý do (kiểm thử 27).
+- Sửa hồ sơ có hiệu lực ngay, không chờ duyệt lại.
+
+**[Đề xuất] Cách làm phía giao diện**
+- Hiện nút theo **cặp trạng thái**, không theo một trạng thái. Ví dụ:
+
+| Quyền viết bài | Bài của tôi | Nút Gửi duyệt | Hồ sơ hiện |
+|---|---|---|---|
+| Chưa xin | Không có; thay bằng "Đăng ký viết bài" | – | Nút "Đăng ký viết bài" |
+| Chờ duyệt | Có, soạn nháp được | Mờ, ghi "Tài khoản đang chờ Admin duyệt" | Dòng trạng thái chờ duyệt |
+| Từ chối | Có, soạn nháp được | Mờ, ghi lý do từ chối | Lý do và nút "Sửa hồ sơ và gửi lại" |
+| Đã duyệt | Có | Bình thường | – |
+
+- Nút "Xoá tài khoản" báo trước cho người dùng biết trường hợp của mình là **xoá ngay** hay **gửi đề nghị**, vì hai trường hợp khác hẳn nhau về hậu quả.
+- Trang đổi môn, lớp mở từ email không cần đăng nhập (đường dẫn có chữ ký, hết hạn), như đặc tả TK-09 đề xuất.
+- Lời báo khi đăng nhập sai không nói rõ sai số hay sai mật khẩu; quên mật khẩu luôn báo cùng một câu (kiểm thử 8).
+
+### 4.9 Trạng thái bài trong Studio và Cổng đọc
+
+**Đã chốt** (đặc tả mục 5.2, ST-01, ST-10, ST-14, ST-15)
+- Sáu trạng thái: Nháp, Chờ duyệt, Cần chỉnh sửa, Từ chối, Đã xuất bản, Đã gỡ.
+- Rút bài Chờ duyệt về Nháp khi chưa có BTV đang xem bài (kiểm thử 12).
+- Bài Từ chối là trạng thái cuối: không có nút Gửi duyệt, có nút "Chép thành nháp mới" (kiểm thử 30).
+- Bài Đã gỡ: tác giả thấy trong Bài của tôi kèm lý do gỡ, không tự sửa. Admin khôi phục được; đường dẫn giữ nguyên (kiểm thử 29).
+- Tác giả xoá được bài chưa từng xuất bản. Bài đã từng xuất bản chỉ xoá được bản sửa đang soạn.
+- Sửa bài đã xuất bản: người đọc vẫn thấy bản cũ cho tới khi bản sửa được duyệt.
+- BTV, Admin ghim bài nổi bật; không ghim thì trang chủ tự lấy bài xuất bản gần nhất.
+
+**[Đề xuất]**
+- Bài đã xuất bản có bản sửa thì Bài của tôi hiện cả hai trạng thái trên cùng một dòng (ví dụ "Đã xuất bản · Bản sửa: Chờ duyệt").
+- Nút Rút bài kiểm tra lại với máy chủ lúc bấm, vì BTV có thể vừa mở bài; không dựa vào trạng thái đã tải trên trang.
+- Trang bài Đã gỡ trả mã 410 và báo "Bài đã được gỡ" (đặc tả CD-03 ghi là đề xuất).
+- Đường dẫn bài dạng `/bai/{mã-số}-{tiêu-đề-không-dấu}`; đổi tiêu đề thì chuyển hướng 301 (đặc tả CD-03 ghi là đề xuất).
+
 ---
 
-## 5. Kiến trúc frontend [Đề xuất]
+## 5. Kiến trúc frontend
 
-Tài liệu đề xuất ghi "Công nghệ: chốt sau khi IT cung cấp thông tin máy chủ". Mục này chỉ nêu tiêu chí, chưa chọn framework.
+**[Chốt]**
+- 22/12/2026: **Next.js phục vụ toàn bộ Cổng đọc**; **React chứa Studio, Biên tập và Admin** (bản backend mục 3.1).
+- 16/12/2026: có ứng dụng di động khi ra mắt, làm dạng **ứng dụng web cài được (PWA)** trên chính Next.js và React. Không đưa lên kho ứng dụng, không dùng React Native, không có thông báo đẩy. Phạm vi trên điện thoại: đọc bài, tìm kiếm, lưu bài; với tác giả thêm Bài của tôi và đọc góp ý (CD-10). Desktop làm sau ra mắt.
+- Biểu tượng PWA dùng logo BITEX EDU, thu nhỏ từ `assets/brand/bitexedu-logo-goc.png`, không chỉnh logo.
+- Chỉ dùng thư viện miễn phí. Kiểm tra giấy phép từng thư viện trước khi đưa vào.
 
-**Cập nhật 16/12/2026:** An Yênnn đưa ra React (Admin) và Next.js (Landing). Đánh giá ở `docs/phan-tich-backend.md` mục 3: đề xuất Next.js phục vụ **toàn bộ Cổng đọc**, React chứa cả Studio, Biên tập và Admin, hai bên dùng chung một gói hiển thị khối. Như vậy tiêu chí 1–4 dưới đây vẫn đáp ứng, chỉ khác là dùng hai ứng dụng thay vì một framework.
-
-**Chốt 16/12/2026:** có ứng dụng di động khi ra mắt, làm dạng ứng dụng web cài được (PWA) trên chính Next.js và React, không đưa lên kho ứng dụng, không dùng React Native (cách làm ở `docs/phan-tich-backend.md` mục 3.7). Desktop sau ra mắt.
-
-1. **Cổng đọc cần dựng sẵn HTML trên máy chủ (SSR) hoặc tạo trang tĩnh.** Lý do:
+**Vì sao chia như vậy** (đánh giá ban đầu, giữ làm căn cứ)
+1. **Cổng đọc cần dựng sẵn HTML trên máy chủ.**
    - Bài được chia sẻ qua Facebook và Zalo, cần ảnh bìa và tiêu đề xem trước.
    - Cần Google tìm thấy bài.
    - Người đọc phần lớn dùng điện thoại; trang dựng sẵn hiện nhanh hơn.
-2. **Studio và Admin có thể là ứng dụng một trang (SPA)** sau phần đăng nhập. Hai khu vực này không cần Google tìm thấy và có nhiều tương tác.
-3. **Một framework hỗ trợ cả hai chế độ** thì giữ được một bộ mã và một hệ thống thiết kế dùng chung.
-4. **Tách các mô-đun dùng chung:**
-   - `casio-bridge`: kết nối giả lập (mục 4.1).
-   - Bộ chọn cây chuyên đề (mục 4.5).
-   - Bộ hiển thị khối nội dung: dùng chung cho trang bài, xem trước trong Studio và hàng chờ duyệt, để ba nơi hiển thị giống hệt nhau.
-5. **Chỉ dùng thư viện miễn phí** **[Chốt]**. Kiểm tra giấy phép từng thư viện trước khi đưa vào.
+2. **Studio, Biên tập và Admin là ứng dụng một trang** sau phần đăng nhập. Ba khu vực này không cần Google tìm thấy và có nhiều tương tác.
+
+**Mô-đun dùng chung [Đề xuất]**
+- **Gói hiển thị khối nội dung**, dùng chung cho trang bài (Next.js), xem trước trong Studio và hàng chờ duyệt (React), để ba nơi hiển thị giống hệt nhau (T3.06). Gói này chứa cả phần vẽ chuỗi phím CASIO.
+- `casio-bridge`: kết nối giả lập (mục 4.1, T1.09).
+- Bộ chọn cây chuyên đề (mục 4.5, T2.11).
+- Lược đồ nội dung bài (JSON Schema): sinh kiểu TypeScript cho cả hai ứng dụng (T3.01).
+- Biến màu và font (T1.01).
+
+**Điểm phải làm đúng [Đề xuất]**
+- **Không kiểm tra quyền ở Next.js.** Mọi kiểm tra quyền nằm ở Go. Next.js từng có lỗi vượt qua middleware (bản backend mục 3.3), nên chỉ dùng Next.js để dựng trang.
+- **Cổng đọc đọc dữ liệu qua API công khai** của Go (P5, T4.06). Dữ liệu tác giả đi qua kiểu "tác giả công khai" chỉ có họ tên, trường, tỉnh, môn, khối dạy, số bài. Có phép quét tự động HTML và JSON công khai để phát hiện số điện thoại, email (kiểm thử 18).
+- **Một PWA cho cả tên miền.** Hai ứng dụng nằm dưới cùng tên miền (`/` là Next.js; `/studio`, `/admin` là React theo sơ đồ bản backend mục 3.5). Cần một tệp mô tả ứng dụng (manifest) và một service worker có phạm vi bao cả hai, nếu không màn hình Bài của tôi sẽ mở ra ngoài ứng dụng đã cài.
+- **Bộ nhớ đệm ngoại tuyến** chỉ giữ khung giao diện và tệp tĩnh, không lưu Bài của tôi, góp ý hay dữ liệu cá nhân. Không làm đọc bài khi mất mạng ở bản ra mắt.
+- **Trang công khai được Cloudflare đệm.** Duyệt hoặc gỡ bài thì máy chủ xoá đệm các trang liên quan. Phía frontend: phần cá nhân hoá (nút đã thích, đã lưu, menu tài khoản) tải sau trên trình duyệt, để trang đệm không chứa dữ liệu của người khác.
+- **Lượt đọc** gửi sau khi trang mở được vài giây, không đếm lúc dựng trang (TT-08), vì trang có thể đã nằm trong đệm.
 
 ---
 
@@ -264,22 +390,48 @@ Tài liệu đề xuất ghi "Công nghệ: chốt sau khi IT cung cấp thông 
 | 1 | Thanh đầu trang thiếu môn Khác, trang lớp, nút Đăng ký | **Đã sửa** ngày 15/12/2026 |
 | 2 | Thể loại có 4 loại nhưng mẫu bài chỉ có 3 | **Đã sửa**: 4 thể loại, 3 bố cục |
 | 3 | MathLive, KaTeX ghi "chưa kiểm chứng giấy phép" | **Đã sửa**: MIT |
-| 4 | Đặc tả `keylog` chưa ràng buộc tên phím trùng với `highlight` | **Đã bổ sung** vào mục 6 tài liệu đề xuất. Đã ghi rõ cả hai máy dùng bộ tên của fx-580VN X |
-| 4a | CLAUDE.md và tài liệu đề xuất ghi "hai máy có lệnh `hello`, `export`, `highlight`" nhưng chưa nói máy 880 chỉ tô được các phím có trong `KEYMAP` | **Đã bổ sung** vào mục 6 ngày 15/12/2026 |
-| 5 | Hồ sơ giáo viên: mục 2 của tài liệu đề xuất không có "cấp học"; mục 4 và intent.md thì có | **Đã sửa** ngày 16/12/2026: thêm "cấp học" vào mục 2 |
-| 6 | Từ "Lưu trữ" có hai nghĩa: lưu trữ theo tháng ở Cổng đọc, và trạng thái bài bị Admin gỡ | **Đã sửa** ngày 16/12/2026: trạng thái đổi thành "Đã gỡ" |
+| 4 | Đặc tả `keylog` chưa ràng buộc tên phím trùng với `highlight` | **Đã bổ sung** vào mục 6 tài liệu đề xuất và CA-07 |
+| 4a | Tài liệu chưa nói máy 880 chỉ tô được các phím có trong `KEYMAP` | **Đã bổ sung** vào mục 6 ngày 15/12/2026 |
+| 5 | Hồ sơ giáo viên: mục 2 của tài liệu đề xuất không có "cấp học" | **Đã sửa** ngày 16/12/2026. Ngày 22/12/2026 chốt thêm: cấp học tự điền từ khối dạy |
+| 6 | Từ "Lưu trữ" có hai nghĩa | **Đã sửa** ngày 16/12/2026: trạng thái đổi thành "Đã gỡ" |
+| 7 | **Mới.** CA-07 ghi trường `key` dùng "bộ tên phím của fx-580VN X cho cả hai máy", nhưng cũng chốt 8 phím 880 giữ tên máy 880. CA-05 ghi `KEYMAP` có 56 tên | Không mâu thuẫn về ý: bộ tên thực tế là tên 580 cộng 8 tên 880. Khi người giữ mã thêm 8 tên vào `KEYMAP` thì bảng có 64 tên. **Đề nghị** sửa câu trong CA-07 và mục 6 tài liệu đề xuất cho rõ, và ghi "56 tên" là số hiện tại. Cần An Yênnn đồng ý trước khi sửa |
+| 8 | **Mới.** Đặc tả mục 1.3 (khu vực giao diện) chép từ bản cũ của tệp này, chưa có các màn hình mới ở mục 2 | **Đề nghị** cập nhật đặc tả 1.3 theo mục 2. Cần An Yênnn đồng ý |
+| 9 | Đặc tả 12.3 C2: giao diện dùng "Vật lý", cây chuyên đề và chương trình dùng "Vật lí" | **Còn chờ** An Yênnn xác nhận. Tệp này dùng "Vật lý" cho giao diện, "Vật lí" khi nói về dữ liệu cây. Frontend cần biết: nhãn trên thanh đầu trang và tên nhánh trong bộ chọn cây có được khác nhau không |
+| 10 | **Mới.** Bản backend mục 6 ghi Cổng đọc "gọi thẳng hàm của mô-đun, không cần đi qua HTTP" | Đã ghi nhận ở kế hoạch (P5): với Next.js và Go thì cần API công khai (T4.06). Bản backend mục 6 vẫn còn câu cũ |
 
 ---
 
 ## 7. Việc còn chờ
 
-**Chờ thông tin từ An Yênnn**
-- Tên miền đã chốt là `bitexedujournal.com` (22/12/2026), còn phải đăng ký; người giữ mã khai báo vào `bitex-export-origins` của cả hai máy.
-- Bản logo cho nền tối (cần khi làm chế độ tối).
+**Chờ thông tin**
+- M1: đăng ký tên miền `bitexedujournal.com` (tên đã chốt 22/12/2026), hạn đề xuất 08/01/2027. Cần trước khi thử khối CASIO trên tên miền thật và trước khi thử PWA trên điện thoại.
+- M27: ngày người giữ mã đưa lệnh mới lên, bỏ cấm nhúng máy 880 và khai báo tên miền (cần trước 31/3/2027).
+- M3: bản logo cho nền tối (cần khi làm chế độ tối, sau ra mắt; và cho chân trang nền đậm nếu có).
+- M2: ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 
-**Chờ An Yênnn duyệt (đề xuất trong tài liệu này)**
-- Kiến trúc frontend (mục 5), sau khi IT cung cấp thông tin máy chủ.
+**Chờ An Yênnn quyết định (từ tài liệu này)**
+- Mục 6, dòng 7, 8, 9.
+- Các điểm [Đề xuất] ở mục 4.8, 4.9 và 5. Theo kế hoạch, các điểm [Đề xuất] được duyệt theo từng lô.
 
-**Bước tiếp theo đã thống nhất**
-- Làm mockup tương tác: trang chủ, trang bài, Studio có khối CASIO, hàng chờ duyệt, Dashboard.
-- Viết bản bổ sung cổng kết nối (phương án C) cho cả hai máy, kèm trang thử nghiệm.
+---
+
+## 8. Việc frontend trong kế hoạch
+
+Trích từ `docs/Plan.md`, chỉ gồm task có phần giao diện. Ngày theo giai đoạn của kế hoạch.
+
+| Giai đoạn | Task | Nội dung |
+|---|---|---|
+| G1 (28/12/2026 – 15/01/2027) | T1.01 | Biến màu, 3 font tự lưu, các thành phần cơ bản |
+| | T1.02, T1.03, T1.04, T1.05 | Mockup trang chủ và trang bài; Studio có khối CASIO; hàng chờ duyệt và Dashboard; An Yênnn duyệt |
+| | T1.07, T1.08, T1.09 | Lệnh `keylog`, `screenshot` cho hai máy; `casio-bridge` và trang thử nghiệm |
+| | T1.11, T1.12 | Thử nghiệm mã khối và góp ý theo khối; thử nghiệm in |
+| G2 (04/01 – 29/01/2027) | T2.07, T2.11 | Hồ sơ, nâng lên tác giả, đổi môn và lớp quan tâm; bộ chọn cây dùng chung |
+| G3 (25/01 – 05/03/2027) | T3.01, T3.04 đến T3.12 | Lược đồ nội dung, trình soạn thảo, công thức, gói hiển thị khối, khối CASIO, hình minh họa, ảnh bìa, bảng thông tin bài, Bài của tôi |
+| G4 (22/02 – 26/03/2027) | T4.01, T4.07 đến T4.13 | Gửi duyệt và rút bài; trang bài, trang chủ, tác giả, Cộng đồng, tìm kiếm, thông báo, Bấm thử, In/PDF |
+| G5 (08/03 – 09/04/2027) | T5.01, T5.03, T5.04, T5.11, T5.13 | Thích, lưu, bình luận, kiểm duyệt, báo cáo, PWA |
+| G6 (05/04 – 23/04/2027) | T6.05 | Trên tên miền thật, cả hai máy nhúng được, chèn được khối và bấm thử được |
+
+**Ghi chú**
+- Kế hoạch ghi mốc này **rất gấp** với 2–3 người. Nếu chỉ có 2 người, người làm giao diện đảm nhận luôn luồng giả lập, nên T1.06–T1.09 phải xong trước G3 (kế hoạch mục 5).
+- Danh sách có thể hoãn sau ra mắt có hai điểm frontend: tô phần chữ thay đổi khi so sánh (DB-04), nút "Sao chép LaTeX" (CD-03). Việc hoãn cần An Yênnn đồng ý.
+- Rủi ro R2: nếu tới 31/3/2027 giả lập chưa có lệnh mới, kế hoạch đề xuất xét phương án A (bản sao giả lập trên tên miền tạp chí). Đã thử ngày 22/12/2026: lấy được keylog của cả hai máy mà không sửa mã; chụp LCD chưa thử; cần người giữ mã cho phép chép. Đây là đề xuất, chưa chốt; quyết định đang có là không có phương án dự phòng.
