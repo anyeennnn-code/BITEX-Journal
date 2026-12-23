@@ -8,7 +8,7 @@ Thư mục này lưu chương trình môn học của Chương trình giáo dụ
 |---|---|---|---|
 | `chuong-trinh-giao-duc-pho-thong-mon-toan.md` | Toán | 1–12 | Tiểu học, THCS, THPT |
 | `chuong-trinh-giao-duc-pho-thong-mon-khtn.md` | Khoa học tự nhiên | 6–9 | THCS |
-| `chuong-trinh-giao-duc-pho-thong-mon-ly.md` | Vật lí | 10–12, có chuyên đề học tập | THPT |
+| `chuong-trinh-giao-duc-pho-thong-mon-ly.md` | Vật lý | 10–12, có chuyên đề học tập | THPT |
 | `chuong-trinh-giao-duc-pho-thong-mon-hoa.md` | Hoá học | 10–12, có chuyên đề học tập | THPT |
 | `chuong-trinh-giao-duc-pho-thong-mon-sinh.md` | Sinh học | 10–12, có chuyên đề học tập | THPT |
 
@@ -18,4 +18,4 @@ Thư mục này lưu chương trình môn học của Chương trình giáo dụ
 
 - Các tệp ở dạng Markdown, giữ nguyên nội dung An Yênnn cung cấp; chỉ đổi tên tệp cho gọn.
 - Tệp gốc môn Khoa học tự nhiên có tên `...-mon-kntn.md`; khi lưu đã đổi thành `...-mon-khtn.md` cho đúng tên môn. Nội dung không đổi.
-- Phạm vi lớp trong bảng khớp với ràng buộc đã chốt: KHTN chỉ lớp 6–9; Vật lí, Hoá học, Sinh học ở THPT.
+- Phạm vi lớp trong bảng khớp với ràng buộc đã chốt: KHTN chỉ lớp 6–9; Vật lý, Hoá học, Sinh học ở THPT.

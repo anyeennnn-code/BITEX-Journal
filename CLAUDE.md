@@ -29,7 +29,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
 
 - **Phân loại** dùng **một cây chuyên đề duy nhất**: Môn → Lớp → Nhóm → Chuyên đề, gồm 281 mục lá (245 chủ đề theo lớp và 36 chuyên đề học tập lớp 10–12). Không có trường "Chủ đề" riêng.
   - Nhóm là mạch nội dung của chương trình. Lớp 10–12 có thêm nhóm "Chuyên đề học tập", đánh mã x.y.
-  - Vật lí không có tầng Nhóm.
+  - Vật lý không có tầng Nhóm. Tên môn thống nhất là "Vật lý" ở mọi chỗ của tạp chí, kể cả cây chuyên đề (chốt 23/12/2026); tệp chương trình gốc giữ nguyên "Vật lí".
   - KHTN chỉ có lớp 6–9 và dùng 4 mạch làm nhóm.
   - Môn Khác do Admin tự tạo chuyên đề.
   - Tiểu học chỉ có Toán và Khác.
@@ -59,7 +59,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
     - Hướng dẫn giải bằng CASIO và Ứng dụng phần mềm dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. Không có phần giới thiệu phần mềm. Các bước thực hiện: bài CASIO dùng khối CASIO, bài phần mềm dùng ảnh chụp hoặc video. Bài phần mềm có thêm ô "Phần mềm" (tên, phiên bản, không bắt buộc khi gửi duyệt) trong bảng thông tin bài.
     - Kinh nghiệm dạy học: Bối cảnh, Cách làm, Kết quả, Bài học rút ra.
     - Đề và lời giải: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề.
-  - `bridge.js` không trả lời khi danh sách origin trống, nên lệnh `hello` cần thời gian chờ. Trường `key` của keylog phải trùng tên phím mà `highlight` nhận, tức bộ tên phím của fx-580VN X cho cả hai máy. Máy 880BTG PLUS đổi bộ tên này sang phím 880 qua bảng `KEYMAP` (56 tên); tên không có trong bảng bị bỏ qua.
+  - `bridge.js` không trả lời khi danh sách origin trống, nên lệnh `hello` cần thời gian chờ. Trường `key` của keylog phải trùng tên phím mà `highlight` nhận: bộ tên phím của fx-580VN X cộng 8 tên phím 880 không có trên máy 580. Máy 880BTG PLUS đổi bộ tên này sang phím 880 qua bảng `KEYMAP` (hiện 56 tên, thêm 8 tên thì 64); tên không có trong bảng bị bỏ qua.
   - Trạng thái bài bị Admin gỡ gọi là "Đã gỡ"; "Lưu trữ" chỉ dùng cho lưu trữ theo tháng ở Cổng đọc.
   - Chốt 16/12/2026: khi "Bấm thử" tô thiếu phím (so số phím `highlight` trả về với số phím trong keylog), trang bài báo người đọc xem chuỗi phím trong bài. Bản bổ sung phương án C gửi kèm danh sách phím 880 còn thiếu trong `KEYMAP`.
 - **Tài khoản và duyệt bài (chốt 16/12/2026):**

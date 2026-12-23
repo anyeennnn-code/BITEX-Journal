@@ -14,8 +14,9 @@ Toán → Lớp 10 → Chuyên đề học tập     → 10.2 Hệ phương trì
 
 - **Nhóm** là mạch nội dung của chương trình (in đậm trong danh mục, hoặc ghi trong ngoặc vuông với KHTN và Hoá học).
 - Lớp 10–12 có thêm nhóm **Chuyên đề học tập** (mã x.y).
+- Tên môn dùng "Vật lý" (chốt 23/12/2026), dù tệp chương trình gốc viết "Vật lí". Tên các chuyên đề trích từ chương trình (ví dụ "Vật lí nhiệt") vẫn giữ như chương trình, chờ An Yênnn xác nhận.
 - Ba quy tắc riêng (An Yênnn đã đồng ý):
-  1. Vật lí không chia mạch: chuyên đề nằm thẳng dưới lớp.
+  1. Vật lý không chia mạch: chuyên đề nằm thẳng dưới lớp.
   2. KHTN không có chuyên đề học tập; nhóm là 1 trong 4 mạch (Chất, Vật sống, Năng lượng, Trái Đất và bầu trời) để lọc theo phân môn.
   3. Môn Khác không có chương trình; Admin tự tạo chuyên đề khi cần.
 - Với Toán, các nội dung nhỏ sau dấu hai chấm chỉ để tham khảo, không phải mục trong cây.
@@ -43,7 +44,7 @@ Quy ước:
 |---|---|---|---|
 | Toán | L1: 4 · L2: 6 · L3: 7 · L4: 8 · L5: 9 · L6: 10 · L7: 8 · L8: 11 · L9: 11 · L10: 11 · L11: 11 · L12: 6 | 102 | 9 |
 | Khoa học tự nhiên | L6: 13 · L7: 13 · L8: 24 · L9: 21 | 71 | Không có |
-| Vật lí | L10: 7 · L11: 4 · L12: 4 | 15 | 9 |
+| Vật lý | L10: 7 · L11: 4 · L12: 4 | 15 | 9 |
 | Hoá học | L10: 8 · L11: 6 · L12: 8 | 22 | 9 |
 | Sinh học | L10: 13 · L11: 5 · L12: 17 | 35 | 9 |
 | **Cộng** | | **245** | **36** |
@@ -376,7 +377,7 @@ Chương trình chia 4 mạch: **Chất và sự biến đổi của chất** (C
 
 ---
 
-## 3. Vật lí (lớp 10–12)
+## 3. Vật lý (lớp 10–12)
 
 ### Lớp 10
 - Mở đầu

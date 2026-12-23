@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Phân tích frontend
 
-Ngày 15/12/2026, cập nhật 23/12/2026 · Người nhận: An Yênnn · Bản để xem lại
+Ngày 15/12/2026, cập nhật 23/12/2026 (lần 2) · Người nhận: An Yênnn · Bản để xem lại
 
 Tài liệu này tổng hợp phân tích phần giao diện (frontend) của BITEXEDU JOURNAL. Nguồn sự thật vẫn là `docs/de-xuat-tong-quan.html`. Nếu hai tài liệu khác nhau, theo tài liệu đề xuất.
 
@@ -250,7 +250,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 - Chọn một cấp học, một môn, nhiều lớp thuộc cấp học đã chọn, nhiều chuyên đề.
 - KHTN chỉ có lớp 6–9, dùng 4 mạch làm nhóm.
 - Vật lý, Hóa học, Sinh học **chỉ** gắn THPT; bài THCS về các nội dung này chọn KHTN. Giao diện và máy chủ đều kiểm tra (kiểm thử 11).
-- Vật lí không có tầng Nhóm.
+- Vật lý không có tầng Nhóm.
 - Tiểu học chỉ có Toán và Khác.
 - Môn Khác có chuyên đề do Admin tạo.
 - Cây chỉ hiện các nhánh khớp với môn và lớp đã chọn.
@@ -394,9 +394,9 @@ máy → trang: { bitex: 'keylog-changed', count }
 | 4a | Tài liệu chưa nói máy 880 chỉ tô được các phím có trong `KEYMAP` | **Đã bổ sung** vào mục 6 ngày 15/12/2026 |
 | 5 | Hồ sơ giáo viên: mục 2 của tài liệu đề xuất không có "cấp học" | **Đã sửa** ngày 16/12/2026. Ngày 22/12/2026 chốt thêm: cấp học tự điền từ khối dạy |
 | 6 | Từ "Lưu trữ" có hai nghĩa | **Đã sửa** ngày 16/12/2026: trạng thái đổi thành "Đã gỡ" |
-| 7 | **Mới.** CA-07 ghi trường `key` dùng "bộ tên phím của fx-580VN X cho cả hai máy", nhưng cũng chốt 8 phím 880 giữ tên máy 880. CA-05 ghi `KEYMAP` có 56 tên | Không mâu thuẫn về ý: bộ tên thực tế là tên 580 cộng 8 tên 880. Khi người giữ mã thêm 8 tên vào `KEYMAP` thì bảng có 64 tên. **Đề nghị** sửa câu trong CA-07 và mục 6 tài liệu đề xuất cho rõ, và ghi "56 tên" là số hiện tại. Cần An Yênnn đồng ý trước khi sửa |
-| 8 | **Mới.** Đặc tả mục 1.3 (khu vực giao diện) chép từ bản cũ của tệp này, chưa có các màn hình mới ở mục 2 | **Đề nghị** cập nhật đặc tả 1.3 theo mục 2. Cần An Yênnn đồng ý |
-| 9 | Đặc tả 12.3 C2: giao diện dùng "Vật lý", cây chuyên đề và chương trình dùng "Vật lí" | **Còn chờ** An Yênnn xác nhận. Tệp này dùng "Vật lý" cho giao diện, "Vật lí" khi nói về dữ liệu cây. Frontend cần biết: nhãn trên thanh đầu trang và tên nhánh trong bộ chọn cây có được khác nhau không |
+| 7 | **Mới.** CA-07 ghi trường `key` dùng "bộ tên phím của fx-580VN X cho cả hai máy", nhưng cũng chốt 8 phím 880 giữ tên máy 880. CA-05 ghi `KEYMAP` có 56 tên | **Đã sửa** 23/12/2026: CA-05, CA-07, mục 6 tài liệu đề xuất và CLAUDE.md ghi rõ bộ tên là tên 580 cộng 8 tên 880; "56 tên" là số hiện tại, thêm 8 tên thì 64 |
+| 8 | **Mới.** Đặc tả mục 1.3 (khu vực giao diện) chép từ bản cũ của tệp này, chưa có các màn hình mới ở mục 2 | **Đã sửa** 23/12/2026: đặc tả 1.3 theo mục 2 |
+| 9 | Đặc tả 12.3 C2: giao diện dùng "Vật lý", cây chuyên đề và chương trình dùng "Vật lí" | **Đã chốt** 23/12/2026: tên môn là "Vật lý" ở mọi chỗ, kể cả nhánh môn trong bộ chọn cây. Tệp chương trình gốc giữ "Vật lí". **Còn hỏi:** tên chuyên đề trích từ chương trình ("Vật lí nhiệt", "Vật lí hạt nhân và phóng xạ", "Chuyên đề 12.3: Vật lí lượng tử"…) có đổi theo không; hiện giữ như chương trình |
 | 10 | **Mới.** Bản backend mục 6 ghi Cổng đọc "gọi thẳng hàm của mô-đun, không cần đi qua HTTP" | Đã ghi nhận ở kế hoạch (P5): với Next.js và Go thì cần API công khai (T4.06). Bản backend mục 6 vẫn còn câu cũ |
 
 ---
@@ -410,7 +410,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 - M2: ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 
 **Chờ An Yênnn quyết định (từ tài liệu này)**
-- Mục 6, dòng 7, 8, 9.
+- Mục 6, dòng 9: tên chuyên đề có chữ "Vật lí" có đổi thành "Vật lý" không.
 - Các điểm [Đề xuất] ở mục 4.8, 4.9 và 5. Theo kế hoạch, các điểm [Đề xuất] được duyệt theo từng lô.
 
 ---
