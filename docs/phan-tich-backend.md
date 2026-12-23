@@ -658,7 +658,7 @@ Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nh�
 
 ## 14. Thứ tự xây dựng [Đề xuất]
 
-Ra mắt cuối tháng 4/2027 (đổi từ tháng 6/2027, 22/12/2026), đủ 9 phân hệ **[Chốt]**. Thứ tự chi tiết nay theo `docs/ke-hoach-thuc-hien.md`. Thứ tự dưới đây xếp theo phụ thuộc giữa các phần, chưa phải lịch chi tiết vì chưa có thông tin máy chủ và nhân sự.
+Ra mắt cuối tháng 4/2027 (đổi từ tháng 6/2027, 22/12/2026), đủ 9 phân hệ **[Chốt]**. Thứ tự chi tiết nay theo `docs/Plan.md`. Thứ tự dưới đây xếp theo phụ thuộc giữa các phần, chưa phải lịch chi tiết vì chưa có thông tin máy chủ và nhân sự.
 
 1. **Nền tảng:** cơ sở dữ liệu, migration, tài khoản, phiên, phân quyền, nhật ký, nạp cây chuyên đề và tỉnh thành.
 2. **Nội dung:** lược đồ khối dùng chung, Studio lưu nháp, tệp và ảnh, kho ảnh bìa.

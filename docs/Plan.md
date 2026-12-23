@@ -1,12 +1,12 @@
 # BITEXEDU JOURNAL – Kế hoạch thực hiện (Plan)
 
-Ngày 22/12/2026 · Phiên bản 1 · Người nhận: An Yênnn · Bản để duyệt
+Ngày 22/12/2026 · Cập nhật 23/12/2026 · Phiên bản 1 · Người nhận: An Yênnn · Bản để duyệt
 
 Tài liệu này chia việc xây dựng BITEXEDU JOURNAL thành giai đoạn, module và task, kèm thứ tự thực hiện và tiêu chí hoàn thành.
 
 **Căn cứ**
 - `docs/de-xuat-tong-quan.html`: nguồn sự thật. Nếu kế hoạch khác tài liệu này thì theo tài liệu đề xuất.
-- `docs/dac-ta-he-thong.md` (gọi tắt "đặc tả"): các mã chức năng CD, TK, ST, CA, PL, DB, TT, AD, TB; câu hỏi mở M1–M8; 33 kiểm thử chấp nhận ở mục 13.
+- `docs/dac-ta-he-thong.md` (gọi tắt "đặc tả"): các mã chức năng CD, TK, ST, CA, PL, DB, TT, AD, TB; câu hỏi mở M1–M8, M27; 33 kiểm thử chấp nhận ở mục 13.
 - `docs/phan-tich-backend.md` mục 3 và 14, `docs/phan-tich-frontend.md`, `docs/dieu-khoan-dang-ky-v1.md`.
 - Mã và phản hồi máy chủ của hai máy giả lập, kiểm tra ngày 22/12/2026 (mục 2).
 
