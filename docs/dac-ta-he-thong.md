@@ -179,7 +179,7 @@ Tách hai trường: **trạng thái tài khoản** và **trạng thái quyền 
 |---|---|---|
 | QT-15 | Múi giờ | **[Đề xuất]** Mọi mốc ngày, tháng, năm học tính theo giờ Việt Nam (Asia/Ho_Chi_Minh). Nếu tính theo giờ UTC, lượt đọc từ 0 giờ đến 7 giờ sáng sẽ rơi sang ngày hôm trước. |
 | QT-16 | Ngày làm việc | Thứ Hai đến thứ Sáu, trừ ngày nghỉ lễ Admin khai báo. |
-| QT-17 | Bài quá hạn duyệt | Bài Chờ duyệt quá **N ngày làm việc** kể từ lúc gửi. N mặc định 3, Admin chỉnh được. |
+| QT-17 | Bài quá hạn duyệt | Bài Chờ duyệt quá **N ngày làm việc** kể từ lúc gửi. N mặc định 3, Admin chỉnh được. Hạn tính và lưu lúc gửi; Admin đổi N hay khai báo thêm ngày nghỉ lễ về sau đều không tính lại (chốt 23/12/2026, M29). |
 | QT-18 | Năm học (trang Cộng đồng) | 01/8 đến 31/7 năm sau. |
 | QT-19 | Giai đoạn đầu | Tháng 7–12/2027. "Tháng 1–3" là 7–9/2027; "tháng 4–6" là 10–12/2027. |
 | QT-20 | Lượt đọc | Lượt mở trang bài. Không tính tác giả bài và nhân viên BITEX. Mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày. |
@@ -1274,7 +1274,7 @@ Nguồn chưa nói, hoặc nói chưa đủ để lập trình. **M9–M26 đã 
 | # | Câu hỏi | Chỗ liên quan | Trả lời |
 |---|---|---|---|
 | M28 | Tài khoản đã xoá có tính vào chỉ số 15.000 và "số giáo viên đã đăng ký" trên trang Cộng đồng không? | 8.1, CD-07 | **Đã chốt** 23/12/2026: chỉ tính tài khoản chưa xoá (Hoạt động, Tạm khóa) |
-| M29 | Admin khai báo ngày nghỉ lễ sau khi bài đã gửi: hạn duyệt đã lưu lúc gửi có tính lại không? | QT-17, 8.1 | **[Mở]** Claude đề xuất tính lại cho lần gửi chưa có kết quả |
+| M29 | Admin khai báo ngày nghỉ lễ sau khi bài đã gửi: hạn duyệt đã lưu lúc gửi có tính lại không? | QT-17, 8.1 | **Đã chốt** 23/12/2026: giữ hạn đã lưu lúc gửi, không tính lại (giống khi Admin đổi N) |
 
 ### 12.3 Chỗ chưa thống nhất trong nguồn
 

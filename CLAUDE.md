@@ -87,7 +87,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - BTV xem báo cáo Duyệt bài, Nội dung, Người đọc, Bình luận, Mục tiêu, lịch sử phiên bản, nhật ký của bài và bình luận; không xem báo cáo Giáo viên và nhật ký quản trị.
   - Cấp học tự điền từ khối dạy, không hiện công khai. Sửa hồ sơ có hiệu lực ngay; mỗi bài chụp lại họ tên, trường, tỉnh lúc xuất bản. Trang tác giả bị tạm khóa vẫn mở, không ghi bị khóa.
   - BTV, Admin ghim bài nổi bật. Nhãn bình luận: Tác giả (của chính bài), Biên tập viên (BTV và Admin), Giáo viên; tên hiển thị sửa được. Trả lời một tầng. Tác giả nhận thông báo trong web khi có bình luận mới, và trong web và email khi bài bị gỡ hoặc khôi phục. Bài đã lưu trên trình duyệt gộp vào tài khoản khi đăng nhập.
-  - Email tuần: sáng thứ Bảy từ 8 giờ, Admin chỉnh được; "bài mới" tính từ lần gửi trước. Duyệt đúng hạn: cùng số ngày với mốc quá hạn, hạn lưu lúc gửi, mỗi lần gửi tính riêng, không tính lần rút về.
+  - Email tuần: sáng thứ Bảy từ 8 giờ, Admin chỉnh được; "bài mới" tính từ lần gửi trước. Duyệt đúng hạn: cùng số ngày với mốc quá hạn, hạn lưu lúc gửi, mỗi lần gửi tính riêng, không tính lần rút về. Đổi số ngày hay khai báo ngày nghỉ lễ về sau đều không tính lại hạn đã lưu (chốt 23/12/2026).
   - `docs/intent.md` chỉ ghi hành vi và mục đích. Chi tiết cài đặt ghi ở `docs/phan-tich-*` và tài liệu đề xuất.
 
 - **Ra mắt và kế hoạch (chốt 22/12/2026):**

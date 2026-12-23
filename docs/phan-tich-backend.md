@@ -43,7 +43,7 @@ Repo hiện **chưa có mã**. Bộ công nghệ đã chốt một phần ngày 
   4. Đếm 5 chỉ số thành công đúng định nghĩa đã duyệt, gồm 15.000 tài khoản và duyệt đúng hạn (mục 9).
   5. Không bao giờ để lộ số điện thoại và email ra trang công khai → tách hẳn kiểu dữ liệu công khai và nội bộ (mục 11).
   6. **Email tuần cho khoảng 15.000 người** vào hộp thư đến, không bị coi là thư rác, có nút hủy một lần bấm, đếm được lượt bấm vào bài, dừng giữa chừng rồi chạy tiếp không gửi trùng (mục 5.4). Có gửi được miễn phí hay không còn chờ IT (M7).
-- **Các câu hỏi đã chốt:** câu 1–15 (16/12/2026, mục 13), giáo viên nhận tin và tách hai trường trạng thái (21/12/2026), M9–M26 và K1–K9 (22/12/2026), tên môn "Vật lý" (23/12/2026). Danh sách 34 tỉnh đã có (22/12/2026). Còn chờ: điều khoản (liên hệ, ngày hiệu lực), IT (M6, M7), người giữ mã giả lập (M27), câu 17 ở mục 13. Câu 16 đã chốt 23/12/2026.
+- **Các câu hỏi đã chốt:** câu 1–15 (16/12/2026, mục 13), giáo viên nhận tin và tách hai trường trạng thái (21/12/2026), M9–M26 và K1–K9 (22/12/2026), tên môn "Vật lý" (23/12/2026). Danh sách 34 tỉnh đã có (22/12/2026). Câu 16, 17 ở mục 13 đã chốt 23/12/2026. Còn chờ: điều khoản (liên hệ, ngày hiệu lực), IT (M6, M7), người giữ mã giả lập (M27).
 
 ---
 
@@ -472,7 +472,7 @@ Trạng thái: Nháp, Chờ duyệt, Cần chỉnh sửa, Từ chối, Đã xu�
 - **[Đề xuất]** Đếm ký tự theo ký tự người đọc nhìn thấy (grapheme), sau khi chuẩn hoá NFC. Nếu đếm theo đơn vị mã của JavaScript, chữ tiếng Việt gõ ở dạng tổ hợp (NFD) sẽ bị tính dài hơn thực tế.
 - **Dấu "đang được xem"** **[Đề xuất]**: khi BTV mở bài trong hàng chờ, máy chủ ghi `viewing_by`, `viewing_at`. Dấu hết hiệu lực sau 30 phút không thao tác (tham số Admin chỉnh), hoặc khi BTV đóng bài mà chưa quyết định. Lệnh rút và lệnh mở bài khóa cùng một dòng `articles` (`SELECT … FOR UPDATE`), nên chỉ một trong hai thành công (T4.02). Dấu này cũng báo cho BTV khác để không duyệt trùng.
 - **Tự duyệt** **[Chốt]**: bài của BTV, Admin vẫn qua Chờ duyệt (**[Đề xuất]**, để kiểm tra đủ điều kiện); `review_events` có cờ `self_approved`; báo cáo số bài theo từng BTV tách riêng số bài tự duyệt.
-- **Quá hạn duyệt** **[Chốt]**: Chờ duyệt quá N ngày làm việc (mặc định 3, Admin chỉnh), không tính thứ Bảy, Chủ nhật và ngày trong `holidays`, theo giờ Việt Nam. **Hạn được tính và lưu vào `review_submissions` lúc gửi** **[Chốt]** 22/12/2026, nên Admin đổi N chỉ áp dụng cho lần gửi sau; hàng chờ và báo cáo dùng cùng một hạn. **[Đề xuất]** Admin thêm ngày lễ sau khi bài đã gửi thì tính lại hạn của các lần gửi chưa có kết quả, vì ngày lễ là sự thật đã biết trước chứ không phải đổi quy tắc. Đây là chỗ đặc tả chưa nói, cần An Yênnn xác nhận (câu 17 ở mục 13).
+- **Quá hạn duyệt** **[Chốt]**: Chờ duyệt quá N ngày làm việc (mặc định 3, Admin chỉnh), không tính thứ Bảy, Chủ nhật và ngày trong `holidays`, theo giờ Việt Nam. **Hạn được tính và lưu vào `review_submissions` lúc gửi** **[Chốt]** 22/12/2026, nên Admin đổi N chỉ áp dụng cho lần gửi sau; hàng chờ và báo cáo dùng cùng một hạn. Admin khai báo ngày lễ sau khi bài đã gửi cũng **không tính lại** hạn đã lưu, kể cả lần gửi chưa có kết quả **[Chốt]** 23/12/2026 (câu 17). Như vậy hạn chỉ phụ thuộc lịch ngày lễ có trong `holidays` tại lúc gửi. Hệ quả: một bài gửi ngay trước ngày nghỉ bù công bố muộn có thể bị đánh dấu quá hạn và tính là trễ; muốn tránh thì Admin khai báo ngày lễ sớm. **[Đề xuất]** Màn hình Cài đặt ngày lễ ghi rõ câu này khi Admin thêm một ngày nằm trong hạn của bài đang chờ.
 - **Đã gỡ** **[Chốt]** 22/12/2026: tác giả thấy bài và lý do gỡ trong Bài của tôi, không tự sửa hay gửi lại.
 
 ### 5.3 Bình luận
@@ -635,7 +635,7 @@ Như vậy người gõ "vat li" chỉ tìm được bài qua phần gợi ý g�
 - **Múi giờ:** mọi mốc "tháng", "ngày", "năm học" tính theo giờ Việt Nam (Asia/Ho_Chi_Minh). Nếu để giờ UTC, lượt đọc từ 0 giờ đến 7 giờ sáng sẽ bị tính sang ngày hôm trước (kiểm thử ở T5.07).
 - **Bài bị gỡ** **[Chốt]** 16/12/2026: báo cáo mục tiêu **không trừ** bài về sau bị gỡ; khôi phục cũng không cộng thêm. Trang Cộng đồng không tính bài đã gỡ, nên hai nơi có thể lệch nhau. **[Đề xuất]** Báo cáo ghi thêm dòng "trong đó đã gỡ: N bài".
 - **Lượt bấm từ email tuần** (`digest_clicks`) là số đo riêng của email **[Chốt]** 22/12/2026; lượt mở trang sau khi bấm vẫn đếm vào lượt đọc theo cách thường, không cộng hai lần.
-- **Hạn duyệt khi có ngày lễ khai báo muộn:** câu 17 ở mục 13.
+- **Hạn duyệt khi có ngày lễ khai báo muộn** **[Chốt]** 23/12/2026: giữ hạn đã lưu lúc gửi, không tính lại (câu 17, mục 5.2).
 
 ### 9.2 Cách ghi lượt đọc
 
@@ -781,7 +781,7 @@ Các câu chốt sau ngày 16/12/2026 (giáo viên nhận tin, M9–M26, K1–K9
 | # | Câu hỏi | Vì sao máy chủ cần biết | Đề xuất của Claude / trả lời |
 |---|---|---|---|
 | 16 | Tài khoản giáo viên **đã xoá** có còn tính vào chỉ số "15.000 tài khoản đăng ký" và con số "số giáo viên đã đăng ký" trên trang Cộng đồng không? Nguồn chỉ ghi "đăng ký từ khi ra mắt, cộng thí điểm, không tính nhân viên" | Từ 22/12/2026, tài khoản nhận tin xoá ngay **toàn bộ** dữ liệu. Nếu chỉ số phải tính cả tài khoản đã xoá thì máy chủ phải giữ lại ít nhất một dòng ẩn danh (ngày đăng ký, nhánh đăng ký), quyết định trước khi viết phần xoá (T5.08) và báo cáo (T5.11) | **Đã chốt 23/12/2026: chỉ tính tài khoản còn tồn tại** (Hoạt động, Tạm khóa), ở cả báo cáo mục tiêu và trang Cộng đồng. Còn là đề xuất: báo cáo ghi thêm dòng "đã xoá: N" từ một bộ đếm theo tháng, không giữ dòng nào nhận ra được người |
-| 17 | Admin khai báo một ngày nghỉ lễ **sau khi** bài đã gửi duyệt (ví dụ nghỉ bù công bố muộn): hạn duyệt đã lưu lúc gửi có tính lại không? Đặc tả chỉ nói đổi số ngày N thì không tính lại | Hạn lưu trong `review_submissions` lúc gửi (M26). Không có quy tắc thì hàng chờ và báo cáo có thể đánh dấu trễ một bài gửi đúng lúc nghỉ bù | Tính lại hạn cho các lần gửi **chưa có kết quả**; lần đã có kết quả giữ nguyên. Đổi số ngày N vẫn không tính lại, như đã chốt |
+| 17 | Admin khai báo một ngày nghỉ lễ **sau khi** bài đã gửi duyệt (ví dụ nghỉ bù công bố muộn): hạn duyệt đã lưu lúc gửi có tính lại không? Đặc tả chỉ nói đổi số ngày N thì không tính lại | Hạn lưu trong `review_submissions` lúc gửi (M26). Không có quy tắc thì hàng chờ và báo cáo có thể đánh dấu trễ một bài gửi đúng lúc nghỉ bù | Claude đề xuất tính lại cho lần gửi chưa có kết quả. **Đã chốt 23/12/2026: giữ hạn cũ**, không tính lại, giống quy tắc khi đổi số ngày N |
 
 ---
 
@@ -806,7 +806,6 @@ Ba điểm kế hoạch đổi so với thứ tự cũ của mục này (kế ho
 ## 15. Việc còn chờ
 
 **Chờ An Yênnn**
-- Trả lời câu 17 ở mục 13 (đặc tả M29).
 - Đăng ký tên miền `bitexedujournal.com` (M1, hạn đề xuất 08/01/2027): chặn HTTPS, xác thực email gửi đi và khai báo giả lập.
 - Điền thông tin liên hệ và ngày hiệu lực cho `docs/dieu-khoan-dang-ky-v1.md` (M5).
 - Duyệt các điểm [Đề xuất] theo lô (T0.02); lô tài khoản trước.
