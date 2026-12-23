@@ -43,7 +43,7 @@ Repo hiện **chưa có mã**. Bộ công nghệ đã chốt một phần ngày 
   4. Đếm 5 chỉ số thành công đúng định nghĩa đã duyệt, gồm 15.000 tài khoản và duyệt đúng hạn (mục 9).
   5. Không bao giờ để lộ số điện thoại và email ra trang công khai → tách hẳn kiểu dữ liệu công khai và nội bộ (mục 11).
   6. **Email tuần cho khoảng 15.000 người** vào hộp thư đến, không bị coi là thư rác, có nút hủy một lần bấm, đếm được lượt bấm vào bài, dừng giữa chừng rồi chạy tiếp không gửi trùng (mục 5.4). Có gửi được miễn phí hay không còn chờ IT (M7).
-- **Các câu hỏi đã chốt:** câu 1–15 (16/12/2026, mục 13), giáo viên nhận tin và tách hai trường trạng thái (21/12/2026), M9–M26 và K1–K9 (22/12/2026), tên môn "Vật lý" (23/12/2026). Danh sách 34 tỉnh đã có (22/12/2026). Còn chờ: điều khoản (liên hệ, ngày hiệu lực), IT (M6, M7), người giữ mã giả lập (M27), hai câu mới ở mục 13 (câu 16, 17).
+- **Các câu hỏi đã chốt:** câu 1–15 (16/12/2026, mục 13), giáo viên nhận tin và tách hai trường trạng thái (21/12/2026), M9–M26 và K1–K9 (22/12/2026), tên môn "Vật lý" (23/12/2026). Danh sách 34 tỉnh đã có (22/12/2026). Còn chờ: điều khoản (liên hệ, ngày hiệu lực), IT (M6, M7), người giữ mã giả lập (M27), câu 17 ở mục 13. Câu 16 đã chốt 23/12/2026.
 
 ---
 
@@ -447,7 +447,7 @@ Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-�
 - **Xoá ngay:** tài khoản chưa có bài nào từng xuất bản và chưa từng xin quyền viết bài (phần lớn là giáo viên nhận tin). Máy chủ kiểm tra cả hai điều kiện trong cùng giao dịch xoá, rồi xoá toàn bộ dữ liệu của tài khoản. Không qua Admin.
 - **Qua Admin:** các tài khoản khác. Đề nghị vào hàng chờ tài khoản; giáo viên huỷ được khi Admin chưa xác nhận; Admin xác nhận hoặc từ chối kèm lý do.
 - Khi Admin xác nhận **[Chốt]** 16/12/2026: bài đã xuất bản giữ nguyên, kèm bản chụp tên, trường, tỉnh; ảnh tự tải lên nằm trong bài đã xuất bản (kể cả ảnh bìa) giữ, vẫn `scope = article`; ảnh đã vào kho chung giữ; trang tác giả giữ, kèm dòng "Tác giả không còn hoạt động trên tạp chí"; nháp, bài bị từ chối, bài chờ duyệt, cần chỉnh sửa, ảnh không nằm trong bài đã xuất bản bị xoá. **[Đề xuất]** Không xoá dòng `users` mà chuyển `account_status` sang Đã xoá, xoá trắng số điện thoại, email, mật khẩu, huỷ phiên; số điện thoại được giải phóng. Bài đã xuất bản đang có bản sửa thì chỉ xoá bản sửa. `review_events` của bài bị xoá chỉ giữ dòng "bài đã xoá theo tài khoản", không giữ nội dung. Việc xoá chạy trong một giao dịch và ghi `audit_log`.
-- Hệ quả cho số liệu: xem câu 16 ở mục 13.
+- Hệ quả cho số liệu **[Chốt]** 23/12/2026 (câu 16): chỉ số 15.000 và con số trên trang Cộng đồng chỉ đếm tài khoản chưa xoá, nên xoá ngay toàn bộ dữ liệu không làm sai chỉ số và không phải giữ dòng ẩn danh nào.
 
 ### 5.2 Bài viết
 
@@ -626,7 +626,7 @@ Như vậy người gõ "vat li" chỉ tìm được bài qua phần gợi ý g�
 
 | Chỉ số | Định nghĩa đã duyệt | Cách máy chủ tính |
 |---|---|---|
-| Giáo viên đăng ký | Tài khoản giáo viên (nhận tin và tác giả) đăng ký từ khi ra mắt, cộng tài khoản thí điểm trước ra mắt; không tính nhân viên BITEX. Mục tiêu 15.000 đến hết 31/12/2027 | Đếm `users` vai trò Giáo viên theo `registered_at`, gồm `is_pilot`. Tài khoản đã xoá có tính không: **chưa chốt**, câu 16 ở mục 13 |
+| Giáo viên đăng ký | Tài khoản giáo viên (nhận tin và tác giả) đăng ký từ khi ra mắt, cộng tài khoản thí điểm trước ra mắt; không tính nhân viên BITEX. Mục tiêu 15.000 đến hết 31/12/2027 | Đếm `users` vai trò Giáo viên, `account_status` khác Đã xoá, theo `registered_at`, gồm `is_pilot`. Chỉ tính tài khoản chưa xoá (Hoạt động, Tạm khóa) **[Chốt]** 23/12/2026. **[Đề xuất]** Báo cáo ghi thêm số tài khoản đã xoá trong kỳ (một bộ đếm theo tháng, không nhận ra được người) |
 | Giáo viên hoạt động | Giáo viên tác giả có ít nhất 1 bài xuất bản lần đầu trong tháng; không tính BTV, Admin **[Chốt]** 22/12/2026 | Đếm số tác giả khác nhau có `first_published_at` trong tháng, lọc vai trò Giáo viên |
 | Số bài xuất bản | Bài xuất bản lần đầu trong tháng; bản sửa không tính; bài về sau bị gỡ **vẫn tính**; gồm bài của BTV, Admin, báo cáo tách riêng | Đếm `articles.first_published_at` trong tháng; bài thí điểm tính theo tháng xuất bản **[Chốt]** 22/12/2026 |
 | Lượt đọc | Lượt mở trang bài, không tính tác giả và nhân viên; mỗi thiết bị 1 lượt cho mỗi bài trong một ngày. Mục tiêu: trung bình ≥ 150 lượt/bài trong 30 ngày đầu (tháng 1–3), ≥ 5.000 lượt/tháng (tháng thứ 6) | Bảng `article_views` khóa duy nhất (bài, thiết bị, ngày). "30 ngày đầu" tính từ `first_published_at` của từng bài |
@@ -650,7 +650,7 @@ Như vậy người gõ "vat li" chỉ tìm được bài qua phần gợi ý g�
 **Ba con số** **[Chốt]** 21–22/12/2026 (CD-07):
 - Số tác giả: `author_status` Đã duyệt, `account_status` Hoạt động, vai trò Giáo viên.
 - Số bài đã đăng: bài Đã xuất bản (không gồm Đã gỡ), kể cả bài của tác giả tạm khóa, đã xoá và bài của nhân viên.
-- Số giáo viên đã đăng ký: nhận tin và tác giả, không tính nhân viên. Tài khoản đã xoá có tính không: câu 16 ở mục 13.
+- Số giáo viên đã đăng ký: nhận tin và tác giả, không tính nhân viên, chỉ tính tài khoản chưa xoá (Hoạt động, Tạm khóa) **[Chốt]** 23/12/2026.
 
 Bảng xếp hạng chỉ có tác giả, vài chục người, nên tính trực tiếp bằng truy vấn và lưu đệm ngắn, xoá đệm khi có bài được duyệt hoặc gỡ. Con số tổng giáo viên đăng ký (tới 15.000 dòng) đếm bằng một truy vấn `count` có chỉ mục, vẫn nhanh. Cách này đáp ứng "cập nhật ngay khi một bài được duyệt xuất bản" **[Chốt]**.
 
@@ -776,11 +776,11 @@ Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nh�
 
 Các câu chốt sau ngày 16/12/2026 (giáo viên nhận tin, M9–M26, K1–K9, tên "Vật lý") ghi ở đặc tả mục 12.4, kế hoạch mục 9 và tài liệu đề xuất mục 1; tài liệu này chỉ dẫn lại ở từng mục.
 
-**Câu mới, phát hiện khi cập nhật 23/12/2026 (chờ An Yênnn trả lời)**
+**Câu mới, phát hiện khi cập nhật 23/12/2026** (đặc tả ghi là M28, M29)
 
-| # | Câu hỏi | Vì sao máy chủ cần biết | Đề xuất của Claude |
+| # | Câu hỏi | Vì sao máy chủ cần biết | Đề xuất của Claude / trả lời |
 |---|---|---|---|
-| 16 | Tài khoản giáo viên **đã xoá** có còn tính vào chỉ số "15.000 tài khoản đăng ký" và con số "số giáo viên đã đăng ký" trên trang Cộng đồng không? Nguồn chỉ ghi "đăng ký từ khi ra mắt, cộng thí điểm, không tính nhân viên" | Từ 22/12/2026, tài khoản nhận tin xoá ngay **toàn bộ** dữ liệu. Nếu chỉ số phải tính cả tài khoản đã xoá thì máy chủ phải giữ lại ít nhất một dòng ẩn danh (ngày đăng ký, nhánh đăng ký), quyết định trước khi viết phần xoá (T5.08) và báo cáo (T5.11) | Báo cáo mục tiêu tính **tài khoản còn tồn tại** (Hoạt động và Tạm khóa), ghi thêm dòng "đã xoá: N" để thấy mức rời đi; máy chủ chỉ giữ một bộ đếm theo tháng, không giữ dòng nào nhận ra được người. Trang Cộng đồng cũng chỉ đếm tài khoản còn tồn tại |
+| 16 | Tài khoản giáo viên **đã xoá** có còn tính vào chỉ số "15.000 tài khoản đăng ký" và con số "số giáo viên đã đăng ký" trên trang Cộng đồng không? Nguồn chỉ ghi "đăng ký từ khi ra mắt, cộng thí điểm, không tính nhân viên" | Từ 22/12/2026, tài khoản nhận tin xoá ngay **toàn bộ** dữ liệu. Nếu chỉ số phải tính cả tài khoản đã xoá thì máy chủ phải giữ lại ít nhất một dòng ẩn danh (ngày đăng ký, nhánh đăng ký), quyết định trước khi viết phần xoá (T5.08) và báo cáo (T5.11) | **Đã chốt 23/12/2026: chỉ tính tài khoản còn tồn tại** (Hoạt động, Tạm khóa), ở cả báo cáo mục tiêu và trang Cộng đồng. Còn là đề xuất: báo cáo ghi thêm dòng "đã xoá: N" từ một bộ đếm theo tháng, không giữ dòng nào nhận ra được người |
 | 17 | Admin khai báo một ngày nghỉ lễ **sau khi** bài đã gửi duyệt (ví dụ nghỉ bù công bố muộn): hạn duyệt đã lưu lúc gửi có tính lại không? Đặc tả chỉ nói đổi số ngày N thì không tính lại | Hạn lưu trong `review_submissions` lúc gửi (M26). Không có quy tắc thì hàng chờ và báo cáo có thể đánh dấu trễ một bài gửi đúng lúc nghỉ bù | Tính lại hạn cho các lần gửi **chưa có kết quả**; lần đã có kết quả giữ nguyên. Đổi số ngày N vẫn không tính lại, như đã chốt |
 
 ---
@@ -806,7 +806,7 @@ Ba điểm kế hoạch đổi so với thứ tự cũ của mục này (kế ho
 ## 15. Việc còn chờ
 
 **Chờ An Yênnn**
-- Trả lời câu 16, 17 ở mục 13.
+- Trả lời câu 17 ở mục 13 (đặc tả M29).
 - Đăng ký tên miền `bitexedujournal.com` (M1, hạn đề xuất 08/01/2027): chặn HTTPS, xác thực email gửi đi và khai báo giả lập.
 - Điền thông tin liên hệ và ngày hiệu lực cho `docs/dieu-khoan-dang-ky-v1.md` (M5).
 - Duyệt các điểm [Đề xuất] theo lô (T0.02); lô tài khoản trước.
