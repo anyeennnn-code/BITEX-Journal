@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Kế hoạch thực hiện (Plan)
 
-Ngày 22/12/2026 · Cập nhật 23/12/2026 · Phiên bản 1 · Người nhận: An Yênnn · Bản để duyệt
+Ngày 22/12/2026 · Cập nhật 23/12/2026 · Phiên bản 1 · Người nhận: An Yênnn · **Đã được An Yênnn duyệt 23/12/2026**
 
 Tài liệu này chia việc xây dựng BITEXEDU JOURNAL thành giai đoạn, module và task, kèm thứ tự thực hiện và tiêu chí hoàn thành.
 
@@ -12,7 +12,7 @@ Tài liệu này chia việc xây dựng BITEXEDU JOURNAL thành giai đoạn, m
 
 **Cái gì đã chốt, cái gì là đề xuất**
 - Đã chốt: ra mắt tháng 4/2027 đủ 9 phân hệ, các câu trả lời K1–K9 (mục 9), và nội dung các chức năng được dẫn mã (trừ chỗ đặc tả ghi [Đề xuất]).
-- **Đề xuất của Claude, chờ An Yênnn duyệt:** cách chia giai đoạn, danh sách task, thứ tự, mốc ngày, tiêu chí hoàn thành.
+- **Đã duyệt 23/12/2026** (Claude đề xuất, An Yênnn duyệt): cách chia giai đoạn, danh sách task, thứ tự, mốc ngày, tiêu chí hoàn thành. Duyệt kế hoạch **không** bao gồm duyệt các điểm [Đề xuất] trong đặc tả (vẫn theo từng lô, T0.02) và các điểm ghi [Đề xuất] trong tệp này.
 - **Mốc ngày tính lùi từ cuối tháng 4/2027, không tính từ năng suất đội.** Mức khả thi ở mục 1.1.
 
 **Cách đọc mã:** `T3.08` là task 08 của giai đoạn G3. Cột "Sau" ghi các task phải xong trước. "Giai đoạn đầu" trong đặc tả (tháng 7–12/2027) là giai đoạn đo chỉ số, không phải G0–G7.
