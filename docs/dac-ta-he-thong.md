@@ -84,10 +84,10 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 
 | Khu vực | Màn hình | Ai dùng | Thiết bị |
 |---|---|---|---|
-| Cổng đọc | Trang chủ, môn, lớp, chuyên đề, bài, tác giả, Cộng đồng, tìm kiếm, lưu trữ theo tháng, bài đã lưu, bản In/PDF | Mọi người | Điện thoại, máy tính bảng, máy tính |
-| Tài khoản | Đăng ký (hai nhánh), đăng nhập, hồ sơ, đổi mật khẩu, quên mật khẩu, thông báo trong web | Giáo viên, nhân viên | Mọi thiết bị **[Đề xuất]** |
-| Studio | Bài của tôi, trình soạn thảo, khung giả lập, khung hình minh họa, kho ảnh bìa, bảng thông tin bài, xem trước, kiểm tra trước khi gửi | Giáo viên tác giả, BTV, Admin | Máy tính, máy tính bảng nằm ngang. Điện thoại: chỉ Bài của tôi và đọc góp ý |
-| Biên tập và Admin | Hàng chờ bài, hàng chờ bình luận, hàng chờ tài khoản, người dùng, danh mục, kho ảnh bìa, thư viện hình, báo cáo, nhật ký, cài đặt | BTV (một phần), Admin | Máy tính **[Đề xuất]** |
+| Cổng đọc (Next.js) | Trang chủ (có bài nổi bật được ghim), môn, lớp, chuyên đề, bài, tác giả, Cộng đồng, tìm kiếm, lưu trữ theo tháng, bài đã lưu, bản In/PDF, trang "Bài đã được gỡ", hướng dẫn cài ứng dụng trên iPhone | Mọi người | Điện thoại, máy tính bảng, máy tính |
+| Tài khoản | Đăng ký hai nhánh (Nhận tin, Viết bài), đăng nhập, quên mật khẩu, đặt lại mật khẩu, hồ sơ, nâng lên tác giả, đổi môn và lớp quan tâm, đổi mật khẩu, xoá tài khoản, thông báo trong web | Giáo viên nhận tin, giáo viên tác giả, nhân viên | Mọi thiết bị **[Đề xuất]** |
+| Studio (React) | Bài của tôi (lọc theo trạng thái), trình soạn thảo, khung giả lập, khung hình minh họa, kho ảnh bìa, bảng thông tin bài, xem trước, kiểm tra trước khi gửi | Giáo viên đã xin quyền viết bài, BTV, Admin | Máy tính, máy tính bảng nằm ngang. Điện thoại: chỉ Bài của tôi và đọc góp ý |
+| Biên tập và Admin (React) | Hàng chờ bài (xem trước, so sánh bản cũ, góp ý theo đoạn, ghim bài nổi bật), hàng chờ bình luận, hàng chờ tài khoản, người dùng, danh mục, kho ảnh bìa, thư viện hình, báo cáo, nhật ký, cài đặt, ngày nghỉ lễ, từ cấm, phiên bản điều khoản | BTV (một phần, mục 8.3), Admin | Máy tính **[Đề xuất]** |
 
 **Thanh đầu trang:** logo · Toán · Vật lý · Hóa học · Sinh học · KHTN · Khác · Lớp · Chuyên đề · Tìm kiếm · Đăng ký · Đăng nhập.
 - **[Đề xuất]** Trên điện thoại, các mục môn, Lớp, Chuyên đề gộp vào nút menu; Tìm kiếm và Đăng nhập vẫn hiện.
@@ -789,7 +789,7 @@ Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage`
   4. **[Đề xuất]** Ghi một lượt "Bấm thử" (TT-08).
 - **Ngoại lệ:**
   - So số phím `highlight` trả về với số phím trong keylog. Thiếu thì báo: "Một số phím chưa tô được, xem chuỗi phím trong bài". **Không âm thầm bỏ bước.**
-  - Máy 880BTG PLUS chỉ tô được tên phím có trong bảng `KEYMAP` (56 tên: 46 phím và 10 chữ số); tên không có bị bỏ qua.
+  - Máy 880BTG PLUS chỉ tô được tên phím có trong bảng `KEYMAP`; tên không có bị bỏ qua. Hiện bảng có 56 tên (46 phím và 10 chữ số, kiểm tra 15/12/2026); khi người giữ mã thêm 8 tên ở CA-07 thì có 64 tên.
   - Giả lập không phản hồi: **[Đề xuất]** báo như CA-01, chuỗi phím trong bài vẫn đọc được.
 
 **CA-06 Tải keylog và ảnh màn hình**
@@ -814,7 +814,7 @@ máy → trang: { bitex: 'keylog-changed', count }   (máy tự báo khi có ph�
 - Hai máy đang xuất JSON khác định dạng (kiểm tra 22/12/2026), nên lệnh `keylog` phải đổi cả hai về định dạng trên. `keys` chỉ ghi phím vật lý; SHIFT là một bước riêng, để so được với số phím `highlight` trả về.
 - Tám phím 880 chưa có trong `KEYMAP` giữ tên máy 880 (chốt 22/12/2026, cần người giữ mã đồng ý): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
 - Máy 880BTG PLUS đang cấm nhúng khung (`X-Frame-Options: DENY`, `frame-ancestors 'none'`); người giữ mã sẽ bỏ (chốt 22/12/2026).
-- Trường `key` phải trùng tên phím mà `highlight` nhận, tức **bộ tên phím của fx-580VN X cho cả hai máy** (ví dụ `cursor-left`, `delete`, `equals`).
+- Trường `key` phải trùng tên phím mà `highlight` nhận. Bộ tên dùng cho cả hai máy gồm **bộ tên phím của fx-580VN X** (ví dụ `cursor-left`, `delete`, `equals`) **cộng 8 tên phím 880** ở dòng trên, vì 8 phím này không có phím tương ứng trên máy 580. Người giữ mã thêm 8 tên này vào `KEYMAP` của máy 880 (làm rõ câu chữ 23/12/2026).
 - Origin được phép khai báo trong meta `bitex-export-origins` của cả hai máy. Người giữ mã khai báo `https://bitexedujournal.com` ở cả hai máy (chốt 22/12/2026).
 - **Bộ bàn giao cho người giữ mã:** bản mô tả thay đổi, tệp sửa đổi cho cả hai máy, trang thử nghiệm, danh sách phím 880 còn thiếu trong `KEYMAP`.
 - **[Đề xuất]** Phía trang kiểm tra origin của mọi tin nhắn nhận về; gom việc gửi lệnh, chờ, kiểm tra origin vào một mô-đun `casio-bridge`.
@@ -1274,7 +1274,7 @@ Nguồn chưa nói, hoặc nói chưa đủ để lập trình. **M9–M26 đã 
 | # | Nội dung | Đề nghị |
 |---|---|---|
 | C1 | Đầu tài liệu đề xuất ghi "Ngày 10/12/2026, cập nhật 16/12/2026", nhưng mục 1 và 14 đã có quyết định ngày 21/12/2026 | **Đã sửa** 21/12/2026 khi cập nhật tài liệu đề xuất |
-| C2 | Tên môn: thanh đầu trang và bảng phân loại dùng "Vật lý"; cây chuyên đề và chương trình dùng "Vật lí" | Giao diện dùng "Vật lý" như thanh đầu trang; dữ liệu cây giữ tên theo chương trình. Cần An Yênnn xác nhận |
+| C2 | Tên môn: thanh đầu trang và bảng phân loại dùng "Vật lý"; cây chuyên đề và chương trình dùng "Vật lí" | **Đã chốt** 23/12/2026: tên môn là **"Vật lý"** ở mọi chỗ của tạp chí, kể cả nhánh môn trong cây chuyên đề. Tệp chương trình gốc (`References/chuong-trinh-*.md`) giữ nguyên. Tên chuyên đề cũng dùng "Vật lý" (ví dụ chương trình ghi "Vật lí nhiệt", tạp chí ghi "Vật lý nhiệt") |
 | C3 | Bản backend mục 5.1 ghi "(mới) → Chờ duyệt: đã đồng ý điều khoản" cho mọi tài khoản; quyết định 21/12/2026 cho giáo viên nhận tin không cần điều khoản và không cần duyệt | **Đã sửa** 21/12/2026: bản backend mục 5.1 theo cách tách hai trường |
 
 ### 12.4 Trả lời M9–M26 (An Yênnn duyệt 22/12/2026)

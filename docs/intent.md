@@ -221,7 +221,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 
 - **Cây chuyên đề:** dùng một cây duy nhất theo chương trình GDPT 2018: Môn → Lớp → Nhóm → Chuyên đề, gồm 281 mục lá. Khi chọn môn và lớp, cây chỉ hiện các nhánh khớp.
 - **Quy tắc riêng:**
-  - Vật lí không có tầng Nhóm.
+  - Vật lý không có tầng Nhóm.
   - KHTN gồm lớp 6–9 và dùng 4 mạch nội dung làm nhóm.
   - Môn Khác do Admin tự tạo chuyên đề.
   - Tiểu học chỉ có Toán và Khác.

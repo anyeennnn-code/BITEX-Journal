@@ -324,7 +324,7 @@ taxonomy_nodes
 
 - Nạp ban đầu bằng một tệp kịch bản đọc `References/danh-muc-chu-de-theo-mon-lop.md`. Kịch bản phải tự đếm và dừng nếu không ra đúng 281 mục lá, gồm 245 chủ đề và 36 chuyên đề học tập, theo bảng tổng hợp đầu tệp.
 - Các quy tắc riêng **[Chốt]** được kiểm tra ở máy chủ khi gửi duyệt, không chỉ ở giao diện:
-  - Vật lí: chuyên đề nằm thẳng dưới lớp, không có nút `group`.
+  - Vật lý: chuyên đề nằm thẳng dưới lớp, không có nút `group`.
   - KHTN: chỉ lớp 6–9, nhóm là 1 trong 4 mạch.
   - Tiểu học chỉ có Toán và Khác.
   - Vật lý, Hóa học, Sinh học **chỉ** gắn THPT (lớp 10–12) **[Chốt]** 16/12/2026; máy chủ từ chối cấp học khác.

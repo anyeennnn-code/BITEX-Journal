@@ -14,8 +14,9 @@ Toán → Lớp 10 → Chuyên đề học tập     → 10.2 Hệ phương trì
 
 - **Nhóm** là mạch nội dung của chương trình (in đậm trong danh mục, hoặc ghi trong ngoặc vuông với KHTN và Hoá học).
 - Lớp 10–12 có thêm nhóm **Chuyên đề học tập** (mã x.y).
+- Danh mục dùng "Vật lý" cho cả tên môn và tên chuyên đề (chốt 23/12/2026), dù tệp chương trình gốc viết "Vật lí". Ví dụ chương trình ghi "Vật lí nhiệt", danh mục ghi "Vật lý nhiệt".
 - Ba quy tắc riêng (An Yênnn đã đồng ý):
-  1. Vật lí không chia mạch: chuyên đề nằm thẳng dưới lớp.
+  1. Vật lý không chia mạch: chuyên đề nằm thẳng dưới lớp.
   2. KHTN không có chuyên đề học tập; nhóm là 1 trong 4 mạch (Chất, Vật sống, Năng lượng, Trái Đất và bầu trời) để lọc theo phân môn.
   3. Môn Khác không có chương trình; Admin tự tạo chuyên đề khi cần.
 - Với Toán, các nội dung nhỏ sau dấu hai chấm chỉ để tham khảo, không phải mục trong cây.
@@ -43,7 +44,7 @@ Quy ước:
 |---|---|---|---|
 | Toán | L1: 4 · L2: 6 · L3: 7 · L4: 8 · L5: 9 · L6: 10 · L7: 8 · L8: 11 · L9: 11 · L10: 11 · L11: 11 · L12: 6 | 102 | 9 |
 | Khoa học tự nhiên | L6: 13 · L7: 13 · L8: 24 · L9: 21 | 71 | Không có |
-| Vật lí | L10: 7 · L11: 4 · L12: 4 | 15 | 9 |
+| Vật lý | L10: 7 · L11: 4 · L12: 4 | 15 | 9 |
 | Hoá học | L10: 8 · L11: 6 · L12: 8 | 22 | 9 |
 | Sinh học | L10: 13 · L11: 5 · L12: 17 | 35 | 9 |
 | **Cộng** | | **245** | **36** |
@@ -225,7 +226,7 @@ Số chủ đề Toán không tính hai mục lặp lại ở mọi lớp (Thự
 - Đại số tổ hợp: ★ Các quy tắc đếm (quy tắc cộng, quy tắc nhân, chỉnh hợp, hoán vị, tổ hợp) và ứng dụng trong thực tiễn; Nhị thức Newton với số mũ không quá 5
 
 **Hình học và Đo lường**
-- Hệ thức lượng trong tam giác. Vectơ: ★ Hệ thức lượng trong tam giác. Định lí côsin. Định lí sin. Công thức tính diện tích tam giác. Giải tam giác; Vectơ, các phép toán (tổng và hiệu hai vectơ, tích của một số với vectơ, tích vô hướng của hai vectơ) và một số ứng dụng trong Vật lí
+- Hệ thức lượng trong tam giác. Vectơ: ★ Hệ thức lượng trong tam giác. Định lí côsin. Định lí sin. Công thức tính diện tích tam giác. Giải tam giác; Vectơ, các phép toán (tổng và hiệu hai vectơ, tích của một số với vectơ, tích vô hướng của hai vectơ) và một số ứng dụng trong Vật lý
 - Phương pháp toạ độ trong mặt phẳng: Toạ độ của vectơ đối với một hệ trục toạ độ. Biểu thức toạ độ của các phép toán vectơ. Ứng dụng vào bài toán giải tam giác; Đường thẳng trong mặt phẳng toạ độ. Phương trình tổng quát và phương trình tham số của đường thẳng. Khoảng cách từ một điểm đến một đường thẳng; Đường tròn trong mặt phẳng toạ độ và ứng dụng; Ba đường conic trong mặt phẳng toạ độ và ứng dụng
 
 **Thống kê và Xác suất**
@@ -376,7 +377,7 @@ Chương trình chia 4 mạch: **Chất và sự biến đổi của chất** (C
 
 ---
 
-## 3. Vật lí (lớp 10–12)
+## 3. Vật lý (lớp 10–12)
 
 ### Lớp 10
 - Mở đầu
@@ -388,9 +389,9 @@ Chương trình chia 4 mạch: **Chất và sự biến đổi của chất** (C
 - Biến dạng của vật rắn
 
 **Chuyên đề học tập lớp 10**
-- Chuyên đề 10.1: Vật lí trong một số ngành nghề
+- Chuyên đề 10.1: Vật lý trong một số ngành nghề
 - Chuyên đề 10.2: Trái Đất và bầu trời
-- Chuyên đề 10.3: Vật lí với giáo dục về bảo vệ môi trường
+- Chuyên đề 10.3: Vật lý với giáo dục về bảo vệ môi trường
 
 ### Lớp 11
 - Dao động
@@ -404,15 +405,15 @@ Chương trình chia 4 mạch: **Chất và sự biến đổi của chất** (C
 - Chuyên đề 11.3: Mở đầu về điện tử học
 
 ### Lớp 12
-- Vật lí nhiệt
+- Vật lý nhiệt
 - Khí lí tưởng
 - Trường từ (Từ trường)
-- Vật lí hạt nhân và phóng xạ
+- Vật lý hạt nhân và phóng xạ
 
 **Chuyên đề học tập lớp 12**
 - Chuyên đề 12.1: Dòng điện xoay chiều
 - Chuyên đề 12.2: Một số ứng dụng vật lí trong chẩn đoán y học
-- Chuyên đề 12.3: Vật lí lượng tử
+- Chuyên đề 12.3: Vật lý lượng tử
 
 ---
 
