@@ -70,7 +70,7 @@ Bản In/PDF giữ nguyên các font này.
 - Màu nhấn `#C8322A`, chữ `#1A1A1A`.
 - Đỏ logo `#EE2E24` không dùng cho chữ cỡ thường (chỉ đạt 4,16:1 trên nền trắng).
 - Màu môn: Toán `#1E3A8A`, Vật lý `#6D28D9`, Hóa học `#A16207`, Sinh học `#15803D`, KHTN `#0E7490`, Khác `#4B5563`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo.
-- **Chế độ tối làm sau khi ra mắt.** Tháng 6/2027 chỉ có giao diện sáng.
+- **Chế độ tối làm sau khi ra mắt.** Khi ra mắt chỉ có giao diện sáng.
 
 **[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn `#FF7A6E`). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Chế độ tối vẫn cần bản logo cho nền tối, An Yênnn sẽ gửi sau.
 
@@ -274,7 +274,7 @@ Tài liệu đề xuất ghi "Công nghệ: chốt sau khi IT cung cấp thông 
 ## 7. Việc còn chờ
 
 **Chờ thông tin từ An Yênnn**
-- Tên miền chính thức của tạp chí, để người giữ mã khai báo vào `bitex-export-origins`.
+- Tên miền đã chốt là `bitexedujournal.com` (22/12/2026), còn phải đăng ký; người giữ mã khai báo vào `bitex-export-origins` của cả hai máy.
 - Bản logo cho nền tối (cần khi làm chế độ tối).
 
 **Chờ An Yênnn duyệt (đề xuất trong tài liệu này)**
