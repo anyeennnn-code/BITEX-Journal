@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Kế hoạch thực hiện (Plan)
 
-Ngày 22/12/2026 · Cập nhật 23/12/2026 · Phiên bản 1 · Người nhận: An Yênnn · **Đã được An Yênnn duyệt 23/12/2026**
+Ngày 22/12/2026 · Cập nhật 24/12/2026 · Phiên bản 1 · Người nhận: An Yênnn · **Đã được An Yênnn duyệt 23/12/2026**
 
 Tài liệu này chia việc xây dựng BITEXEDU JOURNAL thành giai đoạn, module và task, kèm thứ tự thực hiện và tiêu chí hoàn thành.
 
@@ -202,7 +202,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T4.05 | Duyệt bài | So sánh bản sửa, lịch sử phiên bản | DB-04, DB-08 | T4.03 | Chỉ ra đúng khối thêm, xoá, sửa trên bộ bài mẫu |
 | T4.06 | Cổng đọc | API đọc công khai và kiểu "tác giả công khai" | 10.2 | T4.03 | Đạt kiểm thử 18; phép quét này chạy tự động mỗi lần đẩy mã |
 | T4.07 | Cổng đọc | Trang bài, thẻ chia sẻ | CD-03, CD-09 | T4.06, T3.06, T1.05 | Đủ nội dung CD-03 trên điện thoại và máy tính. Đổi tiêu đề thì đường dẫn cũ vẫn mở được. Dán đường dẫn vào Facebook, Zalo hiện đúng ảnh và tiêu đề |
-| T4.08 | Cổng đọc | Trang chủ, môn, lớp, chuyên đề, lưu trữ theo tháng; ghim bài | CD-01, CD-02, CD-05 | T4.07 | Không ghim thì hiện bài mới nhất. Duyệt hoặc gỡ một bài thì các trang liên quan đổi ngay, kể cả bản đệm Cloudflare |
+| T4.08 | Cổng đọc | Trang chủ, môn, lớp, chuyên đề, lưu trữ theo tháng; ghim bài | CD-01, CD-02, CD-05 | T4.07 | Không ghim thì hiện bài mới nhất. Duyệt hoặc gỡ một bài thì các trang liên quan đổi ngay, kể cả bản đệm Next.js và Cloudflare; xoá đệm lỗi thì tự thử lại (A7) |
 | T4.09 | Cổng đọc | Trang tác giả, Cộng đồng tác giả | CD-06, CD-07 | T4.06 | Đạt kiểm thử 7, 31. Số liệu khớp phép đếm tay trên dữ liệu mẫu, có tác giả bị khóa, đã xoá và nhân viên |
 | T4.10 | Cổng đọc | Tìm kiếm có dấu và không dấu | CD-04 | T4.06 | Đạt kiểm thử 17. "Hoá" và "Hóa" cho cùng kết quả |
 | T4.11 | Thông báo | Thông báo trong web; email kết quả duyệt, gỡ, khôi phục | TB-01, TB-10 | T4.03, T2.08 | Mỗi sự kiện tới đúng người, đúng kênh theo ma trận ở đặc tả 7.1, không trùng |
@@ -222,7 +222,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T5.03 | Tương tác | Bình luận, trả lời một tầng, lọc tự động | TT-01, TB-11 | T4.07, T4.11, T5.02 | Đạt kiểm thử 20. Nhãn do hệ thống gắn, không giả được. Từ cấm viết không dấu vẫn bị giữ lại |
 | T5.04 | Tương tác | Báo cáo, tác giả ẩn tạm, kiểm duyệt, chặn | TT-02, TT-03, TT-04, TB-05 | T5.03 | Đạt kiểm thử 21. Mọi thao tác có mã quy tắc Q1–Q5 và có nhật ký |
 | T5.05 | Thông báo | Email tóm tắt buổi sáng | TB-06 | T5.02, T5.04 | Đạt kiểm thử 26. Chạy lại trong ngày không gửi lần hai |
-| T5.06 | Thông báo | Email tóm tắt bài mới hằng tuần | TB-07 | T2.07, T2.13, T4.03, T5.02 | Đạt kiểm thử 25. Bấm tên bài trong thư mở đúng bài và lượt bấm được đếm. Đang gửi mà dừng rồi chạy tiếp thì không ai nhận hai thư. Nút "Hủy đăng ký" của Gmail có tác dụng |
+| T5.06 | Thông báo | Email tóm tắt bài mới hằng tuần | TB-07 | T2.07, T2.13, T4.03, T5.02 | Đạt kiểm thử 25. Bấm tên bài trong thư mở đúng bài và lượt bấm được đếm. Đang gửi mà dừng rồi chạy tiếp thì không ai nhận hai thư. Email đặt lại mật khẩu không phải chờ sau email tuần (A6). Nút "Hủy đăng ký" của Gmail có tác dụng |
 | T5.07 | Tương tác | Lượt đọc, thời gian đọc, lượt bấm thử | TT-08 | T4.07, T4.12 | Đạt kiểm thử 19. Lượt đọc lúc 0 giờ 30 tính đúng ngày Việt Nam |
 | T5.08 | Tài khoản | Xoá tài khoản | TK-10 | T2.12, T4.09 | Đạt kiểm thử 9, 27. Mọi dòng ở đặc tả 4.8 đều có kiểm thử giữ và xoá |
 | T5.09 | Admin | Quản lý danh mục | AD-04 | T2.11, T3.11 | Admin tạo được chuyên đề môn Khác. Chuyên đề đang có bài dùng chỉ ẩn được, không xoá được |
@@ -242,7 +242,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T6.01 | Nghiệm thu | Chạy lại đủ 33 kiểm thử chấp nhận | 13 | T2.09, T3.05, T5.05, T5.06, T5.08, T5.09, T5.10, T5.11, T5.12, T5.13, T4.05, T4.13 | Đạt 33/33, có biên bản ghi ngày, người chạy, kết quả |
 | T6.02 | Nghiệm thu | Rà soát bảo mật | 10.1 | T6.01 | Không còn lỗi mức nghiêm trọng hoặc cao. Thư viện, nhất là Next.js, đã cập nhật bản vá |
 | T6.03 | Nghiệm thu | Thử tải với 15.000 tài khoản và một đợt email tuần | QT-03, 10.3 | T6.01 | Gửi hết đợt thư trong thời gian đã định mà trang vẫn dùng được. Ghi lại RAM và thời gian đo được, thay cho số ước lượng ở bản backend |
-| T6.04 | Hạ tầng | Máy thật, sao lưu, giám sát | 10.7 | T0.03, T2.02 | Khôi phục được cả dữ liệu và tệp lên một máy khác từ bản sao lưu nằm ngoài máy chủ. Cảnh báo thử tới được IT |
+| T6.04 | Hạ tầng | Máy thật, sao lưu, giám sát | 10.7 | T0.03, T2.02 | Khôi phục được cả dữ liệu và tệp lên một máy khác từ bản sao lưu nằm ngoài máy chủ. Cảnh báo thử tới được IT, kể cả khi tắt hẳn máy chủ. Mỗi khối có giới hạn RAM; cảnh báo khi RAM hoặc đĩa trên 80% (A8). Phép kiểm tra hằng ngày báo được khi máy giả lập không nhúng được (A5) |
 | T6.05 | Giả lập | Người giữ mã đưa lệnh mới lên, bỏ cấm nhúng máy 880, khai báo tên miền | M1, CA-07 | T0.04, T1.10, T6.04 | Trên tên miền thật, **cả hai máy** nhúng được, chèn được khối và bấm thử được |
 | T6.06 | Nghiệm thu | Thử trên thiết bị thật | 10.4 | T6.01 | Đạt trên iPhone, Android, máy tính bảng nằm ngang, máy tính. Danh sách thiết bị và trình duyệt được ghi lại |
 | T6.07 | Nội dung | Tài liệu hướng dẫn cho giáo viên, BTV, Admin, IT | – | T5.13, T5.11 | Người chưa dùng lần nào làm theo được. Tệp docx, pptx dùng font Arial |
@@ -386,6 +386,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 
 ## 10. Cập nhật kế hoạch
 
-- Task xong thì ghi ngày và đường dẫn PR vào bảng của giai đoạn, sau khi đã đạt tiêu chí.
+- Trạng thái từng task, ngày xong và đường dẫn PR ghi ở `ROADMAP.md`, không ghi ở tệp này. Task chỉ tính là xong khi đã đạt tiêu chí.
 - Kết thúc mỗi giai đoạn: đối chiếu điều kiện kết thúc, An Yênnn xác nhận rồi mới tính là xong.
 - Câu M được trả lời thì cập nhật tệp này, đặc tả và tài liệu đề xuất.
+- 24/12/2026: thêm tiêu chí từ A5–A8 (`ARCHITECTURE.md` mục 4, An Yênnn duyệt cùng ngày) vào T4.08, T5.06, T6.04. Không đổi thứ tự hay mốc ngày.

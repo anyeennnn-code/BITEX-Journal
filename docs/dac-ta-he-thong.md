@@ -1209,7 +1209,8 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 
 ### 10.7 Vận hành
 
-- Sao lưu cơ sở dữ liệu và tệp tải lên hằng ngày, giữ tối thiểu 14 bản.
+- Sao lưu cơ sở dữ liệu và tệp tải lên hằng ngày, giữ tối thiểu 14 bản. Chấp nhận mất tối đa khoảng một ngày dữ liệu khi máy chủ hỏng (chốt 24/12/2026).
+- Kiến trúc theo `ARCHITECTURE.md`; tám nhóm A1–A8 ở mục 4 của tệp đó đã chốt 24/12/2026.
 - **[Đề xuất]** Ít nhất một bản sao lưu ngoài máy chủ chính; thử khôi phục mỗi tháng.
 - Công nghệ đã chốt một phần: PostgreSQL; Go + Gin; Asynq + Valkey kèm bảng outbox; SeaweedFS; Cloudflare + Nginx một cổng; Docker; Next.js (Cổng đọc), React (Studio, Admin); Prometheus + Grafana + Loki. Chi tiết ở `docs/phan-tich-backend.md` mục 3.
 - **[Mở]** M6: cấu hình máy chủ (tối thiểu 4GB RAM), quy định giấy phép AGPLv3.

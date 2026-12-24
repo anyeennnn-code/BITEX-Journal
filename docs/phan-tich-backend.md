@@ -172,7 +172,7 @@ Như vậy lý do "dùng chung mã" ở bản trước vẫn được giữ, ch�
 - Nginx lấy IP thật của người đọc từ tiêu đề `CF-Connecting-IP`. Nếu không, mọi bình luận đều mang IP của Cloudflare, và giới hạn "3 bình luận / 5 phút" **[Chốt]** chặn nhầm tất cả mọi người.
 - **"Chỉ mở 1 cổng"**: IT vẫn cần đường vào để quản trị (SSH). Theo hiểu biết của tôi, có hai cách không phải mở thêm cổng ra Internet: Cloudflare Tunnel (máy chủ tự kết nối ra Cloudflare, không mở cổng vào nào) hoặc mạng riêng ảo (VPN). Cần IT chọn.
 - Grafana, bảng quản trị lưu trữ, PostgreSQL, Valkey **không** mở ra ngoài; chỉ truy cập qua đường quản trị ở trên.
-- Trang công khai được Cloudflare đệm. Khi một bài được duyệt hoặc gỡ, máy chủ gọi Cloudflare xoá đệm của các trang liên quan, để đáp ứng "cập nhật ngay" **[Chốt]**. Người đã đăng nhập luôn đi thẳng, không qua đệm.
+- Trang công khai được Cloudflare đệm. Khi một bài được duyệt hoặc gỡ, máy chủ gọi Cloudflare xoá đệm của các trang liên quan, để đáp ứng "cập nhật ngay" **[Chốt]**. Người đã đăng nhập luôn đi thẳng, không qua đệm. **[Chốt]** 24/12/2026: lệnh xoá đệm đi qua outbox để lỗi thì tự thử lại, xoá cả đệm của Next.js (trước) và Cloudflare (sau), và đặt hạn đệm ngắn để sót thì tự hết.
 - **Cần kiểm tra trước khi chốt** (tôi chưa xác minh được vì môi trường không truy cập được trang Cloudflare): theo hiểu biết của tôi, gói miễn phí giới hạn mỗi lần tải lên 100MB (đủ cho video 20MB **[Chốt]**), và điều khoản dịch vụ của Cloudflare hạn chế dùng CDN gói thường để phục vụ chủ yếu là video. Lượng video của tạp chí nhỏ, nhưng IT nên đọc lại điều khoản hiện hành.
 - Cloudflare Turnstile (mã kiểm tra miễn phí) có thể thay ALTCHA, vì dữ liệu đã đi qua Cloudflare. ALTCHA có thư viện Go chính thức (`altcha-lib-go`, MIT, bản 1.0.0 ngày 14/12/2025) nếu muốn tự chạy.
 
@@ -285,6 +285,7 @@ Tên bảng, tên cột là **[Đề xuất]**. Trường nào do nghiệp vụ 
 | Danh mục | `provinces` | 34 đơn vị hành chính cấp tỉnh, nạp từ `References/danh-sach-34-tinh-thanh.md`, giữ tên và thứ tự **[Chốt]** |
 | | `taxonomy_nodes` | Cây Môn → Lớp → Nhóm → Chuyên đề |
 | | `genres`, `tags` | 4 thể loại, thẻ tự do |
+| | `illustration_topics` | Chủ đề hình minh họa, ban đầu 8 chủ đề, bổ sung sau **[Chốt]** 24/12/2026 |
 | | `holidays`, `banned_words` | Ngày nghỉ lễ, từ cấm (Admin khai báo) |
 | Bài viết | `articles` | Một dòng cho mỗi bài: tác giả, mã số, trạng thái, con trỏ tới bản đang hiển thị và bản đang soạn, lần xuất bản đầu, gỡ và khôi phục, ghim nổi bật, dấu "đang được xem" (mục 4.2) |
 | | `article_revisions` | Mỗi phiên bản: tiêu đề, sa-pô, phân loại, ảnh bìa, ô Phần mềm, nội dung JSON, **bản chụp tác giả** lúc xuất bản |
@@ -304,6 +305,9 @@ Tên bảng, tên cột là **[Đề xuất]**. Trường nào do nghiệp vụ 
 | | `email_messages` | Mỗi email đã xếp gửi: người nhận, mẫu thư, trạng thái, số lần thử, lỗi trả về |
 | | `digest_runs`, `digest_deliveries`, `digest_clicks` | Email tuần: mỗi đợt gửi (mốc "bài mới" từ lần gửi trước), mỗi người nhận trong đợt, mỗi lượt bấm vào bài (mục 5.4) |
 | Quản trị | `audit_log`, `settings` | Nhật ký thao tác quản trị; các tham số Admin chỉnh được (đặc tả mục 9) |
+| | `monthly_counters` | Bộ đếm theo tháng không nhận ra được người, ví dụ số tài khoản đã xoá (mục 9.1) **[Chốt]** 24/12/2026 |
+
+**Bảng có chủ** **[Chốt]** 24/12/2026: mỗi bảng có một mô-đun chủ, chỉ mô-đun chủ được ghi; mô-đun khác gọi hàm của mô-đun chủ. Cổng đọc và báo cáo được đọc bảng của mô-đun khác. Danh sách chủ bảng ở `ARCHITECTURE.md` mục 2.3.
 
 ### 4.2 Bài viết và phiên bản: lời giải cho "sửa bài đã xuất bản"
 
@@ -451,7 +455,7 @@ Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-�
 
 ### 5.2 Bài viết
 
-Trạng thái: Nháp, Chờ duyệt, Cần chỉnh sửa, Từ chối, Đã xuất bản, Đã gỡ. Bảng đầy đủ ở đặc tả mục 5.2.
+Trạng thái: Nháp, Chờ duyệt, Cần chỉnh sửa, Từ chối, Đã xuất bản, Đã gỡ. Bảng đầy đủ ở đặc tả mục 5.2. Hàm đổi trạng thái bài nằm ở mô-đun Duyệt bài; Studio chỉ ghi con trỏ bản đang soạn **[Chốt]** 24/12/2026.
 
 | Từ | Sang | Ai | Máy chủ làm gì |
 |---|---|---|---|
@@ -505,8 +509,8 @@ Thang xử lý **[Chốt]**: lần 1 ẩn và nhắc, lần 2 chặn 7 ngày, l�
 Cách làm **[Đề xuất]**:
 1. **Mở đợt gửi.** Việc nền tạo một dòng `digest_runs` với mốc `from` = thời điểm bắt đầu của đợt trước, `to` = thời điểm bắt đầu đợt này. Bài mới là bài có `first_published_at` trong khoảng đó và đang Đã xuất bản. Lấy mốc theo đợt trước chứ không theo "7 ngày", để Admin đổi lịch không làm sót hay trùng bài **[Chốt]**.
 2. **Chọn người nhận.** Tài khoản Hoạt động, bật nhận email tuần, có ít nhất một môn và một lớp quan tâm. **[Đề xuất]** Bỏ tài khoản Tạm khóa, Đã xoá, đã bấm hủy. Bài khớp khi cùng môn và có ít nhất một lớp nằm trong các lớp đã chọn. Ai không có bài khớp thì không có thư.
-3. **Ghi trước, gửi sau.** Mỗi người nhận có một dòng `digest_deliveries` (khóa duy nhất: đợt, người nhận) được ghi **trước khi** xếp việc gửi. Việc gửi chỉ gửi dòng chưa có trạng thái "đã gửi". Dừng giữa chừng rồi chạy tiếp thì không ai nhận hai thư (tiêu chí T5.06).
-4. **Gửi rải.** Asynq xếp việc với tốc độ giới hạn theo hạn mức IT cho biết (M7). Ví dụ phép tính: 15.000 thư trong 4 giờ là khoảng 63 thư mỗi phút. Con số thật phụ thuộc hạn mức SMTP.
+3. **Ghi trước, gửi sau.** Mỗi người nhận có một dòng `digest_deliveries` (khóa duy nhất: đợt, người nhận) được ghi **trước khi** xếp việc gửi. Ngay trước khi gửi, dòng chuyển sang "đang gửi"; gửi xong thì chuyển "đã gửi". Khi chạy tiếp, việc nền chỉ gửi dòng còn "chờ gửi"; dòng kẹt ở "đang gửi" (chưa rõ kết quả) thì bỏ qua **[Chốt]** 24/12/2026. Nhờ vậy không ai nhận hai thư (tiêu chí T5.06); đổi lại, người ở dòng bị kẹt có thể lỡ thư của tuần đó.
+4. **Gửi rải.** Asynq xếp việc với tốc độ giới hạn theo hạn mức IT cho biết (M7). Ví dụ phép tính: 15.000 thư trong 4 giờ là khoảng 63 thư mỗi phút. Con số thật phụ thuộc hạn mức SMTP. Email đặt lại mật khẩu và kết quả duyệt đi hàng đợi ưu tiên riêng, không phải chờ sau email tuần **[Chốt]** 24/12/2026.
 5. **Đường dẫn trong thư.** Mỗi đường dẫn bài có dạng `/e/c/{mã}` (mã ký bằng khóa bí mật, chứa đợt, người nhận, bài). Máy chủ ghi một dòng `digest_clicks` rồi chuyển hướng 302 tới trang bài. Đường dẫn đổi môn, lớp `/e/quan-tam/{mã}` mở được không cần đăng nhập (TK-09) **[Đề xuất]**: mã ký, hết hạn sau 30 ngày, chỉ đổi được môn, lớp quan tâm, không xem được thông tin khác.
 6. **Hủy một lần bấm.** Thư có `List-Unsubscribe: <https://bitexedujournal.com/e/huy/{mã}>` và `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (chuẩn RFC 8058, theo hiểu biết của tôi đây là dạng Gmail đòi với người gửi số lượng lớn). Khi hòm thư gọi `POST` tới đường dẫn đó, máy chủ tắt email tuần của người nhận, không hỏi thêm, không cần đăng nhập. `GET` tới cùng đường dẫn không được tự tắt, vì một số bộ quét thư tự mở đường dẫn.
 7. **Xác thực tên miền gửi thư:** SPF, DKIM, DMARC cho `bitexedujournal.com`, thử vào hộp thư đến Gmail và Outlook trước khi chọn cách gửi (T2.13). Thư bị trả lại do địa chỉ không tồn tại thì **[Đề xuất]** sau 3 lần liên tiếp tự tắt email tuần của địa chỉ đó, vì gửi mãi vào địa chỉ hỏng làm giảm uy tín tên miền.
@@ -524,9 +528,9 @@ Dạng REST, dữ liệu JSON, tiền tố `/api/v1`. Mọi kiểm tra quyền n
 | Nhóm | Đường dẫn tiêu biểu | Ai gọi |
 |---|---|---|
 | Trang công khai (Next.js dựng) | `/bai/{slug}`, `/mon/{mon}`, `/lop/{lop}`, `/chuyen-de/{id}`, `/tac-gia/{id}`, `/cong-dong`, `/tim-kiem?q=`, `/luu-tru/{nam}/{thang}`, `/bai-da-luu` | Mọi người |
-| API đọc công khai | `GET /api/v1/public/articles/{id}`, `/public/home` (bài ghim, bài mới, đọc nhiều tuần này, 3 con số Cộng đồng), `/public/listing?subject=&grade=&topic=&genre=`, `/public/authors/{id}`, `/public/community?period=&subject=&level=&province=`, `/public/search?q=`, `/public/archive/{nam}/{thang}`, `/public/taxonomy` | Next.js |
+| API đọc công khai | `GET /api/v1/public/articles/{id}`, `/public/home` (bài ghim, bài mới, đọc nhiều tuần này, 3 con số Cộng đồng), `/public/listing?subject=&grade=&topic=&genre=`, `/public/authors/{id}`, `/public/community?period=&subject=&level=&province=`, `/public/search?q=`, `/public/archive/{nam}/{thang}`, `/public/taxonomy`; thêm **[Chốt]** 24/12/2026: `/public/articles/{id}/comments`, `/public/provinces`, `/public/terms/current` | Next.js |
 | Tài khoản | `POST /api/v1/auth/register` (trường `kind`: nhận tin hoặc tác giả), `/login`, `/logout`, `/password-reset/request`, `/password-reset/confirm`; `GET/PUT /api/v1/me`, `PUT /me/password`, `PUT /me/interests`, `POST /me/author-application` (nâng lên tác giả hoặc gửi lại sau từ chối), `POST /me/delete` (xoá ngay hoặc tạo đề nghị, tuỳ điều kiện ở mục 5.1), `DELETE /me/delete-request` (huỷ đề nghị) | Giáo viên |
-| Studio | `POST /api/v1/articles`, `PUT /articles/{id}/draft` (kèm `lock_version`), `POST /articles/{id}/submit`, `/withdraw`, `/revise` (tạo bản sửa), `/copy` (chép bài bị từ chối), `DELETE /articles/{id}` (bài chưa từng xuất bản), `GET /articles/mine?status=` | Tác giả |
+| Studio | `POST /api/v1/articles`, `PUT /articles/{id}/draft` (kèm `lock_version`), `POST /articles/{id}/submit`, `/withdraw`, `/revise` (tạo bản sửa), `/copy` (chép bài bị từ chối), `DELETE /articles/{id}` (bài chưa từng xuất bản), `GET /articles/mine?status=`; thêm **[Chốt]** 24/12/2026: `GET /articles/{id}` (mở bài của mình kèm góp ý), `DELETE /articles/{id}/revision` (bỏ bản sửa đang soạn) | Tác giả |
 | Tệp | `POST /api/v1/media` (ảnh, video), `POST /api/v1/media/lcd` (ảnh màn hình giả lập) | Tác giả |
 | Kho | `GET /api/v1/covers?subject=&topic=`, `GET /api/v1/illustrations?q=&group=`, `POST /api/v1/illustrations/proposals` | Tác giả |
 | Duyệt | `GET /api/v1/review/queue`, `POST /review/{article}/open`, `/close`, `GET /review/{rev}/diff`, `POST /review/{rev}/comments`, `POST /review/{rev}/decision`, `GET /review/{article}/history` | BTV, Admin |
@@ -705,7 +709,7 @@ Bộ lọc "năm học này" tính từ 01/8 đến 31/7 **[Chốt]** 16/12/2026
 
 ### 12.1 Sao lưu [Chốt] và cách làm [Đề xuất]
 
-Yêu cầu đã chốt: sao lưu cơ sở dữ liệu và tệp tải lên hằng ngày, giữ tối thiểu 14 bản.
+Yêu cầu đã chốt: sao lưu cơ sở dữ liệu và tệp tải lên hằng ngày, giữ tối thiểu 14 bản. **[Chốt]** 24/12/2026: chấp nhận mất tối đa khoảng một ngày dữ liệu khi máy chủ hỏng, nên sao lưu mỗi đêm một lần là đủ.
 
 - Cơ sở dữ liệu: `pg_dump` mỗi đêm, nén lại.
 - Tệp tải lên: sao lưu kiểu gia tăng (chỉ chép phần mới). Chép nguyên thư mục 14 lần sẽ tốn gấp 14 lần dung lượng.
@@ -738,7 +742,8 @@ Máy chủ đề xuất: 2 nhân CPU, **tối thiểu 4GB RAM** (bộ công ngh�
 - Thí điểm chạy trên máy thật trước ngày mở công khai, vì tài khoản và bài thí điểm được giữ và tính vào chỉ số **[Chốt]** 22/12/2026. Khi ra mắt chỉ xoá dữ liệu thử, giữ dữ liệu thí điểm (T7.01); cờ `is_pilot` giúp tách hai loại này.
 - Thay đổi cấu trúc cơ sở dữ liệu bằng tệp migration có đánh số, chạy tự động khi triển khai.
 - Đóng gói bằng Docker Compose: Nginx, Next.js, React (tệp tĩnh), API Go, việc nền Go, PostgreSQL, Valkey, SeaweedFS, Prometheus, Grafana, Loki.
-- Theo dõi: Prometheus thu số liệu, Loki gom nhật ký, Grafana hiển thị và gửi cảnh báo qua email khi việc nền lỗi nhiều lần, hàng đợi ứ lại hoặc đĩa gần đầy. Có trang kiểm tra sức khoẻ `/healthz`.
+- Theo dõi: Prometheus thu số liệu, Loki gom nhật ký, Grafana hiển thị và gửi cảnh báo qua email khi việc nền lỗi nhiều lần, hàng đợi ứ lại hoặc đĩa gần đầy. Có trang kiểm tra sức khoẻ `/healthz`, chỉ mở trong mạng nội bộ.
+- **[Chốt]** 24/12/2026: đặt giới hạn RAM cho từng khối; cảnh báo khi RAM hoặc đĩa trên 80%; có một phép kiểm tra từ bên ngoài máy chủ; mỗi ngày tự kiểm tra hai máy giả lập còn nhúng được không.
 
 ### 12.4 Thông tin cần IT cung cấp
 
