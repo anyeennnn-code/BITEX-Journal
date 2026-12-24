@@ -25,6 +25,7 @@ Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tê
   - `danh-muc-chu-de-theo-mon-lop.md` là danh mục phân loại do Claude trích từ các tệp trên. Sửa danh mục thì phải cập nhật lại số đếm ở bảng tổng hợp đầu tệp và ở mục 5 của tài liệu đề xuất.
 - `assets/brand/`: logo BITEX EDU do An Yênnn cung cấp (đỏ `#EE2E24`, xanh `#0068B3`, nền trong suốt). Không chỉnh sửa logo.
 - `Rules/van-hanh`: tệp rỗng do An Yênnn tạo. Không xoá, không tự điền nội dung.
+- `.claude/settings.json`: khai báo plugin `taste-skill` (nguồn `Leonxlnx/taste-skill`, ghim nhãn `v2.6.0`) để hỗ trợ thiết kế và rà soát giao diện. Font, màu, bố cục đã chốt ở dưới luôn được ưu tiên hơn gợi ý của plugin. Muốn nâng phiên bản thì kiểm tra lại mã rồi mới đổi nhãn.
 
 ## Các quyết định đã chốt cần nhớ khi thiết kế
 
