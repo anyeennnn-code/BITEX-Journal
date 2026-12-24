@@ -15,6 +15,7 @@ Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tê
 - `ARCHITECTURE.md`: kiến trúc hệ thống (tổng thể, module, bảng, API, phân quyền, 5 rủi ro), tổng hợp từ các tài liệu trong `docs/`. Tám nhóm A1–A8 ở mục 4 đã chốt 24/12/2026. Trong tệp này và sơ đồ: Workspace là ứng dụng React sau đăng nhập, Staff là Biên tập viên (An Yênnn chốt 23/12/2026).
 - `docs/so-do-kien-truc.excalidraw`: sơ đồ kiến trúc; `docs/so-do-kien-truc.png` xuất từ tệp này, sửa sơ đồ thì xuất lại ảnh.
 - `docs/Plan.md`: kế hoạch thực hiện (An Yênnn duyệt 23/12/2026; không gồm các điểm [Đề xuất] trong đặc tả): giai đoạn G0–G7, task mã `Tx.yy`, thứ tự, tiêu chí hoàn thành, mốc kiểm tra tiến độ. K1–K9 đã trả lời 22/12/2026 (mục 9). Mốc ngày tính lùi từ cuối tháng 4/2027.
+- `ROADMAP.md`: bảng việc, nơi duy nhất ghi trạng thái 88 task của kế hoạch (⬜ chưa làm, 🟨 đang làm, 🟩 xong, 🟪 thiếu, 🟥 kẹt). **Bắt đầu một task thì đổi sang 🟨 và đẩy lên ngay; xong, thiếu hay kẹt thì đổi tiếp**, kèm bảng Tiến độ. Cách cập nhật ở mục 5 của tệp.
 - `docs/de-xuat-tong-quan.html`: tài liệu đề xuất tổng quan, một tệp HTML tự chứa (CSS nội tuyến, SVG nội tuyến, không có tệp phụ). Đây là **nguồn sự thật** cho mọi quyết định.
   - Mục 1 liệt kê các quyết định đã chốt.
   - Mục 14 liệt kê các câu hỏi còn mở.

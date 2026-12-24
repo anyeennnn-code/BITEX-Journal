@@ -386,7 +386,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 
 ## 10. Cập nhật kế hoạch
 
-- Task xong thì ghi ngày và đường dẫn PR vào bảng của giai đoạn, sau khi đã đạt tiêu chí.
+- Trạng thái từng task, ngày xong và đường dẫn PR ghi ở `ROADMAP.md`, không ghi ở tệp này. Task chỉ tính là xong khi đã đạt tiêu chí.
 - Kết thúc mỗi giai đoạn: đối chiếu điều kiện kết thúc, An Yênnn xác nhận rồi mới tính là xong.
 - Câu M được trả lời thì cập nhật tệp này, đặc tả và tài liệu đề xuất.
 - 24/12/2026: thêm tiêu chí từ A5–A8 (`ARCHITECTURE.md` mục 4, An Yênnn duyệt cùng ngày) vào T4.08, T5.06, T6.04. Không đổi thứ tự hay mốc ngày.
