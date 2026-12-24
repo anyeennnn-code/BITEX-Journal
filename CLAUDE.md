@@ -12,7 +12,7 @@ Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tê
 
 - `docs/phan-tich-frontend.md`, `docs/phan-tich-backend.md`: bản phân tích frontend và backend để An Yênnn xem lại; nếu khác tài liệu đề xuất thì theo tài liệu đề xuất.
 - `docs/dac-ta-he-thong.md`: đặc tả hệ thống (Spec) tổng hợp từ các tài liệu trên: chức năng có mã (CD, TK, ST, CA, PL, DB, TT, AD, TB, QT), máy trạng thái, dữ liệu, quyền, câu hỏi mở M1–M29, kiểm thử chấp nhận. Nếu khác tài liệu đề xuất thì theo tài liệu đề xuất. Khi một câu hỏi được chốt, cập nhật cả tệp này.
-- `ARCHITECTURE.md`: kiến trúc hệ thống (tổng thể, module, bảng, API, phân quyền, 5 rủi ro), tổng hợp từ các tài liệu trong `docs/`. Các điểm [Đề xuất mới] ở mục 4 chưa được duyệt. Trong tệp này và sơ đồ: Workspace là ứng dụng React sau đăng nhập, Staff là Biên tập viên (An Yênnn chốt 23/12/2026).
+- `ARCHITECTURE.md`: kiến trúc hệ thống (tổng thể, module, bảng, API, phân quyền, 5 rủi ro), tổng hợp từ các tài liệu trong `docs/`. Tám nhóm A1–A8 ở mục 4 đã chốt 24/12/2026. Trong tệp này và sơ đồ: Workspace là ứng dụng React sau đăng nhập, Staff là Biên tập viên (An Yênnn chốt 23/12/2026).
 - `docs/so-do-kien-truc.excalidraw`: sơ đồ kiến trúc; `docs/so-do-kien-truc.png` xuất từ tệp này, sửa sơ đồ thì xuất lại ảnh.
 - `docs/Plan.md`: kế hoạch thực hiện (An Yênnn duyệt 23/12/2026; không gồm các điểm [Đề xuất] trong đặc tả): giai đoạn G0–G7, task mã `Tx.yy`, thứ tự, tiêu chí hoàn thành, mốc kiểm tra tiến độ. K1–K9 đã trả lời 22/12/2026 (mục 9). Mốc ngày tính lùi từ cuối tháng 4/2027.
 - `docs/de-xuat-tong-quan.html`: tài liệu đề xuất tổng quan, một tệp HTML tự chứa (CSS nội tuyến, SVG nội tuyến, không có tệp phụ). Đây là **nguồn sự thật** cho mọi quyết định.
@@ -101,6 +101,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
 - **Công nghệ (chốt một phần 16/12/2026, chi tiết ở `docs/phan-tich-backend.md` mục 3):**
   - Máy chủ của công ty, IT vận hành (không dùng VPS 220 nghìn đồng/tháng).
   - PostgreSQL; Go + Gin cho API và việc nền; Asynq + Valkey (không dùng Redis) kèm bảng outbox; SeaweedFS (không dùng MinIO vì bản cộng đồng không còn bảo trì); Cloudflare + Nginx một cổng; Docker.
+  - Chốt 24/12/2026: sao lưu mỗi đêm, chấp nhận mất tối đa khoảng một ngày dữ liệu. A1–A8: mỗi bảng có một module chủ; đổi trạng thái bài chỉ qua module Duyệt bài; email quan trọng có hàng đợi riêng; email tuần chưa rõ kết quả thì không gửi lại; xoá cả đệm Next.js và Cloudflare qua outbox.
   - Ứng dụng di động là PWA trên Next.js và React, không lên kho ứng dụng, không React Native; không thông báo đẩy. Biểu tượng PWA dùng logo BITEX EDU (thu nhỏ từ `bitexedu-logo-goc.png`, không chỉnh logo). Desktop sau ra mắt.
   - Còn chờ IT: cấu hình máy chủ (tối thiểu 4GB RAM), quy định về giấy phép AGPLv3 (Grafana, Loki).
 

@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Kiến trúc hệ thống
 
-Ngày 23/12/2026 · Người nhận: An Yênnn · Bản để xem lại
+Ngày 23/12/2026, cập nhật 24/12/2026 (An Yênnn duyệt A1–A8 và mức mất dữ liệu) · Người nhận: An Yênnn
 
 Tài liệu này cho biết hệ thống gồm những khối nào, mỗi khối làm gì và các khối nói chuyện với nhau ra sao. Dự án **chưa có mã nguồn**, nên đây là kiến trúc sẽ xây, không phải mô tả mã đang chạy.
 
@@ -9,7 +9,7 @@ Tài liệu này cho biết hệ thống gồm những khối nào, mỗi khối
 **Nhãn**
 - **[Chốt]**: An Yênnn đã quyết định.
 - **[Đề xuất]**: Claude đề xuất trong các tài liệu trước, chờ An Yênnn duyệt.
-- **[Đề xuất mới]**: lần đầu xuất hiện trong tài liệu này. Danh sách đầy đủ ở mục 4.
+- **[Chốt A1]** đến **[Chốt A8]**: tám nhóm đề xuất của tài liệu này, An Yênnn duyệt 24/12/2026. Danh sách ở mục 4.
 
 **Hai từ dùng trong sơ đồ** (An Yênnn xác nhận 23/12/2026)
 - **Workspace**: khu vực làm việc sau đăng nhập, là một ứng dụng React gồm Studio, Biên tập và Quản trị. Workspace không phải không gian riêng cho từng trường hay từng nhóm.
@@ -165,7 +165,7 @@ Phần giao diện cũng có giới hạn rõ:
 | Module này | Việc làm sau (email, nén ảnh, xoá đệm) | **Ghi một dòng vào `outbox`**, việc nền làm tiếp |
 | Trình duyệt | Máy giả lập | `postMessage` qua `casio-bridge`. Chờ tối đa 3 giây **[Đề xuất]** |
 
-Luật chung **[Đề xuất mới]**: mỗi bảng có một module chủ. Chỉ module chủ được ghi vào bảng đó; module khác muốn thay đổi thì gọi hàm của module chủ. Module Cổng đọc và phần báo cáo của Admin được **đọc** bảng của module khác, vì hai nơi này cần gộp nhiều loại dữ liệu.
+Luật chung **[Chốt A1]**: mỗi bảng có một module chủ. Chỉ module chủ được ghi vào bảng đó; module khác muốn thay đổi thì gọi hàm của module chủ. Module Cổng đọc và phần báo cáo của Admin được **đọc** bảng của module khác, vì hai nơi này cần gộp nhiều loại dữ liệu.
 
 Các lời gọi chính giữa module:
 
@@ -179,11 +179,11 @@ Các lời gọi chính giữa module:
 | Bình luận mới | Tương tác | outbox | Báo tác giả (chỉ trong web) |
 | Admin xác nhận xoá tài khoản | Tài khoản | Studio, Duyệt bài | Xoá nháp và bài chưa đăng, giữ bài đã đăng |
 
-**Đổi trạng thái bài chỉ qua một hàm duy nhất** **[Đề xuất]**, đặt ở module Duyệt bài **[Đề xuất mới]**. Hàm này kiểm tra quyền, kiểm tra trạng thái hiện tại, ghi nhật ký và ghi outbox trong một giao dịch.
+**Đổi trạng thái bài chỉ qua một hàm duy nhất**, đặt ở module Duyệt bài **[Chốt A2]**. Hàm này kiểm tra quyền, kiểm tra trạng thái hiện tại, ghi nhật ký và ghi outbox trong một giao dịch.
 
 ### 2.3 Database gồm những bảng nào
 
-Có 47 bảng trong bản phân tích backend. Tên bảng là **[Đề xuất]**. Chi tiết cột ở `docs/phan-tich-backend.md` mục 4.
+Có 49 bảng: 47 bảng từ bản phân tích backend và 2 bảng thêm **[Chốt A3]**. Tên của 47 bảng đầu là **[Đề xuất]**. Chi tiết cột ở `docs/phan-tich-backend.md` mục 4.
 
 **Tài khoản: 13 bảng** (module chủ: Tài khoản)
 
@@ -219,7 +219,7 @@ Có 47 bảng trong bản phân tích backend. Tên bảng là **[Đề xuất]*
 | `review_events` | Nhật ký đổi trạng thái bài |
 | `review_comments` | Góp ý của Staff, gắn vào mã khối |
 
-`articles` là bảng chung của hai module: Studio chỉ ghi con trỏ bản đang soạn, còn trạng thái và bản đang hiển thị chỉ do Duyệt bài ghi **[Đề xuất mới]**.
+`articles` là bảng chung của hai module: Studio chỉ ghi con trỏ bản đang soạn, còn trạng thái và bản đang hiển thị chỉ do Duyệt bài ghi **[Chốt A2]**.
 
 **Tệp: 4 bảng** (Studio)
 
@@ -250,7 +250,7 @@ Có 47 bảng trong bản phân tích backend. Tên bảng là **[Đề xuất]*
 
 **Quản trị: 2 bảng** (Admin): `audit_log` (nhật ký, chỉ thêm, không sửa, không xoá) và `settings` (tham số Admin chỉnh được).
 
-**Thêm 2 bảng [Đề xuất mới]**, vì đặc tả cần mà danh sách 47 bảng chưa có:
+**Thêm 2 bảng [Chốt A3]**, vì tài liệu cần mà danh sách 47 bảng ban đầu chưa có:
 
 | Bảng | Vì sao cần |
 |---|---|
@@ -265,7 +265,7 @@ Có 47 bảng trong bản phân tích backend. Tên bảng là **[Đề xuất]*
 
 ### 2.4 API gồm những endpoint nào
 
-Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Toàn bộ là **[Đề xuất]**. Dấu ★ là endpoint **[Đề xuất mới]**: đặc tả cần nhưng bản backend mục 6 chưa liệt kê.
+Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuất]**, trừ 5 endpoint có dấu ★ đã chốt **[Chốt A4]**: đặc tả cần nhưng bản backend ban đầu chưa liệt kê.
 
 **Đọc công khai** (Next.js gọi)
 
@@ -358,7 +358,7 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Toàn bộ là **[Đề xuấ
 | GET, POST | `/e/quan-tam/{mã}` | Đổi môn, lớp quan tâm |
 | POST | `/e/huy/{mã}` | Hủy email tuần một lần bấm. Mở bằng GET thì **không** hủy, vì bộ quét thư có thể tự mở đường dẫn |
 
-Ngoài ra có `/healthz` để kiểm tra hệ thống còn chạy, chỉ gọi trong mạng nội bộ **[Đề xuất mới]**.
+Ngoài ra có `/healthz` để kiểm tra hệ thống còn chạy, chỉ gọi trong mạng nội bộ **[Chốt A4]**.
 
 ### 2.5 Phân quyền
 
@@ -412,7 +412,7 @@ Năm điểm này do Claude chọn theo hai tiêu chí: khả năng xảy ra và
   - Gửi sớm bộ bàn giao và xin ngày hoàn thành trước 31/3/2027.
   - Chép bộ hình phím về máy chủ tạp chí **[Chốt]**, để bài đã đăng vẫn đọc được khi giả lập lỗi.
   - Chờ 3 giây không có trả lời thì báo rõ cho người dùng.
-  - Kiểm tra tự động mỗi ngày xem hai máy còn nhúng được không **[Đề xuất mới]**.
+  - Kiểm tra tự động mỗi ngày xem hai máy còn nhúng được không **[Chốt A5]**.
 - **Khi đã hỏng:** bài cũ vẫn đọc bình thường, chỉ "Bấm thử" và chèn khối mới bị dừng. Hiện **chưa có phương án dự phòng** khi ra mắt **[Chốt]**. Nếu tới 31/3/2027 chưa xong thì An Yênnn quyết định lại.
 
 ### Rủi ro 2. Email tuần 15.000 thư bị chặn, vào Spam hoặc gửi trùng
@@ -424,8 +424,8 @@ Năm điểm này do Claude chọn theo hai tiêu chí: khả năng xảy ra và
   - Có nút hủy một lần bấm; gửi rải theo hạn mức của IT.
   - Ghi người nhận vào database trước khi gửi, mỗi người một dòng cho mỗi đợt, để chạy lại không gửi trùng.
   - Đặt lớp chống máy đăng ký hàng loạt ở form đăng ký **[Đề xuất]**.
-  - Cho email đặt lại mật khẩu và kết quả duyệt đi hàng đợi ưu tiên riêng, để không phải chờ sau 15.000 thư **[Đề xuất mới]**.
-- **Khi đã hỏng:** dừng đợt gửi, sửa nguyên nhân rồi chạy tiếp. Có một khe hở nhỏ: nếu chương trình tắt đúng lúc vừa gửi xong mà chưa kịp ghi "đã gửi", một người có thể nhận hai thư. Với các dòng ở tình trạng chưa rõ này, nên bỏ qua thay vì gửi lại **[Đề xuất mới]**. Nếu IT không gửi được thì cần dịch vụ ngoài, có thể mất phí, An Yênnn quyết định.
+  - Cho email đặt lại mật khẩu và kết quả duyệt đi hàng đợi ưu tiên riêng, để không phải chờ sau 15.000 thư **[Chốt A6]**.
+- **Khi đã hỏng:** dừng đợt gửi, sửa nguyên nhân rồi chạy tiếp. Có một khe hở nhỏ: nếu chương trình tắt đúng lúc vừa gửi xong mà chưa kịp ghi "đã gửi", một người có thể nhận hai thư. Với các dòng ở tình trạng chưa rõ này, hệ thống bỏ qua, không gửi lại **[Chốt A6]**. Người đó có thể lỡ thư của một tuần. Nếu IT không gửi được thì cần dịch vụ ngoài, có thể mất phí, An Yênnn quyết định.
 
 ### Rủi ro 3. Trình soạn thảo làm mất nội dung hoặc lệch góp ý
 
@@ -444,29 +444,29 @@ Năm điểm này do Claude chọn theo hai tiêu chí: khả năng xảy ra và
 - **Dấu hiệu:** bài vừa duyệt không hiện, bài đã gỡ vẫn mở được, trang công khai có số điện thoại hoặc email.
 - **Phòng trước:**
   - Chỉ đệm trang công khai. `/api`, `/e`, `/studio`, `/admin` không bao giờ được đệm.
-  - Lệnh xoá đệm đi qua outbox để lỗi thì tự thử lại, và xoá **cả hai lớp**: Next.js trước, Cloudflare sau **[Đề xuất mới]**.
-  - Đặt hạn đệm ngắn, ví dụ 5 phút, để sót thì cũng tự hết **[Đề xuất mới]**.
+  - Lệnh xoá đệm đi qua outbox để lỗi thì tự thử lại, và xoá **cả hai lớp**: Next.js trước, Cloudflare sau **[Chốt A7]**.
+  - Đặt hạn đệm ngắn, ví dụ 5 phút, để sót thì cũng tự hết **[Chốt A7]**. Con số cụ thể chọn khi lập trình.
   - API công khai dùng kiểu "tác giả công khai", không có trường số điện thoại và email. Mỗi lần đẩy mã có phép quét tự động.
 - **Khi đã hỏng:** xoá toàn bộ đệm Cloudflare. Nếu lộ dữ liệu thì tạm tắt đệm, tìm nguyên nhân rồi mới bật lại.
 
 ### Rủi ro 5. Một máy chủ hỏng là cả hệ thống dừng
 
 - **Vì sao dễ hỏng:** mọi khối chạy trên một máy. Chưa biết cấu hình máy. Bộ công nghệ cần khoảng 1,4–2,6GB RAM, là con số ước lượng, chưa đo và chưa tính 15.000 tài khoản. Đĩa đầy thì database ngừng ghi.
-- **Dấu hiệu:** RAM hoặc đĩa trên 80% **[Đề xuất mới]**, việc nền ứ lại, `/healthz` báo lỗi.
+- **Dấu hiệu:** RAM hoặc đĩa trên 80% **[Chốt A8]**, việc nền ứ lại, `/healthz` báo lỗi.
 - **Phòng trước:**
-  - Máy tối thiểu 4GB RAM. Đặt giới hạn RAM cho từng khối, nhất là giám sát và nén ảnh **[Đề xuất mới]**.
+  - Máy tối thiểu 4GB RAM. Đặt giới hạn RAM cho từng khối, nhất là giám sát và nén ảnh **[Chốt A8]**.
   - Sao lưu database và tệp mỗi ngày, giữ tối thiểu 14 bản **[Chốt]**, có ít nhất một bản ở máy khác.
   - Mỗi tháng khôi phục thử một lần.
-  - Đặt thêm một phép kiểm tra từ bên ngoài, vì giám sát nằm cùng máy thì máy hỏng sẽ không gửi được cảnh báo **[Đề xuất mới]**.
-- **Khi đã hỏng:** dựng lại bằng Docker Compose trên máy khác rồi khôi phục từ bản sao lưu. Sao lưu mỗi đêm nghĩa là có thể **mất tối đa khoảng một ngày dữ liệu**. An Yênnn cần xác nhận mức này có chấp nhận được không.
+  - Đặt thêm một phép kiểm tra từ bên ngoài, vì giám sát nằm cùng máy thì máy hỏng sẽ không gửi được cảnh báo **[Chốt A8]**.
+- **Khi đã hỏng:** dựng lại bằng Docker Compose trên máy khác rồi khôi phục từ bản sao lưu. Sao lưu mỗi đêm nghĩa là có thể **mất tối đa khoảng một ngày dữ liệu**. An Yênnn chấp nhận mức này 24/12/2026, nên sao lưu mỗi đêm một lần là đủ.
 
 ---
 
-## 4. Điểm cần An Yênnn duyệt và điểm còn chờ
+## 4. Điểm đã duyệt và điểm còn chờ
 
-**Các điểm [Đề xuất mới] trong tài liệu này**
+**Tám nhóm An Yênnn duyệt 24/12/2026**
 
-| # | Đề xuất | Mục |
+| # | Nội dung | Mục |
 |---|---|---|
 | A1 | Mỗi bảng có một module chủ, chỉ module chủ được ghi | 2.2 |
 | A2 | Hàm đổi trạng thái bài đặt ở module Duyệt bài; Studio chỉ ghi con trỏ bản đang soạn | 2.2, 2.3 |
@@ -481,7 +481,6 @@ Năm điểm này do Claude chọn theo hai tiêu chí: khả năng xảy ra và
 
 | Cần gì | Ai trả lời | Ảnh hưởng |
 |---|---|---|
-| Có chấp nhận mất tối đa khoảng một ngày dữ liệu khi máy hỏng không | An Yênnn | Cách sao lưu |
 | Đăng ký tên miền `bitexedujournal.com` | An Yênnn | HTTPS, email, khai báo với giả lập |
 | Cấu hình máy chủ, chỗ sao lưu, đường quản trị, giấy phép AGPLv3 (M6) | IT | Khối Giám sát, rủi ro 5 |
 | Có gửi được 15.000 thư mỗi tuần không (M7) | IT | Máy chủ email, rủi ro 2 |

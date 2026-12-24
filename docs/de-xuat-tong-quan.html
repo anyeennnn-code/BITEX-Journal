@@ -138,7 +138,7 @@ footer{color:var(--mute);font-size:14px}
 <div class="wrap">
   <div><span class="tag">Bản để xem xét</span><span class="tag">Phiên bản 1</span></div>
   <h1>BITEXEDU JOURNAL: đề xuất tổng quan giao diện và phân hệ</h1>
-  <p class="meta">Ngày 10/12/2026, cập nhật 23/12/2026 · Người nhận: An Yênnn · Tổng hợp từ yêu cầu ban đầu và các lượt xác nhận · Ý định sản phẩm (người dùng, mục tiêu, ràng buộc) ở <code>docs/intent.md</code></p>
+  <p class="meta">Ngày 10/12/2026, cập nhật 24/12/2026 · Người nhận: An Yênnn · Tổng hợp từ yêu cầu ban đầu và các lượt xác nhận · Ý định sản phẩm (người dùng, mục tiêu, ràng buộc) ở <code>docs/intent.md</code></p>
   <p class="lede"><b>Kết luận:</b> BITEXEDU JOURNAL là tạp chí trực tuyến cho giáo viên Toán, Lý, Hóa, Sinh, KHTN, gồm 9 phân hệ, 5 vai trò, hai lớp duyệt (tài khoản tác giả và bài viết). Giao diện theo phong cách Quanta Magazine: 3 font theo vai trò, một màu nhấn. Điểm khác biệt là <b>khối CASIO</b>: giáo viên bấm máy giả lập BITEX ngay trong trang soạn bài rồi chèn keylog vào bài. Bản giả lập đã có keylog nhưng chưa có lệnh lấy keylog qua cổng và chưa chụp được màn hình; đã chọn <b>phương án C</b>: phía tạp chí viết sẵn các lệnh bổ sung cho cổng kết nối, rồi gửi người giữ mã nguồn giả lập đưa vào và phát hành (mục 6).</p>
 
   <div class="route" aria-label="Hành trình một bài viết qua các phân hệ">
@@ -162,7 +162,7 @@ footer{color:var(--mute);font-size:14px}
 
 <main>
 <section id="chot" class="band"><div class="wrap">
-  <div class="sec-h"><h2>1. Các quyết định đã chốt</h2><p>Theo trả lời của An Yênnn qua các lượt trao đổi đến ngày 22/12/2026.</p></div>
+  <div class="sec-h"><h2>1. Các quyết định đã chốt</h2><p>Theo trả lời của An Yênnn qua các lượt trao đổi đến ngày 24/12/2026.</p></div>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Nội dung</th><th>Quyết định</th><th>Ảnh hưởng thiết kế</th></tr></thead>
     <tbody>
@@ -210,6 +210,7 @@ footer{color:var(--mute);font-size:14px}
     <tr><td>Tên trạng thái bài bị gỡ</td><td>Đổi từ "Lưu trữ" thành <b>Đã gỡ</b> (duyệt 16/12/2026)</td><td>"Lưu trữ" chỉ còn nghĩa lưu trữ theo tháng ở Cổng đọc (mục 4)</td></tr>
     <tr><td>Mẫu bài theo thể loại</td><td>Ba bố cục cho bốn thể loại. <b>Hướng dẫn giải bằng CASIO</b> và <b>Ứng dụng phần mềm</b> dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. <b>Kinh nghiệm dạy học</b>: Bối cảnh, Cách làm, Kết quả, Bài học rút ra. <b>Đề và lời giải</b>: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề</td><td>Không có phần giới thiệu phần mềm. Các bước thực hiện: bài CASIO dùng khối CASIO, bài phần mềm dùng ảnh chụp hoặc video (mục 4)</td></tr>
     <tr><td>Hạ tầng</td><td>Khoảng 30 giáo viên tác giả ban đầu, tối thiểu 15.000 tài khoản giáo viên đến hết 2027 (21/12/2026), máy chủ công ty, IT vận hành (xác nhận lại 16/12/2026); ra mắt cuối tháng 4/2027; tên miền <b>bitexedujournal.com</b> (22/12/2026, chưa đăng ký); ngân sách để sau</td><td>Cần HTTPS và sao lưu; khả năng gửi email tuần ở quy mô 15.000 người chờ IT (mục 14)</td></tr>
+    <tr><td>Kiến trúc và sao lưu</td><td>Duyệt tám nhóm đề xuất kiến trúc A1–A8 trong <code>ARCHITECTURE.md</code>. Chấp nhận mất tối đa khoảng một ngày dữ liệu khi máy chủ hỏng (duyệt 24/12/2026)</td><td>Sao lưu mỗi đêm một lần là đủ (mục 13)</td></tr>
     </tbody>
   </table></div>
 </div></section>
@@ -645,7 +646,7 @@ máy → trang:  { bitex: 'keylog-changed', count }
     <ul>
       <li><b>HTTPS bắt buộc</b>: giả lập chỉ trao đổi dữ liệu với tên miền được khai báo.</li>
       <li><b>Lưu trữ</b>: ảnh tự nén và tạo nhiều cỡ; video tối đa 20MB, không chuyển mã. 20MB tương đương khoảng 1–2 phút video 720p.</li>
-      <li><b>Sao lưu</b> cơ sở dữ liệu và tệp tải lên hằng ngày, giữ tối thiểu 14 bản.</li>
+      <li><b>Sao lưu</b> cơ sở dữ liệu và tệp tải lên hằng ngày, giữ tối thiểu 14 bản; chấp nhận mất tối đa khoảng một ngày dữ liệu khi máy chủ hỏng (24/12/2026).</li>
       <li><b>Quy mô</b>: khoảng 30 giáo viên tác giả ban đầu; tối thiểu <b>15.000 tài khoản giáo viên</b> đến hết 2027 và email tóm tắt hằng tuần cho người nhận tin (21/12/2026). Cấu hình máy chủ và cách gửi email chờ IT.</li>
     </ul>
     <ul>
