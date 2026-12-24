@@ -18,7 +18,7 @@ Cập nhật lần cuối: **24/12/2026** · Theo kế hoạch An Yênnn duyệt
 |---|---|
 | 🟨 **Claude đang làm** | T1.01–T1.04: đề xuất giao diện, mockup 5 màn hình |
 | ⏭️ **Claude làm tiếp được ngay** | T1.06 mô tả thay đổi cho người giữ mã giả lập · chuẩn bị lô "tài khoản" cho T0.02 |
-| 🙋 **Đang chờ An Yênnn** | T0.01, T0.02, T0.04, T0.06, T0.07 |
+| 🙋 **Đang chờ An Yênnn** | T0.01, T0.02, T0.04, T0.06, T0.07 · góp ý mockup (T1.05) |
 | 🏁 **Mốc gần nhất** | 08/01/2027: kết thúc G0 (cần T0.01, T0.03, T0.04 và lô "tài khoản" của T0.02) |
 
 ### Tiến độ
@@ -80,10 +80,10 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
-| 🟨 Đang làm | T1.01 | Biến màu (kể cả bộ tối), 3 font tự lưu, nút, ô nhập, thẻ bài, bảng | Claude | – | Bắt đầu 24/12/2026 |
-| 🟨 Đang làm | T1.02 | Mockup tương tác trang chủ và trang bài | Claude | T1.01 | Bắt đầu 24/12/2026 |
-| 🟨 Đang làm | T1.03 | Mockup Studio có khối CASIO | Claude | T1.01 | Bắt đầu 24/12/2026 |
-| 🟨 Đang làm | T1.04 | Mockup hàng chờ duyệt và Dashboard | Claude | T1.01 | Bắt đầu 24/12/2026 |
+| 🟨 Đang làm | T1.01 | Biến màu (kể cả bộ tối), 3 font tự lưu, nút, ô nhập, thẻ bài, bảng | Claude | – | Bắt đầu 24/12/2026. Đã có bản đề xuất ở `docs/mockup/`, chờ An Yênnn góp ý |
+| 🟨 Đang làm | T1.02 | Mockup tương tác trang chủ và trang bài | Claude | T1.01 | Bắt đầu 24/12/2026. Đã có bản đề xuất ở `docs/mockup/`, chờ An Yênnn góp ý |
+| 🟨 Đang làm | T1.03 | Mockup Studio có khối CASIO | Claude | T1.01 | Bắt đầu 24/12/2026. Đã có bản đề xuất ở `docs/mockup/`, chờ An Yênnn góp ý |
+| 🟨 Đang làm | T1.04 | Mockup hàng chờ duyệt và Dashboard | Claude | T1.01 | Bắt đầu 24/12/2026. Đã có bản đề xuất ở `docs/mockup/`, chờ An Yênnn góp ý |
 | ⬜ Chưa làm | T1.05 | An Yênnn duyệt mockup | An Yênnn | T1.02, T1.03, T1.04 |  |
 | ⬜ Chưa làm | T1.06 | Bản mô tả thay đổi cho người giữ mã giả lập | – | – |  |
 | ⬜ Chưa làm | T1.07 | Viết lệnh `keylog`, sự kiện `keylog-changed` cho cả hai máy | – | T1.06 |  |
