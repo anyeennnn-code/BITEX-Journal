@@ -56,3 +56,5 @@
 .kq-loc{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}.khong-co{padding-block:24px;border-top:1px solid var(--vien)}.them-bai{margin-top:12px}.hangbai:focus{outline:none}
 @media(max-width:900px){.tk-bai{grid-template-columns:repeat(3,1fr)}.tk-bai .tong{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:60px}.tk-bai button{min-height:80px}}
 @media(max-width:600px){.loc-bai{grid-template-columns:1fr 1fr}.loc-bai .tu{grid-column:1/-1}.tk-bai button{padding:10px}.tk-bai b{font-size:26px}.tk-bai span{font-size:13px}}
+/* Tag môn, lớp ở Bài của tôi */
+.tag-bai{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}.tag-bai span{padding:2px 10px;border:1px solid var(--vien);border-radius:3px;font-weight:600;font-size:13px;line-height:1.5}[data-mau=cam] .tag-bai span{border-radius:99px}.tag-bai .mon{color:var(--mon);border-color:currentColor}.tag-bai small{margin-left:6px;font-size:13px}
