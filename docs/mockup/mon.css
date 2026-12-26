@@ -32,3 +32,14 @@
 @media(max-width:900px){.so-bai{justify-content:flex-start;margin-inline:0;gap:4px 18px}}
 /* Tải keylog, ảnh màn hình: chỉ trong Studio */
 .tai-ve{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px}
+/* Cùng chuyên đề */
+.cung{--o:var(--lcd);margin-top:28px;padding:18px 16px;background:var(--o);border-radius:4px}[data-mau=cam] .cung{--o:#ffcb3d;color:#14291f;border-radius:20px}
+.cung h2{font-size:20px;line-height:1.25;margin-bottom:6px}.cung li{padding:0;border:0}.cung li+li{border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.cung a{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center;padding-block:12px;color:inherit;text-decoration:none;font:600 14px/1.4 var(--ui)}.cung a:hover span{text-decoration:underline}.cung small{display:block;margin-top:3px;font-weight:400;font-size:13px}.cung svg{width:60px;height:45px;border-radius:8px}
+.cung .nut{margin-top:8px;width:100%;color:inherit;border-color:currentColor}.cung-ngang{display:none}
+@media(min-width:1260px){.ba{grid-template-columns:190px minmax(0,640px) 264px}}
+@media(max-width:1180px){.cung-ngang{display:block;padding-bottom:48px}.cung.ngang{margin-top:0;padding:28px}.cung.ngang h2{font-size:28px;margin-bottom:14px}.cung.ngang ul{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.cung.ngang li{border:0}.cung.ngang a{grid-template-columns:1fr;font-size:17px;padding:0;align-content:start}.cung.ngang svg{width:100%;height:auto;border-radius:14px}.cung.ngang .nut{width:auto;margin-top:22px}}
+@media(max-width:600px){.cung.ngang{padding:22px 18px}.cung.ngang ul{grid-template-columns:1fr;gap:0}.cung.ngang li+li{border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}.cung.ngang a{grid-template-columns:96px 1fr;gap:14px;align-items:center;padding-block:14px;font-size:16px}.cung.ngang svg{border-radius:10px}.cung.ngang .nut{width:100%;margin-top:10px}}
+@media print{.cung-ngang{display:none!important}}
+[data-mau=dem] .cung{color:#0b1117}[data-mau=dem] .cung .nut{background:transparent}
+@media(min-width:1181px) and (max-height:790px){.phai-bai .dinh{max-height:calc(100vh - 150px);overflow-y:auto;scrollbar-width:thin;padding-right:6px}}
