@@ -96,3 +96,4 @@ dialog .nut.nho[data-a=dong]{background:#c62828;border-color:#c62828;color:#fff}
 
 @media(max-width:1180px){.ba-thang{grid-template-columns:minmax(0,1fr)}.o-thang{display:grid;grid-template-columns:220px 1fr;column-gap:24px}.o-thang ul{grid-column:2;grid-row:1/5;margin:0}}
 @media(max-width:600px){.o-thang{display:block}.o-thang ul{margin-block:16px 10px;gap:4px}.o-thang li{font-size:11px}}
+.cm-de{margin-top:30px;padding-top:24px;border-top:2px solid var(--chu)}.cm-de h2{margin-bottom:8px}
