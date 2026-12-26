@@ -31,7 +31,6 @@
 .so-bai{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:20px auto 0;font-size:15px}.so-bai>*{display:inline-flex;align-items:center;gap:7px;min-height:32px;color:inherit}.so-bai a{text-decoration:none}.so-bai a:hover{text-decoration:underline}
 @media(max-width:900px){.so-bai{justify-content:flex-start;margin-inline:0;gap:4px 18px}}
 /* Tải keylog, ảnh màn hình: chỉ trong Studio */
-.tai-ve{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px}
 /* Cùng chuyên đề */
 .cung{--o:var(--lcd);margin-top:28px;padding:18px 16px;background:var(--o);border-radius:4px}[data-mau=cam] .cung{--o:#ffcb3d;color:#14291f;border-radius:20px}
 .cung h2{font-size:20px;line-height:1.25;margin-bottom:6px}.cung li{padding:0;border:0}.cung li+li{border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
