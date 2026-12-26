@@ -88,3 +88,4 @@ dialog:has(.chon-tl){max-width:min(94vw,760px)}.chon-tl .tl{margin-top:20px}.cho
 dialog .nut.nho[data-a=dong]{background:#c62828;border-color:#c62828;color:#fff}dialog .nut.nho[data-a=dong]:hover{background:#a51f1f;border-color:#a51f1f;color:#fff}
 /* Khối CASIO theo bước */
 .so-buoc{display:inline-block;margin-right:10px;padding:3px 12px;border-radius:3px;background:#fff;color:#143526;font-size:14px}[data-mau=cam] .so-buoc{border-radius:99px;background:#ffcb3d}.lam-lai{margin-bottom:8px;font-size:14px}
+.form .cay.du{max-height:none}
