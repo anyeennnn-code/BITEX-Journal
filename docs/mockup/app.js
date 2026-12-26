@@ -112,8 +112,11 @@ let ht='';const ten=()=>MANH[location.hash.slice(1)]?location.hash.slice(1):'tra
 function ve(){const t=ten(),giu=ht==t?['.doc','.ds','.giay','.bd'].map(s=>[s,$(s,man)?.scrollTop]):[];man.innerHTML=MANH[t]();giu.forEach(([s,v])=>{if(v&&$(s,man))$(s,man).scrollTop=v});
  $$('.mk a').forEach(a=>a.getAttribute('href')=='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(ht!=t){scrollTo(0,0);ht=t}}
 addEventListener('hashchange',()=>{$$('dialog[open]').forEach(d=>d.close());ve()});
-const ghichu=()=>{const d=$('#ghichu');d.innerHTML=`<div class="nd"><div class="hang"><h2 id="gc-td">Ghi chú thiết kế</h2><button type="button" class="nut nho" data-a="dong">Đóng</button></div><ul>${GHICHU[ten()].map(g=>`<li><b class="${g[0]=='Chốt'?'chot':''}">${g[0]=='Chốt'?'An Yênnn đã chốt':g[0]=='Đề xuất'?'Claude đề xuất':g[0]}</b>${g[1]}</li>`).join('')}</ul></div>`;d.showModal()};
-const VIEC={ghichu,chua:()=>bao('Trang này chưa có trong mockup.'),dong:e=>e.closest('dialog').close(),
+const ghichu=()=>{const d=$('#ghichu');d.innerHTML=`<div class="nd"><div class="hang"><h2 id="gc-td">Ghi chú thiết kế</h2><button type="button" class="nut nho" data-a="dong">Đóng</button></div><ul>${[...(document.documentElement.dataset.mau?GHICHUMAU:[]),...GHICHU[ten()]].map(g=>`<li><b class="${g[0]=='Chốt'?'chot':''}">${g[0]=='Chốt'?'An Yênnn đã chốt':g[0]=='Đề xuất'?'Claude đề xuất':g[0]}</b>${g[1]}</li>`).join('')}</ul></div>`;d.showModal()};
+// Phiên bản màu: ?mau=dem mở thẳng bản Đen tuyền.
+const datMau=m=>{document.documentElement.dataset.mau=m;$$('[data-a=mau]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m))};
+datMau(new URLSearchParams(location.search).get('mau')=='dem'?'dem':'');
+const VIEC={ghichu,mau:e=>datMau(e.dataset.m),chua:()=>bao('Trang này chưa có trong mockup.'),dong:e=>e.closest('dialog').close(),
  thu(){bt=0;veThu();$('#thu').showModal()},lui(){bt--;veThu()},lai(){bt=0;veThu()},
  tim(e){const o=$('.otim');o.hidden=!o.hidden;e.setAttribute('aria-expanded',!o.hidden);o.hidden||$('input',o).focus()},menu(e){const m=$('.dau nav').classList.toggle('mo');e.setAttribute('aria-expanded',m)},
  toinhantin(){if(ten()!='trang-chu')location.hash='trang-chu';setTimeout(()=>$('#nhantin').scrollIntoView(),60)},toihc:()=>location.hash='hang-cho',
