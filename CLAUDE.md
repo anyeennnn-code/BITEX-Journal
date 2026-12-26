@@ -16,6 +16,7 @@ Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tê
 - `docs/so-do-kien-truc.excalidraw`: sơ đồ kiến trúc; `docs/so-do-kien-truc.png` xuất từ tệp này, sửa sơ đồ thì xuất lại ảnh.
 - `docs/Plan.md`: kế hoạch thực hiện (An Yênnn duyệt 23/12/2026; không gồm các điểm [Đề xuất] trong đặc tả): giai đoạn G0–G7, task mã `Tx.yy`, thứ tự, tiêu chí hoàn thành, mốc kiểm tra tiến độ. K1–K9 đã trả lời 22/12/2026 (mục 9). Mốc ngày tính lùi từ cuối tháng 4/2027.
 - `ROADMAP.md`: bảng việc, nơi duy nhất ghi trạng thái 88 task của kế hoạch (⬜ chưa làm, 🟨 đang làm, 🟩 xong, 🟪 thiếu, 🟥 kẹt). **Bắt đầu một task thì đổi sang 🟨 và đẩy lên ngay; xong, thiếu hay kẹt thì đổi tiếp**, kèm bảng Tiến độ. Cách cập nhật ở mục 5 của tệp.
+- `docs/mockup/`: mockup tương tác 5 màn hình (T1.01–T1.04), **đề xuất của Claude ngày 24/12/2026, chờ An Yênnn duyệt** (T1.05). HTML, CSS, JS thuần, mở `index.html` là chạy. Mục "Ghi chú thiết kế" (biến `GHICHU` trong `data.js`) tách phần đã chốt và phần đề xuất. Tên, trường, số liệu là ví dụ. Chuỗi phím và hình màn hình lấy từ giả lập fx-580VN X thật. Có năm phiên bản giao diện đổi ở thanh trên cùng: **"Titan đồng"** (mở mặc định; **An Yênnn đã chọn 26/12/2026**: titan ấm `#EFEEEB`, đồng `#99532A`, nâu sâu `#4A3226`, chữ `#2E2C2A`) và "Titan ngọc" (`?mau=ngoc`; đề xuất 26/12/2026 theo yêu cầu màu tối giản, sang trọng, công nghệ hơn: titan `#ECEFEF`, xanh ngọc `#00695C`, ngọc sâu `#0B4A42`, chữ `#243033`), cả hai giữ bố cục và font của Cam tươi, chỉ đổi màu qua `sac.css` và hình 3D ở `assets/mon/ngoc`, `assets/mon/dong`; **"Cam tươi"** (`?mau=cam`; đề xuất 26/12/2026: cam `#FF6A2B`, xanh lục đậm `#0F4F35`, bạc hà `#C9EEDB`, vàng `#FFCB3D`, font Bricolage Grotesque và Be Vietnam Pro, trang chủ bố cục mới, có chuyển động 3D; mã ở `moi.css`, `moi.js`; Figma: https://www.figma.com/design/YeYYDIQqaiOkCR5IXbWrhp), "Đỏ son" (`?mau=do`, bộ màu chốt trước đây và ba font đã chốt) và "Đen tuyền" (`?mau=dem`, An Yênnn nhận xét 26/12/2026 là quá tối; Figma: https://www.figma.com/design/6ihyr70jq4mq9zwHk0AmLU). An Yênnn không muốn dùng đen, xanh dương nhạt, đỏ rượu vang và nền xanh dương (như ảnh chân trang mẫu) cho giao diện mới. Việc chọn Titan đồng chỉ thay bộ màu; ba font đã chốt và quyết định ra mắt chỉ có giao diện sáng **giữ nguyên** cho tới khi An Yênnn quyết định. Chân trang có thông tin liên hệ và ba kênh Facebook, YouTube, TikTok do An Yênnn cung cấp 26/12/2026, chỉ hiện ở trang bạn đọc. Mọi chuyển động chạy một lần rồi dừng, tắt khi thiết bị yêu cầu giảm chuyển động.
 - `docs/de-xuat-tong-quan.html`: tài liệu đề xuất tổng quan, một tệp HTML tự chứa (CSS nội tuyến, SVG nội tuyến, không có tệp phụ). Đây là **nguồn sự thật** cho mọi quyết định.
   - Mục 1 liệt kê các quyết định đã chốt.
   - Mục 14 liệt kê các câu hỏi còn mở.
@@ -25,6 +26,7 @@ Người phụ trách sản phẩm là **An Yênnn**. Luôn xưng hô bằng tê
   - `danh-muc-chu-de-theo-mon-lop.md` là danh mục phân loại do Claude trích từ các tệp trên. Sửa danh mục thì phải cập nhật lại số đếm ở bảng tổng hợp đầu tệp và ở mục 5 của tài liệu đề xuất.
 - `assets/brand/`: logo BITEX EDU do An Yênnn cung cấp (đỏ `#EE2E24`, xanh `#0068B3`, nền trong suốt). Không chỉnh sửa logo.
 - `Rules/van-hanh`: tệp rỗng do An Yênnn tạo. Không xoá, không tự điền nội dung.
+- `.claude/settings.json`: khai báo plugin `taste-skill` (nguồn `Leonxlnx/taste-skill`, ghim nhãn `v2.6.0`) để hỗ trợ thiết kế và rà soát giao diện. Font, màu, bố cục đã chốt ở dưới luôn được ưu tiên hơn gợi ý của plugin. Muốn nâng phiên bản thì kiểm tra lại mã rồi mới đổi nhãn.
 
 ## Các quyết định đã chốt cần nhớ khi thiết kế
 
@@ -49,7 +51,8 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Bản In/PDF của web giữ nguyên các font này.
   - Riêng tệp xuất bản dạng docx, xlsx, pptx dùng **Arial**. Bản thân tài liệu đề xuất cũng dùng Arial.
 - **Màu:**
-  - Bộ màu "Đỏ son tạp chí", nhấn `#C8322A` (chế độ tối `#FF7A6E`), chữ `#1A1A1A`.
+  - Bộ màu "Titan đồng" (An Yênnn chốt 26/12/2026, thay "Đỏ son tạp chí"): nhấn `#99532A`, nền trắng và titan ấm `#EFEEEB`, mảng đậm `#4A3226`, chữ `#2E2C2A`. Nhấn chế độ tối `#ECBF9D` là đề xuất.
+  - Đang chờ chốt: màu Hóa học `#A16207` gần trùng màu nhấn đồng, Claude đề xuất đổi sang `#B0256F`.
   - Màu theo môn: Toán `#1E3A8A` (đổi từ `#1D4ED8` để không trùng xanh logo `#0068B3`), Lý `#6D28D9`, Hóa `#A16207`, Sinh `#15803D`, KHTN `#0E7490`, Khác `#4B5563`.
 - **Hình minh họa** là hình vẽ kiểu sách giáo khoa, không phải ảnh chụp thực tế. Mỗi hình có hai kiểu nét và có thể chỉnh lớp chú thích.
 - **Tỉnh thành:** dùng 34 đơn vị hành chính cấp tỉnh áp dụng từ 01/7/2025, danh sách An Yênnn cung cấp ở `References/danh-sach-34-tinh-thanh.md` (giữ nguyên tên và thứ tự).

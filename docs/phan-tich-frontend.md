@@ -84,12 +84,12 @@ Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví d�
 
 ### 3.2 Màu [Chốt]
 
-- Màu nhấn `#C8322A`, chữ `#1A1A1A`.
+- Bộ màu "Titan đồng" (chốt 26/12/2026, thay "Đỏ son tạp chí"): nhấn `#99532A`, chữ `#2E2C2A`, nền titan `#EFEEEB`, mảng đậm `#4A3226`.
 - Đỏ logo `#EE2E24` không dùng cho chữ cỡ thường (chỉ đạt 4,16:1 trên nền trắng).
 - Màu môn: Toán `#1E3A8A`, Vật lý `#6D28D9`, Hóa học `#A16207`, Sinh học `#15803D`, KHTN `#0E7490`, Khác `#4B5563`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo.
 - **Chế độ tối làm sau khi ra mắt.** Khi ra mắt chỉ có giao diện sáng.
 
-**[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn `#FF7A6E`). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Đặc tả 10.6 và kế hoạch T1.01 đã nhận đề xuất này. Chế độ tối vẫn cần bản logo cho nền tối (M3), An Yênnn sẽ gửi sau.
+**[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn đề xuất `#ECBF9D`, chưa chốt). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Đặc tả 10.6 và kế hoạch T1.01 đã nhận đề xuất này. Chế độ tối vẫn cần bản logo cho nền tối (M3), An Yênnn sẽ gửi sau.
 
 ### 3.3 Bố cục trang bài
 

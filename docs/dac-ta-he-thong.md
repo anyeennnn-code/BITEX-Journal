@@ -104,7 +104,7 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 | QT-06 | Kênh thông báo: trong web và email. Không SMS, Zalo, thông báo đẩy. |
 | QT-07 | Không chặn sao chép bằng kỹ thuật. Cuối bài có dòng nhắc bản quyền. Vẫn cho In/PDF, tải keylog, tải ảnh màn hình, sao chép công thức. |
 | QT-08 | Ngày làm việc không tính thứ Bảy, Chủ nhật và ngày nghỉ lễ do Admin khai báo. |
-| QT-09 | Nhận diện: tên BITEXEDU JOURNAL, logo BITEX EDU (không chỉnh logo), bộ màu "Đỏ son tạp chí", font theo mục 10.6. Ra mắt chỉ có giao diện sáng. |
+| QT-09 | Nhận diện: tên BITEXEDU JOURNAL, logo BITEX EDU (không chỉnh logo), bộ màu "Titan đồng", font theo mục 10.6. Ra mắt chỉ có giao diện sáng. |
 | QT-10 | Tạp chí không sửa trực tiếp mã máy tính giả lập. |
 
 ---
@@ -1199,10 +1199,12 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 | Font thân bài | Merriweather 400, 17px, giãn dòng 1,85, cột 640px |
 | Font giao diện, nhãn | Plus Jakarta Sans; nhãn chuyên mục 10px, đậm 800, viết hoa, giãn chữ |
 | Tệp xuất docx, xlsx, pptx | Arial |
-| Màu nhấn | `#C8322A` (chế độ tối `#FF7A6E`, làm sau) |
-| Màu chữ | `#1A1A1A` |
+| Bộ màu | "Titan đồng" (An Yênnn chốt 26/12/2026, thay "Đỏ son tạp chí") |
+| Màu nhấn | Đồng `#99532A`; nền nhấn nhạt `#F6E9DF`. Chế độ tối làm sau, **[Đề xuất]** `#ECBF9D` |
+| Nền | Trắng `#FFFFFF`, xám titan ấm `#EFEEEB`; mảng đậm nâu sâu `#4A3226` |
+| Màu chữ | `#2E2C2A` |
 | Logo | Đỏ `#EE2E24`, xanh `#0068B3`; đỏ logo không dùng cho chữ cỡ thường |
-| Màu môn | Toán `#1E3A8A`, Vật lý `#6D28D9`, Hóa học `#A16207`, Sinh học `#15803D`, KHTN `#0E7490`, Khác `#4B5563`. Chỉ dùng cho nhãn môn, khung ảnh trong kho, biểu đồ |
+| Màu môn | Toán `#1E3A8A`, Vật lý `#6D28D9`, Hóa học `#A16207`, Sinh học `#15803D`, KHTN `#0E7490`, Khác `#4B5563`. Chỉ dùng cho nhãn môn, khung ảnh trong kho, biểu đồ. **[Mở]** Màu Hóa học gần trùng màu nhấn đồng; **[Đề xuất]** đổi sang `#B0256F` |
 
 - **[Đề xuất]** Khai báo mọi màu thành biến, kể cả bộ màu tối.
 - **[Đề xuất]** Công thức hiển thị kèm MathML để trình đọc màn hình đọc được.

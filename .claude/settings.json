@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "taste-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill",
+        "ref": "v2.6.0"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "taste-skill@taste-skill": true
+  }
+}

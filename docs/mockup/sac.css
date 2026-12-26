@@ -1,0 +1,35 @@
+/* Hai bộ màu tối giản trên bố cục của bản Cam tươi: nền trắng và xám titan, mỗi bộ một màu nhấn. Chỉ đổi màu, không đổi bố cục hay font. */
+:root[data-sac]{--nen:#fff;--tren-noi:#fff;--canh:#7a4b00;--nhan-hv:var(--nhan-dam);
+  --bia-nen:var(--ti);--hv-do:var(--nhan);--hv-dam:var(--nhan-dam);--hv-den:var(--chu);--hv-chu:var(--nhan-dam);--hv-xam:var(--ti);--hv-lcd:var(--ti);--hv-lcd-luoi:var(--ti-dam);--hv-ke:var(--ti);--hv-troi:var(--ti);--hv-dem:var(--khoi);--hv-gian:var(--khoi);
+  --lcd:var(--ti);--lcd-nhat:var(--nen-phu);--md-luoi:var(--ti-dam);--md-net:var(--nhan);--md-dinh:var(--nhan);--md-cham:var(--chu);
+  --h-e9eef0:var(--ti);--h-c3cdd1:var(--ti-dam);--h-9fb48f:var(--ti-dam);--h-dfead8:var(--ti);--h-a9c990:var(--nen);--h-48702f:var(--phu);--h-d3e7f0:var(--ti-dam);--h-5d9bbd:var(--nhan-sang);--h-f0b93a:var(--nhan-sang);--h-ffd24a:var(--nhan-sang);--h-4d8fb8:var(--phu)}
+:root[data-sac=ngoc]{--ti:#ecefef;--ti-dam:#cfd7d7;--khoi:#0b4a42;--nhan-sang:#8fd6c8;
+  --chu:#243033;--chu-2:#3d4b4f;--phu:#566367;--vien:#d9dfdf;--nen-phu:#f5f7f7;--ray:#dfe5e5;--dam:#3a474b;--noi:#3a474b;
+  --nhan:#00695c;--nhan-dam:#00564b;--nhan-nhat:#e2f0ed;--nhan-chu:#00695c;--vang:#8fd6c8;--tin:#00564b;--tin-nen:#e2f0ed;--may-nen:#3a474b;--may-vien:#5a686c;--hv-bot:#8fd6c8}
+:root[data-sac=dong]{--ti:#efeeeb;--ti-dam:#d8d5cf;--khoi:#4a3226;--nhan-sang:#ecbf9d;
+  --chu:#2e2c2a;--chu-2:#4a4743;--phu:#65605a;--vien:#e0ddd8;--nen-phu:#f7f6f4;--ray:#e5e2dd;--dam:#4a4744;--noi:#4a4744;
+  --nhan:#99532a;--nhan-dam:#7d4220;--nhan-nhat:#f6e9df;--nhan-chu:#99532a;--vang:#ecbf9d;--tin:#7d4220;--tin-nen:#f6e9df;--may-nen:#4a4744;--may-vien:#6b6763;--hv-bot:#ecbf9d}
+[data-sac] :is(.nut.chinh,.nut.chinh:hover:not(:disabled)){color:#fff}
+[data-sac] .dau nav a:hover{color:var(--chu)}
+[data-sac] :is(input,select,textarea){border-color:#7f8a8c}
+[data-sac] .viec>*{border-color:#ffffff2e}[data-sac] .viec>:first-child{color:#fff}
+[data-sac] .mk b{color:#ffffffd9}
+/* Trang chủ */
+[data-sac] .mo-dau{background:linear-gradient(118deg,var(--nen-phu),var(--ti) 45%,var(--ti-dam))}
+[data-sac] .mo-dau .nut.toi{background:var(--nhan)}[data-sac] .mo-dau .nut.toi:hover{background:var(--nhan-dam)}
+[data-sac] .khoi3d .may{filter:drop-shadow(26px 30px 22px #2430334d)}[data-sac] .khoi3d .may .sang{box-shadow:0 0 0 3px var(--nhan-sang),0 0 16px 6px var(--nhan-sang)}
+[data-sac] .the3d{box-shadow:0 14px 26px #24303326}[data-sac] .the3d.b{background:var(--nhan);color:#fff}[data-sac] .the3d.b small{color:#fff}
+[data-sac] .o-mon>li{--o:var(--ti)!important}
+[data-sac] .truoc,[data-sac] .o-mon>li:first-child .truoc{color:var(--chu);background:radial-gradient(circle at 64% 60%,#fff,#fff0 62%) var(--o)}
+[data-sac] .sau,[data-sac] .o-mon>li:first-child .sau{background:var(--khoi);color:#fff}[data-sac] .o-mon>li:first-child .sau p b{color:var(--vang)}[data-sac] .o-mon>li:first-child .theo-lop i{background:var(--vang)}[data-sac] .o-mon>li:first-child :is(.theo-lop button,.ve-truoc):hover{background:#ffffff24}
+[data-sac] .doi-cot .chuoi-moi{background:var(--nhan-nhat)}[data-sac] .chuoi-moi li b{background:var(--nhan)}
+[data-sac] .cong-dong{background:var(--khoi)}[data-sac] :is(.cong-dong dt,.bxh small){color:#ffffffd9}[data-sac] .bxh i{background:#ffffff29}[data-sac] .bxh i::before{background:var(--nhan-sang)}[data-sac] .bxh li:first-child i::before{background:#fff}
+/* Trang bài, Studio, tài khoản */
+[data-sac] .cung{--o:var(--nhan-nhat);color:var(--chu)}
+[data-sac] .chao{background:var(--nhan-nhat);color:var(--chu)}[data-sac] .so-buoc{background:var(--nhan-sang);color:var(--chu)}
+[data-sac] .tk-bai .tong{--o:var(--ti-dam)}[data-sac] .tk-bai .tt0{--o:var(--ti)}[data-sac] .tk-bai .tt1{--o:#f5e7bd}[data-sac] .tk-bai .tt2{--o:#f7dccb}[data-sac] .tk-bai .tt3{--o:#f3d5d5}[data-sac] .tk-bai .tt4{--o:#cde6d6}[data-sac] .tk-bai .tt5{--o:#e4ded2}
+[data-sac] :is(.anh-tg,.chan-dung,.tac-gia) img[src^="data:image/svg"]{filter:grayscale(1)}
+/* Chân trang sáng, cùng nền titan */
+[data-sac] .chan{background-color:var(--ti);color:var(--chu)}[data-sac] .chan .kn h2{color:var(--chu)}[data-sac] .chan .tl-lh i{background:#fff;color:var(--nhan)}[data-sac] .chan .tl-lh a:hover{color:var(--nhan-dam)}
+[data-sac] .chan .mxh a{box-shadow:none;border:1px solid var(--vien)}[data-sac] .chan .phu-chan{border-color:var(--ti-dam)}[data-sac] .chan .phu-chan a:hover{color:var(--nhan-dam)}[data-sac] .chan .phu-chan p{color:var(--phu)}[data-sac] .chan :focus-visible{outline-color:var(--nhan-chu)}
+@media(max-width:1300px){.mk b{display:none}}
