@@ -145,10 +145,10 @@ function ve(){const t=ten(),giu=ht==t?['.doc','.ds','.giay','.bd'].map(s=>[s,$(s
  $$('.mk a').forEach(a=>a.getAttribute('href')=='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const doi=ht!=t;if(doi){scrollTo(0,0);ht=t}chuyenDong(doi);chayChao()}
 addEventListener('hashchange',()=>{$$('dialog[open]').forEach(d=>d.close());ve()});
 const ghichu=()=>{const d=$('#ghichu');d.innerHTML=`<div class="nd"><div class="hang"><h2 id="gc-td">Ghi chú thiết kế</h2><button type="button" class="nut nho" data-a="dong">Đóng</button></div><ul>${[...GHICHUMAU[sac()||document.documentElement.dataset.mau]||[],...GHICHU[ten()]].map(g=>`<li><b class="${g[0]=='Chốt'?'chot':''}">${g[0]=='Chốt'?'An Yênnn đã chốt':g[0]=='Đề xuất'?'Claude đề xuất':g[0]}</b>${g[1]}</li>`).join('')}</ul></div>`;d.showModal()};
-// Phiên bản: mặc định là Titan ngọc (đề xuất mới). Titan ngọc và Titan đồng giữ bố cục, font của Cam tươi, chỉ đổi màu (sac.css).
+// Phiên bản: mặc định là Titan đồng (An Yênnn chọn 26/12/2026). Titan ngọc và Titan đồng giữ bố cục, font của Cam tươi, chỉ đổi màu (sac.css).
 // ?mau= nhận ngoc, dong, cam, do (Đỏ son), dem (Đen tuyền).
 const datMau=m=>{const D=document.documentElement.dataset,s=m=='ngoc'||m=='dong';D.mau=s?'cam':m;if(s)D.sac=m;else delete D.sac;$$('[data-a=mau]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m))};
-datMau({do:'',dem:'dem',cam:'cam',dong:'dong'}[new URLSearchParams(location.search).get('mau')]??'ngoc');
+datMau({do:'',dem:'dem',cam:'cam',ngoc:'ngoc'}[new URLSearchParams(location.search).get('mau')]??'dong');
 const VIEC={ghichu,mau:e=>{datMau(e.dataset.m);ht='';ve()},chua:()=>bao('Trang này chưa có trong mockup.'),dong:e=>e.closest('dialog').close(),
  thu(e){const d=e.dataset;TH=d.den?{tu:+d.tu,den:+d.den,so:+d.so}:{tu:0,den:CHUOI.length,so:0};bt=0;veThu();$('#thu').showModal()},lui(){bt--;veThu()},lai(){bt=0;veThu()},
  tim(e){dongMon();const o=$('.otim');o.hidden=!o.hidden;e.setAttribute('aria-expanded',!o.hidden);o.hidden||$('input',o).focus()},
