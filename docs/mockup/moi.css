@@ -58,7 +58,7 @@
 .khoi3d .may .sang{position:absolute;border-radius:7px;box-shadow:0 0 0 3px #ffd24a,0 0 16px 6px #ffd24a;opacity:0}
 .the3d{position:absolute;background:#fff;color:var(--chu);border-radius:16px;padding:12px 18px;font:700 19px/1.3 var(--ui);box-shadow:0 14px 26px #7a2a0a40}.the3d small{display:block;font-weight:500;font-size:13px;color:var(--phu)}
 .the3d.a{left:33%;top:4%;translate:-50% 0;transform:translateZ(30px)}.the3d.b{left:33%;top:83%;translate:-50% 0;background:var(--vang);transform:translateZ(50px)}.the3d.b small{color:var(--chu)}
-.lop{padding-top:72px}
+[data-mau=cam] .mo-dau+.muc{padding-top:72px}
 .o-mon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(212px,auto);gap:16px}
 .o-mon li{perspective:900px}.o-mon li:first-child{grid-column:span 2;grid-row:span 2}
 .o-mon a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;height:100%;padding:22px;border-radius:24px;background:var(--o);color:var(--chu);overflow:hidden}.o-mon a:hover{color:inherit}
