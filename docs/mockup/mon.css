@@ -78,3 +78,4 @@
 @media(max-width:900px){.tk-bai.sau-o{grid-template-columns:repeat(3,1fr)}.tk-hai{gap:32px}}
 @media(max-width:600px){.ho-so .ten{display:none}.tk-tt>div{grid-template-columns:1fr}.tk-dau{flex-wrap:wrap;gap:16px}.tk-dau .nut{width:100%}.tk-hai{grid-template-columns:1fr}.tk-tab button{padding:0 10px;font-size:15px}.tk-form .hai-o{grid-template-columns:1fr}}
 @media(max-width:600px){.thanh:has(.ho-so){gap:8px}.thanh:has(.ho-so) .tt{display:none}}
+dialog:has(.chon-tl){max-width:min(94vw,760px)}.chon-tl .tl{margin-top:20px}.chon-tl .tl button{display:flex;flex-direction:column;text-align:left}
