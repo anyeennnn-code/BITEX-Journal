@@ -85,3 +85,5 @@ dialog:has(.chon-tl){max-width:min(94vw,760px)}.chon-tl .tl{margin-top:20px}.cho
 @media(prefers-reduced-motion:no-preference){.chao svg{animation:vaytay 1.8s ease-in-out .2s 1}}@keyframes vaytay{0%,100%{transform:none}15%,45%,75%{transform:rotate(16deg)}30%,60%,90%{transform:rotate(-10deg)}}
 @media(max-width:900px){.thanh:has(.chao){flex-wrap:wrap}.chao{order:9;width:100%;margin:0 0 4px}[data-mau=cam] .chao{border-radius:18px}}
 @media(max-width:1060px){.mk b{display:none}}
+/* Nút Đóng ở mọi popup */
+dialog .nut.nho[data-a=dong]{background:#c62828;border-color:#c62828;color:#fff}dialog .nut.nho[data-a=dong]:hover{background:#a51f1f;border-color:#a51f1f;color:#fff}
