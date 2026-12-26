@@ -30,3 +30,5 @@
 /* Lượt xem, bình luận, lượt thích ở đầu bài */
 .so-bai{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:20px auto 0;font-size:15px}.so-bai>*{display:inline-flex;align-items:center;gap:7px;min-height:32px;color:inherit}.so-bai a{text-decoration:none}.so-bai a:hover{text-decoration:underline}
 @media(max-width:900px){.so-bai{justify-content:flex-start;margin-inline:0;gap:4px 18px}}
+/* Tải keylog, ảnh màn hình: chỉ trong Studio */
+.tai-ve{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px}
