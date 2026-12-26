@@ -89,3 +89,10 @@ dialog .nut.nho[data-a=dong]{background:#c62828;border-color:#c62828;color:#fff}
 /* Khối CASIO theo bước */
 .so-buoc{display:inline-block;margin-right:10px;padding:3px 12px;border-radius:3px;background:#fff;color:#143526;font-size:14px}[data-mau=cam] .so-buoc{border-radius:99px;background:#ffcb3d}.lam-lai{margin-bottom:8px;font-size:14px}
 .form .cay.du{max-height:none}
+/* Thống kê theo tháng */
+.ba-thang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block:16px 44px}.ba-thang.mot{grid-template-columns:minmax(0,1fr);max-width:620px}
+.o-thang{padding:20px 20px 16px;border:1px solid var(--vien);border-radius:4px}[data-mau=cam] .o-thang{border-radius:20px}.o-thang h3{font:700 16px/1.4 var(--ui)}.o-thang .lon{font:800 38px/1.15 var(--tieu-de);letter-spacing:-.02em}
+.o-thang ul{display:flex;align-items:flex-end;gap:6px;margin-block:18px 12px}.o-thang li{flex:1;min-width:0;text-align:center;font-size:12px}.o-thang li b{display:block;margin-bottom:4px;font-weight:600}.o-thang li i{display:block;background:var(--noi);opacity:.38;border-radius:4px 4px 0 0}.o-thang .nay i,.o-thang li:hover i{opacity:1}.o-thang li>span{display:block;margin-top:6px;color:var(--phu)}
+
+@media(max-width:1180px){.ba-thang{grid-template-columns:minmax(0,1fr)}.o-thang{display:grid;grid-template-columns:220px 1fr;column-gap:24px}.o-thang ul{grid-column:2;grid-row:1/5;margin:0}}
+@media(max-width:600px){.o-thang{display:block}.o-thang ul{margin-block:16px 10px;gap:4px}.o-thang li{font-size:11px}}
