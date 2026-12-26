@@ -6,7 +6,7 @@
   --tieu-de:"Noto Serif Display",Georgia,serif;--than:"Merriweather",Georgia,serif;--ui:"Plus Jakarta Sans",system-ui,sans-serif;--bar:48px;
   --nhan-chu:var(--nhan);--nhan-hv:var(--nhan-dam);--noi:var(--chu);--tren-noi:#fff;--chu-2:#3d4144;--ray:#e4e7e8;
   --tin:#0b5a94;--tin-nen:#e8f1f8;--canh:#7a4b00;--dat:#176b35;--dat-nen:#dcefe0;--hinh-nen:#fff;--may-nen:#22282b;--may-vien:#3c4549;
-  --bia-nen:var(--nhan);--bl-luoi:#d4524b;--bl-truc:#f0b0ab;--bl-duong:#fff;--bl-dinh:#1a1a1a;--hv-do:#c8322a;--hv-dam:#7e1d18;--hv-bot:#f1a49f;--hv-den:#1a1a1a;--hv-lcd:#d7e2d7;--hv-lcd-luoi:#b9c9b9;--hv-xam:#dfe4e6;--hv-dem:#1a1a1a;--hv-ke:#e4e7e8;--hv-chu:#a32620}
+  --bia-nen:var(--nhan);--bl-luoi:#d4524b;--bl-truc:#f0b0ab;--bl-duong:#fff;--bl-dinh:#1a1a1a;--hv-do:#c8322a;--hv-dam:#7e1d18;--hv-bot:#f1a49f;--hv-den:#1a1a1a;--hv-lcd:#d7e2d7;--hv-lcd-luoi:#b9c9b9;--hv-xam:#dfe4e6;--hv-dem:#1a1a1a;--hv-ke:#e4e7e8;--hv-troi:#cfe3ee;--hv-gian:#1b2733;--hv-chu:#a32620}
 /* Phiên bản "Đen tuyền": nền đen, mảng xanh dương nhạt, nhấn đỏ rượu vang. Đỏ rượu chỉ dùng làm nền có chữ trắng hoặc nét trang trí;
    chữ và viền trạng thái dùng xanh nhạt vì đỏ rượu trên nền đen không đủ tương phản. Màu theo môn làm sáng lên để đọc được trên nền đen. */
 :root[data-mau=dem]{color-scheme:dark;
@@ -95,7 +95,7 @@ sup{font-size:.7em;line-height:0}i.m{font-family:var(--than);font-style:italic}
 .chon label{position:relative;font-weight:600}.chon input{position:absolute;opacity:0;inset:0;min-height:0}
 .chon span{display:flex;align-items:center;min-height:40px;padding:4px 13px;border:1px solid #8d9296;border-radius:3px}
 .chon input:checked+span{background:var(--noi);color:var(--tren-noi);border-color:var(--noi)}.chon input:focus-visible+span{outline:3px solid var(--nhan-chu);outline-offset:2px}
-.chan{background:var(--dam);color:#fff;padding-block:44px;font-size:14px}.chan .w{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}.chan .logo{background:#fff;padding:8px 12px}.chan .logo img{height:26px}.chan p{flex-basis:100%;color:#c3c7c9}.chan a:hover{color:#ffb3ac}
+.chan .logo{background:#fff;padding:8px 12px}.chan .logo img{height:26px}
 
 /* Trang bài */
 .baidau{max-width:860px;margin-inline:auto;padding:44px 24px 30px;text-align:center}
@@ -211,7 +211,7 @@ dialog .nd{padding:26px}dialog h2{font-size:27px;margin-bottom:10px}
 [data-mau=dem] .hieu img{background:#fff;padding:5px 7px;height:36px}[data-mau=dem] .thanh .hieu img{height:32px}
 [data-mau=dem] .chuoi{--chu:#000;--phu:#26343f;--chu-2:#14212b;--nhan-chu:#7a1432;color:#000}[data-mau=dem] .chuoi ol a{border-color:#7fa9c5}
 [data-mau=dem] .cd{border-top:1px solid var(--vien)}[data-mau=dem] .cd dd,[data-mau=dem] .xh .so{color:var(--noi)}[data-mau=dem] .xh li{border-color:var(--vien)}
-[data-mau=dem] .chan{border-top:1px solid var(--vien)}[data-mau=dem] :is(.cd,.chan) a:hover{color:var(--noi)}
+[data-mau=dem] .cd a:hover{color:var(--noi)}
 [data-mau=dem] .viec{background:var(--noi);color:#000}[data-mau=dem] .viec>*{border-color:#86b4d3}[data-mau=dem] .viec>:first-child{color:#fff}[data-mau=dem] .viec a:hover{color:inherit}
 [data-mau=dem] dialog{border:1px solid var(--vien)}[data-mau=dem] #ghichu{border-width:0 0 0 1px}
 [data-mau=dem] .casio{border:1px solid var(--may-vien)}
