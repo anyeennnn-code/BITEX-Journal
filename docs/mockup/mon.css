@@ -27,3 +27,6 @@
 .anh-tg{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:16px}.chan-dung{display:block;width:96px;height:96px;border-radius:50%;overflow:hidden}.chan-dung>*{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:900px){.anh-tg{flex-direction:row;align-items:center;gap:16px}.chan-dung{width:80px;height:80px;flex:none}}
 @media print{.anh-tg .lien{display:none}.chan-dung{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* Lượt xem, bình luận, lượt thích ở đầu bài */
+.so-bai{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:20px auto 0;font-size:15px}.so-bai>*{display:inline-flex;align-items:center;gap:7px;min-height:32px;color:inherit}.so-bai a{text-decoration:none}.so-bai a:hover{text-decoration:underline}
+@media(max-width:900px){.so-bai{justify-content:flex-start;margin-inline:0;gap:4px 18px}}
