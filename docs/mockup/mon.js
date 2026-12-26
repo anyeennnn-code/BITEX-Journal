@@ -17,7 +17,7 @@ function dongMon(tieu){if(!dangMo())return;dangMo().remove();$('.cm-che').remove
 let goiMon;
 const moDanhSach=(mon,lop='',cd='')=>{DM={mon,lop,cd};if(ten()=='danh-sach'){ht='';ve()}else location.hash='danh-sach'};
 function trangMuc(){const {mon,lop,cd}=DM,L=locBai(mon,lop,cd),khac=L.length?[]:locBai(mon,'','').length?locBai(mon,'',''):BAIMAU.slice(0,4),nhom=cd&&CAY[mon]?.[lop]?.find(g=>g[1].includes(cd))?.[0];
- const dong=b=>`<li>${nhan(b[1],b[2]&&'Lớp '+b[2])}<h3><a href="${b==BAIMAU[0]?'#bai-viet':'#'}" ${b==BAIMAU[0]?'':'data-a="chua"'}>${b[0]}</a></h3><p class="phu nho">${b[4]}${b[3]&&b[3]!=cd?`. Chuyên đề: ${b[3]}`:''}</p></li>`;
+ const dong=b=>`<li>${nhan(b[1],b[2]&&'Lớp '+b[2])}<h3><a href="${b==BAIMAU[0]?'#bai-viet':'#'}" ${b==BAIMAU[0]?'':'data-a="chua"'}>${b[0]}</a></h3><p class="phu nho">${tacGia(b[4])}</p>${b[3]&&b[3]!=cd?`<p class="phu nho">Chuyên đề: ${b[3]}</p>`:''}</li>`;
  return dau()+`<main class="w dsb"><nav class="vet" aria-label="Đường dẫn"><a href="#trang-chu">Trang chủ</a>${mon?`<button type="button" class="lien" data-ds="${mon}||">${MON[mon]}</button>`:''}${lop?`<button type="button" class="lien" data-ds="${mon}|${lop}|">Lớp ${lop}</button>`:''}${nhom?`<span>${nhom}</span>`:''}</nav>
  <div class="hang"><h1>${cd||tenChon(mon,lop)||'Tất cả bài viết'}</h1><button type="button" class="nut" data-ds-doi>Đổi môn, lớp</button></div>
  ${L.length?`<p class="phu">${L.length} bài ví dụ trong mockup</p><ul>${L.map(dong).join('')}</ul>`:`<p class="sapo">Mục này chưa có bài ví dụ trong mockup.</p><h2>${khac[0][1]==mon?'Bài khác môn '+MON[mon]:'Bài ở môn khác'}</h2><ul>${khac.map(dong).join('')}</ul>`}</main>`+chan}
