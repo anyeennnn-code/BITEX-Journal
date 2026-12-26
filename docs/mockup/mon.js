@@ -1,4 +1,4 @@
-// Nút "Môn" ở đầu trang: chọn môn, lớp, chuyên đề trong một khung rồi mở trang danh sách bài.
+// Nút "Chủ đề" ở đầu trang: chọn môn, lớp, chuyên đề trong một khung rồi mở trang danh sách bài.
 let CM={mon:'',lop:'',cd:''},DM={mon:'toan',lop:'10',cd:''};
 const LOPMON=m=>!m||m=='khac'?Array.from({length:12},(_,i)=>String(i+1)):Object.keys(CAY[m]),MONLOP=l=>Object.keys(MON).filter(m=>!l||m=='khac'||CAY[m][l]);
 // Bài ví dụ: [tên bài, môn, lớp, chuyên đề, tác giả]
