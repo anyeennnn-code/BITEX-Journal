@@ -79,3 +79,9 @@
 @media(max-width:600px){.ho-so .ten{display:none}.tk-tt>div{grid-template-columns:1fr}.tk-dau{flex-wrap:wrap;gap:16px}.tk-dau .nut{width:100%}.tk-hai{grid-template-columns:1fr}.tk-tab button{padding:0 10px;font-size:15px}.tk-form .hai-o{grid-template-columns:1fr}}
 @media(max-width:600px){.thanh:has(.ho-so){gap:8px}.thanh:has(.ho-so) .tt{display:none}}
 dialog:has(.chon-tl){max-width:min(94vw,760px)}.chon-tl .tl{margin-top:20px}.chon-tl .tl button{display:flex;flex-direction:column;text-align:left}
+/* Câu chào ở Studio */
+.chao{display:flex;align-items:center;gap:10px;min-width:0;margin-right:10px;padding:7px 16px 7px 12px;border-radius:4px;background:var(--nen-phu);font-weight:600;font-size:15px;line-height:1.35}[data-mau=cam] .chao{border-radius:99px;background:#ffcb3d;color:#143526}
+.chao svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-origin:60% 90%}.chao .cho{opacity:0}.chao.chay .cau>span:first-child{box-shadow:2px 0 0 currentColor}
+@media(prefers-reduced-motion:no-preference){.chao svg{animation:vaytay 1.8s ease-in-out .2s 1}}@keyframes vaytay{0%,100%{transform:none}15%,45%,75%{transform:rotate(16deg)}30%,60%,90%{transform:rotate(-10deg)}}
+@media(max-width:900px){.thanh:has(.chao){flex-wrap:wrap}.chao{order:9;width:100%;margin:0 0 4px}[data-mau=cam] .chao{border-radius:18px}}
+@media(max-width:1060px){.mk b{display:none}}

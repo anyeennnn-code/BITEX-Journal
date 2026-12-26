@@ -5,6 +5,10 @@ let TKM={tab:'tin',sua:false,anh:null,hoiXoa:false};
 const TABTK={tin:'Thông tin cá nhân',cai:'Cài đặt',so:'Thống kê bài viết'},LOP12=Array.from({length:12},(_,i)=>[String(i+1),'Lớp '+(i+1)]);
 const capHoc=k=>[['Tiểu học',1,5],['THCS',6,9],['THPT',10,12]].filter(([,a,b])=>k.some(x=>+x>=a&&+x<=b)).map(c=>c[0]).join(', ');
 const nutHoSo=()=>`<details class="ho-so"><summary aria-label="Tài khoản của ${esc(TK.ten)}"><span class="chan-dung">${anhTacGia(TK.anh)}</span><span class="ten">${esc(TK.ten)}</span></summary><div>${Object.entries(TABTK).map(([k,t])=>`<a href="#tai-khoan" data-tk="${k}">${t}</a>`).join('')}<button type="button" data-a="chua">Đăng xuất</button></div></details>`;
+// Câu chào: chữ hiện dần một lần rồi đứng yên. Phần chưa hiện vẫn giữ chỗ nên thanh đầu trang không xê dịch.
+const cauChao=()=>`<p class="chao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.500V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.86-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/></svg><span class="cau"><span>${esc(`Xin chào, ${TK.ten}, ${TK.truong}`)}</span><span class="cho"></span></span></p>`;
+function chayChao(){const o=$('.chao',man);if(!o||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const [a,b]=o.querySelectorAll('.cau span'),t=a.textContent,L=[...t];let i=0;o.classList.add('chay');const dat=()=>{a.textContent=L.slice(0,i).join('');b.textContent=L.slice(i).join('')};dat();
+ const h=setInterval(()=>{if(!o.isConnected)return clearInterval(h);i++;dat();if(i>=L.length){clearInterval(h);o.classList.remove('chay')}},45)}
 const dongTT=(n,v)=>`<div><dt>${n}</dt><dd>${v}</dd></div>`;
 function tkTin(){const mon=TK.mon.map(m=>MON[m]).join(', ');
  if(!TKM.sua)return `<div class="tk-dau"><span class="chan-dung">${anhTacGia(TK.anh)}</span><div><h2>${esc(TK.ten)}</h2><p class="phu">${esc(TK.truong)}, ${TK.tinh}</p><p class="tag-bai"><span>Tài khoản hoạt động</span><span>Được viết bài</span></p></div><button type="button" class="nut chinh" data-tks="sua">Chỉnh sửa</button></div>
