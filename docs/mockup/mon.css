@@ -49,3 +49,10 @@
 .o-chiase{flex-basis:100%;margin-top:8px;padding:14px 16px 16px;background:var(--nen-phu);border-radius:4px}[data-mau=cam] .o-chiase{border-radius:16px}.o-chiase[hidden]{display:none}.o-chiase label{display:block;margin-bottom:6px;font-weight:600;font-size:14px}.o-chiase>div{display:flex;gap:8px}.o-chiase input{flex:1;min-width:0;text-overflow:ellipsis}.o-chiase .nut{flex:none}
 @media(max-width:480px){.o-chiase>div{flex-direction:column}.o-chiase .nut{justify-content:center}}
 @media(min-width:1260px){.bl{margin-left:clamp(0px,calc(50% - 357px),239px)}}
+/* Bài của tôi: thống kê và lọc */
+.tk-bai{display:grid;grid-template-columns:1.25fr repeat(6,1fr);gap:8px;margin-block:24px 20px}.tk-bai button{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:92px;padding:12px 14px;text-align:left;border:1px solid var(--vien);border-radius:4px;background:var(--nen)}[data-mau=cam] .tk-bai button{border-radius:16px}
+.tk-bai b{font:700 30px/1.1 var(--tieu-de)}.tk-bai span{font-weight:600;font-size:14px;line-height:1.3}.tk-bai .tong{background:var(--nen-phu)}.tk-bai .khong b{color:var(--phu)}.tk-bai button:hover{border-color:var(--chu)}.tk-bai [aria-pressed=true]{background:var(--noi);border-color:var(--noi);color:var(--tren-noi)}.tk-bai [aria-pressed=true] b{color:inherit}
+.loc-bai{display:grid;grid-template-columns:minmax(0,1fr) 180px 150px;gap:12px}.loc-bai label{display:block;margin-bottom:6px;font-weight:600;font-size:14px}.loc-bai :is(input,select){width:100%}
+.kq-loc{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}.khong-co{padding-block:24px;border-top:1px solid var(--vien)}.them-bai{margin-top:12px}.hangbai:focus{outline:none}
+@media(max-width:900px){.tk-bai{grid-template-columns:repeat(3,1fr)}.tk-bai .tong{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:60px}.tk-bai button{min-height:80px}}
+@media(max-width:600px){.loc-bai{grid-template-columns:1fr 1fr}.loc-bai .tu{grid-column:1/-1}.tk-bai button{padding:10px}.tk-bai b{font-size:26px}.tk-bai span{font-size:13px}}
