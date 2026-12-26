@@ -192,7 +192,7 @@ dialog .nd{padding:26px}dialog h2{font-size:27px;margin-bottom:10px}
 .tinh li{display:grid;grid-template-columns:130px minmax(0,1fr) 28px;gap:10px;align-items:center;padding-block:7px;font-size:14px}.tinh i{height:14px;background:var(--noi);display:block}.tinh b{text-align:right}
 .vt{display:flex;gap:2px;border:1px solid #8d9296;border-radius:3px;padding:2px}.vt button{padding:4px 12px;min-height:36px;font-size:14px;font-weight:600;border-radius:2px}.vt [aria-pressed=true]{background:var(--noi);color:var(--tren-noi)}
 
-@media(max-width:1180px){.dau nav{display:none}.dau .w{justify-content:space-between}.dau .menu{display:inline-flex}.dau nav.mo{display:grid;grid-template-columns:1fr 1fr;position:absolute;left:0;right:0;top:68px;background:var(--nen);padding:12px 24px 20px;border-bottom:1px solid var(--vien)}.dau nav.mo a{padding:12px 0;border-bottom:1px solid var(--vien)}
+@media(max-width:1180px){.dau nav{display:none}.dau .w{justify-content:space-between}.dau .menu{display:inline-flex}
 .ba{grid-template-columns:170px minmax(0,640px);justify-content:center}.ba .phai-bai{display:none}.hc{grid-template-columns:270px minmax(0,1fr) 270px}.soan{grid-template-columns:minmax(0,1fr) 350px}.doc{padding-inline:22px}}
 @media(max-width:900px){.noibat,.luoi,.cd .w,.chuoi .w,.nhantin .w,.hai{grid-template-columns:minmax(0,1fr);gap:36px}.mon li{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}.mon .bai{grid-column:1/-1;grid-row:2}.mon .tgm{display:none}
 .ba{grid-template-columns:minmax(0,1fr);padding-top:20px;gap:24px}.ba .dinh{position:static}.thongtin{grid-template-columns:1fr 1fr}.baidau{text-align:left;padding:28px 24px 18px}.baidau h1{font-size:34px}.ml-dt{display:block!important}
