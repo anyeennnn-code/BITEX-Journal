@@ -23,3 +23,7 @@
 .so-ds{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);max-height:276px;overflow-y:auto;padding:6px;border:1px solid var(--vien);border-radius:3px;background:var(--nen);box-shadow:0 14px 34px #0003}.so-ds label{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 10px;font-size:16px;cursor:pointer}.so-ds label:hover{background:color-mix(in srgb,var(--chu) 7%,transparent)}.so-ds input{width:18px;height:18px;flex:none;accent-color:var(--noi)}
 [data-mau=cam] .so-xuong summary,[data-mau=cam] .so-ds{border-radius:14px}[data-mau=cam] .so-ds label{border-radius:9px}
 @media(max-width:420px){.nhantin .hai-o:nth-of-type(2){grid-template-columns:minmax(0,1fr)}}
+/* Ảnh tác giả ở trang bài */
+.anh-tg{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:16px}.chan-dung{display:block;width:96px;height:96px;border-radius:50%;overflow:hidden}.chan-dung>*{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.anh-tg{flex-direction:row;align-items:center;gap:16px}.chan-dung{width:80px;height:80px;flex:none}}
+@media print{.anh-tg .lien{display:none}.chan-dung{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
