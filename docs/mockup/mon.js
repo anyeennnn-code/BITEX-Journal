@@ -31,3 +31,11 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let t;
 document.addEventListener('change',e=>{const k=e.target.dataset?.cm;if(k){CM[k]=e.target.value;veMon('#cm-'+k)}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&dangMo())dongMon(true)});
 addEventListener('resize',()=>{const d=$('.dau');if(dangMo())d.style.setProperty('--duoi',Math.round(d.getBoundingClientRect().bottom)+'px')});
+// Danh sách sổ xuống chọn được nhiều mục, dùng ở phần nhận tin.
+const chuSo=(k,t)=>!t.length?(k=='mon'?'Chọn môn':'Chọn lớp'):k=='mon'?t.join(', '):'Lớp '+t.map(x=>x.replace('Lớp ','')).join(', ');
+const soNhieu=(k,n,ds,co)=>`<div class="so-xuong" data-so="${k}"><span class="nhan-o" id="so-${k}">${n}</span><details><summary aria-labelledby="so-${k} so-${k}-gt"><span id="so-${k}-gt">${chuSo(k,ds.filter(d=>co.includes(d[0])).map(d=>d[1]))}</span></summary><div class="so-ds" role="group" aria-labelledby="so-${k}">${ds.map(([g,t])=>`<label><input type="checkbox" name="${k}" value="${g}" ${co.includes(g)?'checked':''}>${t}</label>`).join('')}</div></details></div>`;
+const ghiSo=o=>{$('summary span',o).textContent=chuSo(o.dataset.so,$$('input:checked',o).map(i=>i.parentNode.textContent))};
+const dongSo=e=>$$('.so-xuong details[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});
+document.addEventListener('change',e=>{const o=e.target.closest?.('.so-xuong');if(o)ghiSo(o)});
+document.addEventListener('click',dongSo);document.addEventListener('focusin',dongSo);
+document.addEventListener('keydown',e=>{const d=e.key=='Escape'&&e.target.closest?.('.so-xuong details[open]');if(d){d.open=false;$('summary',d).focus()}});
