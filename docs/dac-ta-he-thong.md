@@ -349,7 +349,7 @@ Nội dung lưu dạng dữ liệu có cấu trúc (**[Đề xuất]** JSON theo
 | Tình huống | Giữ | Xoá |
 |---|---|---|
 | Xoá tài khoản chưa có bài xuất bản và chưa từng xin quyền viết bài | Không có gì cần giữ | Toàn bộ tài khoản, xoá ngay khi giáo viên xác nhận, không qua Admin |
-| Xoá tài khoản khác | Bài đã xuất bản, kèm bản chụp tên tác giả, trường, tỉnh lúc xuất bản; ảnh tự tải lên đang nằm trong bài đã xuất bản (kể cả ảnh bìa), vẫn chỉ dùng cho bài đó; trang tác giả kèm dòng "Tác giả không còn hoạt động trên tạp chí"; ảnh đã vào kho chung | Số điện thoại, email, mật khẩu, phiên đăng nhập; nháp, bài bị từ chối, bài chờ duyệt, bài cần chỉnh sửa; ảnh tự tải lên không nằm trong bài đã xuất bản |
+| Xoá tài khoản khác | Bài đã xuất bản, kèm bản chụp tên tác giả, trường, tỉnh lúc xuất bản; ảnh tự tải lên đang nằm trong bài đã xuất bản (kể cả ảnh bìa), vẫn chỉ dùng cho bài đó; trang tác giả cùng ảnh tác giả (chốt 27/12/2026), kèm dòng "Tác giả không còn hoạt động trên tạp chí"; ảnh đã vào kho chung | Số điện thoại, email, mật khẩu, phiên đăng nhập; nháp, bài bị từ chối, bài chờ duyệt, bài cần chỉnh sửa; ảnh tự tải lên không nằm trong bài đã xuất bản (trừ ảnh tác giả) |
 | Bài đã xuất bản có bản sửa đang chờ khi xoá tài khoản | **[Đề xuất]** Bản đang hiển thị | **[Đề xuất]** Bản sửa |
 | Tệp không còn bài nào dùng | Tệp thuộc bài đã từng xuất bản (**[Đề xuất]**, vì phiên bản cũ còn trỏ tới) | **[Đề xuất]** Việc nền dọn sau 30 ngày |
 | IP của người bình luận | **[Đề xuất]** Bản băm có khóa | **[Đề xuất]** Không giữ IP gốc lâu dài |
@@ -511,7 +511,7 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 **CD-06 Trang tác giả**
 - **Ai:** mọi người.
 - **Nội dung:** họ tên, trường, tỉnh, môn, khối dạy, số bài đã đăng, danh sách bài Đã xuất bản.
-- **Tác giả đã xoá tài khoản:** giữ trang, liệt kê bài đã xuất bản, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
+- **Tác giả đã xoá tài khoản:** giữ trang và ảnh tác giả (chốt 27/12/2026), liệt kê bài đã xuất bản, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
 - **Tác giả bị tạm khóa:** trang vẫn mở, liệt kê bài đã xuất bản, **không** ghi tài khoản bị khóa (chốt 22/12/2026).
 - **Biên tập viên, Admin:** có trang tác giả như giáo viên (chốt 22/12/2026).
 - **Thông tin hiển thị:** trang tác giả hiện hồ sơ hiện tại; trang bài hiện bản chụp lúc xuất bản (mục 4.3).
@@ -1414,7 +1414,7 @@ Mỗi dòng là một tình huống phải đạt trước khi ra mắt. Mã tro
 6. Tài khoản bị từ chối sửa hồ sơ, gửi lại: quay về Chờ duyệt, lịch sử từ chối còn trong nhật ký (TK-08).
 7. Admin tạm khóa một tác giả đang đăng nhập: lệnh kế tiếp của tác giả bị từ chối; bài đã xuất bản vẫn đọc được; tên biến mất khỏi bảng xếp hạng (5.1).
 8. Quên mật khẩu với số chưa đăng ký và số đã đăng ký: trang báo cùng một câu (TK-06).
-9. Xoá tài khoản tác giả có 2 bài đã xuất bản, 1 nháp: 2 bài còn, ảnh trong bài còn, trang tác giả có dòng "Tác giả không còn hoạt động trên tạp chí", nháp mất, số điện thoại đăng ký lại được (4.8).
+9. Xoá tài khoản tác giả có 2 bài đã xuất bản, 1 nháp: 2 bài còn, ảnh trong bài còn, trang tác giả còn ảnh và có dòng "Tác giả không còn hoạt động trên tạp chí", nháp mất, số điện thoại đăng ký lại được (4.8).
 
 **Bài viết và duyệt**
 10. Gửi duyệt khi tiêu đề 121 ký tự hoặc thiếu ảnh bìa: không gửi được, chỉ rõ mục thiếu (ST-09).

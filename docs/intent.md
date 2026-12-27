@@ -167,7 +167,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - **Tạm khóa:** bài đã xuất bản vẫn hiển thị, trang tác giả vẫn mở và không ghi việc bị khóa. Giáo viên rời bảng xếp hạng và không được tính vào số tác giả.
 - **Xoá tài khoản:**
   - Giữ bài đã xuất bản cùng tên tác giả và ảnh trong bài; ảnh này chỉ dùng cho bài đó.
-  - Giữ trang tác giả, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
+  - Giữ trang tác giả cùng ảnh tác giả, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
   - Xoá số điện thoại, email, mật khẩu, nháp và bài chưa xuất bản.
   - Ảnh đã vào kho chung không bị xoá.
 
