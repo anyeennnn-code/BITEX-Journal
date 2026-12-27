@@ -12,7 +12,12 @@ function ndMon(){const {mon,lop}=CM,L=LOPMON(mon),M=MONLOP(lop),nhom=mon&&lop&&C
  <div class="cm-chan"><div class="cm-w"><button type="button" class="nut chinh" data-cm-xem ${mon||lop?'':'disabled'}>${mon||lop?`Xem bài ${tenChon(mon,lop).replace(/^Lớp/,'lớp')}`:'Xem bài'}</button></div></div>`}
 const nutMon=()=>$('.dau .menu'),dangMo=()=>$('.chonmon');
 function veMon(giu){const k=dangMo(),y=$('.cm-cuon',k)?.scrollTop||0;k.innerHTML=ndMon();$('.cm-cuon',k).scrollTop=y;if(giu)$(giu,k)?.focus({preventScroll:true})}
-function moMon(m,l=''){const d=$('.dau');if(!d)return;$('.otim',d).hidden=true;$('.tim',d).setAttribute('aria-expanded',false);CM={mon:m||'',lop:l||'',cd:''};if(!dangMo())d.insertAdjacentHTML('beforeend','<div class="cm-che" data-cm-dong></div><div class="chonmon" role="group" aria-label="Chọn môn, lớp, chuyên đề"></div>');
+/* Hộp tìm kiếm trượt xuống đè lên trang, không đẩy nội dung. Đóng bằng dấu X, phím Esc hoặc bấm ra ngoài. */
+function moTim(mo,tra){const o=$('.otim'),n=$('.dau .tim');if(!o)return;o.classList.toggle('mo',mo);n.setAttribute('aria-expanded',mo);n.setAttribute('aria-label',mo?'Đóng tìm kiếm':'Tìm kiếm');if(mo)$('input',o).focus({preventScroll:true});else if(tra)n.focus()}
+const dangTim=()=>!!$('.otim.mo');
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&dangTim())moTim(false,true)});
+document.addEventListener('click',e=>{if(dangTim()&&!e.target.closest('.otim,.tim'))moTim(false)});
+function moMon(m,l=''){const d=$('.dau');if(!d)return;moTim(false);CM={mon:m||'',lop:l||'',cd:''};if(!dangMo())d.insertAdjacentHTML('beforeend','<div class="cm-che" data-cm-dong></div><div class="chonmon" role="group" aria-label="Chọn môn, lớp, chuyên đề"></div>');
  d.style.setProperty('--duoi',Math.round(d.getBoundingClientRect().bottom)+'px');veMon();nutMon().setAttribute('aria-expanded',true)}
 function dongMon(tieu){if(!dangMo())return;dangMo().remove();$('.cm-che').remove();nutMon().setAttribute('aria-expanded',false);if(tieu)(goiMon?.isConnected&&goiMon.offsetWidth?goiMon:nutMon()).focus()}
 let goiMon;

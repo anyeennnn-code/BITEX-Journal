@@ -57,7 +57,14 @@ sup{font-size:.7em;line-height:0}i.m{font-family:var(--than);font-style:italic}
 .dau .phai{display:flex;gap:6px;align-items:center;flex:none}
 .dau .menu{display:none}
 .tim{display:grid;place-items:center;width:44px;height:44px}
-.otim{border-bottom:1px solid var(--vien);padding-block:14px}.otim form{display:flex;gap:8px}
+.otim{position:absolute;inset:100% 0 auto;background:var(--nen);padding-block:22px 26px;visibility:hidden;clip-path:inset(0 0 100%);transition:clip-path .28s cubic-bezier(.4,0,.6,1),visibility 0s .28s}
+.otim.mo{visibility:visible;clip-path:inset(0);transition:clip-path .42s cubic-bezier(.16,.9,.25,1),visibility 0s}
+.dau .otim form{display:flex;gap:10px;height:auto;opacity:0;transform:translateY(-18px);transition:opacity .16s,transform .28s}.dau .otim.mo form{opacity:1;transform:none;transition:opacity .32s .08s,transform .5s .04s cubic-bezier(.16,.9,.25,1)}
+.otim input{flex:1;min-width:0;height:54px;font-size:18px}.dau .otim .nut{height:54px;min-width:76px}
+.dau::after{content:"";position:absolute;z-index:-1;inset:100% 0 auto;height:100vh;background:#2e2c2a73;opacity:0;pointer-events:none;transition:opacity .3s}.dau:has(.otim.mo)::after{opacity:1;pointer-events:auto}
+.tim svg *{transform-origin:10.5px 10.5px;transition:transform .32s cubic-bezier(.16,.9,.25,1),opacity .18s,stroke-dashoffset .3s}.tim .gach{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0}
+.tim[aria-expanded=true] .kinh{opacity:0;transform:rotate(90deg) scale(.4)}.tim[aria-expanded=true] .gach{opacity:1;stroke-dashoffset:0;transition-delay:.08s}
+@media(prefers-reduced-motion:reduce){.otim,.otim.mo,.dau .otim form,.dau .otim.mo form,.dau::after,.tim svg *{transition:none!important}}
 
 /* Bìa */
 .bia{aspect-ratio:16/9;width:100%;overflow:hidden;display:block}.bia svg{width:100%;height:100%}
