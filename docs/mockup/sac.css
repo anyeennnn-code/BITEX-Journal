@@ -24,7 +24,7 @@
 [data-sac] .truoc,[data-sac] .o-mon>li:first-child .truoc{color:var(--chu);background:radial-gradient(circle at 64% 60%,#fff,#fff0 62%) var(--o)}
 [data-sac] .sau,[data-sac] .o-mon>li:first-child .sau{background:var(--khoi);color:#fff}[data-sac] .o-mon>li:first-child .sau p b{color:var(--vang)}[data-sac] .o-mon>li:first-child .theo-lop i{background:var(--vang)}[data-sac] .o-mon>li:first-child :is(.theo-lop button,.ve-truoc):hover{background:#ffffff24}
 [data-sac] .doi-cot .chuoi-moi{background:var(--nhan-nhat)}[data-sac] .chuoi-moi li b{background:var(--nhan)}
-[data-sac] .cong-dong{background:var(--khoi)}[data-sac] :is(.cong-dong dt,.bxh small){color:#ffffffd9}[data-sac] .bxh i{background:#ffffff29}[data-sac] .bxh i::before{background:var(--nhan-sang)}[data-sac] .bxh li:first-child i::before{background:#fff}
+[data-sac] .cong-dong{background:var(--khoi)}[data-sac] :is(.cong-dong dt,.bxh small){color:#ffffffd9}[data-sac] .bxh i{--day:color-mix(in srgb,var(--khoi),#000 22%);--tr:color-mix(in srgb,var(--nhan-sang),var(--nhan) 42%)}[data-sac] .bxh li:first-child i{--tr:var(--ti-dam)}
 /* Trang bài, Studio, tài khoản */
 [data-sac] .cung{--o:var(--nhan-nhat);color:var(--chu)}
 [data-sac] .chao{background:var(--nhan-nhat);color:var(--chu)}[data-sac] .so-buoc{background:var(--nhan-sang);color:var(--chu)}
