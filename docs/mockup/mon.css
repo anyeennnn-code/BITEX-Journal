@@ -118,3 +118,13 @@ dialog .nut.nho[data-a=dong]{background:#c62828;border-color:#c62828;color:#fff}
 @media(max-width:900px){.tk-bai button{min-height:0}.tk-bai .tong{grid-template-columns:auto auto 1fr;align-items:center;gap:14px;min-height:0}.tk-bai .tong :is(b,span){margin-top:0}.tk-bai .tong span{grid-column:3;grid-row:1}}
 @media(max-width:600px){.tk-bai{gap:9px}.tk-bai button{padding:12px;border-radius:18px}.tk-bai svg{width:32px;height:32px;padding:7px;border-radius:10px}.tk-bai b{margin-top:12px;font-size:28px}.tk-bai span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.tk-bai button{transition:none}.tk-bai button:hover{transform:none}}
+
+/* Khung lọc Bài của tôi: nền nhạt theo màu nhấn, ô trắng lớn, kính lúp trong ô từ khóa. Bộ lọc đang dùng có viền màu nhấn. */
+.loc-bai{padding:20px;border-radius:6px;background:var(--nhan-nhat);gap:14px}[data-mau=cam] .loc-bai{border-radius:22px}
+.loc-bai label{font-weight:700;font-size:15px}
+.loc-bai :is(input,select){height:52px;border:1.5px solid color-mix(in srgb,var(--nhan-chu) 55%,var(--nen));background-color:var(--nen);font-size:17px;box-shadow:0 6px 16px -10px #2e2c2a59;transition:border-color .2s,box-shadow .2s}
+.loc-bai :is(input,select):hover{border-color:var(--nhan-chu)}
+.loc-bai :is(input:not(:placeholder-shown),select:has(option:checked:not([value=""]))){border-color:var(--nhan-chu);box-shadow:0 0 0 1.5px var(--nhan-chu)}.loc-bai select:has(option:checked:not([value=""])){font-weight:700}
+.loc-bai .tu{position:relative}.loc-bai .tu input{padding-left:50px}.loc-bai .tu::after{content:"";position:absolute;left:17px;bottom:16px;width:20px;height:20px;background:var(--nhan-chu);pointer-events:none;-webkit-mask:var(--kinh) center/contain no-repeat;mask:var(--kinh) center/contain no-repeat;--kinh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Ccircle cx='9' cy='9' r='6.5'/%3E%3Cpath d='M14 14l5 5'/%3E%3C/svg%3E")}
+@media(max-width:600px){.loc-bai{padding:16px;gap:12px}}
+@media(prefers-reduced-motion:reduce){.loc-bai :is(input,select){transition:none}}
