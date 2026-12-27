@@ -375,7 +375,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 
 **Điểm phải làm đúng [Đề xuất]**
 - **Không kiểm tra quyền ở Next.js.** Mọi kiểm tra quyền nằm ở Go. Next.js từng có lỗi vượt qua middleware (bản backend mục 3.3), nên chỉ dùng Next.js để dựng trang.
-- **Cổng đọc đọc dữ liệu qua API công khai** của Go (P5, T4.06). Dữ liệu tác giả đi qua kiểu "tác giả công khai" chỉ có họ tên, trường, tỉnh, môn, khối dạy, số bài. Có phép quét tự động HTML và JSON công khai để phát hiện số điện thoại, email (kiểm thử 18).
+- **Cổng đọc đọc dữ liệu qua API công khai** của Go (P5, T4.06). Dữ liệu tác giả đi qua kiểu "tác giả công khai" chỉ có họ tên, ảnh tác giả, trường, tỉnh, môn, khối dạy, số bài. Có phép quét tự động HTML và JSON công khai để phát hiện số điện thoại, email (kiểm thử 18).
 - **Một PWA cho cả tên miền.** Hai ứng dụng nằm dưới cùng tên miền (`/` là Next.js; `/studio`, `/admin` là React theo sơ đồ bản backend mục 3.5). Cần một tệp mô tả ứng dụng (manifest) và một service worker có phạm vi bao cả hai, nếu không màn hình Bài của tôi sẽ mở ra ngoài ứng dụng đã cài.
 - **Bộ nhớ đệm ngoại tuyến** chỉ giữ khung giao diện và tệp tĩnh, không lưu Bài của tôi, góp ý hay dữ liệu cá nhân. Không làm đọc bài khi mất mạng ở bản ra mắt.
 - **Trang công khai được Cloudflare đệm.** Duyệt hoặc gỡ bài thì máy chủ xoá đệm các trang liên quan. Phía frontend: phần cá nhân hoá (nút đã thích, đã lưu, menu tài khoản) tải sau trên trình duyệt, để trang đệm không chứa dữ liệu của người khác.

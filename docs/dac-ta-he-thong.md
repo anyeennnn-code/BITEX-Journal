@@ -222,8 +222,9 @@ Mục này mô tả **dữ liệu nghiệp vụ** hệ thống phải lưu. Tên
 | Cấp học | Nhiều; **tự điền từ khối dạy** (1–5 → Tiểu học, 6–9 → THCS, 10–12 → THPT), không nhập riêng | Không hiện riêng; chỉ dùng cho bộ lọc trang Cộng đồng |
 | Khối dạy | Nhiều | Có |
 | Môn | Nhiều | Có |
+| Ảnh tác giả | Một, không bắt buộc; không có thì dùng ảnh mặc định | Có |
 
-Thông tin công khai của tác giả gồm: họ tên, trường, tỉnh thành, môn, khối dạy và số bài đã đăng (điều khoản Điều 4).
+Thông tin công khai của tác giả gồm: họ tên, ảnh tác giả (nếu có, chốt 27/12/2026), trường, tỉnh thành, môn, khối dạy và số bài đã đăng (điều khoản Điều 4).
 
 **Đăng ký nhận tin**
 
@@ -510,7 +511,7 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 
 **CD-06 Trang tác giả**
 - **Ai:** mọi người.
-- **Nội dung:** họ tên, trường, tỉnh, môn, khối dạy, số bài đã đăng, danh sách bài Đã xuất bản.
+- **Nội dung:** họ tên, ảnh tác giả, trường, tỉnh, môn, khối dạy, số bài đã đăng, danh sách bài Đã xuất bản.
 - **Tác giả đã xoá tài khoản:** giữ trang và ảnh tác giả (chốt 27/12/2026), liệt kê bài đã xuất bản, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
 - **Tác giả bị tạm khóa:** trang vẫn mở, liệt kê bài đã xuất bản, **không** ghi tài khoản bị khóa (chốt 22/12/2026).
 - **Biên tập viên, Admin:** có trang tác giả như giáo viên (chốt 22/12/2026).
@@ -1172,7 +1173,7 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 
 - Số điện thoại và email không bao giờ hiển thị ở trang công khai.
 - Không đặt thêm yêu cầu tuân thủ quy định nào.
-- **[Đề xuất]** Dữ liệu ra trang công khai đi qua một kiểu "tác giả công khai" chỉ có họ tên, trường, tỉnh, môn, khối dạy, số bài. Có kiểm thử tự động quét HTML và JSON công khai để phát hiện số điện thoại, email của tài khoản thử.
+- **[Đề xuất]** Dữ liệu ra trang công khai đi qua một kiểu "tác giả công khai" chỉ có họ tên, ảnh tác giả, trường, tỉnh, môn, khối dạy, số bài. Có kiểm thử tự động quét HTML và JSON công khai để phát hiện số điện thoại, email của tài khoản thử.
 
 ### 10.3 Quy mô và hiệu năng
 
