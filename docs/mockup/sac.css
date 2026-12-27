@@ -13,7 +13,7 @@
 [data-sac] :is(.nut.chinh,.nut.chinh:hover:not(:disabled)){color:#fff}
 [data-sac] .dau nav a:hover{color:var(--chu)}
 [data-sac] :is(input,select,textarea){border-color:#7f8a8c}
-[data-sac] .viec>*{border-color:#ffffff2e}[data-sac] .viec>:first-child{color:#fff}
+
 [data-sac] .mk b{color:#ffffffd9}
 /* Trang chủ */
 [data-sac] .mo-dau{background:linear-gradient(118deg,var(--nen-phu),var(--ti) 45%,var(--ti-dam))}
