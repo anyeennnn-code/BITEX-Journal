@@ -52,7 +52,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Riêng tệp xuất bản dạng docx, xlsx, pptx dùng **Arial**. Bản thân tài liệu đề xuất cũng dùng Arial.
 - **Màu:**
   - Bộ màu "Titan đồng" (An Yênnn chốt 26/12/2026, thay "Đỏ son tạp chí"): nhấn `#99532A`, nền trắng và titan ấm `#EFEEEB`, mảng đậm `#4A3226`, chữ `#2E2C2A`. Nhấn chế độ tối `#ECBF9D` là đề xuất.
-  - Đang chờ chốt: màu Hóa học `#A16207` gần trùng màu nhấn đồng, Claude đề xuất đổi sang `#B0256F`.
+  - Đang chờ chốt: màu Hóa học `#A16207` gần trùng màu nhấn đồng, Claude đề xuất 27/12/2026 thay cả dãy màu môn (đang xem thử ở bản Titan đồng của mockup, qua `sac.css`): Toán `#264B85`, Vật lý `#715AAF`, Hóa học `#AE4677`, Sinh học `#4D6715`, KHTN `#007781`, Khác `#544C44`. Khi chốt thì sửa cả đặc tả 10.6, phân tích frontend 3.2 và mục 1, mục 10 của tài liệu đề xuất.
   - Màu theo môn: Toán `#1E3A8A` (đổi từ `#1D4ED8` để không trùng xanh logo `#0068B3`), Lý `#6D28D9`, Hóa `#A16207`, Sinh `#15803D`, KHTN `#0E7490`, Khác `#4B5563`.
 - **Hình minh họa** là hình vẽ kiểu sách giáo khoa, không phải ảnh chụp thực tế. Mỗi hình có hai kiểu nét và có thể chỉnh lớp chú thích.
 - **Tỉnh thành:** dùng 34 đơn vị hành chính cấp tỉnh áp dụng từ 01/7/2025, danh sách An Yênnn cung cấp ở `References/danh-sach-34-tinh-thanh.md` (giữ nguyên tên và thứ tự).

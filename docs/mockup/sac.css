@@ -6,7 +6,8 @@
 :root[data-sac=ngoc]{--ti:#ecefef;--ti-dam:#cfd7d7;--khoi:#0b4a42;--nhan-sang:#8fd6c8;
   --chu:#243033;--chu-2:#3d4b4f;--phu:#566367;--vien:#d9dfdf;--nen-phu:#f5f7f7;--ray:#dfe5e5;--dam:#3a474b;--noi:#3a474b;
   --nhan:#00695c;--nhan-dam:#00564b;--nhan-nhat:#e2f0ed;--nhan-chu:#00695c;--vang:#8fd6c8;--tin:#00564b;--tin-nen:#e2f0ed;--may-nen:#3a474b;--may-vien:#5a686c;--hv-bot:#8fd6c8}
-:root[data-sac=dong]{--ti:#efeeeb;--ti-dam:#d8d5cf;--khoi:#4a3226;--nhan-sang:#ecbf9d;
+/* Sáu màu môn đề xuất 27/12/2026 cho Titan đồng, chờ An Yênnn chốt. Các bản khác giữ dãy màu cũ. */
+:root[data-sac=dong]{--toan:#264b85;--ly:#715aaf;--hoa:#ae4677;--sinh:#4d6715;--khtn:#007781;--khac:#544c44;--ti:#efeeeb;--ti-dam:#d8d5cf;--khoi:#4a3226;--nhan-sang:#ecbf9d;
   --chu:#2e2c2a;--chu-2:#4a4743;--phu:#65605a;--vien:#e0ddd8;--nen-phu:#f7f6f4;--ray:#e5e2dd;--dam:#4a4744;--noi:#4a4744;
   --nhan:#99532a;--nhan-dam:#7d4220;--nhan-nhat:#f6e9df;--nhan-chu:#99532a;--vang:#ecbf9d;--tin:#7d4220;--tin-nen:#f6e9df;--may-nen:#4a4744;--may-vien:#6b6763;--hv-bot:#ecbf9d}
 [data-sac] :is(.nut.chinh,.nut.chinh:hover:not(:disabled)){color:#fff}
