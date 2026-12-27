@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Bảng việc (Roadmap)
 
-Cập nhật lần cuối: **24/12/2026** · Theo kế hoạch An Yênnn duyệt 23/12/2026 (`docs/Plan.md`)
+Cập nhật lần cuối: **27/12/2026** · Theo kế hoạch An Yênnn duyệt 23/12/2026 (`docs/Plan.md`)
 
 | Ô | Trạng thái | Nghĩa |
 |---|---|---|
@@ -16,9 +16,9 @@ Cập nhật lần cuối: **24/12/2026** · Theo kế hoạch An Yênnn duyệt
 
 | | |
 |---|---|
-| 🟨 **Claude đang làm** | T1.01–T1.04: đề xuất giao diện, mockup 5 màn hình |
+| 🟨 **Claude đang làm** | T1.01: phần còn lại của bộ biến màu |
 | ⏭️ **Claude làm tiếp được ngay** | T1.06 mô tả thay đổi cho người giữ mã giả lập · chuẩn bị lô "tài khoản" cho T0.02 |
-| 🙋 **Đang chờ An Yênnn** | T0.01, T0.02, T0.04, T0.06, T0.07 · góp ý mockup (T1.05) |
+| 🙋 **Đang chờ An Yênnn** | T0.01, T0.02, T0.04, T0.06, T0.07 |
 | 🏁 **Mốc gần nhất** | 08/01/2027: kết thúc G0 (cần T0.01, T0.03, T0.04 và lô "tài khoản" của T0.02) |
 
 ### Tiến độ
@@ -26,14 +26,14 @@ Cập nhật lần cuối: **24/12/2026** · Theo kế hoạch An Yênnn duyệt
 | Giai đoạn | Thời gian | ⬜ | 🟨 | 🟩 | 🟪 | 🟥 | Xong / Tổng |
 |---|---|---|---|---|---|---|---|
 | [G0. Chốt điều kiện](#g0) | 23/12/2026 – 08/01/2027 | 1 | 0 | 1 | 6 | 0 | 1 / 8 |
-| [G1. Mockup, bộ bổ sung giả lập, thử phần rủi ro](#g1) | 28/12/2026 – 15/01/2027 | 8 | 4 | 0 | 0 | 0 | 0 / 12 |
+| [G1. Mockup, bộ bổ sung giả lập, thử phần rủi ro](#g1) | 28/12/2026 – 15/01/2027 | 7 | 1 | 4 | 0 | 0 | 4 / 12 |
 | [G2. Nền tảng và tài khoản](#g2) | 04/01 – 29/01/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
 | [G3. Studio và khối CASIO](#g3) | 25/01 – 05/03/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
 | [G4. Duyệt bài và Cổng đọc](#g4) | 22/02 – 26/03/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
 | [G5. Tương tác, thông báo, Admin](#g5) | 08/03 – 09/04/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
 | [G6. Nghiệm thu và thí điểm](#g6) | 05/04 – 23/04/2027 | 10 | 0 | 0 | 0 | 1 | 0 / 11 |
 | [G7. Ra mắt và theo dõi](#g7) | 26/04 – 31/12/2027 | 5 | 0 | 0 | 0 | 0 | 0 / 5 |
-| **Cộng** | | **76** | **4** | **1** | **6** | **1** | **1 / 88** |
+| **Cộng** | | **75** | **1** | **5** | **6** | **1** | **5 / 88** |
 
 ---
 
@@ -80,11 +80,11 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
-| 🟨 Đang làm | T1.01 | Biến màu (kể cả bộ tối), 3 font tự lưu, nút, ô nhập, thẻ bài, bảng | Claude | – | Bắt đầu 24/12/2026. Đã có bản đề xuất ở `docs/mockup/`, chờ An Yênnn góp ý |
-| 🟨 Đang làm | T1.02 | Mockup tương tác trang chủ và trang bài | Claude | T1.01 | Bắt đầu 24/12/2026. Đã có bản đề xuất ở `docs/mockup/`, chờ An Yênnn góp ý |
-| 🟨 Đang làm | T1.03 | Mockup Studio có khối CASIO | Claude | T1.01 | Bắt đầu 24/12/2026. Đã có bản đề xuất ở `docs/mockup/`, chờ An Yênnn góp ý |
-| 🟨 Đang làm | T1.04 | Mockup hàng chờ duyệt và Dashboard | Claude | T1.01 | Bắt đầu 24/12/2026. Đã có bản đề xuất ở `docs/mockup/`, chờ An Yênnn góp ý |
-| ⬜ Chưa làm | T1.05 | An Yênnn duyệt mockup | An Yênnn | T1.02, T1.03, T1.04 |  |
+| 🟨 Đang làm | T1.01 | Biến màu (kể cả bộ tối), 2 font tự lưu, nút, ô nhập, thẻ bài, bảng | Claude | – | Bắt đầu 24/12/2026. Màu, màu môn, font chốt 27/12/2026. Còn: bộ màu tối, đưa nốt các mã màu viết thẳng trong mockup thành biến |
+| 🟩 Xong | T1.02 | Mockup tương tác trang chủ và trang bài | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
+| 🟩 Xong | T1.03 | Mockup Studio có khối CASIO | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
+| 🟩 Xong | T1.04 | Mockup hàng chờ duyệt và Dashboard | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
+| 🟩 Xong | T1.05 | An Yênnn duyệt mockup | An Yênnn | T1.02, T1.03, T1.04 | 27/12/2026: chốt giao diện bản Titan đồng (đặc tả 10.8) |
 | ⬜ Chưa làm | T1.06 | Bản mô tả thay đổi cho người giữ mã giả lập | – | – |  |
 | ⬜ Chưa làm | T1.07 | Viết lệnh `keylog`, sự kiện `keylog-changed` cho cả hai máy | – | T1.06 |  |
 | ⬜ Chưa làm | T1.08 | Viết lệnh `screenshot` cho cả hai máy | – | T1.06 |  |
@@ -156,7 +156,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T4.09 | Trang tác giả, Cộng đồng tác giả | – | T4.06 |  |
 | ⬜ Chưa làm | T4.10 | Tìm kiếm có dấu và không dấu | – | T4.06 |  |
 | ⬜ Chưa làm | T4.11 | Thông báo trong web; email kết quả duyệt, gỡ, khôi phục | – | T4.03, T2.08 |  |
-| ⬜ Chưa làm | T4.12 | Bấm thử, tải keylog và ảnh màn hình | – | T3.08, T4.07 |  |
+| ⬜ Chưa làm | T4.12 | Phát lại chuỗi phím, bấm thử | – | T3.08, T4.07 |  |
 | ⬜ Chưa làm | T4.13 | In/PDF | – | T4.07, T3.07, T3.09 |  |
 
 <a id="g5"></a>

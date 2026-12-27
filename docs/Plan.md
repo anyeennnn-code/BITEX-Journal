@@ -130,7 +130,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 
 | Mã | Module | Công việc | Đặc tả | Sau | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|
-| T1.01 | Thiết kế | Biến màu (kể cả bộ tối), 3 font tự lưu, nút, ô nhập, thẻ bài, bảng | 10.6 | – | Dấu tiếng Việt hiển thị đúng ở cả 3 font, ở mọi độ đậm dùng tới. Màu lấy hết từ biến |
+| T1.01 | Thiết kế | Biến màu (kể cả bộ tối), 2 font tự lưu, nút, ô nhập, thẻ bài, bảng | 10.6 | – | Dấu tiếng Việt hiển thị đúng ở cả 2 font, ở mọi độ đậm dùng tới. Màu lấy hết từ biến |
 | T1.02 | Thiết kế | Mockup tương tác trang chủ và trang bài | CD-01, CD-03 | T1.01 | Xem được ở cỡ điện thoại và máy tính. Đủ các khối nội dung đặc tả liệt kê. Dùng một bài mẫu có công thức và khối CASIO |
 | T1.03 | Thiết kế | Mockup Studio có khối CASIO | ST-03, CA-01, CA-02 | T1.01 | Đi hết luồng: chọn thể loại → soạn → bấm phím → chèn khối → kiểm tra trước khi gửi. Dùng được ở cỡ máy tính bảng nằm ngang |
 | T1.04 | Thiết kế | Mockup hàng chờ duyệt và Dashboard | DB-01, DB-03, DB-05, AD-01 | T1.01 | Có trạng thái quá hạn, "đang được xem", góp ý cạnh đoạn, số liệu cạnh mức mục tiêu |
@@ -206,7 +206,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T4.09 | Cổng đọc | Trang tác giả, Cộng đồng tác giả | CD-06, CD-07 | T4.06 | Đạt kiểm thử 7, 31. Số liệu khớp phép đếm tay trên dữ liệu mẫu, có tác giả bị khóa, đã xoá và nhân viên |
 | T4.10 | Cổng đọc | Tìm kiếm có dấu và không dấu | CD-04 | T4.06 | Đạt kiểm thử 17. "Hoá" và "Hóa" cho cùng kết quả |
 | T4.11 | Thông báo | Thông báo trong web; email kết quả duyệt, gỡ, khôi phục | TB-01, TB-10 | T4.03, T2.08 | Mỗi sự kiện tới đúng người, đúng kênh theo ma trận ở đặc tả 7.1, không trùng |
-| T4.12 | Khối CASIO | Bấm thử, tải keylog và ảnh màn hình | CA-05, CA-06 | T3.08, T4.07 | Đạt kiểm thử 23. Có kiểm thử cho chuỗi có SHIFT và chuỗi có phím thiếu (P4). Giả lập chỉ nạp khi người đọc bấm nút |
+| T4.12 | Khối CASIO | Phát lại chuỗi phím, bấm thử (bỏ phần tải keylog và ảnh màn hình, chốt 27/12/2026) | CA-04, CA-05 | T3.08, T4.07 | Đạt kiểm thử 23, 34, 36, 37. Có kiểm thử cho chuỗi có SHIFT và chuỗi có phím thiếu (P4). Giả lập chỉ nạp khi người đọc bấm nút |
 | T4.13 | Cổng đọc | In/PDF | CD-08 | T4.07, T3.07, T3.09 | Đạt kiểm thử 24. Bản in giữ font web, có đường dẫn bài và dòng bản quyền |
 
 **Điều kiện kết thúc G4:** trên máy thử, một bài được soạn, gửi, trả về, sửa, duyệt, đọc trên điện thoại và in ra, không cần can thiệp vào cơ sở dữ liệu.
@@ -319,7 +319,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 | T4.06 API đọc công khai và kiểu "tác giả công khai" | 18 |
 | T4.09 Trang tác giả, Cộng đồng tác giả | 7, 31 |
 | T4.10 Tìm kiếm có dấu và không dấu | 17 |
-| T4.12 Bấm thử, tải keylog và ảnh màn hình | 23 |
+| T4.12 Phát lại chuỗi phím, bấm thử | 23, 34, 36, 37 |
 | T4.13 In/PDF | 24 |
 | T5.01 Thích, lưu bài, gộp bài đã lưu, chia sẻ | 32 |
 | T5.02 Cài đặt tham số, ngày nghỉ lễ, từ cấm | 15 |

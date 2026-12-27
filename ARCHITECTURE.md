@@ -274,7 +274,7 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | GET | `/public/home` | Dữ liệu trang chủ |
 | GET | `/public/articles/{id}` | Một bài đã xuất bản |
 | GET | `/public/articles/{id}/comments` ★ | Bình luận đang hiển thị của bài |
-| GET | `/public/listing?subject=&grade=&topic=&genre=` | Danh sách bài có lọc |
+| GET | `/public/listing?subject=&grade=&topic=&genre=&exam=` | Danh sách bài có lọc |
 | GET | `/public/authors/{id}` | Trang tác giả |
 | GET | `/public/community?period=&subject=&level=&province=` | Số liệu và bảng xếp hạng |
 | GET | `/public/search?q=` | Tìm kiếm |

@@ -59,34 +59,38 @@ Repo hiện **chưa có mã frontend**. Mọi nội dung về cách cài đặt 
 
 So với bản cũ, các màn hình thêm đều xuất phát từ chức năng đã chốt trong đặc tả: TK-01 đến TK-03, TK-06, TK-09, TK-10 (tài khoản); CD-01 (ghim bài), CD-03 (bài đã gỡ), CD-10 (cài PWA); AD-10 đến AD-12. Cách gộp chúng thành màn hình là đề xuất. Đặc tả mục 1.3 chưa có các màn hình này (xem mục 6).
 
-**Thanh đầu trang** **[Chốt]**: logo · Toán · Vật lý · Hóa học · Sinh học · KHTN · Khác · Lớp · Chuyên đề · Tìm kiếm · Đăng ký · Đăng nhập.
+**Thanh đầu trang** **[Chốt]**: logo · Toán · Vật lý · Hóa học · Sinh học · KHTN · Khác · Lớp · Tìm kiếm · Đăng ký · Đăng nhập. Ngày 27/12/2026 bỏ mục Chuyên đề: chuyên đề chọn trong khung lọc sau khi chọn môn và lớp.
 
-**[Đề xuất]**
-- Trên điện thoại, các mục môn, Lớp và Chuyên đề gộp vào một nút menu; Tìm kiếm và Đăng nhập vẫn hiện.
+**[Chốt]** 27/12/2026 cùng giao diện:
+- Trên điện thoại, các mục môn và Lớp gộp vào nút "Chủ đề"; Tìm kiếm và Đăng nhập vẫn hiện.
 - Khi đã đăng nhập, Đăng ký và Đăng nhập thay bằng nút thông báo và menu tài khoản. Giáo viên nhận tin thấy mục "Đăng ký viết bài" (TK-03) thay cho "Bài của tôi", vì quyền viết bài "Chưa xin" thì chưa tạo được bài (ST-01).
 
 ---
 
 ## 3. Hệ thống thiết kế
 
+**[Chốt]** 27/12/2026: giao diện theo bản "Titan đồng" của `docs/mockup/`. Danh sách màn hình đã chốt, màn hình còn thiếu và các quy tắc vẫn là đề xuất ở đặc tả mục 10.8. Khi lập trình, lấy cỡ chữ, khoảng cách, góc bo và chuyển động từ mockup.
+
 ### 3.1 Font [Chốt]
 
 | Vai trò | Font | Cỡ chữ |
 |---|---|---|
-| Tiêu đề | Noto Serif Display 700 | 40px, giãn dòng 1,15 |
-| Thân bài | Merriweather 400 | 17px, giãn dòng 1,85, cột 640px |
-| Giao diện, nhãn | Plus Jakarta Sans | Nhãn chuyên mục 10px, đậm 800, viết hoa, giãn chữ |
+| Tiêu đề | Bricolage Grotesque 700–800 | Tên bài 56px (điện thoại 34px), giãn dòng 1,08; tiêu đề phần 31px |
+| Thân bài | Be Vietnam Pro 400 | 17px, giãn dòng 1,85, cột 640px |
+| Giao diện, nhãn | Be Vietnam Pro | Nhãn chuyên mục 12px, đậm 700, chữ thường, chấm tròn màu môn đứng trước |
+
+Hai font này thay Noto Serif Display, Merriweather, Plus Jakarta Sans từ 27/12/2026, khi An Yênnn chốt giao diện.
 
 Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví dụ báo cáo Excel) dùng Arial.
 
-- **[Phát hiện]** Trên npm, cả ba gói `@fontsource/noto-serif-display`, `@fontsource/merriweather`, `@fontsource/plus-jakarta-sans` đều có giấy phép OFL-1.1.
-- **[Đề xuất]** Đặt tệp font trên máy chủ công ty, không tải từ Google Fonts. Chỉ nạp bộ chữ Latin và tiếng Việt, và chỉ các độ đậm thật sự dùng. Ba font dễ làm trang tải chậm trên điện thoại. Đặc tả đã ghi ý này ở mục 10.3; kế hoạch giao ở T1.01 (tiêu chí: dấu tiếng Việt hiển thị đúng ở cả ba font, mọi độ đậm dùng tới).
+- **[Phát hiện]** Trên npm, hai gói `@fontsource/bricolage-grotesque` và `@fontsource/be-vietnam-pro` đều có giấy phép OFL-1.1 và có bộ chữ tiếng Việt ở đủ các độ đậm (kiểm tra 27/12/2026, bản 6.0.1).
+- **[Đề xuất]** Đặt tệp font trên máy chủ công ty, không tải từ Google Fonts. Chỉ nạp bộ chữ Latin và tiếng Việt, và chỉ các độ đậm thật sự dùng. Mỗi độ đậm là một tệp riêng, nạp thừa thì trang chậm trên điện thoại. Đặc tả đã ghi ý này ở mục 10.3; kế hoạch giao ở T1.01 (tiêu chí: dấu tiếng Việt hiển thị đúng ở cả hai font, mọi độ đậm dùng tới).
 
 ### 3.2 Màu [Chốt]
 
 - Bộ màu "Titan đồng" (chốt 26/12/2026, thay "Đỏ son tạp chí"): nhấn `#99532A`, chữ `#2E2C2A`, nền titan `#EFEEEB`, mảng đậm `#4A3226`.
 - Đỏ logo `#EE2E24` không dùng cho chữ cỡ thường (chỉ đạt 4,16:1 trên nền trắng).
-- Màu môn: Toán `#1E3A8A`, Vật lý `#6D28D9`, Hóa học `#A16207`, Sinh học `#15803D`, KHTN `#0E7490`, Khác `#4B5563`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo.
+- Màu môn (chốt 27/12/2026): Toán `#264B85`, Vật lý `#715AAF`, Hóa học `#AE4677`, Sinh học `#4D6715`, KHTN `#007781`, Khác `#544C44`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo. Đều đạt AA trên nền trắng và nền titan. **Luôn kèm tên môn bằng chữ**: Sinh học và KHTN khá gần nhau trên biểu đồ.
 - **Chế độ tối làm sau khi ra mắt.** Khi ra mắt chỉ có giao diện sáng.
 
 **[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn đề xuất `#ECBF9D`, chưa chốt). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Đặc tả 10.6 và kế hoạch T1.01 đã nhận đề xuất này. Chế độ tối vẫn cần bản logo cho nền tối (M3), An Yênnn sẽ gửi sau.
@@ -96,13 +100,11 @@ Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví d�
 - **[Chốt]** Ba cột theo kiểu Quanta:
   - Trái: tác giả, trường, tỉnh, môn, khối dạy, thẻ, tên phần mềm (bài Ứng dụng phần mềm), nút In/PDF.
   - Giữa: thân bài.
-  - Phải: mục lục, bài cùng chuyên đề.
+  - Phải: mục lục, khối Cùng chuyên đề.
+  - Đầu bài có số lượt xem, bình luận, lượt thích; cột trái có ảnh tác giả, không có thì ảnh mặc định (chốt 27/12/2026).
 - **[Chốt]** 22/12/2026: tên, trường, tỉnh ở cột trái là **bản chụp lúc xuất bản**, không phải hồ sơ hiện tại. Trang tác giả mới hiện hồ sơ hiện tại (kiểm thử 31). Frontend lấy hai nguồn khác nhau cho hai trang này.
 - **[Chốt]** Không bao giờ hiện số điện thoại, email của tác giả. Cấp học không hiện công khai.
-- **[Đề xuất]** Trên điện thoại gộp thành một cột:
-  - Thông tin tác giả đưa lên ngay dưới tiêu đề.
-  - Mục lục thu gọn thành nút mở.
-  - Bài cùng chuyên đề chuyển xuống cuối bài.
+- **[Chốt]** 27/12/2026: trên điện thoại gộp thành một cột, khối Cùng chuyên đề nằm ngay sau bài.
 
 ### 3.4 Mẫu bài theo thể loại [Chốt]
 
@@ -130,6 +132,7 @@ Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví d�
 - **Phương án C:** phía tạp chí viết lệnh `keylog`, `screenshot` và sự kiện `keylog-changed`, gửi người giữ mã đưa vào. Chốt 22/12/2026: người giữ mã đưa lệnh mới vào giả lập hiện có (không ra phiên bản riêng), bỏ lệnh cấm nhúng của máy 880, khai báo `https://bitexedujournal.com` ở cả hai máy. Khi ra mắt **không có phương án dự phòng**.
 - Keylog lưu dạng JSON, không lưu dạng ảnh.
 - Bộ hình phím của giả lập **chép về máy chủ tạp chí** để vẽ chuỗi phím trên trang bài và bản In/PDF (CA-04, kiểm thử 24).
+- **Chốt 27/12/2026:** bài nhiều bước thì mỗi bước một khối, tự đánh số, bấm thử bước sau dẫn từ bước 1; phát lại chuỗi phím theo ba mức dữ liệu của bài (đặc tả CA-02, CA-04, CA-05); bài nổi bật có khối CASIO thì máy ở trang chủ chạy chuỗi phím đó.
 - Thiếu phím khi "Bấm thử" (16/12/2026): trang so số phím `highlight` trả về với số phím trong keylog; thiếu thì báo "Một số phím chưa tô được, xem chuỗi phím trong bài" (CA-05, kiểm thử 23).
 - Tám phím 880 chưa có trong `KEYMAP` **giữ tên máy 880** (22/12/2026, còn chờ người giữ mã đồng ý): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
 
@@ -195,6 +198,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 ### 4.2 Trình soạn thảo theo khối
 
 **Yêu cầu đã chốt**
+- Thanh chèn khối không có nút Đoạn và Tiêu đề (chốt 27/12/2026); hai loại này vẫn là khối trong nội dung bài.
 - Các khối: đoạn văn, tiêu đề, công thức, khối CASIO, ảnh, hình minh họa, video (tải lên tối đa 20MB hoặc YouTube), bảng, hộp ghi nhớ.
 - Mẫu bài theo thể loại.
 - Lưu nháp tự động.
@@ -288,8 +292,8 @@ máy → trang: { bitex: 'keylog-changed', count }
 **[Chốt]**
 - Website không chặn sao chép bằng kỹ thuật: không chặn bôi đen, chuột phải hay Ctrl+C.
 - Điều khoản bản quyền giữ nguyên: bài đã xuất bản thuộc BITEX, người đọc chỉ chia sẻ đường dẫn (CD-09).
-- Cuối bài hiển thị dòng nhắc bản quyền.
-- Vẫn có In/PDF, tải keylog và ảnh màn hình, sao chép công thức.
+- Chân trang có dòng "Bài đã xuất bản thuộc BITEX."; bỏ câu nhắc chia sẻ bằng đường dẫn (chốt 27/12/2026).
+- Vẫn có In/PDF, sao chép công thức. Không có nút tải keylog và ảnh màn hình, kể cả ở Studio (chốt 27/12/2026).
 
 **[Đề xuất]** Bản in dùng CSS riêng cho chế độ in:
 - Ẩn thanh đầu, cột phải, bình luận và nút bấm.
@@ -420,7 +424,7 @@ Trích từ `docs/Plan.md`, chỉ gồm task có phần giao diện. Ngày theo 
 
 | Giai đoạn | Task | Nội dung |
 |---|---|---|
-| G1 (28/12/2026 – 15/01/2027) | T1.01 | Biến màu, 3 font tự lưu, các thành phần cơ bản |
+| G1 (28/12/2026 – 15/01/2027) | T1.01 | Biến màu, 2 font tự lưu, các thành phần cơ bản |
 | | T1.02, T1.03, T1.04, T1.05 | Mockup trang chủ và trang bài; Studio có khối CASIO; hàng chờ duyệt và Dashboard; An Yênnn duyệt |
 | | T1.07, T1.08, T1.09 | Lệnh `keylog`, `screenshot` cho hai máy; `casio-bridge` và trang thử nghiệm |
 | | T1.11, T1.12 | Thử nghiệm mã khối và góp ý theo khối; thử nghiệm in |

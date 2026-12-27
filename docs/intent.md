@@ -9,7 +9,7 @@ Tài liệu này mô tả **ai dùng hệ thống, họ đang gặp vấn đề 
 - **[Đề xuất]**: Claude đề xuất, chờ An Yênnn duyệt.
 - **[Mở]**: chưa có lời giải, xem mục 8.
 
-Rà soát lần cuối: 22/12/2026.
+Rà soát lần cuối: 27/12/2026.
 
 ---
 
@@ -85,8 +85,8 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ ở mục 7 (đổi từ t
   - Bài đã xuất bản thuộc BITEX. Người đọc không được sao chép hay dùng lại bài, chỉ được chia sẻ đường dẫn. Điều khoản không cần ghi rõ việc chuyển bản quyền.
   - Bài bị từ chối và ảnh giáo viên tự tải lên **không** thuộc BITEX.
   - Ngoại lệ: Admin được đưa ảnh giáo viên tải lên vào kho ảnh chung mà không cần giáo viên đồng ý. Ảnh đã vào kho chung thì mọi thành viên đều dùng được.
-  - Website **không chặn sao chép bằng kỹ thuật**. Cuối bài có dòng nhắc bản quyền.
-  - Vẫn cho phép In/PDF, tải keylog và ảnh màn hình, sao chép công thức.
+  - Website **không chặn sao chép bằng kỹ thuật**. Chân trang có dòng "Bài đã xuất bản thuộc BITEX."
+  - Vẫn cho phép In/PDF, sao chép công thức. Không có nút tải keylog và ảnh màn hình (chốt 27/12/2026).
 - **Dữ liệu cá nhân:**
   - Không đặt thêm yêu cầu tuân thủ quy định nào.
   - Số điện thoại và email **không bao giờ** hiển thị ở trang công khai.
@@ -94,7 +94,7 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ ở mục 7 (đổi từ t
 - **Ngày làm việc:** không tính thứ Bảy, Chủ nhật và ngày nghỉ lễ do Admin khai báo.
 - **Nhận diện:**
   - Tên chính thức là BITEXEDU JOURNAL, dùng logo BITEX EDU.
-  - Bộ màu, màu theo môn và font theo tài liệu đề xuất (mục 9, 10).
+  - Bộ màu, màu theo môn và font theo tài liệu đề xuất (mục 9, 10); giao diện theo mockup bản "Titan đồng" (chốt 27/12/2026).
   - Khi ra mắt chỉ có giao diện sáng; chế độ tối làm sau.
 - **Thiết bị:**
   - Cổng đọc dùng tốt trên điện thoại và cài được như một ứng dụng mà không cần qua kho ứng dụng.
@@ -192,7 +192,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - tiêu đề, tối đa 120 ký tự;
   - sa-pô, tối đa 300 ký tự;
   - cấp học, lớp, môn;
-  - ít nhất một chuyên đề;
+  - ít nhất một chuyên đề; riêng thể loại Đề và lời giải thì chọn ít nhất một loại đề thay cho chuyên đề (chốt 27/12/2026);
   - thể loại;
   - ảnh bìa. Chưa có ảnh bìa thì chọn từ kho ảnh; kho tự lọc theo môn và chuyên đề của bài.
 - Ảnh giáo viên tự tải lên chỉ dùng cho bài đó, cho đến khi Admin đưa vào kho chung (xem mục 5).
@@ -205,7 +205,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 
 - Giáo viên mở máy tính giả lập fx-580VN X hoặc fx-880BTG PLUS ngay cạnh bài đang soạn.
 - Giáo viên bấm phím trên giả lập, rồi chèn vào bài chuỗi phím đã bấm (keylog) và ảnh màn hình máy.
-- Người đọc xem chuỗi phím trên trang bài và trong bản In/PDF, "Bấm thử" trên giả lập, tải keylog và ảnh màn hình.
+- Người đọc xem chuỗi phím trên trang bài và trong bản In/PDF, "Bấm thử" trên giả lập. Bài có nhiều bước thì mỗi bước một khối, đánh số tự động; bấm thử bước sau được dẫn từ bước đầu (chốt 27/12/2026).
 - Khi "Bấm thử" không tô được đủ phím, trang bài báo cho người đọc biết và chỉ tới chuỗi phím trong bài. Không âm thầm bỏ bước.
 
 **Ràng buộc:**
@@ -228,6 +228,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - Vật lý, Hóa học, Sinh học chỉ gắn THPT. Bài THCS về các nội dung này chọn môn KHTN.
 - **Phân loại khác:**
   - Ngoài cây chuyên đề còn có thể loại và thẻ tự do.
+  - Thể loại Đề và lời giải phân theo bảy loại đề: Kiểm tra Học kì 1, Kiểm tra Học kì 2, Tuyển sinh 10, Tốt nghiệp THPT, Học sinh giỏi, Đánh giá năng lực, Khác. Chỉ hiện loại hợp với lớp (chốt 27/12/2026).
   - Kho ảnh bìa gắn nhãn theo môn và chuyên đề.
   - Thư viện hình minh họa phân loại theo chủ đề hình.
 - **Quản lý:** Admin quản lý danh mục. Danh mục trích từ thư mục `References/`.

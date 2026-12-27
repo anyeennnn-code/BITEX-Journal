@@ -330,6 +330,7 @@ articles
 article_revisions
   id, article_id, number, state, lock_version,
   title (≤ 120), sapo (≤ 300), level, subject, genre,
+  exam_types              → loại đề, chỉ với thể loại Đề và lời giải (PL-04, chốt 27/12/2026)
   cover_media_id, cover_crop, software_name, software_version,
   content (JSONB), content_text (chữ thuần để tìm kiếm),
   author_name, author_school, author_province  → bản chụp lúc xuất bản
@@ -380,6 +381,7 @@ taxonomy_nodes
   - Vật lý, Hóa học, Sinh học **chỉ** gắn THPT (lớp 10–12) **[Chốt]** 16/12/2026; máy chủ từ chối cấp học khác.
   - Môn Khác: nút do Admin tạo (`source = admin`).
   - Chuyên đề chọn cho bài phải thuộc đúng môn và một trong các lớp đã chọn.
+  - Thể loại Đề và lời giải: cần ít nhất một **loại đề** thay cho chuyên đề **[Chốt]** 27/12/2026 (bảy loại, quy tắc theo lớp ở đặc tả PL-04). **[Đề xuất]** Máy chủ kiểm tra cả quy tắc theo lớp.
 - **Admin không xoá được chuyên đề đang có bài dùng**, chỉ ẩn (`is_active = false`). Lý do: xoá sẽ làm bài cũ mất phân loại và hỏng đường dẫn trang chuyên đề.
 - Các nút Môn và Lớp được tạo sẵn, nên trang môn, trang lớp, trang chuyên đề dùng chung một cách truy vấn.
 
@@ -528,7 +530,7 @@ Dạng REST, dữ liệu JSON, tiền tố `/api/v1`. Mọi kiểm tra quyền n
 | Nhóm | Đường dẫn tiêu biểu | Ai gọi |
 |---|---|---|
 | Trang công khai (Next.js dựng) | `/bai/{slug}`, `/mon/{mon}`, `/lop/{lop}`, `/chuyen-de/{id}`, `/tac-gia/{id}`, `/cong-dong`, `/tim-kiem?q=`, `/luu-tru/{nam}/{thang}`, `/bai-da-luu` | Mọi người |
-| API đọc công khai | `GET /api/v1/public/articles/{id}`, `/public/home` (bài ghim, bài mới, đọc nhiều tuần này, 3 con số Cộng đồng), `/public/listing?subject=&grade=&topic=&genre=`, `/public/authors/{id}`, `/public/community?period=&subject=&level=&province=`, `/public/search?q=`, `/public/archive/{nam}/{thang}`, `/public/taxonomy`; thêm **[Chốt]** 24/12/2026: `/public/articles/{id}/comments`, `/public/provinces`, `/public/terms/current` | Next.js |
+| API đọc công khai | `GET /api/v1/public/articles/{id}`, `/public/home` (bài ghim, bài mới, đọc nhiều tuần này, 3 con số Cộng đồng), `/public/listing?subject=&grade=&topic=&genre=&exam=`, `/public/authors/{id}`, `/public/community?period=&subject=&level=&province=`, `/public/search?q=`, `/public/archive/{nam}/{thang}`, `/public/taxonomy`; thêm **[Chốt]** 24/12/2026: `/public/articles/{id}/comments`, `/public/provinces`, `/public/terms/current` | Next.js |
 | Tài khoản | `POST /api/v1/auth/register` (trường `kind`: nhận tin hoặc tác giả), `/login`, `/logout`, `/password-reset/request`, `/password-reset/confirm`; `GET/PUT /api/v1/me`, `PUT /me/password`, `PUT /me/interests`, `POST /me/author-application` (nâng lên tác giả hoặc gửi lại sau từ chối), `POST /me/delete` (xoá ngay hoặc tạo đề nghị, tuỳ điều kiện ở mục 5.1), `DELETE /me/delete-request` (huỷ đề nghị) | Giáo viên |
 | Studio | `POST /api/v1/articles`, `PUT /articles/{id}/draft` (kèm `lock_version`), `POST /articles/{id}/submit`, `/withdraw`, `/revise` (tạo bản sửa), `/copy` (chép bài bị từ chối), `DELETE /articles/{id}` (bài chưa từng xuất bản), `GET /articles/mine?status=`; thêm **[Chốt]** 24/12/2026: `GET /articles/{id}` (mở bài của mình kèm góp ý), `DELETE /articles/{id}/revision` (bỏ bản sửa đang soạn) | Tác giả |
 | Tệp | `POST /api/v1/media` (ảnh, video), `POST /api/v1/media/lcd` (ảnh màn hình giả lập) | Tác giả |
@@ -561,7 +563,10 @@ Dạng REST, dữ liệu JSON, tiền tố `/api/v1`. Mọi kiểm tra quyền n
   "type": "casio",
   "block_id": "b-7f3a",
   "model": "fx-580VN X",
-  "keys": [{ "step": 1, "key": "menu", "label": "MENU", "mode": "", "modifier": "" }],
+  "run": 1,
+  "step_no": 1,
+  "groups": [{ "name": "Mở Table", "from": 1, "to": 2 }],
+  "keys": [{ "step": 1, "key": "menu", "label": "MENU", "mode": "", "modifier": "", "lcd_media_id": null }],
   "exported_at": "2027-03-02T09:15:00+07:00",
   "lcd_media_id": 4812,
   "caption": "Lập bảng giá trị",
@@ -569,6 +574,8 @@ Dạng REST, dữ liệu JSON, tiền tố `/api/v1`. Mọi kiểm tra quyền n
   "keymap_snapshot": "2027-03"
 }
 ```
+
+Các trường thêm để đáp ứng giao diện chốt 27/12/2026 (tên trường là **[Đề xuất]**): `run` là lượt, `step_no` là số bước trong lượt (bấm thử bước 2 trở đi dẫn từ bước 1 cùng lượt); `groups` là nhóm phím có tên việc; `lcd_media_id` trong từng phím là ảnh sau phím đó, để trống khi bài chỉ có ảnh kết quả.
 
 Máy chủ kiểm tra khi lưu:
 - `model` thuộc một trong hai đời máy.
