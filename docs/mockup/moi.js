@@ -34,7 +34,7 @@ function demSo(e){const n=+e.dataset.dem,t0=performance.now(),b=t=>{const p=Math
 function chuyenDong(moi){io?.disconnect();hengio.forEach(clearTimeout);hengio=[];if(!laCam())return;
  const d=$('.dau');if(d&&ten()=='bai-viet')d.insertAdjacentHTML('beforeend','<i class="docbar"></i>');
  if(!dong())return;
- if(moi){man.classList.remove('doitrang');void man.offsetWidth;man.classList.add('doitrang')}
+ man.classList.remove('doitrang');if(moi&&!document.documentElement.classList.contains('dang-doi')){void man.offsetWidth;man.classList.add('doitrang')}
  io=new IntersectionObserver(L=>L.forEach(({isIntersecting:v,target:e})=>{if(!v)return;io.unobserve(e);
   if(e.dataset.dem)demSo(e);else if(e.matches('.casio')){$$('.cap',e).forEach((c,i)=>c.style.setProperty('--i',i));e.classList.add('bam')}else if(e.matches('.hinh')){const p=$('path[stroke-width="3.5"]',e);p.setAttribute('pathLength',1);p.classList.add('ve-net')}
   else{e.classList.remove('cho');e.classList.add('da-hien');e.addEventListener('animationend',v=>{if(v.target==e&&v.animationName=='hienlen')e.classList.remove('da-hien')})}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
