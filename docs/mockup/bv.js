@@ -47,14 +47,13 @@ function chipCD(mon,lop,cd){const B=locBai(mon,lop,''),D=new Map;B.forEach(b=>{i
  return `<div class="chip-cd" role="group" aria-label="Lọc theo chuyên đề">${[['',B.length],...D].map(([k,n])=>`<button type="button" data-ds="${mon}|${lop}|${esc(k)}" aria-pressed="${k==cd}">${k?tenCD(k):'Tất cả'} <small>${n}</small></button>`).join('')}</div>`}
 
 /* 4. Bài nổi bật: dữ liệu chỉ gồm những gì mọi bài đều có (tên, sa-pô, tác giả, ảnh bìa tĩnh). Chuyển động nằm ở khung.
-   Bài có khối CASIO thì máy chạy đúng chuỗi phím đã lưu trong bài; màn hình hiện ảnh kết quả khi bấm xong. */
-const TDNB='Tìm đỉnh parabol bằng chức năng Table của máy tính',NB=[['toan','Toán','parabol','toan','Hàm số bậc hai',TDNB,'Bảng giá trị cho học sinh lớp 10 thấy trục đối xứng trước khi học công thức tọa độ đỉnh.','Nguyễn Thị Lan'],
- ['phim','Toán, có khối CASIO','','toan','Hàm số bậc hai',TDNB,'Bảng giá trị cho học sinh lớp 10 thấy trục đối xứng trước khi học công thức tọa độ đỉnh.','Nguyễn Thị Lan'],
- ['ly','Vật lý','conlac','ly','Dao động','Đo gia tốc rơi tự do bằng con lắc và chức năng thống kê','Mười số đo, một độ lệch chuẩn và câu chuyện về sai số trong tiết thực hành.','Lê Hoàng Anh'],
+   An Yênnn chốt 27/12/2026: bài có khối CASIO thì máy chạy đúng chuỗi phím đã lưu trong bài; màn hình hiện ảnh kết quả khi bấm xong. */
+const TDNB='Tìm đỉnh parabol bằng chức năng Table của máy tính',NB=[['phim','Toán, có khối CASIO','','toan','Hàm số bậc hai',TDNB,'Bảng giá trị cho học sinh lớp 10 thấy trục đối xứng trước khi học công thức tọa độ đỉnh.','Nguyễn Thị Lan'],
+ ['anh','Toán, không có khối CASIO','cotco','toan','Lượng giác','Ước lượng chiều cao cột cờ bằng thước đo góc tự làm','Một thước đo góc, một sợi dây và một tiết học ngoài sân trường.','Võ Minh Khoa'],
  ['sinh','Sinh học','tebao','sinh','Tế bào','Tính độ phóng đại của ảnh hiển vi','Từ thước tỉ lệ trên ảnh tới kích thước thật của tế bào.','Đỗ Mai Phương'],
  ['khtn','KHTN','trang','khtn','Trái Đất và bầu trời','Các pha của Mặt Trăng với quả bóng và đèn pin','Một quả bóng, một đèn pin và lớp học tắt đèn.','Trần Văn Minh']];
-let nbDang='toan';
-function khungNB(){const b=NB.find(q=>q[0]==nbDang),bai=b[3]=='toan',ld=bai?'href="#bai-viet"':'href="#" data-a="chua"';
+let nbDang='phim';
+function khungNB(){const b=NB.find(q=>q[0]==nbDang),bai=b[0]=='phim',ld=bai?'href="#bai-viet"':'href="#" data-a="chua"';
  return `<section class="mo-dau nb"><div class="loi vao">${[nhan(b[3],b[4]).replace(/^<(\w+) ?/,'<$1 '),`<h1><a ${ld}>${b[5]}</a></h1>`,`<p class="sapo">${b[6]}</p>`,`<p class="tg">${tacGia(b[7])}</p>`,`<div class="nut-hang"><a class="nut toi" ${ld}>Đọc bài</a>${bai?'<button type="button" class="nut trong" data-a="thu">Bấm thử trên máy</button>':''}</div>`].map((h,i)=>`<div style="--i:${i}">${h}</div>`).join('')}</div>
  <div class="san" aria-hidden="true"><div class="khoi3d vao" data-goc="${b[2]?0:-14}">${b[2]?`<div class="bia-nb">${HINH[b[2]]()}</div>`:`<div class="may" data-cuoi><img src="assets/fx580.webp" alt=""><img class="man" src="${lcd(CHUOI.length)}" alt=""><i class="sang"></i></div>`}</div></div></section>`}
 const noiBat=()=>khungNB()+`<div class="w">${nutMK('biên tập viên ghim bài khác',NB.map(b=>[b[0],b[1]]),nbDang,'nb')}</div>`;
