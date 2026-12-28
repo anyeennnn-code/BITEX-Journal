@@ -100,7 +100,7 @@
  .vd .vd-ds li{grid-template-columns:20px 42px minmax(0,1fr);gap:12px}
  .vd-ds .chan-dung{width:42px;height:42px}
  .vd .ky{width:100%}
- .vd .ky button{flex:1 1 auto;padding-inline:6px;font-size:14px;white-space:nowrap}
+ .vd .ky button{flex:1 1 0;text-align:center;justify-content:center;padding-inline:6px;font-size:14px;white-space:nowrap}
  .vd-duoi .nut{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:no-preference){
