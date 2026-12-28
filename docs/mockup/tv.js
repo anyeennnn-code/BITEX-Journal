@@ -9,13 +9,13 @@ const TENVAI={tacgia:'Giáo viên tác giả',nhantin:'Giáo viên nhận tin',b
 const tenPhien=()=>({tacgia:TK.ten,nhantin:TN.ten,btv:'Hoàng Nam',admin:'Quản trị'})[PHIEN];
 // Mở thẳng một màn hình cần đăng nhập từ thanh mockup thì tự vào vai phù hợp
 function vaoVai(t){if(!laDong())return;const nv=PHIEN=='btv'||PHIEN=='admin';
- if(t=='studio'&&PHIEN!='tacgia')PHIEN='tacgia';else if(t=='tai-khoan'&&(!PHIEN||nv))PHIEN='tacgia';else if(t=='tong-quan')PHIEN=TQ.vai;else if(t=='hang-cho'&&!nv)PHIEN='btv';else if(t=='thong-bao'&&!PHIEN)PHIEN='tacgia'}
+ if(t=='studio'&&PHIEN!='tacgia')PHIEN='tacgia';else if(t=='tai-khoan'&&(!PHIEN||nv))PHIEN='tacgia';else if(t=='tong-quan')PHIEN=TQ.vai;else if(t=='hang-cho'&&!nv)PHIEN='btv';else if(['thong-bao','dang-dd'].includes(t)&&!PHIEN)PHIEN='tacgia';else if(['cho-dd','ql-lich'].includes(t)&&!nv)PHIEN='btv';else if(t=='chuyen-muc')PHIEN='admin'}
 const VC={chuong:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.500 7.500 2.500 7.500h-17S6 15 6 9M10 20a2.200 2.200 0 0 0 4 0"/>',luu:'<path d="M6 3.500h12V21l-6-4.500L6 21z"/>',bai:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',bl:'<path d="M4 5h16v11H11l-5 4v-4H4z"/>',nguoi:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/>',luat:'<path d="M5 4h14v16H5zM8.500 9h7M8.500 13h7M8.500 17h4"/>',co:'<path d="M5 21V4h13l-3 4.500 3 4.500H5"/>',thu:'<path d="M3 5.500h18v13H3zM3 6l9 7 9-7"/>',but:'<path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19z"/>'};
 const vc=k=>`<svg class="vc" viewBox="0 0 24 24" aria-hidden="true">${VC[k]}</svg>`;
 const chuaDoc=()=>(TBAO[PHIEN]||[]).filter(t=>!t.doc).length;
 const nutChuong=()=>{const n=chuaDoc();return `<a class="chuong" href="#thong-bao" aria-label="Thông báo${n?`, ${n} chưa đọc`:''}">${vc('chuong')}${n?`<b>${n}</b>`:''}</a>`};
-function nutPhien(){const nv=PHIEN=='btv'||PHIEN=='admin',D=PHIEN=='tacgia'?[['studio','Bài của tôi','data-tkve'],...Object.entries(TABTK).map(([k,t])=>['tai-khoan',t,`data-tk="${k}"`])]:nv?[['hang-cho','Hàng chờ duyệt',''],['tong-quan','Tổng quan','']]:[['tai-khoan','Tài khoản','']];
- return nutChuong()+`<details class="ho-so"><summary aria-label="Tài khoản của ${esc(tenPhien())}"><span class="chan-dung">${PHIEN=='tacgia'?anhTacGia(TK.anh):ANHMACDINH}</span><span class="ten">${esc(tenPhien())}</span></summary><div>${D.map(([h,t,x])=>`<a href="#${h}" ${x}>${t}</a>`).join('')}<a href="#da-luu">Bài đã lưu</a><button type="button" data-tv="ra">Đăng xuất</button></div></details>`}
+function nutPhien(){const nv=PHIEN=='btv'||PHIEN=='admin',D=PHIEN=='tacgia'?[['studio','Bài của tôi','data-tkve'],...Object.entries(TABTK).map(([k,t])=>['tai-khoan',t,`data-tk="${k}"`])]:nv?[['hang-cho','Hàng chờ duyệt',''],['cho-dd','Hàng chờ Diễn đàn',''],['ql-lich','Quản lý Lịch',''],['tong-quan','Tổng quan','']]:[['tai-khoan','Tài khoản','']];
+ return nutChuong()+`<details class="ho-so"><summary aria-label="Tài khoản của ${esc(tenPhien())}"><span class="chan-dung">${PHIEN=='tacgia'?anhTacGia(TK.anh):ANHMACDINH}</span><span class="ten">${esc(tenPhien())}</span></summary><div>${D.map(([h,t,x])=>`<a href="#${h}" ${x}>${t}</a>`).join('')}<a href="#dien-dan" data-ddminh>Bài Diễn đàn của tôi</a><a href="#da-luu">Bài đã lưu</a><button type="button" data-tv="ra">Đăng xuất</button></div></details>`}
 const nutDau=()=>PHIEN?nutPhien():`<a class="nut nho dk" href="#dang-ky">Đăng ký</a><a class="nut nho" href="#dang-nhap">Đăng nhập</a>`;
 
 /* 2. Tác giả: 32 người, tổng 98 bài, khớp số ở trang chủ và trang Tổng quan.
@@ -135,7 +135,7 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let t;if(!l
  if(t=c('[data-ky]')){CDG.ky=t.dataset.ky;CDG.het=false;$$('[data-ky]').forEach(b=>b.setAttribute('aria-pressed',b==t));return veXH()}
  if(t=c('[data-tbl]')){TBL=t.dataset.tbl;veTai();return $(`[data-tbl=${TBL}]`).focus({preventScroll:true})}
  if(t=c('[data-vaitb]')){PHIEN=t.dataset.vaitb;TBL='tat';veTai();return $(`[data-vaitb=${PHIEN}]`).focus({preventScroll:true})}
- if(t=c('[data-tb]')){const b=TBAO[PHIEN][t.dataset.tb];b.doc=true;if(b.den=='luat'){veTai();return moLuat()}if(!b.den){veTai();return bao('Màn hình xử lý việc này chưa có trong mockup.')}if(b.den=='studio')ST.man='ds';if(b.den=='tac-gia')return moTG(TGLAN);location.hash=b.den;return}
+ if(t=c('[data-tb]')){const b=TBAO[PHIEN][t.dataset.tb];b.doc=true;if(b.mo)return b.mo();if(b.den=='luat'){veTai();return moLuat()}if(!b.den){veTai();return bao('Màn hình xử lý việc này chưa có trong mockup.')}if(b.den=='studio')ST.man='ds';if(b.den=='tac-gia')return moTG(TGLAN);location.hash=b.den;return}
  if(t=c('[data-dnvai]')){DN={...DN,vai:t.dataset.dnvai,sai:0};$$('[data-dnvai]').forEach(b=>b.setAttribute('aria-pressed',b==t));$('.loi-chung').textContent='';return}
  if(c('[data-dnbuoc]')){DN.buoc='moi';veTai();return $('#dk-mk').focus()}
  if(t=c('[data-quyen]')){TN.quyen=t.dataset.quyen;if(TN.quyen!='chua'&&!TN.hs.truong)TN.hs={truong:'THCS NT',tinh:'Phú Thọ',day:['toan'],khoi:['9']};veTai();return $(`[data-quyen=${TN.quyen}]`).focus({preventScroll:true})}});

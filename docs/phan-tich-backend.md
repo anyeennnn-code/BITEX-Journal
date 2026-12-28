@@ -115,7 +115,7 @@ Phần dưới đây là đánh giá ban đầu ngày 16/12/2026, giữ lại l�
 | Đổi trạng thái bài kèm ghi nhật ký, gửi thông báo | Một giao dịch cơ sở dữ liệu | Phải xử lý lệch giữa các dịch vụ |
 | Mở rộng sau này | Mô-đun đã tách ranh giới, có thể tách ra khi cần | Sẵn |
 
-Bộ công nghệ mới vẫn giữ được cách này: **một chương trình Go** chia mô-đun theo 9 phân hệ, chạy ở hai chế độ (API và việc nền) từ cùng một mã nguồn.
+Bộ công nghệ mới vẫn giữ được cách này: **một chương trình Go** chia mô-đun theo 11 phân hệ (thêm Lịch, Diễn đàn ngày 28/12/2026), chạy ở hai chế độ (API và việc nền) từ cùng một mã nguồn.
 
 ### 3.3 Đánh giá từng thành phần
 
@@ -206,7 +206,7 @@ Cloudflare (chặn tấn công, đệm trang công khai)
 Nginx (cổng duy nhất)
   ├─ /            → Next.js: Cổng đọc (dựng sẵn HTML)
   ├─ /studio, /admin → React: Studio, Biên tập, Admin
-  ├─ /api, /e     → Go + Gin: API, đường dẫn trong email; chia mô-đun theo 9 phân hệ
+  ├─ /api, /e     → Go + Gin: API, đường dẫn trong email; chia mô-đun theo 11 phân hệ
   └─ /tep         → Lưu trữ tệp (SeaweedFS, chuẩn S3)
                          │
    Go (chế độ việc nền, Asynq) ◄── Valkey ◄── bảng outbox
@@ -633,7 +633,7 @@ Như vậy người gõ "vat li" chỉ tìm được bài qua phần gợi ý g�
 
 ### 9.1 Định nghĩa đã duyệt [Chốt] và cách tính [Đề xuất]
 
-Định nghĩa và mức mục tiêu ở đặc tả mục 8.1. Mức mục tiêu tính cho tháng 7–12/2027 **[Chốt]**; tháng 5–6/2027 (sau ra mắt cuối tháng 4) chỉ ghi số thực.
+Định nghĩa và mức mục tiêu ở đặc tả mục 8.1. Mức mục tiêu tính cho tháng 7–12/2027 **[Chốt]**; tháng 6/2027 (sau ra mắt cuối tháng 5) chỉ ghi số thực.
 
 | Chỉ số | Định nghĩa đã duyệt | Cách máy chủ tính |
 |---|---|---|
@@ -799,7 +799,7 @@ Các câu chốt sau ngày 16/12/2026 (giáo viên nhận tin, M9–M26, K1–K9
 
 ## 14. Thứ tự xây dựng
 
-Ra mắt cuối tháng 4/2027 (26–29/4), đủ 9 phân hệ **[Chốt]** 22/12/2026. Đội lập trình 2–3 người toàn thời gian **[Chốt]**. Thứ tự, task, mốc kiểm tra theo `docs/Plan.md` (An Yênnn duyệt 23/12/2026); mục này không giữ thứ tự riêng nữa, để hai nơi không lệch nhau.
+Ra mắt cuối tháng 5/2027 (25–28/5), đủ 11 phân hệ **[Chốt]** 28/12/2026 (trước đó: cuối tháng 4/2027, 9 phân hệ). Đội lập trình 4–5 người, thêm 2 người từ 04/01/2027 **[Chốt]** 28/12/2026. Bản phân tích này viết trước khi có Lịch và Diễn đàn: bảng, API và quyền của hai phân hệ xem ở `ARCHITECTURE.md` và `docs/dac-ta-he-thong.md` mục 6.9, 6.10. Thứ tự, task, mốc kiểm tra theo `docs/Plan.md` (An Yênnn duyệt 23/12/2026); mục này không giữ thứ tự riêng nữa, để hai nơi không lệch nhau.
 
 Các task máy chủ chính, theo kế hoạch:
 
@@ -808,7 +808,7 @@ Các task máy chủ chính, theo kế hoạch:
 | G2 Nền tảng và tài khoản | T2.01 khung mã, T2.03 cơ sở dữ liệu và outbox, T2.04 quy tắc chung (NFC, số điện thoại, giờ Việt Nam, ngày làm việc), T2.05–T2.09 tài khoản, T2.08 việc nền, T2.10 nạp cây chuyên đề và 34 tỉnh, T2.13 xác thực tên miền gửi thư | 3.4, 4.1, 4.4, 5.1, 5.4, 11 |
 | G3 Studio và khối CASIO | T3.01 lược đồ khối, T3.02 bài và phiên bản, T3.03 tệp, T3.11 ràng buộc phân loại | 4.2, 4.3, 7, 10 |
 | G4 Duyệt bài và Cổng đọc | T4.01–T4.05 máy trạng thái bài, T4.06 API đọc công khai, T4.09 Cộng đồng, T4.10 tìm kiếm, T4.11 thông báo | 5.2, 6, 8, 9.3 |
-| G5 Tương tác, thông báo, Admin | T5.03–T5.04 bình luận, T5.05–T5.06 hai loại email tóm tắt, T5.07 lượt đọc, T5.08 xoá tài khoản, T5.11 báo cáo | 5.3, 5.4, 9 |
+| G5 Tương tác, thông báo, Admin | T5.03–T5.04 bình luận, T5.05–T5.06 hai loại email tóm tắt, T5.07 lượt đọc, T5.08 xoá tài khoản, T5.11 báo cáo, T5.14–T5.20 Lịch và Diễn đàn (đặc tả 6.9, 6.10) | 5.3, 5.4, 9 |
 | G6 Nghiệm thu | T6.02 bảo mật, T6.03 thử tải 15.000 tài khoản và email tuần, T6.04 sao lưu và giám sát | 11, 12 |
 
 Ba điểm kế hoạch đổi so với thứ tự cũ của mục này (kế hoạch mục 5.3): bộ bổ sung giả lập làm đầu tiên; hàng chờ tài khoản làm cùng phân hệ Tài khoản; thử nghiệm trình soạn thảo và bản in trước G3.

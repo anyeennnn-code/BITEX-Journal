@@ -26,7 +26,7 @@ Repo hiện **chưa có mã frontend**. Mọi nội dung về cách cài đặt 
 - Thêm nhóm giáo viên nhận tin và tài khoản có hai trạng thái (mục 2, 4.8).
 - Thêm các quyết định giao diện ngày 22/12/2026 (M9–M26): bài nổi bật, trả lời bình luận một tầng, nhãn bình luận, gộp bài đã lưu, xoá tài khoản, chép bài bị từ chối, bài Đã gỡ (mục 2, 4.6, 4.8, 4.9).
 - Kiến trúc (mục 5): Next.js cho Cổng đọc, React cho Studio, Biên tập và Admin, PWA. Nay là [Chốt], không còn chờ duyệt.
-- Ra mắt cuối tháng 4/2027 (trước ghi tháng 6/2027). Thêm lịch việc frontend theo kế hoạch (mục 8).
+- Ra mắt cuối tháng 5/2027 (chốt 28/12/2026; trước đó ghi tháng 6/2027, rồi cuối tháng 4/2027). Lịch và Diễn đàn thêm ngày 28/12/2026 xem ở `docs/dac-ta-he-thong.md` mục 6.9, 6.10, 10.8 và mockup. Thêm lịch việc frontend theo kế hoạch (mục 8).
 
 ---
 
@@ -420,21 +420,23 @@ máy → trang: { bitex: 'keylog-changed', count }
 
 ## 8. Việc frontend trong kế hoạch
 
-Trích từ `docs/Plan.md`, chỉ gồm task có phần giao diện. Ngày theo giai đoạn của kế hoạch.
+Trích từ `docs/Plan.md`, chỉ gồm task có phần giao diện. Ngày theo kế hoạch phiên bản 2 (28/12/2026).
 
 | Giai đoạn | Task | Nội dung |
 |---|---|---|
-| G1 (28/12/2026 – 15/01/2027) | T1.01 | Biến màu, 2 font tự lưu, các thành phần cơ bản |
+| G1 (28/12/2026 – 22/01/2027) | T1.01 | Biến màu, 2 font tự lưu, các thành phần cơ bản |
 | | T1.02, T1.03, T1.04, T1.05 | Mockup trang chủ và trang bài; Studio có khối CASIO; hàng chờ duyệt và Dashboard; An Yênnn duyệt |
 | | T1.07, T1.08, T1.09 | Lệnh `keylog`, `screenshot` cho hai máy; `casio-bridge` và trang thử nghiệm |
 | | T1.11, T1.12 | Thử nghiệm mã khối và góp ý theo khối; thử nghiệm in |
+| | T1.13, T1.14 | Mockup Lịch và Diễn đàn; An Yênnn duyệt |
 | G2 (04/01 – 29/01/2027) | T2.07, T2.11 | Hồ sơ, nâng lên tác giả, đổi môn và lớp quan tâm; bộ chọn cây dùng chung |
-| G3 (25/01 – 05/03/2027) | T3.01, T3.04 đến T3.12 | Lược đồ nội dung, trình soạn thảo, công thức, gói hiển thị khối, khối CASIO, hình minh họa, ảnh bìa, bảng thông tin bài, Bài của tôi |
-| G4 (22/02 – 26/03/2027) | T4.01, T4.07 đến T4.13 | Gửi duyệt và rút bài; trang bài, trang chủ, tác giả, Cộng đồng, tìm kiếm, thông báo, Bấm thử, In/PDF |
-| G5 (08/03 – 09/04/2027) | T5.01, T5.03, T5.04, T5.11, T5.13 | Thích, lưu, bình luận, kiểm duyệt, báo cáo, PWA |
-| G6 (05/04 – 23/04/2027) | T6.05 | Trên tên miền thật, cả hai máy nhúng được, chèn được khối và bấm thử được |
+| G3 (25/01 – 19/03/2027) | T3.01, T3.04 đến T3.12 | Lược đồ nội dung, trình soạn thảo, công thức, gói hiển thị khối, khối CASIO, hình minh họa, ảnh bìa, bảng thông tin bài, Bài của tôi |
+| G4 (01/03 – 09/04/2027) | T4.01, T4.07 đến T4.13 | Gửi duyệt và rút bài; trang bài, trang chủ, tác giả, Cộng đồng, tìm kiếm, thông báo, Bấm thử, In/PDF |
+| G5 (15/03 – 29/04/2027) | T5.01, T5.03, T5.04, T5.11, T5.13 | Thích, lưu, bình luận, kiểm duyệt, báo cáo, PWA |
+| | T5.14 đến T5.20 | Lịch, Diễn đàn, hàng chờ bài Diễn đàn, thông báo trong tài khoản, phần Admin |
+| G6 (04/05 – 21/05/2027) | T6.05 | Trên tên miền thật, cả hai máy nhúng được, chèn được khối và bấm thử được |
 
 **Ghi chú**
-- Kế hoạch ghi mốc này **rất gấp** với 2–3 người. Nếu chỉ có 2 người, người làm giao diện đảm nhận luôn luồng giả lập, nên T1.06–T1.09 phải xong trước G3 (kế hoạch mục 5).
+- Phiên bản 1 của kế hoạch ghi mốc này **rất gấp** với 2–3 người; phiên bản 2 tính cho 4–5 người. Nếu chỉ có 2 người, người làm giao diện đảm nhận luôn luồng giả lập, nên T1.06–T1.09 phải xong trước G3 (kế hoạch mục 5).
 - Danh sách có thể hoãn sau ra mắt có hai điểm frontend: tô phần chữ thay đổi khi so sánh (DB-04), nút "Sao chép LaTeX" (CD-03). Việc hoãn cần An Yênnn đồng ý.
 - Rủi ro R2: từ 28/12/2026 tạp chí tự giữ hai bản giả lập nên không còn chờ người ngoài phát hành. Rủi ro còn lại: chưa có địa chỉ thật, chưa thử trên Safari, Firefox và điện thoại, và phải tự chép bản sửa lỗi từ bản gốc.

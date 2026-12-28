@@ -1051,7 +1051,7 @@ Mọi bài phải qua duyệt mới được xuất bản. BTV duyệt chung m�
 
 **AD-01 Trang tổng quan**
 - **Ai:** Admin; BTV xem một phần.
-- **Nội dung:** việc cần xử lý đứng đầu (số bài chờ duyệt, tài khoản chờ, bình luận bị báo cáo), lượt xem tháng; số thực so với mục tiêu; biểu đồ bài theo tháng, môn, tỉnh; giáo viên hoạt động.
+- **Nội dung:** việc cần xử lý đứng đầu (số bài chờ duyệt, tài khoản chờ, bài Diễn đàn chờ duyệt, bình luận bị báo cáo), lượt xem tháng; số thực so với mục tiêu; biểu đồ bài theo tháng, môn, tỉnh; giáo viên hoạt động.
 - **Theo từng tháng** (chốt 27/12/2026): số tác giả, số người đăng ký, số lượt đọc, cùng trục tháng. BTV chỉ thấy lượt đọc, vì không xem báo cáo Giáo viên (mục 8.3).
 
 **AD-02 Hàng chờ tài khoản**
@@ -1411,7 +1411,12 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 - **Chốt giao diện không gồm** các quy tắc mockup chưa thể hiện được hoặc mới là đề xuất về nghiệp vụ, bảo mật. Các điểm này vẫn là **[Đề xuất]**: mật khẩu tối thiểu 8 ký tự; giới hạn 5 lần sai trong 15 phút và đường dẫn hết hạn sau 30 phút (TK-04, TK-06); bằng số bài thì ai đạt trước xếp trên (CD-07); tạm khóa nút quyết định khi bài đang có người khác xem (DB-02).
 - **Chưa có trong mockup**, cần thiết kế thêm theo cùng phong cách: kết quả tìm kiếm, Giới thiệu, lưu trữ theo tháng, hướng dẫn cài trên điện thoại, hàng chờ tài khoản, hàng chờ bình luận, các trang quản trị khác, khung ảnh, hình minh họa, video trong Studio.
 - **Hai máy giả lập mới** (An Yênnn yêu cầu 28/12/2026): bản Titan đồng dùng hình máy, tên phím và ảnh màn hình lấy từ hai kho `580vnx`, `880btgplus`, có cả fx-880BTG PLUS trong Studio, trang bài, Bấm thử và bài nổi bật. Đây là ảnh chụp sẵn theo một chuỗi mẫu cho mỗi máy, không phải giả lập đang chạy. **[Đề xuất]** Trong Studio, mỗi máy giữ chuỗi phím và màn hình riêng, đánh số bước riêng.
-- Tên, số liệu, chân dung trong mockup là ví dụ.
+- **Lịch và Diễn đàn** (T1.13, thêm 28/12/2026 ở bản Titan đồng): **chưa được duyệt, chờ An Yênnn (T1.14)**. Quy tắc ở mục 6.9, 6.10 giữ nguyên trạng thái chốt hay đề xuất; cách trình bày dưới đây là **[Đề xuất]**.
+  - Màn hình: trang Lịch, trang một sự kiện, Diễn đàn (danh sách, trang bài, khung đăng và sửa bài, Bài của tôi), hàng chờ bài Diễn đàn, quản lý Lịch, chuyên mục Diễn đàn; thẻ và số liệu trên Tổng quan; thông báo TB-12 đến TB-15.
+  - Lịch và Diễn đàn đứng sau mục Lớp trên thanh đầu trang. Màn hình từ 1180px trở xuống: hai nút đứng đầu khung "Chủ đề".
+  - Sự kiện gần nhất nằm ở mảng lớn đầu trang Lịch, không lặp lại trong danh sách "Sắp tới". Có ô lịch tháng, bấm một ngày thì tới sự kiện của ngày đó. Sự kiện đổi giờ ghi cả giờ cũ.
+  - Hàng chờ bài tạp chí và hàng chờ bài Diễn đàn đổi qua lại bằng hai nút trên thanh đầu trang.
+- Tên, số liệu, chân dung, sự kiện trong mockup là ví dụ.
 
 ---
 
@@ -1443,6 +1448,8 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 | M27 | Hai máy giả lập đặt ở địa chỉ nào, và BITEX xác nhận quyền dùng mã nền thuộc `bitexedu`? Câu cũ (ngày người giữ mã đưa lệnh mới lên) hết hiệu lực từ 28/12/2026, khi An Yênnn chốt dùng hai kho giả lập riêng của An Yênnn | CA-01, CA-05, CA-07 |
 | Câu 9 (intent) | **Đã chốt** 28/12/2026: thêm Lịch và Diễn đàn; thêm 2 người lập trình từ 04/01/2027; ra mắt cuối tháng 5/2027 | 1.2, 6.9, 6.10 |
 | M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không? **Đã chốt** 28/12/2026: có. "Chỉ thông báo trong tài khoản" nói về người đăng bài | TB-06, TB-15 |
+| M31 | Giáo viên nhận tin đăng bài, bình luận trên Diễn đàn thì hiện tên nào: họ tên tài khoản hay tên hiển thị sửa được như bình luận bài tạp chí (M22)? Các quyết định 28/12/2026 chưa nói; giáo viên nhận tin chưa đồng ý công khai họ tên. **[Đề xuất]** Như M22: điền sẵn họ tên, sửa được, nhãn do hệ thống gắn. Mockup đang hiện họ tên tài khoản | DD-02, DD-06 |
+| M32 | Điều khoản có áp dụng khi giáo viên nhận tin đăng bài Diễn đàn không? Bản nháp điều khoản chỉ áp dụng cho người đăng ký viết bài và chưa nhắc tới Diễn đàn (nội dung và ảnh đăng lên, gỡ bài, giữ bài khi xoá tài khoản). **[Đề xuất]** Hiện nội quy Q1–Q5 và một câu đồng ý ngay ở khung đăng bài lần đầu, không bắt đồng ý điều khoản tác giả | DD-02, DD-08, Điều khoản |
 
 ### 12.2 Câu hỏi mới phát hiện khi viết đặc tả
 
