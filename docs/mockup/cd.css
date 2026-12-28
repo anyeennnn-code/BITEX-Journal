@@ -2,7 +2,7 @@
 .ngay-lon{position:relative;perspective:700px}.to-lich{position:absolute;inset:0;display:inherit;align-content:inherit;justify-content:inherit;justify-items:inherit;align-items:inherit;grid-auto-flow:inherit;gap:inherit;padding:inherit;border-radius:inherit;background:inherit;transform-origin:50% 0;box-shadow:0 1px 0 var(--vien);backface-visibility:hidden}.sk-gan .to-lich{background:#fff}.khung-sk .to-lich{background:var(--ti)}
 .o-ngay .co,.ngay-sk{transition:background .2s,transform .3s cubic-bezier(.2,.9,.3,1.35),color .2s}.o-ngay .co.tro{transform:scale(1.16)}.ngay-sk.tro{background:var(--nhan-nhat);transform:translateY(-3px)}
 .dem-bl{transition:transform .3s cubic-bezier(.2,.9,.3,1.35)}.ds-dd>li:hover .dem-bl{transform:translateY(-3px)}
-.cm-dai button i{transition:transform .25s cubic-bezier(.2,.9,.3,1.35)}.cm-dai button:hover i{transform:scale(1.5)}
+.cm-ds button i{transition:transform .25s cubic-bezier(.2,.9,.3,1.35)}.cm-ds button:hover i{transform:scale(1.5)}
 @media(prefers-reduced-motion:no-preference){
  .cd-cho{opacity:0}
  .cd-vao{animation:cd-len .7s var(--d,0s) cubic-bezier(.16,.9,.25,1) backwards}

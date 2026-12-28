@@ -25,7 +25,7 @@ function vaoDD(moi){ioDD?.disconnect();const t=ten();if(!MANDD.includes(t)||!coD
  $$('.dem-bl b').forEach(b=>{b.dataset.demdd=b.textContent});
  if(t=='lich'){cho('.dau-dd>*');cho('.sk-gan','khoi',.08);cho('.lich .luoi-lich>div>.ky','',.3);cho('#ds-sk h2','',.34);cho('.ds-sk>li','',.38);cho('.thang','thang',.3);cho('.moi-dk','',.45);if(!bay)bocLich($('.sk-gan .ngay-lon'),skGan())}
  if(t=='su-kien'){cho(`.khung-sk>div:last-child>*${bay?':not(h1)':''}`,'',.12);cho('.mot-sk>.moi-dk','',.3);if(!bay){cho('.khung-sk .ngay-lon');bocLich($('.khung-sk .ngay-lon'),laySK())}}
- if(t=='dien-dan'){cho('.dau-dd>*');cho('.dd>:is(.ky,.moi-dk)','',.1);cho('.cm-dai>*','trai',.16);cho('.loc-hay,#ds-dd>p,.cm-gon,.trong-tv','',.2);cho('.ds-dd>li','',.24)}
+ if(t=='dien-dan'){cho('.dau-dd>*');cho('.dd>:is(.ky,.moi-dk)','',.1);cho('.loc-dd','',.16);cho('#ds-dd>p,.trong-tv','',.2);cho('.ds-dd>li','',.24)}
  if(t=='bai-dd'){cho(`.mot-bd>:is(.vet,.bang-tt),.bai-dd>:is(${bay?'':'h1,'}.ai-dd),.bai-dd>.than>*,.viec-bd`);cho('.mot-bd .bl>:is(h2,details,form,.moi-dk)','',.1);cho('#ds-bl>article','',.14)}
  if(t=='dang-dd')cho('.dang-dd>*,.dang-dd form>*');
  if(t=='cho-dd'){cho('.hc-dd .ds li','trai');cho('.hc-dd .doc .trong>*','',.14);cho('.hc-dd .ys>div>*','',.24)}

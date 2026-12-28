@@ -1170,7 +1170,7 @@ Thêm ngày 28/12/2026. Ý định ở `docs/intent.md` mục 7.11. Tên "Diễn
 - **Ai:** mọi người. Khách, kể cả học sinh, chỉ đọc.
 - **Nội dung:** danh sách bài đang Hiển thị theo chuyên mục; trang bài gồm bài, bình luận và câu trả lời hay nhất.
   - **[Đề xuất]** Danh sách xếp bài mới nhất trước; câu trả lời hay nhất hiện ngay dưới bài.
-  - **[Đề xuất]** Lọc "Chưa có câu trả lời hay nhất".
+  - Chuyên mục là bộ lọc phía trên danh sách, không liệt kê thành cột (An Yênnn yêu cầu 28/12/2026). **[Đề xuất]** Một nút mở bảng chọn hai nhóm Theo môn, Chung kèm số bài; công tắc "Chưa có câu trả lời hay nhất"; nút "Bỏ lọc" chỉ hiện khi đang lọc.
 - **Khách** không thấy ô đăng bài, ô bình luận; thấy nút **"Đăng ký nhận tin"** (mở trang đăng ký giáo viên nhận tin, TK-01) và nút Đăng nhập (chốt 28/12/2026).
 
 **DD-02 Đăng bài**
