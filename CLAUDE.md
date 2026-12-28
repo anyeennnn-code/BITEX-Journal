@@ -44,7 +44,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Hai máy hiện có các lệnh `hello`, `export`, `highlight`. Origin được phép khai báo trong meta `bitex-export-origins`.
   - Bản gốc, kiểm tra ngày 22/12/2026: máy 880BTG PLUS trả header `X-Frame-Options: DENY` và `frame-ancestors 'none'` nên **chưa nhúng được vào trang nào**; máy 580 nhúng được. Keylog máy 880 khác định dạng máy 580 (tên phím 880, trường `shift`, `app`). Chi tiết ở `docs/Plan.md` mục 2.
   - **An Yênnn chốt 28/12/2026: dùng hai kho giả lập riêng của An Yênnn** `anyeennnn-code/580vnx` và `anyeennnn-code/880btgplus`, thay phương án C (gửi lệnh cho người giữ mã). Được sửa mã trong hai kho này, trên nhánh `claude/...`; không đụng kho gốc `bitexedu`. Hai địa chỉ netlify ở trên chưa có lệnh mới.
-  - Hai kho đã có `keylog`, `screenshot`, `keylog-changed` và 8 tên phím 880 (28/12/2026; T1.06–T1.08). `chup-lcd.js` giống hệt nhau ở hai kho, sửa một nơi thì chép sang nơi kia. Tên miền khai báo khi đóng gói bằng `BITEX_EXPORT_ORIGINS`.
+  - Hai kho đã có `keylog`, `screenshot`, `keylog-changed` và 8 tên phím 880 (đã ở `main` từ 28/12/2026; T1.06–T1.08). `chup-lcd.js` giống hệt nhau ở hai kho, sửa một nơi thì chép sang nơi kia. Tên miền khai báo khi đóng gói bằng `BITEX_EXPORT_ORIGINS`.
   - Còn mở M27: hai máy đặt ở địa chỉ nào, BITEX xác nhận quyền dùng mã nền thuộc `bitexedu`. Bản sửa lỗi mới của bản gốc phải tự chép sang.
 - **Font web:**
   - Tiêu đề: Bricolage Grotesque.

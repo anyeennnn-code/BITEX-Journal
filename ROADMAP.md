@@ -84,11 +84,11 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | 🟩 Xong | T1.03 | Mockup Studio có khối CASIO | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
 | 🟩 Xong | T1.04 | Mockup hàng chờ duyệt và Dashboard | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
 | 🟩 Xong | T1.05 | An Yênnn duyệt mockup | An Yênnn | T1.02, T1.03, T1.04 | 27/12/2026: chốt giao diện bản Titan đồng (đặc tả 10.8) |
-| 🟩 Xong | T1.06 | Đặc tả thay đổi, ghi ngay trong hai kho giả lập | Claude | – | 28/12/2026. [580vnx](https://github.com/anyeennnn-code/580vnx/tree/claude/loving-keller-2nf3oz), [880btgplus](https://github.com/anyeennnn-code/880btgplus/tree/claude/loving-keller-2nf3oz) |
-| 🟩 Xong | T1.07 | Viết lệnh `keylog`, sự kiện `keylog-changed` cho cả hai máy | Claude | T1.06 | 28/12/2026. [580vnx](https://github.com/anyeennnn-code/580vnx/tree/claude/loving-keller-2nf3oz), [880btgplus](https://github.com/anyeennnn-code/880btgplus/tree/claude/loving-keller-2nf3oz) |
+| 🟩 Xong | T1.06 | Đặc tả thay đổi, ghi ngay trong hai kho giả lập | Claude | – | 28/12/2026. [580vnx](https://github.com/anyeennnn-code/580vnx/tree/main), [880btgplus](https://github.com/anyeennnn-code/880btgplus/tree/main) |
+| 🟩 Xong | T1.07 | Viết lệnh `keylog`, sự kiện `keylog-changed` cho cả hai máy | Claude | T1.06 | 28/12/2026. [580vnx](https://github.com/anyeennnn-code/580vnx/tree/main), [880btgplus](https://github.com/anyeennnn-code/880btgplus/tree/main) |
 | 🟩 Xong | T1.08 | Viết lệnh `screenshot` cho cả hai máy | Claude | T1.06 | 28/12/2026. Đối chiếu trên Chromium; chưa thử Safari, Firefox, điện thoại thật |
 | ⬜ Chưa làm | T1.09 | Mô-đun `casio-bridge` và trang thử nghiệm | – | T1.07, T1.08 |  |
-| ⬜ Chưa làm | T1.10 | An Yênnn gộp hai kho giả lập, chốt địa chỉ đặt hai máy và quyền dùng mã nền (M27) | An Yênnn | T1.09 |  |
+| ⬜ Chưa làm | T1.10 | An Yênnn gộp hai kho giả lập, chốt địa chỉ đặt hai máy và quyền dùng mã nền (M27) | An Yênnn | T1.09 | Đã gộp cả hai kho vào `main` 28/12/2026. Còn địa chỉ và quyền dùng mã nền |
 | ⬜ Chưa làm | T1.11 | Thử nghiệm trình soạn thảo: mã khối và góp ý theo khối | – | – |  |
 | ⬜ Chưa làm | T1.12 | Thử nghiệm in: công thức trong hình minh họa, chuỗi phím | – | – |  |
 

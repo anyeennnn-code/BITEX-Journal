@@ -760,7 +760,7 @@ Studio dùng trên máy tính và máy tính bảng nằm ngang. Trên điện t
 - fx-580VN X: https://bitex-calculator-beta.netlify.app/
 - fx-880BTG PLUS: https://fx880btgplus.netlify.app/
 
-Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage` qua `bridge.js`. An Yênnn chốt 28/12/2026: tạp chí dùng hai kho giả lập riêng của An Yênnn, `580vnx` và `880btgplus`, thay cho phương án C (gửi lệnh cho người giữ mã bản gốc). Hai kho có đủ `hello`, `export`, `highlight`, `keylog`, `screenshot` và sự kiện `keylog-changed` (viết ngày 28/12/2026, trên nhánh, chờ gộp vào `main` của hai kho). Hai máy phải được đặt lên mạng tại một địa chỉ riêng trước khi thí điểm (**[Mở]** M27). Khi ra mắt không có phương án dự phòng.
+Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage` qua `bridge.js`. An Yênnn chốt 28/12/2026: tạp chí dùng hai kho giả lập riêng của An Yênnn, `580vnx` và `880btgplus`, thay cho phương án C (gửi lệnh cho người giữ mã bản gốc). Hai kho có đủ `hello`, `export`, `highlight`, `keylog`, `screenshot` và sự kiện `keylog-changed` (đã ở `main` của hai kho từ 28/12/2026). Hai máy phải được đặt lên mạng tại một địa chỉ riêng trước khi thí điểm (**[Mở]** M27). Khi ra mắt không có phương án dự phòng.
 
 **CA-01 Mở giả lập trong Studio**
 - **Ai:** người đang soạn bài.
