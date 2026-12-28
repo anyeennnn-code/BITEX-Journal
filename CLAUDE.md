@@ -99,6 +99,11 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Tám phím 880 chưa có trong `KEYMAP` giữ tên máy 880. Các điểm [Đề xuất] trong đặc tả duyệt theo từng lô.
   - Tên miền: `bitexedujournal.com`, **chưa đăng ký**.
   - Giả lập giữ phương án C: người giữ mã đưa lệnh mới vào, không ra phiên bản riêng, bỏ lệnh cấm nhúng máy 880, khai báo tên miền ở cả hai máy. Còn mở M27: ngày hoàn thành (cần trước 31/3/2027; cam kết cũ là trước tháng 6/2027).
+- **Lịch và Diễn đàn (thêm 28/12/2026, chi tiết ở `docs/intent.md` mục 7.10, 7.11):**
+  - Ra mắt cuối tháng 4/2027 với **11 phân hệ** (thêm Lịch, Diễn đàn). `docs/Plan.md`, `ROADMAP.md`, `docs/dac-ta-he-thong.md`, `ARCHITECTURE.md` vẫn tính 9 phân hệ, chưa cập nhật; còn mở cách giữ ngày ra mắt (thêm người, lùi ngày hay giảm phạm vi).
+  - **Lịch:** Admin, BTV cập nhật lịch thi, tập huấn, sự kiện (tên, thời gian, đường dẫn đăng ký, đường dẫn tham gia nếu có); ai cũng xem không cần đăng nhập. Sự kiện mới: mọi tài khoản giáo viên nhận thông báo trong tài khoản, **không gửi email**.
+  - **Diễn đàn:** tên này để không nhầm với trang Cộng đồng tác giả. Mọi tài khoản đăng bài và bình luận, khách chỉ đọc. Bài phải được Admin, BTV duyệt; bình luận không cần duyệt, cùng quy tắc với bình luận bài tạp chí. Thông báo chỉ trong tài khoản.
+
 - **Công nghệ (chốt một phần 16/12/2026, chi tiết ở `docs/phan-tich-backend.md` mục 3):**
   - Máy chủ của công ty, IT vận hành (không dùng VPS 220 nghìn đồng/tháng).
   - PostgreSQL; Go + Gin cho API và việc nền; Asynq + Valkey (không dùng Redis) kèm bảng outbox; SeaweedFS (không dùng MinIO vì bản cộng đồng không còn bảo trì); Cloudflare + Nginx một cổng; Docker.

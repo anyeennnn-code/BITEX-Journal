@@ -9,7 +9,7 @@ Tài liệu này mô tả **ai dùng hệ thống, họ đang gặp vấn đề 
 - **[Đề xuất]**: Claude đề xuất, chờ An Yênnn duyệt.
 - **[Mở]**: chưa có lời giải, xem mục 8.
 
-Rà soát lần cuối: 22/12/2026.
+Rà soát lần cuối: 28/12/2026.
 
 ---
 
@@ -33,10 +33,10 @@ Giáo viên đang chia sẻ cách dùng máy tính CASIO rải rác trên Facebo
 
 | Nhóm | Cần gì từ hệ thống |
 |---|---|
-| Khách: giáo viên và học sinh | Đọc bài và tìm bài theo môn, lớp, chuyên đề. Xem thao tác phím, bấm thử trên máy giả lập. Bình luận, thích, lưu bài. Tất cả không cần đăng nhập. |
-| Giáo viên nhận tin | Đăng ký tài khoản chỉ để nhận email về bài mới thuộc môn và lớp quan tâm; không viết bài. |
+| Khách: giáo viên và học sinh | Đọc bài và tìm bài theo môn, lớp, chuyên đề. Xem thao tác phím, bấm thử trên máy giả lập. Bình luận, thích, lưu bài. Xem Lịch sự kiện và đọc Diễn đàn. Tất cả không cần đăng nhập. |
+| Giáo viên nhận tin | Đăng ký tài khoản chỉ để nhận email về bài mới thuộc môn và lớp quan tâm; không viết bài. Được hỏi đáp trên Diễn đàn và nhận thông báo sự kiện mới trong tài khoản. |
 | Giáo viên tác giả | Khoảng 30 người lúc đầu. Viết bài, gửi duyệt, sửa bài của mình. |
-| Biên tập viên | 3–5 nhân viên BITEX. Duyệt bài cho mọi môn. |
+| Biên tập viên | 3–5 nhân viên BITEX. Duyệt bài tạp chí cho mọi môn. Cập nhật Lịch sự kiện, duyệt bài Diễn đàn. |
 | Admin | Nhân viên BITEX. Có mọi quyền của Biên tập viên, thêm quyền duyệt tài khoản tác giả, quản lý danh mục, người dùng và báo cáo. |
 | Người giữ mã máy tính giả lập | Ở ngoài website. Nhận các lệnh mà tạp chí cần rồi đưa vào máy giả lập. |
 | Bộ phận IT | Vận hành máy chủ của công ty. |
@@ -46,7 +46,7 @@ Giáo viên đang chia sẻ cách dùng máy tính CASIO rải rác trên Facebo
 
 ## 4. Kết quả mong muốn
 
-Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ ở mục 7 (đổi từ tháng 6/2027, chốt 22/12/2026). Trước đó thí điểm với một nhóm nhỏ tác giả; khi ra mắt có sẵn khoảng 10 bài.
+Ra mắt **cuối tháng 4/2027**, đủ **11 phân hệ** ở mục 7: 9 phân hệ ban đầu (đổi từ tháng 6/2027, chốt 22/12/2026) cùng Lịch và Diễn đàn (thêm ngày 28/12/2026). **[Mở]** câu 9: kế hoạch đã duyệt mới tính cho 9 phân hệ. Trước đó thí điểm với một nhóm nhỏ tác giả; khi ra mắt có sẵn khoảng 10 bài.
 
 **Chỉ số thành công.** Giai đoạn đầu là tháng 7–12/2027. "Tháng 1–3" là tháng 7–9/2027, "tháng 4–6" là tháng 10–12/2027.
 
@@ -111,6 +111,9 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ ở mục 7 (đổi từ t
 | Bình luận, thích, lưu bài | ✓ | ✓ | ✓ |
 | Email tóm tắt bài mới hằng tuần | | ✓ | ✓ nếu chọn |
 | Viết bài, gửi duyệt | | | ✓ |
+| Xem Lịch sự kiện, đọc Diễn đàn | ✓ | ✓ | ✓ |
+| Nhận thông báo sự kiện mới trong tài khoản | | ✓ | ✓ |
+| Đăng bài và bình luận trên Diễn đàn | | ✓ | ✓ |
 | Có hồ sơ công khai, có tên trên bảng xếp hạng | | | ✓ |
 | Được tính vào tổng số giáo viên đăng ký trên trang Cộng đồng | | ✓ | ✓ |
 | Cần Admin duyệt | | Không | Có |
@@ -266,8 +269,9 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 
 - Báo cáo các chỉ số ở mục 4, đặt cạnh mức mục tiêu.
   - Báo cáo không trừ bài về sau bị gỡ, khác với trang Cộng đồng.
-- Có ba hàng chờ: tài khoản tác giả, bài viết, bình luận.
-- Quản lý người dùng, vai trò, danh mục, kho ảnh bìa, thư viện hình và ngày nghỉ lễ.
+- Có bốn hàng chờ: tài khoản tác giả, bài viết, bài Diễn đàn, bình luận (gồm cả bình luận trên Diễn đàn).
+- Quản lý người dùng, vai trò, danh mục, kho ảnh bìa, thư viện hình, ngày nghỉ lễ, Lịch sự kiện và chuyên mục Diễn đàn.
+- Báo cáo thêm số sự kiện, số bài và bình luận Diễn đàn. Diễn đàn không tính vào các chỉ số thành công ở mục 4. **[Đề xuất]**
 - Có nhật ký hoạt động.
 - Biên tập viên xem được một phần.
 
@@ -288,6 +292,44 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - Trong nội dung email có đường dẫn mở từng bài và đường dẫn đổi môn, lớp. Hiệu quả đo bằng lượt bấm vào bài.
   - Việc ngừng nhận tin do hòm thư của người nhận đảm nhận: Gmail và các hòm thư khác tự hiện nút "Hủy đăng ký" cạnh tên người gửi. Google bắt buộc điều này khi gửi khoảng 5.000 thư trở lên mỗi ngày tới Gmail; thiếu thì thư có thể vào mục Spam hoặc bị từ chối.
 - **Khách bình luận** không có tài khoản nên không nhận email khi được trả lời.
+- **Lịch:** khi Admin hoặc Biên tập viên tạo sự kiện mới, mọi tài khoản giáo viên nhận thông báo trong tài khoản. **Không gửi email**, kể cả trong email tuần.
+- **Diễn đàn:** mọi thông báo chỉ hiện trong tài khoản, **không gửi email** (xem mục 7.11).
+
+### 7.10 Lịch
+
+**Vấn đề:** giáo viên cần biết BITEXEDU có kỳ thi, buổi tập huấn hay sự kiện nào, đăng ký ở đâu và tham gia bằng đường dẫn nào, ở cùng một chỗ.
+
+- Admin và Biên tập viên tạo, sửa và xoá sự kiện, không cần qua duyệt.
+- Mỗi sự kiện có: tên, thời gian, đường dẫn đăng ký, đường dẫn tham gia (nếu có).
+- Có thêm: loại sự kiện (Thi, Tập huấn, Sự kiện), mô tả ngắn, địa điểm nếu tổ chức trực tiếp. **[Đề xuất]**
+- Ai cũng xem được Lịch chỉ bằng đường dẫn của tạp chí, không cần đăng nhập.
+- Sự kiện sắp tới xếp theo thời gian; sự kiện đã qua chuyển sang phần "Đã diễn ra", vẫn xem được. **[Đề xuất]**
+- Khi sự kiện mới được tạo, mọi tài khoản giáo viên (nhận tin và tác giả) nhận thông báo trong tài khoản. Không gửi email.
+- Sự kiện đổi thời gian hoặc bị huỷ thì những người đã nhận thông báo được báo lại trong tài khoản. **[Đề xuất]**
+
+### 7.11 Diễn đàn
+
+**Vấn đề:** giáo viên muốn hỏi và trao đổi trực tiếp với nhau về nhiều nội dung, không chỉ bình luận dưới một bài tạp chí.
+
+Tên "Diễn đàn" dùng để không nhầm với trang Cộng đồng tác giả (thống kê và xếp hạng).
+
+- **Ai tham gia:**
+  - Mọi tài khoản (giáo viên nhận tin, tác giả, Biên tập viên, Admin) đăng bài hỏi đáp và bình luận.
+  - Khách, kể cả học sinh, chỉ đọc.
+- **Duyệt bài:**
+  - Bài đăng trên Diễn đàn phải được Admin hoặc Biên tập viên duyệt mới hiện công khai. Từ chối thì ghi lý do.
+  - Hạn duyệt 1 ngày làm việc, vì hỏi đáp cần trả lời nhanh. **[Đề xuất]**
+  - Bài của Biên tập viên và Admin hiện ngay. **[Đề xuất]**
+  - Sửa bài đã duyệt thì duyệt lại; trong lúc chờ, bản cũ vẫn hiện. **[Đề xuất]**
+- **Bình luận:**
+  - Không cần duyệt, dùng cùng quy tắc với bình luận dưới bài tạp chí: hiện ngay, kiểm duyệt sau theo nội quy Q1–Q5, báo cáo được bình luận vi phạm, trả lời một tầng, có nhãn Biên tập viên hoặc Giáo viên.
+  - Người đăng bài ẩn tạm được bình luận trên bài của mình, như tác giả với bài tạp chí. **[Đề xuất]**
+  - Người đăng bài đánh dấu được một bình luận là câu trả lời hay nhất. **[Đề xuất]**
+- **Nội dung bài:**
+  - Chuyên mục theo 6 môn, cộng các chuyên mục chung do Admin tạo (ví dụ: Máy tính CASIO, Phần mềm dạy học, Hỏi đáp chung). **[Đề xuất]**
+  - Bài có tiêu đề, nội dung chữ, ảnh và công thức toán; đăng được cả trên điện thoại. Không có khối CASIO, vì máy giả lập chỉ dùng trong Studio trên máy tính; thao tác phím đưa lên bằng ảnh chụp. **[Đề xuất]**
+- **Thông báo:** chỉ trong tài khoản, không gửi email. Người dùng được báo khi bài của mình được duyệt hoặc bị từ chối, khi bài có bình luận mới, và khi có người trả lời bình luận của mình. **[Đề xuất]** danh sách việc được báo.
+- **Tài khoản bị khoá hoặc xoá:** bài và bình luận đã hiện trên Diễn đàn được giữ; tài khoản đã xoá thì hiện tên kèm dòng "Thành viên không còn hoạt động". **[Đề xuất]**
 
 ---
 
@@ -308,3 +350,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 **Phát sinh ngày 22/12/2026** (ra mắt dời lên cuối tháng 4/2027):
 
 8. Người giữ mã đưa các lệnh mới lên trước 31/3/2027 được không? Đã chốt 22/12/2026: giữ phương án C, không ra phiên bản giả lập riêng; người giữ mã bỏ lệnh cấm nhúng máy 880 và khai báo tên miền ở cả hai máy. Chỉ còn thiếu **ngày hoàn thành**.
+
+**Phát sinh ngày 28/12/2026** (thêm Lịch và Diễn đàn):
+
+9. **Kịp ra mắt cuối tháng 4/2027 với 11 phân hệ không?** Kế hoạch `docs/Plan.md` đã duyệt chỉ tính cho 9 phân hệ, và bản thân kế hoạch đã ghi "rất gấp với 2–3 người" (52 task trong khoảng 13 tuần làm việc). Lịch và Diễn đàn thêm việc mới: tạo và hiển thị sự kiện, hàng chờ duyệt bài Diễn đàn, kiểm duyệt bình luận, thông báo trong tài khoản. Cần chọn một trong ba cách: thêm người, lùi ngày ra mắt, hoặc giảm phạm vi.
