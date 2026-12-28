@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Bảng việc (Roadmap)
 
-Cập nhật lần cuối: **28/12/2026** · Theo kế hoạch An Yênnn duyệt 23/12/2026 (`docs/Plan.md`)
+Cập nhật lần cuối: **28/12/2026** · Theo `docs/Plan.md` **phiên bản 2** (28/12/2026, chờ An Yênnn duyệt: ra mắt cuối tháng 5/2027, 11 phân hệ, 97 task). Phiên bản 1 (88 task) An Yênnn duyệt 23/12/2026
 
 | Ô | Trạng thái | Nghĩa |
 |---|---|---|
@@ -18,7 +18,7 @@ Cập nhật lần cuối: **28/12/2026** · Theo kế hoạch An Yênnn duyệt
 |---|---|
 | 🟨 **Claude đang làm** | T1.01: phần còn lại của bộ biến màu |
 | ⏭️ **Claude làm tiếp được ngay** | T1.09 mô-đun `casio-bridge` và trang thử nghiệm · chuẩn bị lô "tài khoản" cho T0.02 |
-| 🙋 **Đang chờ An Yênnn** | T0.01, T0.02, T0.04, T0.06, T0.07 |
+| 🙋 **Đang chờ An Yênnn** | Duyệt kế hoạch phiên bản 2 (`docs/Plan.md` mục 11) · T0.01, T0.02, T0.04, T0.06, T0.07 · M30 |
 | 🏁 **Mốc gần nhất** | 08/01/2027: kết thúc G0 (cần T0.01, T0.03, T0.04 và lô "tài khoản" của T0.02) |
 
 ### Tiến độ
@@ -26,14 +26,14 @@ Cập nhật lần cuối: **28/12/2026** · Theo kế hoạch An Yênnn duyệt
 | Giai đoạn | Thời gian | ⬜ | 🟨 | 🟩 | 🟪 | 🟥 | Xong / Tổng |
 |---|---|---|---|---|---|---|---|
 | [G0. Chốt điều kiện](#g0) | 23/12/2026 – 08/01/2027 | 1 | 0 | 1 | 6 | 0 | 1 / 8 |
-| [G1. Mockup, bộ bổ sung giả lập, thử phần rủi ro](#g1) | 28/12/2026 – 15/01/2027 | 4 | 1 | 7 | 0 | 0 | 7 / 12 |
+| [G1. Mockup, bộ bổ sung giả lập, thử phần rủi ro](#g1) | 28/12/2026 – 22/01/2027 | 6 | 1 | 7 | 0 | 0 | 7 / 14 |
 | [G2. Nền tảng và tài khoản](#g2) | 04/01 – 29/01/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
-| [G3. Studio và khối CASIO](#g3) | 25/01 – 05/03/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
-| [G4. Duyệt bài và Cổng đọc](#g4) | 22/02 – 26/03/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
-| [G5. Tương tác, thông báo, Admin](#g5) | 08/03 – 09/04/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
-| [G6. Nghiệm thu và thí điểm](#g6) | 05/04 – 23/04/2027 | 11 | 0 | 0 | 0 | 0 | 0 / 11 |
-| [G7. Ra mắt và theo dõi](#g7) | 26/04 – 31/12/2027 | 5 | 0 | 0 | 0 | 0 | 0 / 5 |
-| **Cộng** | | **73** | **1** | **8** | **6** | **0** | **8 / 88** |
+| [G3. Studio và khối CASIO](#g3) | 25/01 – 19/03/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
+| [G4. Duyệt bài và Cổng đọc](#g4) | 01/03 – 09/04/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
+| [G5. Tương tác, thông báo, Admin, Lịch, Diễn đàn](#g5) | 15/03 – 29/04/2027 | 20 | 0 | 0 | 0 | 0 | 0 / 20 |
+| [G6. Nghiệm thu và thí điểm](#g6) | 04/05 – 21/05/2027 | 11 | 0 | 0 | 0 | 0 | 0 / 11 |
+| [G7. Ra mắt và theo dõi](#g7) | 25/05 – 31/12/2027 | 5 | 0 | 0 | 0 | 0 | 0 / 5 |
+| **Cộng** | | **82** | **1** | **8** | **6** | **0** | **8 / 97** |
 
 ---
 
@@ -62,7 +62,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
-| 🟪 Thiếu | T0.01 | Chốt nhân sự: ai làm giao diện, máy chủ, nội dung, kiểm thử | An Yênnn | – | Đã biết có 2–3 người. Thiếu tên người giữ từng module |
+| 🟪 Thiếu | T0.01 | Chốt nhân sự: ai làm giao diện, máy chủ, nội dung, kiểm thử | An Yênnn | – | Đã biết có 4–5 người (thêm 2 người từ 04/01/2027, chốt 28/12/2026). Thiếu tên người giữ từng module và luồng E |
 | ⬜ Chưa làm | T0.02 | Duyệt các điểm [Đề xuất] trong đặc tả | An Yênnn | – | Khoảng 140 điểm, duyệt theo lô; lô tài khoản trước |
 | 🟪 Thiếu | T0.03 | Hỏi IT về máy chủ, sao lưu, email, giấy phép | IT | – | Thiếu trả lời của IT (M6, M7) |
 | 🟪 Thiếu | T0.04 | Đăng ký tên miền `bitexedujournal.com`; chọn tên miền máy thử | An Yênnn | – | Tên đã chốt. Thiếu việc đăng ký và tên miền máy thử (M1) |
@@ -75,7 +75,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 ### G1. Mockup, bộ bổ sung giả lập, thử phần rủi ro
 
-**28/12/2026 – 15/01/2027**
+**28/12/2026 – 22/01/2027**
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
@@ -91,6 +91,8 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T1.10 | An Yênnn gộp hai kho giả lập, chốt địa chỉ đặt hai máy và quyền dùng mã nền (M27) | An Yênnn | T1.09 | Đã gộp cả hai kho vào `main` 28/12/2026. Còn địa chỉ và quyền dùng mã nền |
 | ⬜ Chưa làm | T1.11 | Thử nghiệm trình soạn thảo: mã khối và góp ý theo khối | – | – |  |
 | ⬜ Chưa làm | T1.12 | Thử nghiệm in: công thức trong hình minh họa, chuỗi phím | – | – |  |
+| ⬜ Chưa làm | T1.13 | Mockup Lịch và Diễn đàn, theo bản Titan đồng | – | T1.05 | Thêm 28/12/2026 (kế hoạch phiên bản 2) |
+| ⬜ Chưa làm | T1.14 | An Yênnn duyệt mockup Lịch và Diễn đàn | An Yênnn | T1.13 | Thêm 28/12/2026 |
 
 <a id="g2"></a>
 
@@ -118,7 +120,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 ### G3. Studio và khối CASIO
 
-**25/01 – 05/03/2027**
+**25/01 – 19/03/2027**
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
@@ -140,7 +142,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 ### G4. Duyệt bài và Cổng đọc
 
-**22/02 – 26/03/2027**
+**01/03 – 09/04/2027**
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
@@ -160,9 +162,9 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 <a id="g5"></a>
 
-### G5. Tương tác, thông báo, Admin
+### G5. Tương tác, thông báo, Admin, Lịch, Diễn đàn
 
-**08/03 – 09/04/2027**
+**15/03 – 29/04/2027**
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
@@ -173,28 +175,35 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T5.05 | Email tóm tắt buổi sáng | – | T5.02, T5.04 |  |
 | ⬜ Chưa làm | T5.06 | Email tóm tắt bài mới hằng tuần | – | T2.07, T2.13, T4.03, T5.02 |  |
 | ⬜ Chưa làm | T5.07 | Lượt đọc, thời gian đọc, lượt bấm thử | – | T4.07, T4.12 |  |
-| ⬜ Chưa làm | T5.08 | Xoá tài khoản | – | T2.12, T4.09 |  |
+| ⬜ Chưa làm | T5.08 | Xoá tài khoản | – | T2.12, T4.09, T5.16 | 28/12/2026: thêm phần bài Diễn đàn |
 | ⬜ Chưa làm | T5.09 | Quản lý danh mục | – | T2.11, T3.11 |  |
 | ⬜ Chưa làm | T5.10 | Phiên bản điều khoản | – | T2.05, T4.11 |  |
 | ⬜ Chưa làm | T5.11 | Trang tổng quan, báo cáo, xuất Excel | – | T4.09, T5.02, T5.04, T5.07 |  |
 | ⬜ Chưa làm | T5.12 | Nhật ký hoạt động | – | T2.06, T4.03 |  |
 | ⬜ Chưa làm | T5.13 | Ứng dụng web cài được (PWA) | – | T4.08, T4.10, T5.01, T4.04 |  |
+| ⬜ Chưa làm | T5.14 | Lịch: tạo, sửa, huỷ, xoá sự kiện; trang Lịch công khai; nút "Đăng ký nhận tin" | – | T2.06, T4.06, T1.14 | Thêm 28/12/2026 |
+| ⬜ Chưa làm | T5.15 | Thông báo sự kiện mới, đổi thời gian, huỷ, chỉ trong tài khoản | – | T5.14, T4.11 | Thêm 28/12/2026 |
+| ⬜ Chưa làm | T5.16 | Diễn đàn: chuyên mục; đăng, sửa, xoá bài; danh sách và trang bài | – | T2.06, T3.03, T3.05, T3.06, T1.14 | Thêm 28/12/2026 |
+| ⬜ Chưa làm | T5.17 | Hàng chờ và duyệt bài Diễn đàn, hạn 1 ngày làm việc | – | T5.16, T5.02 | Thêm 28/12/2026 |
+| ⬜ Chưa làm | T5.18 | Bình luận Diễn đàn, người đăng ẩn tạm, câu trả lời hay nhất | – | T5.04, T5.16 | Thêm 28/12/2026 |
+| ⬜ Chưa làm | T5.19 | Thông báo Diễn đàn trong tài khoản | – | T5.17, T5.18, T4.11 | Thêm 28/12/2026. Phần email buổi sáng chờ M30 |
+| ⬜ Chưa làm | T5.20 | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | – | T5.11, T5.14, T5.17 | Thêm 28/12/2026 |
 
 <a id="g6"></a>
 
 ### G6. Nghiệm thu và thí điểm
 
-**05/04 – 23/04/2027**
+**04/05 – 21/05/2027**
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
-| ⬜ Chưa làm | T6.01 | Chạy lại đủ 33 kiểm thử chấp nhận | – | T2.09, T3.05, T5.05, T5.06, T5.08, T5.09, T5.10, T5.11, T5.12, T5.13, T4.05, T4.13 |  |
+| ⬜ Chưa làm | T6.01 | Chạy lại đủ 47 kiểm thử chấp nhận | – | T2.09, T3.05, T5.05, T5.06, T5.08, T5.09, T5.10, T5.11, T5.12, T5.13, T5.15, T5.19, T5.20, T4.05, T4.13 |  |
 | ⬜ Chưa làm | T6.02 | Rà soát bảo mật | – | T6.01 |  |
-| ⬜ Chưa làm | T6.03 | Thử tải với 15.000 tài khoản và một đợt email tuần | – | T6.01 |  |
+| ⬜ Chưa làm | T6.03 | Thử tải với 15.000 tài khoản, một đợt email tuần và một đợt thông báo sự kiện | – | T6.01 |  |
 | ⬜ Chưa làm | T6.04 | Máy thật, sao lưu, giám sát | – | T0.03, T2.02 |  |
 | ⬜ Chưa làm | T6.05 | Đóng gói hai máy với tên miền tạp chí và đặt lên địa chỉ đã chốt | – | T0.04, T1.10, T6.04 |  |
 | ⬜ Chưa làm | T6.06 | Thử trên thiết bị thật | – | T6.01 |  |
-| ⬜ Chưa làm | T6.07 | Tài liệu hướng dẫn cho giáo viên, BTV, Admin, IT | – | T5.13, T5.11 |  |
+| ⬜ Chưa làm | T6.07 | Tài liệu hướng dẫn cho giáo viên, BTV, Admin, IT, gồm cả Lịch và Diễn đàn | – | T5.13, T5.11, T5.20 |  |
 | ⬜ Chưa làm | T6.08 | Tập huấn 3–5 BTV và Admin | – | T6.07 |  |
 | ⬜ Chưa làm | T6.09 | Thí điểm với nhóm nhỏ tác giả | – | T0.06, T3.13, T6.02, T6.04, T6.05, T6.06, T6.08 |  |
 | ⬜ Chưa làm | T6.10 | Sửa lỗi từ thí điểm, chuẩn bị bài mở đầu | – | T6.03, T6.09 |  |
@@ -204,7 +213,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 ### G7. Ra mắt và theo dõi
 
-**26/04 – 31/12/2027**
+**25/05 – 31/12/2027**
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
@@ -216,13 +225,14 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 ---
 
-## 4. Ba mốc kiểm tra
+## 4. Bốn mốc kiểm tra
 
 | Trạng thái | Ngày | Phải đạt | Nếu không đạt |
 |---|---|---|---|
-| ⬜ Chưa tới | 29/01/2027 | Kết thúc G2; đã chốt địa chỉ đặt hai máy giả lập | Thêm người, hoặc hoãn các điểm ở kế hoạch mục 7 |
-| ⬜ Chưa tới | 05/03/2027 | Kết thúc G3 | Ra mắt hai đợt, hoặc lùi ngày |
-| ⬜ Chưa tới | 31/03/2027 | Giả lập có lệnh mới; kết thúc G4 | Chọn lại ngày ra mắt |
+| ⬜ Chưa tới | 29/01/2027 | Kết thúc G2; đã chốt địa chỉ đặt hai máy giả lập; hai người mới đã tự làm xong ít nhất một task | Hoãn các điểm ở kế hoạch mục 7, hoặc chuyển người từ luồng E sang luồng A, B |
+| ⬜ Chưa tới | 19/03/2027 | Kết thúc G3 | Ra mắt hai đợt, hoặc lùi ngày |
+| ⬜ Chưa tới | 09/04/2027 | Kết thúc G4; hai máy giả lập chạy ở địa chỉ thật (hạn 31/03/2027) | Chọn lại ngày ra mắt |
+| ⬜ Chưa tới | 29/04/2027 | Kết thúc G5, gồm Lịch và Diễn đàn | Ra mắt Lịch, Diễn đàn đợt sau, hoặc lùi ngày (An Yênnn quyết định) |
 
 ---
 

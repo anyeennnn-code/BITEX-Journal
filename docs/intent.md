@@ -355,4 +355,6 @@ Tên "Diễn đàn" dùng để không nhầm với trang Cộng đồng tác gi
 
 **Phát sinh ngày 28/12/2026** (thêm Lịch và Diễn đàn):
 
-9. **Đã chốt 28/12/2026:** thêm 2 người từ 04/01/2027 và lùi ra mắt sang cuối tháng 5/2027. Câu hỏi cũ: kịp ra mắt cuối tháng 4/2027 với 11 phân hệ không? Kế hoạch `docs/Plan.md` đã duyệt chỉ tính cho 9 phân hệ, và bản thân kế hoạch đã ghi "rất gấp với 2–3 người" (52 task trong khoảng 13 tuần làm việc). Lịch và Diễn đàn thêm việc mới: tạo và hiển thị sự kiện, hàng chờ duyệt bài Diễn đàn, kiểm duyệt bình luận, thông báo trong tài khoản. Cần chọn một trong ba cách: thêm người, lùi ngày ra mắt, hoặc giảm phạm vi.
+9. **Đã chốt 28/12/2026:** thêm 2 người từ 04/01/2027 và lùi ra mắt sang cuối tháng 5/2027. Kế hoạch đã tính lại thành `docs/Plan.md` phiên bản 2 (chờ duyệt). Câu hỏi cũ: kịp ra mắt cuối tháng 4/2027 với 11 phân hệ không? Kế hoạch `docs/Plan.md` đã duyệt chỉ tính cho 9 phân hệ, và bản thân kế hoạch đã ghi "rất gấp với 2–3 người" (52 task trong khoảng 13 tuần làm việc). Lịch và Diễn đàn thêm việc mới: tạo và hiển thị sự kiện, hàng chờ duyệt bài Diễn đàn, kiểm duyệt bình luận, thông báo trong tài khoản. Cần chọn một trong ba cách: thêm người, lùi ngày ra mắt, hoặc giảm phạm vi.
+
+10. Email tóm tắt buổi sáng gửi Biên tập viên, Admin có kể số bài Diễn đàn đang chờ duyệt không? Mục 7.11 ghi Diễn đàn chỉ thông báo trong tài khoản; chưa rõ câu này có áp dụng cho email công việc của nhân viên. Bài Diễn đàn có hạn duyệt 1 ngày làm việc. (Đặc tả M30.)
