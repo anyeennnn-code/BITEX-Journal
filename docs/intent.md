@@ -294,7 +294,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - Việc ngừng nhận tin do hòm thư của người nhận đảm nhận: Gmail và các hòm thư khác tự hiện nút "Hủy đăng ký" cạnh tên người gửi. Google bắt buộc điều này khi gửi khoảng 5.000 thư trở lên mỗi ngày tới Gmail; thiếu thì thư có thể vào mục Spam hoặc bị từ chối.
 - **Khách bình luận** không có tài khoản nên không nhận email khi được trả lời.
 - **Lịch:** khi Admin hoặc Biên tập viên tạo sự kiện mới, mọi tài khoản giáo viên nhận thông báo trong tài khoản. **Không gửi email**, kể cả trong email tuần.
-- **Diễn đàn:** mọi thông báo chỉ hiện trong tài khoản, **không gửi email** (xem mục 7.11).
+- **Diễn đàn:** mọi thông báo cho người đăng bài và người bình luận chỉ hiện trong tài khoản, **không gửi email** (xem mục 7.11). Bài Diễn đàn chờ duyệt vẫn có trong email tóm tắt buổi sáng gửi Biên tập viên, Admin (chốt 28/12/2026).
 
 ### 7.10 Lịch
 
@@ -357,4 +357,4 @@ Tên "Diễn đàn" dùng để không nhầm với trang Cộng đồng tác gi
 
 9. **Đã chốt 28/12/2026:** thêm 2 người từ 04/01/2027 và lùi ra mắt sang cuối tháng 5/2027. Kế hoạch đã tính lại thành `docs/Plan.md` phiên bản 2 (chờ duyệt). Câu hỏi cũ: kịp ra mắt cuối tháng 4/2027 với 11 phân hệ không? Kế hoạch `docs/Plan.md` đã duyệt chỉ tính cho 9 phân hệ, và bản thân kế hoạch đã ghi "rất gấp với 2–3 người" (52 task trong khoảng 13 tuần làm việc). Lịch và Diễn đàn thêm việc mới: tạo và hiển thị sự kiện, hàng chờ duyệt bài Diễn đàn, kiểm duyệt bình luận, thông báo trong tài khoản. Cần chọn một trong ba cách: thêm người, lùi ngày ra mắt, hoặc giảm phạm vi.
 
-10. Email tóm tắt buổi sáng gửi Biên tập viên, Admin có kể số bài Diễn đàn đang chờ duyệt không? Mục 7.11 ghi Diễn đàn chỉ thông báo trong tài khoản; chưa rõ câu này có áp dụng cho email công việc của nhân viên. Bài Diễn đàn có hạn duyệt 1 ngày làm việc. (Đặc tả M30.)
+10. **Đã chốt 28/12/2026:** email tóm tắt buổi sáng gửi Biên tập viên, Admin có kể bài Diễn đàn chờ duyệt. Câu "chỉ thông báo trong tài khoản" ở mục 7.11 nói về người đăng bài. (Đặc tả M30.)

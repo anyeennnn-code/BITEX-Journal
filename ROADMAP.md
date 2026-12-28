@@ -18,7 +18,7 @@ Cập nhật lần cuối: **28/12/2026** · Theo `docs/Plan.md` **phiên bản 
 |---|---|
 | 🟨 **Claude đang làm** | T1.01: phần còn lại của bộ biến màu |
 | ⏭️ **Claude làm tiếp được ngay** | T1.09 mô-đun `casio-bridge` và trang thử nghiệm · chuẩn bị lô "tài khoản" cho T0.02 |
-| 🙋 **Đang chờ An Yênnn** | Duyệt kế hoạch phiên bản 2 (`docs/Plan.md` mục 11) · T0.01, T0.02, T0.04, T0.06, T0.07 · M30 |
+| 🙋 **Đang chờ An Yênnn** | Duyệt kế hoạch phiên bản 2 (`docs/Plan.md` mục 11) · T0.01, T0.02, T0.04, T0.06, T0.07 |
 | 🏁 **Mốc gần nhất** | 08/01/2027: kết thúc G0 (cần T0.01, T0.03, T0.04 và lô "tài khoản" của T0.02) |
 
 ### Tiến độ
@@ -186,7 +186,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T5.16 | Diễn đàn: chuyên mục; đăng, sửa, xoá bài; danh sách và trang bài | – | T2.06, T3.03, T3.05, T3.06, T1.14 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.17 | Hàng chờ và duyệt bài Diễn đàn, hạn 1 ngày làm việc | – | T5.16, T5.02 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.18 | Bình luận Diễn đàn, người đăng ẩn tạm, câu trả lời hay nhất | – | T5.04, T5.16 | Thêm 28/12/2026 |
-| ⬜ Chưa làm | T5.19 | Thông báo Diễn đàn trong tài khoản | – | T5.17, T5.18, T4.11 | Thêm 28/12/2026. Phần email buổi sáng chờ M30 |
+| ⬜ Chưa làm | T5.19 | Thông báo Diễn đàn trong tài khoản | – | T5.17, T5.18, T4.11 | Thêm 28/12/2026. Bài Diễn đàn chờ duyệt có trong email buổi sáng (M30 chốt 28/12/2026) |
 | ⬜ Chưa làm | T5.20 | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | – | T5.11, T5.14, T5.17 | Thêm 28/12/2026 |
 
 <a id="g6"></a>

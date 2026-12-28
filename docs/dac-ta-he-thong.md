@@ -1243,14 +1243,14 @@ Thêm ngày 28/12/2026. Ý định ở `docs/intent.md` mục 7.11. Tên "Diễn
 | TB-12 | Sự kiện mới trên Lịch; sự kiện đổi thời gian hoặc bị huỷ | Mọi tài khoản giáo viên Hoạt động; khi đổi, huỷ: người đã nhận thông báo sự kiện đó | ✓ | Không (chốt 28/12/2026) |
 | TB-13 | Bài Diễn đàn được duyệt hoặc bị từ chối (kèm lý do); **[Đề xuất]** bị gỡ | Người đăng | ✓ | Không |
 | TB-14 | Bài Diễn đàn có bình luận mới; bình luận của mình có người trả lời | Người đăng bài; người viết bình luận | ✓ | Không |
-| TB-15 | Có bài Diễn đàn chờ duyệt | BTV, Admin | ✓ ngay | **[Mở]** M30 |
+| TB-15 | Có bài Diễn đàn chờ duyệt | BTV, Admin | ✓ ngay | Trong email tóm tắt buổi sáng (M30, chốt 28/12/2026) |
 
-Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận email. Lịch và Diễn đàn không gửi email cho giáo viên (chốt 28/12/2026).
+Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận email. Lịch và Diễn đàn không gửi email cho giáo viên (chốt 28/12/2026); "chỉ thông báo trong tài khoản" nói về người đăng bài, không áp dụng cho email tóm tắt buổi sáng của BTV, Admin (M30).
 
 ### 7.2 Email tóm tắt buổi sáng (TB-06)
 
 - **Khi nào:** mỗi sáng ngày làm việc. **[Đề xuất]** 7 giờ sáng giờ Việt Nam. Không gửi vào thứ Bảy, Chủ nhật, ngày nghỉ lễ.
-- **Nội dung:** việc còn tồn, kể cả bài quá hạn. Có kể bài Diễn đàn chờ duyệt hay không: **[Mở]** M30.
+- **Nội dung:** việc còn tồn, kể cả bài quá hạn. Có cả bài Diễn đàn chờ duyệt và quá hạn (M30, chốt 28/12/2026).
 - **[Đề xuất]** Không có việc tồn thì không gửi. Chạy lại cũng không gửi hai lần trong một ngày.
 
 ### 7.3 Email tóm tắt bài mới hằng tuần (TB-07)
@@ -1441,7 +1441,7 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 | M7 | Gửi khoảng 15.000 email mỗi tuần mà không bị coi là thư rác; nếu dùng dịch vụ ngoài có thể vượt gói miễn phí | QT-02, QT-03, TB-07 |
 | M27 | Hai máy giả lập đặt ở địa chỉ nào, và BITEX xác nhận quyền dùng mã nền thuộc `bitexedu`? Câu cũ (ngày người giữ mã đưa lệnh mới lên) hết hiệu lực từ 28/12/2026, khi An Yênnn chốt dùng hai kho giả lập riêng của An Yênnn | CA-01, CA-05, CA-07 |
 | Câu 9 (intent) | **Đã chốt** 28/12/2026: thêm Lịch và Diễn đàn; thêm 2 người lập trình từ 04/01/2027; ra mắt cuối tháng 5/2027 | 1.2, 6.9, 6.10 |
-| M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không? Ý định ghi Diễn đàn "chỉ thông báo trong tài khoản"; câu đó nói về người đăng bài, chưa rõ có áp dụng cho email công việc của nhân viên. Bài Diễn đàn có hạn duyệt 1 ngày làm việc, nên email buổi sáng giúp không bị quá hạn | TB-06, TB-15 |
+| M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không? **Đã chốt** 28/12/2026: có. "Chỉ thông báo trong tài khoản" nói về người đăng bài | TB-06, TB-15 |
 
 ### 12.2 Câu hỏi mới phát hiện khi viết đặc tả
 

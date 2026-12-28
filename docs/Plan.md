@@ -9,7 +9,7 @@ Tài liệu này chia việc xây dựng BITEXEDU JOURNAL thành giai đoạn, m
 
 **Căn cứ**
 - `docs/de-xuat-tong-quan.html`: nguồn sự thật. Nếu kế hoạch khác tài liệu này thì theo tài liệu đề xuất.
-- `docs/dac-ta-he-thong.md` (gọi tắt "đặc tả"): các mã chức năng CD, TK, ST, CA, PL, DB, TT, AD, TB, LC (Lịch), DD (Diễn đàn); câu hỏi mở M1–M8, M27, M30; 47 kiểm thử chấp nhận ở mục 13.
+- `docs/dac-ta-he-thong.md` (gọi tắt "đặc tả"): các mã chức năng CD, TK, ST, CA, PL, DB, TT, AD, TB, LC (Lịch), DD (Diễn đàn); câu hỏi mở M1–M8, M27; M30 đã chốt 28/12/2026; 47 kiểm thử chấp nhận ở mục 13.
 - `docs/phan-tich-backend.md` mục 3 và 14, `docs/phan-tich-frontend.md`, `docs/dieu-khoan-dang-ky-v1.md`.
 - Mã và phản hồi máy chủ của hai máy giả lập, kiểm tra ngày 22/12/2026 (mục 2).
 
@@ -39,7 +39,7 @@ Tài liệu này chia việc xây dựng BITEXEDU JOURNAL thành giai đoạn, m
 
 - Ra mắt từ thứ Ba 25/5 đến thứ Sáu 28/5, để còn vài ngày làm việc trước hết tháng 5 nếu phải lùi.
 - G3 có kỳ nghỉ Tết Đinh Mùi (mùng 1 là 06/02/2027). G5 có Giỗ Tổ Hùng Vương (16/04/2027) và ngày 30/4.
-- 1/5/2027 là thứ Bảy nên theo quy định được nghỉ bù thứ Hai 03/5; vì vậy G6 bắt đầu thứ Ba 04/5. Cần đối chiếu thông báo lịch nghỉ chính thức của năm 2027 khi có.
+- 1/5/2027 là thứ Bảy nên theo quy định được nghỉ bù thứ Hai 03/5; vì vậy G6 bắt đầu thứ Ba 04/5.
 
 ### 1.1 Mức khả thi
 
@@ -255,7 +255,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T5.16 | Diễn đàn | Chuyên mục; đăng, sửa, xoá bài; danh sách và trang bài | DD-01, DD-02, DD-03 | T2.06, T3.03, T3.05, T3.06, T1.14 | Đạt kiểm thử 41. Đăng được bài có ảnh và công thức trên điện thoại. Không chèn được khối CASIO, kể cả khi gọi thẳng API. Ảnh của bài này không chèn được vào bài khác |
 | T5.17 | Diễn đàn | Hàng chờ và duyệt bài Diễn đàn, hạn 1 ngày làm việc, duyệt lại bản sửa | DD-04, DD-05 | T5.16, T5.02 | Đạt kiểm thử 42, 43, 44. Mỗi dòng chuyển trạng thái ở đặc tả 5.6 có kiểm thử, cả chuyển không được phép. Bài của BTV, Admin hiện ngay, nhật ký ghi rõ |
 | T5.18 | Diễn đàn | Bình luận Diễn đàn, người đăng ẩn tạm, câu trả lời hay nhất | DD-06, DD-07 | T5.04, T5.16 | Đạt kiểm thử 45. Dùng chung lọc tự động, báo cáo, kiểm duyệt và hàng chờ với bình luận bài tạp chí. Khách không gửi được bình luận Diễn đàn, kể cả khi gọi thẳng API |
-| T5.19 | Thông báo | Thông báo Diễn đàn trong tài khoản | TB-13, TB-14, TB-15 | T5.17, T5.18, T4.11 | Mỗi sự kiện tới đúng người theo ma trận ở đặc tả 7.1, không trùng, không có email cho giáo viên. Phần email tóm tắt buổi sáng làm theo câu trả lời M30 |
+| T5.19 | Thông báo | Thông báo Diễn đàn trong tài khoản | TB-13, TB-14, TB-15 | T5.17, T5.18, T4.11 | Mỗi sự kiện tới đúng người theo ma trận ở đặc tả 7.1, không trùng, không có email cho giáo viên. Bài Diễn đàn chờ duyệt và quá hạn có trong email tóm tắt buổi sáng của BTV, Admin (M30) |
 | T5.20 | Admin | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | AD-01, AD-13, AD-14, 8.2 | T5.11, T5.14, T5.17 | Đạt kiểm thử 47. Chuyên mục đang có bài chỉ ẩn được, không xoá được. Năm chỉ số thành công không đổi khi thêm bài, bình luận Diễn đàn |
 
 **Điều kiện kết thúc G5:** mọi mã chức năng trong đặc tả đã làm xong trên máy thử. Từ đây không thêm chức năng mới, chỉ sửa lỗi.
@@ -410,7 +410,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 | M6, M7 | Máy chủ, AGPLv3, email | IT | 08/01/2027 | T2.02, T2.13, T6.04 |
 | M8 | Cập nhật ước lượng tài nguyên | Claude, sau khi có M6, M7 | 1 tuần sau khi IT trả lời | T0.08 |
 | M27 | Hai máy giả lập đặt ở địa chỉ nào, và BITEX xác nhận quyền dùng mã nền thuộc `bitexedu` | An Yênnn | 29/01/2027 | T1.10, T6.05, T6.09 |
-| M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không | An Yênnn | 19/03/2027 | T5.19 |
+| M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không | An Yênnn | **Đã chốt 28/12/2026:** có | – |
 
 ---
 
@@ -469,6 +469,6 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 - Thêm luồng E (Lịch, Diễn đàn) cho hai người mới.
 - Thêm mốc kiểm tra thứ tư (29/04/2027). Mốc 05/03 lùi thành 19/03, mốc 31/03 thành 09/04. Hạn đặt hai máy giả lập ở địa chỉ thật vẫn là 31/03/2027.
 - Thêm rủi ro R7 (người mới, nhiều người cùng sửa mã) và R8 (thông báo sự kiện cho 15.000 tài khoản). R1 hạ từ khả năng cao xuống khả năng vừa.
-- Thêm câu M30 (email tóm tắt buổi sáng có kể bài Diễn đàn không).
+- Thêm câu M30 (email tóm tắt buổi sáng có kể bài Diễn đàn không); An Yênnn chốt cùng ngày: có.
 
 **Không đổi:** cách chia giai đoạn G0–G7, tiêu chí hoàn thành chung, chuỗi phụ thuộc dài nhất, mức mục tiêu tháng 7–12/2027.
