@@ -3,7 +3,7 @@
 Ngày 22/12/2026 · Cập nhật 28/12/2026 · **Phiên bản 2** · Người nhận: An Yênnn
 
 - Phiên bản 1 được An Yênnn duyệt 23/12/2026. Phần giả lập sửa ngày 28/12/2026 theo quyết định dùng hai kho giả lập riêng của An Yênnn (`580vnx`, `880btgplus`).
-- **Phiên bản 2 (28/12/2026), chờ An Yênnn duyệt.** Tính lại theo ba quyết định cùng ngày: thêm Lịch và Diễn đàn (11 phân hệ), thêm 2 người lập trình từ 04/01/2027, lùi ra mắt sang cuối tháng 5/2027. Những gì đổi so với phiên bản 1 ghi ở mục 11.
+- **Phiên bản 2 (28/12/2026), An Yênnn duyệt cùng ngày.** Tính lại theo ba quyết định cùng ngày: thêm Lịch và Diễn đàn (11 phân hệ), thêm 2 người lập trình từ 04/01/2027, lùi ra mắt sang cuối tháng 5/2027. Những gì đổi so với phiên bản 1 ghi ở mục 11.
 
 Tài liệu này chia việc xây dựng BITEXEDU JOURNAL thành giai đoạn, module và task, kèm thứ tự thực hiện và tiêu chí hoàn thành.
 
@@ -16,7 +16,7 @@ Tài liệu này chia việc xây dựng BITEXEDU JOURNAL thành giai đoạn, m
 **Cái gì đã chốt, cái gì là đề xuất**
 - Đã chốt: ra mắt **cuối tháng 5/2027** đủ **11 phân hệ**; đội lập trình **4–5 người** (thêm 2 người từ 04/01/2027) (cả ba chốt 28/12/2026); các câu trả lời K1–K9 (mục 9); nội dung các chức năng được dẫn mã (trừ chỗ đặc tả ghi [Đề xuất]).
 - **Đã duyệt 23/12/2026** (phiên bản 1): cách chia giai đoạn, danh sách 88 task, thứ tự, tiêu chí hoàn thành.
-- **Chờ An Yênnn duyệt** (phiên bản 2): mốc ngày mới, 9 task mới (T1.13, T1.14, T5.14–T5.20), luồng E, mốc kiểm tra thứ tư và các tiêu chí sửa ở mục 11.
+- **Đã duyệt 28/12/2026** (phiên bản 2): mốc ngày mới, 9 task mới (T1.13, T1.14, T5.14–T5.20), luồng E, mốc kiểm tra thứ tư và các tiêu chí sửa ở mục 11.
 - Duyệt kế hoạch **không** bao gồm duyệt các điểm [Đề xuất] trong đặc tả (vẫn theo từng lô, T0.02) và các điểm ghi [Đề xuất] trong tệp này.
 - **Mốc ngày tính lùi từ cuối tháng 5/2027, không tính từ năng suất đội.** Mức khả thi ở mục 1.1.
 
@@ -440,7 +440,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 
 ---
 
-## 11. Phiên bản 2 đổi gì so với phiên bản 1 (28/12/2026, chờ An Yênnn duyệt)
+## 11. Phiên bản 2 đổi gì so với phiên bản 1 (28/12/2026, An Yênnn duyệt cùng ngày)
 
 **Ba quyết định An Yênnn chốt ngày 28/12/2026 là căn cứ:**
 1. Thêm hai phân hệ Lịch và Diễn đàn khi ra mắt, tổng 11 phân hệ (`docs/intent.md` mục 7.10, 7.11).
