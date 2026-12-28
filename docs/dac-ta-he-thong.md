@@ -195,7 +195,7 @@ Tách hai trường: **trạng thái tài khoản** và **trạng thái quyền 
 | QT-15 | Múi giờ | **[Đề xuất]** Mọi mốc ngày, tháng, năm học tính theo giờ Việt Nam (Asia/Ho_Chi_Minh). Nếu tính theo giờ UTC, lượt đọc từ 0 giờ đến 7 giờ sáng sẽ rơi sang ngày hôm trước. |
 | QT-16 | Ngày làm việc | Thứ Hai đến thứ Sáu, trừ ngày nghỉ lễ Admin khai báo. |
 | QT-17 | Bài quá hạn duyệt | Bài Chờ duyệt quá **N ngày làm việc** kể từ lúc gửi. N mặc định 3, Admin chỉnh được. Hạn tính và lưu lúc gửi; Admin đổi N hay khai báo thêm ngày nghỉ lễ về sau đều không tính lại (chốt 23/12/2026, M29). |
-| QT-18 | Năm học (trang Cộng đồng) | 01/8 đến 31/7 năm sau. |
+| QT-18 | Năm học (trang Cộng đồng) | 01/8 đến 31/7 năm sau. **Không còn dùng** từ 28/12/2026: An Yênnn bỏ mốc "Năm học này". |
 | QT-19 | Giai đoạn đầu | Tháng 7–12/2027. "Tháng 1–3" là 7–9/2027; "tháng 4–6" là 10–12/2027. |
 | QT-20 | Lượt đọc | Lượt mở trang bài. Không tính tác giả bài và nhân viên BITEX. Mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày. |
 | QT-21 | Bài mới xuất bản | Bài được duyệt xuất bản **lần đầu**. Bản sửa của bài cũ không tính là bài mới. |
@@ -520,7 +520,7 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
   - Bài mới nhất.
   - **Thư viện bài viết** (chốt 27/12/2026): sáu thẻ môn lật 3D. Mặt trước: hình minh họa và số bài. Mặt sau: số bài theo lớp và các chủ đề tiêu biểu.
   - Đọc nhiều tuần này. **[Đề xuất]** Tính theo lượt đọc (QT-20) của 7 ngày gần nhất.
-  - Cộng đồng: số tác giả, số bài đã đăng, số giáo viên đã đăng ký (nhãn hiển thị "giáo viên tham gia cộng đồng", An Yênnn yêu cầu 28/12/2026); top 5 tác giả; nút "Xem toàn bộ" mở CD-07. Khu này dùng cho tác giả có nhiều bài nhất (An Yênnn yêu cầu 28/12/2026). **[Đề xuất]** Tiêu đề khu "Tác giả đóng góp nhiều nhất". Người đứng đầu có khung lớn (ảnh, trường, tỉnh, môn, số bài, bài mới nhất), hạng 2–5 là danh sách, ba con số nằm một hàng bên dưới; mở sẵn toàn thời gian; cùng cách xếp hạng với CD-07. Khu ở trang chủ chỉ có hai mốc Toàn thời gian và Tháng này (An Yênnn yêu cầu 28/12/2026); CD-07 vẫn đủ ba mốc.
+  - Cộng đồng: số tác giả, số bài đã đăng, số giáo viên đã đăng ký (nhãn hiển thị "giáo viên tham gia cộng đồng", An Yênnn yêu cầu 28/12/2026); top 5 tác giả; nút "Xem toàn bộ" mở CD-07. Khu này dùng cho tác giả có nhiều bài nhất (An Yênnn yêu cầu 28/12/2026). **[Đề xuất]** Tiêu đề khu "Tác giả đóng góp nhiều nhất". Người đứng đầu có khung lớn (ảnh, trường, tỉnh, môn, số bài, bài mới nhất), hạng 2–5 là danh sách, ba con số nằm một hàng bên dưới; mở sẵn toàn thời gian; cùng cách xếp hạng với CD-07. Hai mốc: Toàn thời gian và Tháng này (An Yênnn yêu cầu 28/12/2026).
   - Chuỗi chuyên đề.
   - **Nhận tin tức bài viết** (chốt 27/12/2026): chọn môn, lớp bằng danh sách sổ xuống, nhập số điện thoại và email. Bấm Đăng ký thì sang trang đăng ký (TK-01), giữ nội dung đã nhập để bổ sung họ tên và mật khẩu.
   - Chân trang: thông tin liên hệ, ba kênh Facebook, YouTube, TikTok, các đường dẫn phụ, dòng "Bài đã xuất bản thuộc BITEX." Chỉ hiện ở trang bạn đọc.
@@ -582,7 +582,7 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
   - Chỉ gồm giáo viên tác giả đang Hoạt động; không có BTV, Admin.
   - Xếp theo số bài đã xuất bản, cao xuống thấp. **[Đề xuất]** Bằng số bài thì ai đạt số đó sớm hơn đứng trước.
   - Mỗi dòng: thứ hạng, họ tên, trường, tỉnh, môn, số bài. Bấm tên mở trang tác giả.
-- **Bộ lọc:** tháng này; năm học này (01/8–31/7); toàn thời gian; theo môn, cấp học, tỉnh thành.
+- **Bộ lọc:** toàn thời gian; tháng này (An Yênnn bỏ mốc "năm học này" 28/12/2026); theo môn, cấp học, tỉnh thành.
 - **Kết quả:** cập nhật ngay khi một bài được duyệt xuất bản.
 
 **CD-08 In/PDF**

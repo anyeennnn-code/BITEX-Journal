@@ -131,7 +131,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - Mỗi bài hiển thị tác giả gồm họ tên, trường, tỉnh, môn, khối dạy.
 - **Trang Cộng đồng tác giả:**
   - Công khai số tác giả và số bài của từng người, xếp hạng theo số bài.
-  - Bộ lọc "năm học này" tính từ 01/8 đến 31/7.
+  - Bộ lọc thời gian có hai mốc: toàn thời gian và tháng này (An Yênnn bỏ mốc "năm học này" 28/12/2026).
   - Bài đã gỡ không tính.
   - Số tác giả và bảng xếp hạng chỉ gồm giáo viên tác giả, không gồm Biên tập viên, Admin. Bài của nhân viên vẫn tính vào số bài.
   - Trang hiện thêm một con số riêng: tổng số giáo viên đã đăng ký, gồm cả giáo viên nhận tin, không tính tài khoản đã xoá (23/12/2026).

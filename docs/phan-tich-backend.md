@@ -667,7 +667,7 @@ Bảng xếp hạng chỉ có tác giả, vài chục người, nên tính trự
 
 Xếp hạng khi bằng số bài: "ai đạt số đó sớm hơn đứng trước" (còn ở mức **đề xuất** trong tài liệu gốc). Máy chủ tính được bằng thời điểm xuất bản của bài thứ N của mỗi người.
 
-Bộ lọc "năm học này" tính từ 01/8 đến 31/7 **[Chốt]** 16/12/2026, theo giờ Việt Nam. Bộ lọc cấp học dùng cấp học tính từ khối dạy (mục 5.1). Bảng xếp hạng chỉ gồm giáo viên tác giả đang hoạt động; tạm khóa, đã xoá, BTV, Admin không có mặt **[Chốt]** 22/12/2026.
+Bộ lọc thời gian có hai mốc: toàn thời gian và tháng này, theo giờ Việt Nam **[Chốt]** 28/12/2026 (bỏ mốc "năm học này" đã chốt 16/12/2026). Bộ lọc cấp học dùng cấp học tính từ khối dạy (mục 5.1). Bảng xếp hạng chỉ gồm giáo viên tác giả đang hoạt động; tạm khóa, đã xoá, BTV, Admin không có mặt **[Chốt]** 22/12/2026.
 
 ---
 
@@ -775,7 +775,7 @@ Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nh�
 | 3 | Giáo viên có được rút bài đang Chờ duyệt về Nháp không? | Được, khi chưa có Biên tập viên mở xem bài |
 | 4 | Biên tập viên, Admin có tự duyệt bài của mình được không? | Được tự duyệt, vẫn ghi nhật ký. (Tôi từng đề xuất "không"; An Yênnn chọn cho phép) |
 | 5 | Bao lâu thì bài tính là quá hạn duyệt? | Chờ quá 3 ngày làm việc (không tính thứ Bảy, Chủ nhật); Admin chỉnh được |
-| 6 | "Năm học này" ở trang Cộng đồng tính từ ngày nào? | 01/8 đến 31/7 |
+| 6 | "Năm học này" ở trang Cộng đồng tính từ ngày nào? | 01/8 đến 31/7. Từ 28/12/2026 không còn mốc này |
 | 7 | Tài khoản Tạm khóa, Từ chối xử lý thế nào? | Tạm khóa: bài đã xuất bản giữ nguyên, giáo viên rời bảng xếp hạng và không tính vào số giáo viên. Từ chối: vẫn soạn nháp được như tài khoản chờ duyệt |
 | 8 | Lý, Hóa, Sinh "mặc định gắn THPT" nghĩa là gì? | **Chỉ** THPT. Bài THCS về các nội dung này chọn môn KHTN |
 | 9 | Biên tập viên, Admin có nhận thông báo việc mới không? | Trong web ngay khi có việc; email tóm tắt việc còn tồn mỗi sáng ngày làm việc |
