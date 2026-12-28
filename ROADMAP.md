@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Bảng việc (Roadmap)
 
-Cập nhật lần cuối: **28/12/2026** · Theo `docs/Plan.md` **phiên bản 2** (28/12/2026, chờ An Yênnn duyệt: ra mắt cuối tháng 5/2027, 11 phân hệ, 97 task). Phiên bản 1 (88 task) An Yênnn duyệt 23/12/2026
+Cập nhật lần cuối: **28/12/2026** · Theo `docs/Plan.md` **phiên bản 2** (An Yênnn duyệt 28/12/2026: ra mắt cuối tháng 5/2027, 11 phân hệ, 97 task). Phiên bản 1 (88 task) An Yênnn duyệt 23/12/2026
 
 | Ô | Trạng thái | Nghĩa |
 |---|---|---|
@@ -18,7 +18,7 @@ Cập nhật lần cuối: **28/12/2026** · Theo `docs/Plan.md` **phiên bản 
 |---|---|
 | 🟨 **Claude đang làm** | T1.01: phần còn lại của bộ biến màu |
 | ⏭️ **Claude làm tiếp được ngay** | T1.09 mô-đun `casio-bridge` và trang thử nghiệm · chuẩn bị lô "tài khoản" cho T0.02 |
-| 🙋 **Đang chờ An Yênnn** | Duyệt kế hoạch phiên bản 2 (`docs/Plan.md` mục 11) · T0.01, T0.02, T0.04, T0.06, T0.07 |
+| 🙋 **Đang chờ An Yênnn** | T0.01, T0.02, T0.04, T0.06, T0.07 |
 | 🏁 **Mốc gần nhất** | 08/01/2027: kết thúc G0 (cần T0.01, T0.03, T0.04 và lô "tài khoản" của T0.02) |
 
 ### Tiến độ
