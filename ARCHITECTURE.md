@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Kiến trúc hệ thống
 
-Ngày 23/12/2026, cập nhật 24/12/2026 (An Yênnn duyệt A1–A8 và mức mất dữ liệu) · Người nhận: An Yênnn
+Ngày 23/12/2026, cập nhật 28/12/2026 (thêm Lịch và Diễn đàn; ra mắt cuối tháng 5/2027) · Người nhận: An Yênnn
 
 Tài liệu này cho biết hệ thống gồm những khối nào, mỗi khối làm gì và các khối nói chuyện với nhau ra sao. Dự án **chưa có mã nguồn**, nên đây là kiến trúc sẽ xây, không phải mô tả mã đang chạy.
 
@@ -27,25 +27,25 @@ BITEXEDU JOURNAL là tạp chí trực tuyến để giáo viên viết và chia
 
 | Mốc cần đạt | Con số |
 |---|---|
-| Ra mắt | Cuối tháng 4/2027, đủ 9 phân hệ |
+| Ra mắt | Cuối tháng 5/2027, đủ 11 phân hệ (thêm Lịch và Diễn đàn, chốt 28/12/2026) |
 | Tài khoản giáo viên | 15.000 đến hết năm 2027 |
 | Tác giả lúc đầu | Khoảng 30 người |
 | Số bài sau 6 tháng | Khoảng 120 bài |
 | Lượt đọc | Từ 5.000 lượt/tháng vào tháng thứ 6 |
 
-Các con số này cho thấy dữ liệu không lớn. Phần nặng nhất là **gửi khoảng 15.000 email mỗi tuần**. Vì vậy hệ thống dùng một chương trình backend duy nhất, chia module bên trong, chạy trên một máy chủ.
+Các con số này cho thấy dữ liệu không lớn. Phần nặng nhất là **gửi khoảng 15.000 email mỗi tuần**. Thông báo sự kiện mới trên Lịch cũng chạm tới cả 15.000 tài khoản, nhưng chỉ ghi vào database, không gửi email. Vì vậy hệ thống dùng một chương trình backend duy nhất, chia module bên trong, chạy trên một máy chủ.
 
 ### 1.2 Người dùng
 
 | Trong sơ đồ | Vai trò | Làm gì | Dùng khu vực nào |
 |---|---|---|---|
-| **User** | Khách (giáo viên, học sinh) | Đọc, tìm, bấm thử, bình luận, thích, lưu bài. Không cần đăng nhập | Cổng đọc |
-| **User** | Giáo viên nhận tin | Như Khách, thêm email bài mới mỗi tuần theo môn và lớp đã chọn | Cổng đọc |
+| **User** | Khách (giáo viên, học sinh) | Đọc, tìm, bấm thử, bình luận, thích, lưu bài; xem Lịch, đọc Diễn đàn. Không cần đăng nhập | Cổng đọc |
+| **User** | Giáo viên nhận tin | Như Khách, thêm email bài mới mỗi tuần theo môn và lớp đã chọn; đăng bài, bình luận trên Diễn đàn; nhận thông báo sự kiện trong tài khoản | Cổng đọc |
 | **User** | Giáo viên tác giả | Viết bài và gửi duyệt. Admin phải duyệt quyền viết bài trước | Cổng đọc, Studio |
-| **Staff** | Biên tập viên, 3–5 người | Duyệt bài, góp ý, kiểm duyệt bình luận. Cũng viết được bài | Workspace |
+| **Staff** | Biên tập viên, 3–5 người | Duyệt bài, góp ý, kiểm duyệt bình luận; cập nhật Lịch, duyệt bài Diễn đàn. Cũng viết được bài | Workspace |
 | **Admin** | Nhân viên BITEX | Mọi quyền của Staff, thêm quản lý tài khoản, danh mục, cài đặt, gỡ bài | Workspace |
 
-Có hai bên không dùng website nhưng ảnh hưởng tới hệ thống: **IT** (vận hành máy chủ) và **người giữ mã giả lập** (đưa lệnh mới vào hai máy giả lập).
+Có hai bên không dùng website nhưng ảnh hưởng tới hệ thống: **IT** (vận hành máy chủ) và **người giữ mã bản giả lập gốc** (tạp chí dùng hai kho riêng của An Yênnn từ 28/12/2026, nhưng bản sửa lỗi vẫn lấy từ bản gốc).
 
 ### 1.3 Sơ đồ và các khối lớn
 
@@ -132,7 +132,7 @@ Bốn quy tắc về dữ liệu:
 
 ### 2.1 Module: làm gì và không làm gì
 
-Backend có 9 module nghiệp vụ, đúng theo 9 phân hệ **[Chốt]**, và một phần nền tảng dùng chung.
+Backend có 11 module nghiệp vụ, đúng theo 11 phân hệ **[Chốt]** (Lịch và Diễn đàn thêm ngày 28/12/2026), và một phần nền tảng dùng chung.
 
 | Module | Làm gì | Không làm gì |
 |---|---|---|
@@ -144,7 +144,9 @@ Backend có 9 module nghiệp vụ, đúng theo 9 phân hệ **[Chốt]**, và m
 | **6. Duyệt bài** | Hàng chờ, góp ý theo khối, quyết định, hạn duyệt, so sánh bản sửa, gỡ và khôi phục bài | Không sửa nội dung bài thay tác giả. Không chia Staff theo môn |
 | **7. Tương tác** | Bình luận, trả lời một tầng, báo cáo, kiểm duyệt, chặn, thích, lưu bài, lượt đọc | Không duyệt bình luận trước khi hiện. Không tin nhãn do trình duyệt gửi lên |
 | **8. Admin** | Tổng quan, báo cáo, xuất Excel (font Arial), nhật ký, cài đặt, ngày nghỉ lễ, từ cấm, điều khoản | Không ghi thẳng vào dữ liệu của module khác. Muốn khóa tài khoản thì gọi module Tài khoản |
-| **9. Thông báo** | Thông báo trong web, email kết quả, email tóm tắt buổi sáng, email tuần | Không SMS, Zalo, thông báo đẩy. Không quyết định khi nào có sự kiện, chỉ gửi khi được báo |
+| **9. Thông báo** | Thông báo trong web, email kết quả, email tóm tắt buổi sáng, email tuần; tạo thông báo theo lô cho 15.000 tài khoản | Không SMS, Zalo, thông báo đẩy. Không quyết định khi nào có sự kiện, chỉ gửi khi được báo. Không gửi email cho Lịch và Diễn đàn |
+| **10. Lịch** | Sự kiện (tạo, sửa, huỷ, xoá), trang Lịch công khai, phần "Đã diễn ra", danh sách ai đã nhận thông báo | Không qua duyệt. Không gửi email. Không giữ danh sách người đăng ký tham gia sự kiện (đường dẫn đăng ký trỏ ra ngoài) |
+| **11. Diễn đàn** | Chuyên mục, bài và phiên bản bài, hàng chờ duyệt với hạn 1 ngày làm việc, câu trả lời hay nhất | Không có khối CASIO. Không tự làm bình luận: gọi module Tương tác. Không tính vào chỉ số thành công |
 | **Nền tảng chung** | Kết nối database, outbox, kho tệp, giờ Việt Nam, ngày làm việc, chuẩn hoá chữ và số điện thoại, giới hạn tần suất | Không chứa luật nghiệp vụ của riêng module nào |
 
 Phần giao diện cũng có giới hạn rõ:
@@ -177,13 +179,17 @@ Các lời gọi chính giữa module:
 | Duyệt bài | Duyệt bài | Tài khoản | Lấy họ tên, trường, tỉnh để chụp lại vào bài |
 | Duyệt, gỡ, khôi phục | Duyệt bài | outbox | Báo tác giả, xoá đệm trang liên quan |
 | Bình luận mới | Tương tác | outbox | Báo tác giả (chỉ trong web) |
+| Tạo, đổi thời gian, huỷ sự kiện | Lịch | outbox | Tạo thông báo theo lô cho mọi tài khoản giáo viên Hoạt động, hoặc cho người đã nhận |
+| Gửi, duyệt, từ chối bài Diễn đàn | Diễn đàn | Tài khoản, outbox | Kiểm tra tài khoản Hoạt động; báo người đăng hoặc BTV trong web |
+| Bình luận trên bài Diễn đàn | Diễn đàn | Tương tác | Dùng chung lọc tự động, báo cáo, kiểm duyệt, hàng chờ bình luận **[Đề xuất]** |
+| Đăng ảnh vào bài Diễn đàn | Diễn đàn | Studio | Dùng chung phần tải và nén ảnh (bảng `media`) **[Đề xuất]** |
 | Admin xác nhận xoá tài khoản | Tài khoản | Studio, Duyệt bài | Xoá nháp và bài chưa đăng, giữ bài đã đăng |
 
 **Đổi trạng thái bài chỉ qua một hàm duy nhất**, đặt ở module Duyệt bài **[Chốt A2]**. Hàm này kiểm tra quyền, kiểm tra trạng thái hiện tại, ghi nhật ký và ghi outbox trong một giao dịch.
 
 ### 2.3 Database gồm những bảng nào
 
-Có 49 bảng: 47 bảng từ bản phân tích backend và 2 bảng thêm **[Chốt A3]**. Tên của 47 bảng đầu là **[Đề xuất]**. Chi tiết cột ở `docs/phan-tich-backend.md` mục 4.
+Có 55 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chốt A3]** và 6 bảng của Lịch, Diễn đàn (thêm 28/12/2026). Tên của 47 bảng đầu và 6 bảng mới là **[Đề xuất]**. Chi tiết cột ở `docs/phan-tich-backend.md` mục 4.
 
 **Tài khoản: 13 bảng** (module chủ: Tài khoản)
 
@@ -248,6 +254,24 @@ Có 49 bảng: 47 bảng từ bản phân tích backend và 2 bảng thêm **[Ch
 | `email_messages` | Từng email: trạng thái, số lần thử, lỗi |
 | `digest_runs`, `digest_deliveries`, `digest_clicks` | Đợt gửi email tuần, từng người nhận, từng lượt bấm |
 
+**Lịch: 2 bảng** (Lịch) **[Đề xuất]**
+
+| Bảng | Lưu gì |
+|---|---|
+| `events` | Sự kiện: tên, loại, thời gian, mô tả, địa điểm, đường dẫn đăng ký và tham gia, trạng thái (Bình thường, Đã huỷ) |
+| `event_notices` | Ai đã nhận thông báo sự kiện nào, để báo lại đúng người khi đổi thời gian hoặc huỷ |
+
+**Diễn đàn: 4 bảng** (Diễn đàn) **[Đề xuất]**
+
+| Bảng | Lưu gì |
+|---|---|
+| `forum_categories` | 6 chuyên mục theo môn và các chuyên mục chung do Admin tạo |
+| `forum_posts` | Mỗi bài một dòng: người đăng, chuyên mục, trạng thái, bản đang hiển thị, bản chờ duyệt, câu trả lời hay nhất |
+| `forum_revisions` | Tiêu đề, nội dung (chữ, ảnh, công thức), thời điểm gửi, hạn duyệt tính lúc gửi |
+| `forum_reviews` | Kết quả duyệt từng phiên bản, người duyệt, lý do từ chối hoặc gỡ |
+
+Bình luận Diễn đàn nằm trong bảng `comments` của module Tương tác, thêm cột trỏ tới `forum_posts` **[Đề xuất]**. Nhờ vậy bình luận ở hai nơi dùng chung lọc tự động, báo cáo, kiểm duyệt và hàng chờ. Ảnh của bài Diễn đàn nằm trong bảng `media`.
+
 **Quản trị: 2 bảng** (Admin): `audit_log` (nhật ký, chỉ thêm, không sửa, không xoá) và `settings` (tham số Admin chỉnh được).
 
 **Thêm 2 bảng [Chốt A3]**, vì tài liệu cần mà danh sách 47 bảng ban đầu chưa có:
@@ -261,7 +285,8 @@ Có 49 bảng: 47 bảng từ bản phân tích backend và 2 bảng thêm **[Ch
 - Một `users` có nhiều `articles`. Một `articles` có nhiều `article_revisions`.
 - `articles` trỏ tới hai phiên bản: bản đang hiển thị và bản đang soạn. Nhờ vậy bài đang sửa vẫn đọc được bản cũ.
 - `review_comments` gắn với phiên bản **và** mã khối, không gắn với vị trí chữ.
-- `comments` trỏ tới bình luận gốc, chỉ một tầng.
+- `comments` trỏ tới bình luận gốc, chỉ một tầng; mỗi bình luận thuộc một bài tạp chí hoặc một bài Diễn đàn.
+- Một `forum_posts` có nhiều `forum_revisions`, giống cách `articles` trỏ tới bản đang hiển thị và bản chờ duyệt.
 
 ### 2.4 API gồm những endpoint nào
 
@@ -274,7 +299,7 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | GET | `/public/home` | Dữ liệu trang chủ |
 | GET | `/public/articles/{id}` | Một bài đã xuất bản |
 | GET | `/public/articles/{id}/comments` ★ | Bình luận đang hiển thị của bài |
-| GET | `/public/listing?subject=&grade=&topic=&genre=` | Danh sách bài có lọc |
+| GET | `/public/listing?subject=&grade=&topic=&genre=&exam=` | Danh sách bài có lọc |
 | GET | `/public/authors/{id}` | Trang tác giả |
 | GET | `/public/community?period=&subject=&level=&province=` | Số liệu và bảng xếp hạng |
 | GET | `/public/search?q=` | Tìm kiếm |
@@ -282,6 +307,10 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | GET | `/public/taxonomy` | Cây chuyên đề |
 | GET | `/public/provinces` ★ | 34 tỉnh, dùng cho form đăng ký và bộ lọc |
 | GET | `/public/terms/current` ★ | Điều khoản hiện hành, dùng cho form đăng ký |
+| GET | `/public/events?loai=&da-dien-ra=` | Lịch: sự kiện sắp tới hoặc đã diễn ra |
+| GET | `/public/events/{id}` | Một sự kiện |
+| GET | `/public/forum?category=` | Danh sách bài Diễn đàn đang hiển thị |
+| GET | `/public/forum/{id}` | Một bài Diễn đàn, kèm bình luận và câu trả lời hay nhất |
 
 **Tài khoản**
 
@@ -336,6 +365,19 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | POST | `/articles/{id}/like` | Thích |
 | POST | `/views`, `/events` | Ghi lượt đọc; ghi thời gian đọc và lượt bấm thử |
 
+**Diễn đàn** (tài khoản đã đăng nhập)
+
+| Phương thức | Đường dẫn | Việc |
+|---|---|---|
+| GET | `/forum/mine` | Bài Diễn đàn của tôi, kể cả bài chờ duyệt, bị từ chối |
+| POST | `/forum` | Đăng bài |
+| PUT, DELETE | `/forum/{id}` | Sửa bài (bản sửa chờ duyệt), xoá bài của mình |
+| POST | `/forum/{id}/comments` | Bình luận, trả lời |
+| POST | `/forum/{id}/best-answer` | Đánh dấu, đổi hoặc bỏ câu trả lời hay nhất |
+| POST | `/forum/comments/{id}/owner-hide` | Người đăng ẩn tạm bình luận trên bài của mình |
+
+Đường dẫn `/events` ở trên là sự kiện người đọc, có sẵn từ trước. Để khỏi nhầm, sự kiện của Lịch dùng `/public/events` và `/admin/calendar` **[Đề xuất]**.
+
 **Quản trị** (tiền tố `/admin`)
 
 | Đường dẫn | Việc | Ai gọi được |
@@ -349,6 +391,9 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | `/audit` | Nhật ký hoạt động | Admin; Staff chỉ nhật ký bài và bình luận |
 | `/settings`, `/holidays`, `/terms` | Tham số, ngày nghỉ lễ, điều khoản | Admin |
 | `/banned-words` | Từ cấm | Admin; thêm Staff là **[Đề xuất]** |
+| `/calendar` | Tạo, sửa, huỷ, xoá sự kiện | Staff, Admin |
+| `/forum/queue`, `/forum/{rev}/decision`, `/forum/{id}/remove` | Hàng chờ bài Diễn đàn, duyệt, từ chối, gỡ | Staff, Admin |
+| `/forum/categories` | Chuyên mục Diễn đàn | Admin |
 
 **Đường dẫn trong email** (không cần đăng nhập, mã có chữ ký)
 
@@ -366,7 +411,7 @@ Backend kiểm tra theo **bốn lớp**, thiếu một lớp là từ chối:
 1. **Đăng nhập chưa?** Phiên lưu ở database, trình duyệt giữ cookie. Nhờ vậy khóa tài khoản có hiệu lực ngay **[Đề xuất]**.
 2. **Vai trò có quyền không?** Theo bảng dưới.
 3. **Trạng thái có cho phép không?** Theo hai trường trạng thái của tài khoản.
-4. **Có phải của mình không?** Tác giả chỉ sửa bài của mình, chỉ ẩn tạm bình luận trên bài của mình. Ảnh tự tải lên chỉ chèn được vào đúng bài đó.
+4. **Có phải của mình không?** Tác giả chỉ sửa bài của mình, chỉ ẩn tạm bình luận trên bài của mình. Ảnh tự tải lên chỉ chèn được vào đúng bài đó. Người đăng bài Diễn đàn chỉ sửa bài, ẩn tạm bình luận và chọn câu trả lời hay nhất trên bài của mình.
 
 **Quyền theo vai trò [Chốt]**
 
@@ -374,16 +419,20 @@ Backend kiểm tra theo **bốn lớp**, thiếu một lớp là từ chối:
 |---|---|---|---|---|---|
 | Đọc, tìm, bấm thử, In/PDF | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Bình luận, thích, lưu, báo cáo | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Xem Lịch, đọc Diễn đàn | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Đăng bài, bình luận trên Diễn đàn | | ✓ | ✓ | ✓ | ✓ |
+| Nhận thông báo sự kiện mới | | ✓ | ✓ | | |
 | Nhận email tuần | | ✓ | Nếu chọn môn, lớp | Nếu tự chọn | Nếu tự chọn |
 | Viết, gửi duyệt, sửa bài của mình | | | ✓ | ✓ | ✓ |
 | Ẩn tạm bình luận trên bài của mình | | | ✓ | ✓ | ✓ |
 | Duyệt, trả về, từ chối bài (kể cả bài của mình) | | | | ✓ | ✓ |
 | Kiểm duyệt bình luận, chặn thiết bị | | | | ✓ | ✓ |
 | Ghim bài nổi bật | | | | ✓ | ✓ |
+| Tạo, sửa, huỷ, xoá sự kiện; duyệt bài Diễn đàn | | | | ✓ | ✓ |
 | Xem báo cáo, nhật ký | | | | Một phần | ✓ |
 | Gỡ, khôi phục bài | | | | | ✓ |
 | Duyệt quyền viết bài, khóa, xác nhận xoá tài khoản | | | | | ✓ |
-| Vai trò, danh mục, kho ảnh, cài đặt | | | | | ✓ |
+| Vai trò, danh mục, kho ảnh, chuyên mục Diễn đàn, cài đặt | | | | | ✓ |
 
 Staff xem và xuất được báo cáo Duyệt bài, Nội dung, Người đọc, Bình luận; chỉ xem báo cáo Mục tiêu. Staff **không** xem báo cáo Giáo viên và nhật ký quản trị.
 
@@ -396,6 +445,8 @@ Staff xem và xuất được báo cáo Duyệt bài, Nội dung, Người đọ
 | Hoạt động, đã được duyệt quyền viết bài | ✓ | ✓ | ✓ |
 | Tạm khóa hoặc đã xoá | | | |
 
+Đăng bài, bình luận Diễn đàn chỉ cần tài khoản Hoạt động, không phụ thuộc quyền viết bài.
+
 Staff và Admin đang hoạt động luôn soạn và gửi duyệt được.
 
 ---
@@ -404,12 +455,12 @@ Staff và Admin đang hoạt động luôn soạn và gửi duyệt được.
 
 Năm điểm này do Claude chọn theo hai tiêu chí: khả năng xảy ra và mức ảnh hưởng tới người dùng. Rủi ro về tiến độ nằm ở `docs/Plan.md` mục 7.
 
-### Rủi ro 1. Khối CASIO phụ thuộc giả lập bên ngoài
+### Rủi ro 1. Khối CASIO phụ thuộc hai máy giả lập
 
-- **Vì sao dễ hỏng:** tạp chí không giữ mã giả lập. Kiểm tra lại ngày 23/12/2026: máy 880BTG PLUS vẫn cấm nhúng khung, và cả hai máy chưa khai báo tên miền nào được phép kết nối. Lệnh `keylog` và `screenshot` chưa có. Người giữ mã chưa hẹn ngày xong.
+- **Vì sao dễ hỏng:** hai máy chạy ở địa chỉ riêng, ngoài mã nguồn tạp chí. Từ 28/12/2026 tạp chí dùng hai kho giả lập của An Yênnn, đã có đủ lệnh; nhưng hai máy chưa có địa chỉ thật (M27), và quên khai báo tên miền khi đóng gói thì máy im lặng.
 - **Dấu hiệu:** khung giả lập trống, hoặc gửi `hello` mà không có trả lời. Giả lập im lặng, không báo lỗi.
 - **Phòng trước:**
-  - Gửi sớm bộ bàn giao và xin ngày hoàn thành trước 31/3/2027.
+  - Có địa chỉ thật cho hai máy trước 31/3/2027, rồi thử cả hai trên tên miền thật.
   - Chép bộ hình phím về máy chủ tạp chí **[Chốt]**, để bài đã đăng vẫn đọc được khi giả lập lỗi.
   - Chờ 3 giây không có trả lời thì báo rõ cho người dùng.
   - Kiểm tra tự động mỗi ngày xem hai máy còn nhúng được không **[Chốt A5]**.
@@ -484,4 +535,4 @@ Năm điểm này do Claude chọn theo hai tiêu chí: khả năng xảy ra và
 | Đăng ký tên miền `bitexedujournal.com` | An Yênnn | HTTPS, email, khai báo với giả lập |
 | Cấu hình máy chủ, chỗ sao lưu, đường quản trị, giấy phép AGPLv3 (M6) | IT | Khối Giám sát, rủi ro 5 |
 | Có gửi được 15.000 thư mỗi tuần không (M7) | IT | Máy chủ email, rủi ro 2 |
-| Ngày đưa lệnh mới vào giả lập (M27) | Người giữ mã giả lập | Khối CASIO, rủi ro 1 |
+| Địa chỉ đặt hai máy giả lập, quyền dùng mã nền (M27) | An Yênnn | Khối CASIO, rủi ro 1 |

@@ -1,11 +1,12 @@
 # BITEXEDU JOURNAL – Đặc tả hệ thống (Spec)
 
-Ngày 21/12/2026, cập nhật 22/12/2026 (chốt M9–M26) · Phiên bản 1 · Người nhận: An Yênnn · Bản để xem lại
+Ngày 21/12/2026, cập nhật 28/12/2026 (thêm Lịch và Diễn đàn; ra mắt cuối tháng 5/2027) · Phiên bản 1 · Người nhận: An Yênnn · Bản để xem lại
 
 Tài liệu này đặc tả **hệ thống phải làm gì**: chức năng, luồng nghiệp vụ, dữ liệu, quyền hạn, điều kiện và kết quả của từng thao tác. Tài liệu viết để đội lập trình, kiểm thử và thiết kế dùng chung một bản mô tả.
 
 **Căn cứ.** Đặc tả chỉ tổng hợp lại các tài liệu đã có trong repo, không thêm quyết định mới:
 - `docs/de-xuat-tong-quan.html`: **nguồn sự thật**. Nếu tài liệu này khác tài liệu đề xuất thì theo tài liệu đề xuất.
+- `docs/mockup/`, bản "Titan đồng": giao diện An Yênnn chốt 27/12/2026. Bố cục, cách trình bày và thao tác xem ở mockup; quy tắc nghiệp vụ theo đặc tả này (mục 10.8).
 - `docs/intent.md`: ý định sản phẩm (rà soát 21/12/2026).
 - `docs/phan-tich-frontend.md` (15/12/2026), `docs/phan-tich-backend.md` (16/12/2026).
 - `docs/dieu-khoan-dang-ky-v1.md`: bản nháp điều khoản.
@@ -27,6 +28,7 @@ Tài liệu này đặc tả **hệ thống phải làm gì**: chức năng, lu�
 | ST | Studio soạn bài | AD | Admin Dashboard |
 | CA | Khối CASIO | TB | Thông báo |
 | PL | Phân loại | QT | Quy tắc nghiệp vụ dùng chung |
+| LC | Lịch | DD | Diễn đàn |
 
 ---
 
@@ -58,7 +60,7 @@ BITEXEDU JOURNAL là tạp chí trực tuyến. Giáo viên viết và chia sẻ
 
 ### 1.2 Phạm vi ra mắt
 
-Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027, chốt 22/12/2026):
+Ra mắt **cuối tháng 5/2027**, đủ **11 phân hệ**: 9 phân hệ ban đầu cùng Lịch và Diễn đàn. Ngày ra mắt đổi từ tháng 6/2027 sang cuối tháng 4/2027 (chốt 22/12/2026), rồi lùi sang cuối tháng 5/2027 khi thêm hai phân hệ, cùng với việc thêm 2 người lập trình (chốt 28/12/2026):
 
 | # | Phân hệ | Chức năng chính |
 |---|---|---|
@@ -69,8 +71,10 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 | 5 | Phân loại | Cây chuyên đề 281 mục lá, thể loại, thẻ, kho ảnh bìa, thư viện hình minh họa |
 | 6 | Duyệt bài | Hàng chờ, góp ý theo đoạn, trả về, từ chối, duyệt lại bản sửa, lịch sử phiên bản |
 | 7 | Tương tác | Bình luận, thích, lưu bài, chia sẻ, báo cáo bình luận |
-| 8 | Admin Dashboard | Báo cáo, ba hàng chờ, người dùng, danh mục, kho ảnh, thư viện hình, nhật ký, cài đặt |
-| 9 | Thông báo | Trong web và email; email tóm tắt buổi sáng cho nhân viên; email tuần cho người nhận tin |
+| 8 | Admin Dashboard | Báo cáo, bốn hàng chờ (tài khoản, bài, bài Diễn đàn, bình luận), người dùng, danh mục, kho ảnh, thư viện hình, Lịch, chuyên mục Diễn đàn, nhật ký, cài đặt |
+| 9 | Thông báo | Trong web và email; email tóm tắt buổi sáng cho nhân viên; email tuần cho người nhận tin. Lịch và Diễn đàn chỉ thông báo trong tài khoản |
+| 10 | Lịch | Lịch thi, tập huấn, sự kiện của BITEXEDU do Admin, BTV cập nhật; ai cũng xem; báo sự kiện mới trong tài khoản (mục 6.9) |
+| 11 | Diễn đàn | Hỏi đáp, trao đổi giữa các thành viên; bài qua duyệt, bình luận hiện ngay; khách chỉ đọc (mục 6.10) |
 
 **Ngoài phạm vi ra mắt:**
 - Chế độ tối (làm sau ra mắt; khai báo sẵn biến màu).
@@ -84,13 +88,15 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 
 | Khu vực | Màn hình | Ai dùng | Thiết bị |
 |---|---|---|---|
-| Cổng đọc (Next.js) | Trang chủ (có bài nổi bật được ghim), môn, lớp, chuyên đề, bài, tác giả, Cộng đồng, tìm kiếm, lưu trữ theo tháng, bài đã lưu, bản In/PDF, trang "Bài đã được gỡ", hướng dẫn cài ứng dụng trên iPhone | Mọi người | Điện thoại, máy tính bảng, máy tính |
+| Cổng đọc (Next.js) | Trang chủ (có bài nổi bật được ghim), môn, lớp, chuyên đề, bài, tác giả, Cộng đồng, tìm kiếm, lưu trữ theo tháng, bài đã lưu, bản In/PDF, trang "Bài đã được gỡ", hướng dẫn cài ứng dụng trên iPhone, Lịch, Diễn đàn (đăng bài và bình luận Diễn đàn cần đăng nhập) | Mọi người | Điện thoại, máy tính bảng, máy tính |
 | Tài khoản | Đăng ký hai nhánh (Nhận tin, Viết bài), đăng nhập, quên mật khẩu, đặt lại mật khẩu, hồ sơ, nâng lên tác giả, đổi môn và lớp quan tâm, đổi mật khẩu, xoá tài khoản, thông báo trong web | Giáo viên nhận tin, giáo viên tác giả, nhân viên | Mọi thiết bị **[Đề xuất]** |
 | Studio (React) | Bài của tôi (lọc theo trạng thái), trình soạn thảo, khung giả lập, khung hình minh họa, kho ảnh bìa, bảng thông tin bài, xem trước, kiểm tra trước khi gửi | Giáo viên đã xin quyền viết bài, BTV, Admin | Máy tính, máy tính bảng nằm ngang. Điện thoại: chỉ Bài của tôi và đọc góp ý |
-| Biên tập và Admin (React) | Hàng chờ bài (xem trước, so sánh bản cũ, góp ý theo đoạn, ghim bài nổi bật), hàng chờ bình luận, hàng chờ tài khoản, người dùng, danh mục, kho ảnh bìa, thư viện hình, báo cáo, nhật ký, cài đặt, ngày nghỉ lễ, từ cấm, phiên bản điều khoản | BTV (một phần, mục 8.3), Admin | Máy tính **[Đề xuất]** |
+| Biên tập và Admin (React) | Hàng chờ bài (xem trước, so sánh bản cũ, góp ý theo đoạn, ghim bài nổi bật), hàng chờ bình luận, hàng chờ tài khoản, hàng chờ bài Diễn đàn, Lịch, chuyên mục Diễn đàn, người dùng, danh mục, kho ảnh bìa, thư viện hình, báo cáo, nhật ký, cài đặt, ngày nghỉ lễ, từ cấm, phiên bản điều khoản | BTV (một phần, mục 8.3), Admin | Máy tính **[Đề xuất]** |
 
-**Thanh đầu trang:** logo · Toán · Vật lý · Hóa học · Sinh học · KHTN · Khác · Lớp · Chuyên đề · Tìm kiếm · Đăng ký · Đăng nhập.
-- **[Đề xuất]** Trên điện thoại, các mục môn, Lớp, Chuyên đề gộp vào nút menu; Tìm kiếm và Đăng nhập vẫn hiện.
+**Thanh đầu trang** (chốt 27/12/2026): logo · Toán · Vật lý · Hóa học · Sinh học · KHTN · Khác · Lớp · Tìm kiếm · Đăng ký · Đăng nhập. Không có mục Chuyên đề: người đọc chọn chuyên đề trong khung lọc, sau khi chọn môn và lớp (CD-02).
+- Trên điện thoại, các mục môn và Lớp gộp vào nút **"Chủ đề"**; Tìm kiếm và Đăng nhập vẫn hiện.
+- Khi đã đăng nhập, Đăng ký và Đăng nhập thay bằng chuông thông báo (có số chưa đọc) và menu tài khoản.
+- **[Đề xuất]** Thêm **Lịch** và **Diễn đàn** vào thanh đầu trang, sau mục Lớp; trên điện thoại đưa vào menu. Vị trí chốt khi duyệt mockup Lịch, Diễn đàn (Plan T1.14).
 
 ### 1.4 Ràng buộc chung
 
@@ -102,9 +108,9 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 | QT-04 | Cấp học: Tiểu học, THCS, THPT. Môn: Toán, Vật lý, Hóa học, Sinh học, KHTN, Khác. Tỉnh thành: 34 đơn vị hành chính cấp tỉnh từ 01/7/2025. |
 | QT-05 | Số điện thoại và email **không bao giờ** hiển thị ở trang công khai. |
 | QT-06 | Kênh thông báo: trong web và email. Không SMS, Zalo, thông báo đẩy. |
-| QT-07 | Không chặn sao chép bằng kỹ thuật. Cuối bài có dòng nhắc bản quyền. Vẫn cho In/PDF, tải keylog, tải ảnh màn hình, sao chép công thức. |
+| QT-07 | Không chặn sao chép bằng kỹ thuật. Chân trang có dòng "Bài đã xuất bản thuộc BITEX." Vẫn cho In/PDF, sao chép công thức. Không có nút tải keylog và tải ảnh màn hình ở mọi nơi, kể cả Studio (chốt 27/12/2026). |
 | QT-08 | Ngày làm việc không tính thứ Bảy, Chủ nhật và ngày nghỉ lễ do Admin khai báo. |
-| QT-09 | Nhận diện: tên BITEXEDU JOURNAL, logo BITEX EDU (không chỉnh logo), bộ màu "Đỏ son tạp chí", font theo mục 10.6. Ra mắt chỉ có giao diện sáng. |
+| QT-09 | Nhận diện: tên BITEXEDU JOURNAL, logo BITEX EDU (không chỉnh logo), bộ màu "Titan đồng", font theo mục 10.6. Ra mắt chỉ có giao diện sáng. |
 | QT-10 | Tạp chí không sửa trực tiếp mã máy tính giả lập. |
 
 ---
@@ -121,7 +127,7 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 | Biên tập viên (BTV) | 3–5 nhân viên BITEX, duyệt chung mọi môn | **[Đề xuất]** Admin tạo hoặc cấp vai trò; không đăng ký qua form công khai |
 | Admin | Nhân viên BITEX, có mọi quyền của BTV và thêm quyền quản trị | **[Đề xuất]** Như BTV |
 | Hệ thống (việc nền) | Gửi email, nén ảnh, tính quá hạn, dọn tệp | Không phải người |
-| Người giữ mã giả lập | Ngoài website. Nhận bản bổ sung lệnh và phát hành giả lập | Không có tài khoản |
+| Người giữ mã bản giả lập gốc | Ngoài website. Không còn phải phát hành gì cho tạp chí (28/12/2026); bản sửa lỗi mới ở bản gốc phải được chép sang hai kho của An Yênnn | Không có tài khoản |
 | IT | Vận hành máy chủ | Không dùng giao diện tạp chí |
 
 ### 2.2 Ma trận quyền theo vai trò
@@ -132,7 +138,10 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 |---|---|---|---|---|---|
 | Đọc bài đã xuất bản, tìm kiếm, lọc | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Bình luận, thích, lưu bài, chia sẻ, báo cáo bình luận | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Bấm thử, tải keylog, tải ảnh màn hình, In/PDF | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Bấm thử, In/PDF | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Xem Lịch, đọc Diễn đàn | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Nhận thông báo sự kiện mới trong tài khoản | | ✓ | ✓ | | |
+| Đăng bài, bình luận trên Diễn đàn | | ✓ | ✓ | ✓ | ✓ |
 | Nhận email tóm tắt bài mới mỗi tuần | | ✓ | ✓ nếu chọn môn, lớp | Nếu tự chọn | Nếu tự chọn |
 | Viết bài, gửi duyệt, sửa bài của mình | | | ✓ (gửi duyệt cần quyền viết bài Đã duyệt) | ✓ | ✓ |
 | Có trang tác giả | | | ✓ | ✓ | ✓ |
@@ -140,10 +149,13 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 | Ẩn tạm bình luận trên bài của mình | | | ✓ | ✓ | ✓ |
 | Duyệt, trả về, từ chối bài (kể cả tự duyệt bài của mình) | | | | ✓ | ✓ |
 | Kiểm duyệt bình luận, chặn thiết bị hoặc IP | | | | ✓ | ✓ |
+| Tạo, sửa, huỷ, xoá sự kiện trên Lịch | | | | ✓ | ✓ |
+| Duyệt, từ chối bài Diễn đàn | | | | ✓ | ✓ |
 | Gỡ bài đã xuất bản, khôi phục bài đã gỡ | | | | | ✓ |
 | Ghim bài nổi bật trên trang chủ | | | | ✓ | ✓ |
 | Duyệt tài khoản tác giả, tạm khóa, xác nhận xoá tài khoản | | | | | ✓ |
 | Quản lý danh mục, người dùng, vai trò | | | | | ✓ |
+| Quản lý chuyên mục Diễn đàn | | | | | ✓ |
 | Quản lý kho ảnh bìa, thư viện hình, đưa ảnh giáo viên vào kho chung | | | | | ✓ |
 | Cài đặt (tham số, ngày nghỉ lễ, từ cấm, phiên bản điều khoản) | | | | | ✓ |
 | Xem báo cáo | | | | Một phần (mục 8.3) | ✓ |
@@ -156,6 +168,7 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 | QT-11 | Giáo viên chỉ xem, sửa, gửi duyệt, rút bài **của mình**. |
 | QT-12 | Giáo viên chỉ ẩn tạm bình luận trên **bài của mình**. |
 | QT-13 | Ảnh giáo viên tự tải lên chỉ chèn được vào **đúng bài** đã tải ảnh, cho đến khi Admin đưa ảnh vào kho chung. |
+| QT-28 | Người đăng bài Diễn đàn chỉ sửa, xoá **bài Diễn đàn của mình**, và chỉ ẩn tạm bình luận, chọn câu trả lời hay nhất trên bài đó. |
 | QT-14 | Mọi kiểm tra quyền thực hiện ở máy chủ, không chỉ ở giao diện. **[Đề xuất]** Không dựa vào lớp dựng trang (Next.js) để kiểm tra quyền. |
 
 ### 2.4 Ảnh hưởng của trạng thái tài khoản lên quyền
@@ -170,6 +183,8 @@ Tách hai trường: **trạng thái tài khoản** và **trạng thái quyền 
 | Quyền viết bài: Đã duyệt | ✓ | ✓ | ✓ | ✓ nếu chọn | ✓ | Hiển thị |
 | Tài khoản Tạm khóa | Không; mọi phiên bị huỷ | | | **[Đề xuất]** Không | Không | Vẫn hiển thị |
 | Tài khoản Đã xoá | Không | | | Không | Không | Vẫn hiển thị kèm tên tác giả |
+
+Đăng bài và bình luận Diễn đàn: mọi tài khoản Hoạt động, không phụ thuộc quyền viết bài. Tài khoản Tạm khóa và Đã xoá thì không.
 
 ---
 
@@ -222,8 +237,9 @@ Mục này mô tả **dữ liệu nghiệp vụ** hệ thống phải lưu. Tên
 | Cấp học | Nhiều; **tự điền từ khối dạy** (1–5 → Tiểu học, 6–9 → THCS, 10–12 → THPT), không nhập riêng | Không hiện riêng; chỉ dùng cho bộ lọc trang Cộng đồng |
 | Khối dạy | Nhiều | Có |
 | Môn | Nhiều | Có |
+| Ảnh tác giả | Một, không bắt buộc; không có thì dùng ảnh mặc định | Có |
 
-Thông tin công khai của tác giả gồm: họ tên, trường, tỉnh thành, môn, khối dạy và số bài đã đăng (điều khoản Điều 4).
+Thông tin công khai của tác giả gồm: họ tên, ảnh tác giả (nếu có, chốt 27/12/2026), trường, tỉnh thành, môn, khối dạy và số bài đã đăng (điều khoản Điều 4).
 
 **Đăng ký nhận tin**
 
@@ -285,8 +301,9 @@ Một bài có nhiều phiên bản. Người đọc luôn thấy **phiên bản
 | Cấp học | Một |
 | Lớp | Nhiều, thuộc cấp học đã chọn |
 | Môn | Một |
-| Chuyên đề | Ít nhất một khi gửi duyệt; thuộc đúng môn và một trong các lớp đã chọn |
+| Chuyên đề | Ít nhất một khi gửi duyệt (thể loại Đề và lời giải dùng Loại đề thay cho Chuyên đề); thuộc đúng môn và một trong các lớp đã chọn |
 | Thể loại | Một |
+| Loại đề | Nhiều, chỉ dùng cho thể loại Đề và lời giải và thay cho Chuyên đề (PL-04) (chốt 27/12/2026) |
 | Thẻ | Nhiều, tự do |
 | Ảnh bìa | Mã ảnh và vùng cắt |
 | Phần mềm | Tên, phiên bản. Chỉ nhận khi thể loại là Ứng dụng phần mềm; không bắt buộc |
@@ -308,7 +325,7 @@ Nội dung lưu dạng dữ liệu có cấu trúc (**[Đề xuất]** JSON theo
 |---|---|---|
 | Đoạn văn, tiêu đề, bảng, hộp ghi nhớ | Chữ và định dạng | **[Đề xuất]** Chỉ định dạng cho phép; liên kết chỉ `http`, `https` |
 | Công thức | Mã LaTeX | **[Đề xuất]** Không nhận lệnh nguy hiểm (liên kết `javascript:`) |
-| Khối CASIO | Đời máy, keylog, ảnh LCD, chú thích, kết quả | Mục 6.4 |
+| Khối CASIO | Đời máy, keylog (chia nhóm có tên việc), số lượt và số bước, ảnh LCD (một ảnh kết quả hoặc ảnh sau từng phím), chú thích, kết quả | Mục 6.4 |
 | Ảnh | Mã tệp | Tệp thuộc bài này hoặc thuộc kho chung (QT-13) |
 | Hình minh họa | Mã hình, kiểu (nét đen trắng hoặc màu phẳng), lớp chú thích | Hình đã được duyệt vào thư viện. **[Đề xuất]** Tọa độ chú thích trong khoảng 0–1 |
 | Video tải lên | Mã tệp | Tối đa 20MB |
@@ -349,10 +366,22 @@ Nội dung lưu dạng dữ liệu có cấu trúc (**[Đề xuất]** JSON theo
 | Tình huống | Giữ | Xoá |
 |---|---|---|
 | Xoá tài khoản chưa có bài xuất bản và chưa từng xin quyền viết bài | Không có gì cần giữ | Toàn bộ tài khoản, xoá ngay khi giáo viên xác nhận, không qua Admin |
-| Xoá tài khoản khác | Bài đã xuất bản, kèm bản chụp tên tác giả, trường, tỉnh lúc xuất bản; ảnh tự tải lên đang nằm trong bài đã xuất bản (kể cả ảnh bìa), vẫn chỉ dùng cho bài đó; trang tác giả kèm dòng "Tác giả không còn hoạt động trên tạp chí"; ảnh đã vào kho chung | Số điện thoại, email, mật khẩu, phiên đăng nhập; nháp, bài bị từ chối, bài chờ duyệt, bài cần chỉnh sửa; ảnh tự tải lên không nằm trong bài đã xuất bản |
+| Xoá tài khoản khác | Bài đã xuất bản, kèm bản chụp tên tác giả, trường, tỉnh lúc xuất bản; ảnh tự tải lên đang nằm trong bài đã xuất bản (kể cả ảnh bìa), vẫn chỉ dùng cho bài đó; trang tác giả cùng ảnh tác giả (chốt 27/12/2026), kèm dòng "Tác giả không còn hoạt động trên tạp chí"; ảnh đã vào kho chung | Số điện thoại, email, mật khẩu, phiên đăng nhập; nháp, bài bị từ chối, bài chờ duyệt, bài cần chỉnh sửa; ảnh tự tải lên không nằm trong bài đã xuất bản (trừ ảnh tác giả) |
 | Bài đã xuất bản có bản sửa đang chờ khi xoá tài khoản | **[Đề xuất]** Bản đang hiển thị | **[Đề xuất]** Bản sửa |
 | Tệp không còn bài nào dùng | Tệp thuộc bài đã từng xuất bản (**[Đề xuất]**, vì phiên bản cũ còn trỏ tới) | **[Đề xuất]** Việc nền dọn sau 30 ngày |
 | IP của người bình luận | **[Đề xuất]** Bản băm có khóa | **[Đề xuất]** Không giữ IP gốc lâu dài |
+| Xoá tài khoản có bài, bình luận Diễn đàn đã hiện | Bài và bình luận đã hiện; tên người đăng kèm dòng "Thành viên không còn hoạt động" (chốt 28/12/2026) | **[Đề xuất]** Bài Diễn đàn đang chờ duyệt hoặc bị từ chối |
+
+### 4.9 Lịch và Diễn đàn
+
+| Dữ liệu | Trường chính |
+|---|---|
+| Sự kiện | Tên, thời gian, đường dẫn đăng ký, đường dẫn tham gia (nếu có); loại (Thi, Tập huấn, Sự kiện), mô tả ngắn, địa điểm nếu tổ chức trực tiếp; trạng thái (Bình thường, Đã huỷ); người tạo, thời điểm tạo và sửa. **[Đề xuất]** Thời gian kết thúc không bắt buộc. "Đã diễn ra" tính từ thời gian, không lưu thành trạng thái |
+| Thông báo sự kiện đã gửi | Sự kiện, tài khoản đã nhận. Dùng để báo lại đúng người khi đổi thời gian hoặc huỷ |
+| Chuyên mục Diễn đàn | Tên, loại (theo môn hoặc chung), môn (với chuyên mục theo môn), thứ tự, ẩn hay hiện. Có sẵn 6 chuyên mục theo 6 môn |
+| Bài Diễn đàn | Người đăng, chuyên mục, trạng thái (mục 5.6), bản đang hiển thị, bản đang chờ duyệt, câu trả lời hay nhất (một bình luận), thời điểm |
+| Phiên bản bài Diễn đàn | Tiêu đề, nội dung (chữ, ảnh, công thức; không có khối CASIO), thời điểm gửi, hạn duyệt (tính và lưu lúc gửi), kết quả, người duyệt, lý do từ chối. **[Đề xuất]** Tiêu đề ≤ 150 ký tự, nội dung ≤ 10.000 ký tự, tối đa 5 ảnh |
+| Bình luận Diễn đàn | **[Đề xuất]** Dùng chung dữ liệu bình luận ở mục 4.6, gắn với bài Diễn đàn thay cho bài tạp chí. Luôn có tài khoản, vì khách không bình luận trên Diễn đàn |
 
 ---
 
@@ -454,6 +483,27 @@ Ghi chú:
 
 Tài khoản chưa có bài xuất bản và chưa từng xin quyền viết bài không đi qua máy trạng thái này: xoá ngay (mục 5.1) (chốt 22/12/2026).
 
+### 5.6 Bài Diễn đàn
+
+| Trạng thái | Người đọc thấy |
+|---|---|
+| Chờ duyệt | Không (người đăng thấy trong mục bài của mình) |
+| Hiển thị | Có. Nếu có bản sửa đang chờ duyệt thì vẫn thấy bản cũ |
+| Từ chối | Không. Người đăng thấy lý do |
+| Đã gỡ **[Đề xuất]** | Không |
+
+| Từ | Sang | Ai | Điều kiện | Kết quả |
+|---|---|---|---|---|
+| (gửi) | Chờ duyệt | Giáo viên | Tài khoản Hoạt động | Hạn duyệt 1 ngày làm việc, tính và lưu lúc gửi (như QT-17). BTV, Admin nhận thông báo trong web |
+| (gửi) | Hiển thị | BTV, Admin | Bài của chính BTV, Admin | Hiện ngay. Nhật ký ghi rõ |
+| Chờ duyệt | Hiển thị | BTV, Admin | | Người đăng nhận thông báo trong tài khoản |
+| Chờ duyệt | Từ chối | BTV, Admin | **Bắt buộc lý do** | Người đăng nhận thông báo trong tài khoản, kèm lý do |
+| Từ chối | Chờ duyệt | Người đăng | **[Đề xuất]** Sửa rồi gửi lại; tính là một lần gửi mới | Hạn duyệt tính lại từ lúc gửi |
+| Hiển thị | Hiển thị, có bản sửa chờ duyệt | Người đăng | Sửa bài đã duyệt | Bản cũ vẫn hiện tới khi bản sửa được duyệt. **[Đề xuất]** Bản sửa bị từ chối thì bản cũ giữ nguyên |
+| Hiển thị | Đã gỡ | BTV, Admin | **[Đề xuất]** Ghi mã quy tắc Q1–Q5 | Bài không còn hiện. Người đăng nhận thông báo kèm lý do |
+| Chờ duyệt, Từ chối | (xoá hẳn) | Người đăng | **[Đề xuất]** | |
+| Hiển thị | (xoá hẳn) | Người đăng | **[Đề xuất]** Bài chưa có bình luận nào | |
+
 ---
 
 ## 6. Đặc tả chức năng theo phân hệ
@@ -466,18 +516,22 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 - **Ai:** mọi người.
 - **Nội dung:**
   - Thanh đầu trang (mục 1.3).
-  - Bài nổi bật: ảnh lớn, nhãn, tiêu đề, sa-pô, tác giả. BTV hoặc Admin ghim bài; không có bài ghim thì tự lấy bài xuất bản gần nhất (chốt 22/12/2026).
-  - 3 bài mới.
-  - Dải theo môn: Toán, Vật lý, Hóa học, Sinh và KHTN.
-  - Lưới bài mới nhất.
+  - Bài nổi bật: bài có khối CASIO thì máy tính chạy đúng chuỗi phím đã lưu trong bài; bài khác dùng ảnh bìa tĩnh; chuyển động nằm ở khung, không dựng riêng cho từng bài. Bài có nhiều khối CASIO thì chạy khối đầu tiên (chốt 27/12/2026). Kèm nhãn, tiêu đề, sa-pô, tác giả. BTV hoặc Admin ghim bài; không có bài ghim thì tự lấy bài xuất bản gần nhất (chốt 22/12/2026).
+  - Bài mới nhất.
+  - **Thư viện bài viết** (chốt 27/12/2026): sáu thẻ môn lật 3D. Mặt trước: hình minh họa và số bài. Mặt sau: số bài theo lớp và các chủ đề tiêu biểu.
   - Đọc nhiều tuần này. **[Đề xuất]** Tính theo lượt đọc (QT-20) của 7 ngày gần nhất.
   - Cộng đồng: số tác giả, số bài đã đăng, số giáo viên đã đăng ký; top 5 tác giả; nút "Xem toàn bộ" mở CD-07.
-  - Chuỗi chuyên đề, giới thiệu BITEXEDU JOURNAL, chân trang.
+  - Chuỗi chuyên đề.
+  - **Nhận tin tức bài viết** (chốt 27/12/2026): chọn môn, lớp bằng danh sách sổ xuống, nhập số điện thoại và email. Bấm Đăng ký thì sang trang đăng ký (TK-01), giữ nội dung đã nhập để bổ sung họ tên và mật khẩu.
+  - Chân trang: thông tin liên hệ, ba kênh Facebook, YouTube, TikTok, các đường dẫn phụ, dòng "Bài đã xuất bản thuộc BITEX." Chỉ hiện ở trang bạn đọc.
+- **Thẻ bài** ở mọi danh sách (chốt 27/12/2026): tiêu đề, họ tên và đơn vị của tác giả.
 - **Kết quả:** chỉ hiện bài Đã xuất bản (không gồm Đã gỡ).
 
 **CD-02 Trang môn, trang lớp, trang chuyên đề**
 - **Ai:** mọi người.
 - **Luồng:** người đọc mở trang theo môn, lớp hoặc chuyên đề; lọc thêm theo nhiều tiêu chí (môn, lớp, chuyên đề, thể loại **[Đề xuất]**).
+- **Khung lọc** (chốt 27/12/2026): lúc đầu chỉ có Môn và Lớp, dạng danh sách sổ xuống, chọn mục nào trước cũng được. Chọn đủ hai mục thì chuyên đề tương ứng mới hiện, kèm nhóm Đề và lời giải với các loại đề hợp lớp (PL-04). Một đề gắn nhiều loại thì có mặt ở từng loại.
+- **Danh sách** (chốt 27/12/2026): mỗi bài có hình bìa; hàng nút chuyên đề kèm số bài để lọc nhanh.
 - **Quy tắc:** bộ chọn cây chuyên đề chỉ hiện nhánh khớp môn, lớp đã chọn. **[Đề xuất]** Tìm chuyên đề có dấu hay không dấu đều được.
 - **Kết quả:** danh sách bài Đã xuất bản khớp bộ lọc. Chuyên đề Admin đã ẩn: **[Đề xuất]** trang vẫn mở được cho bài cũ.
 
@@ -485,9 +539,10 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 - **Ai:** mọi người.
 - **Điều kiện:** bài Đã xuất bản. Bài Đã gỡ: **[Đề xuất]** báo "Bài đã được gỡ", mã 410.
 - **Bố cục:**
-  - Máy tính: ba cột. Trái: tác giả, trường, tỉnh, môn, khối dạy, thẻ, tên phần mềm (bài Ứng dụng phần mềm), nút In/PDF. Giữa: thân bài. Phải: mục lục, bài cùng chuyên đề.
-  - **[Đề xuất]** Điện thoại: một cột; thông tin tác giả dưới tiêu đề; mục lục thu thành nút; bài cùng chuyên đề xuống cuối.
-- **Nội dung hiển thị:** phiên bản đang hiển thị; khối CASIO (CA-04, CA-05); công thức (**[Đề xuất]** nút "Sao chép LaTeX"); hình minh họa kèm lớp chú thích; video; bình luận (TT-01); nút thích, lưu, chia sẻ; dòng nhắc bản quyền cuối bài.
+  - Đầu bài (chốt 27/12/2026): số lượt xem, số bình luận (tính cả câu trả lời), số lượt thích.
+  - Máy tính: ba cột. Trái: ảnh tác giả (không có thì ảnh mặc định), tác giả, trường, tỉnh, môn, khối dạy, thẻ, tên phần mềm (bài Ứng dụng phần mềm), nút In/PDF. Giữa: thân bài. Phải: mục lục, khối Cùng chuyên đề (có hình từng bài và nút xem cả chuyên đề).
+  - Điện thoại: một cột; khối Cùng chuyên đề nằm ngay sau bài (chốt 27/12/2026).
+- **Nội dung hiển thị:** phiên bản đang hiển thị; khối CASIO (CA-04, CA-05); công thức (**[Đề xuất]** nút "Sao chép LaTeX"); hình minh họa kèm lớp chú thích; video; bình luận (TT-01), mục này mang tên **"Hỏi đáp"**; nút Thích, Lưu bài, Chia sẻ có biểu tượng. Dòng bản quyền "Bài đã xuất bản thuộc BITEX." ở chân trang; bỏ câu nhắc chia sẻ bằng đường dẫn (chốt 27/12/2026).
 - **Đường dẫn:** **[Đề xuất]** `/bai/{mã-số}-{tiêu-đề-không-dấu}`. Tìm bài theo mã số; phần chữ sai thì chuyển hướng 301. Đường dẫn đã chia sẻ không hỏng khi đổi tiêu đề.
 - **Thẻ chia sẻ:** tiêu đề, sa-pô, ảnh bìa (**[Đề xuất]** bản 1200 × 630).
 - **Kết quả:** ghi một lượt đọc theo TT-08.
@@ -510,8 +565,8 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 
 **CD-06 Trang tác giả**
 - **Ai:** mọi người.
-- **Nội dung:** họ tên, trường, tỉnh, môn, khối dạy, số bài đã đăng, danh sách bài Đã xuất bản.
-- **Tác giả đã xoá tài khoản:** giữ trang, liệt kê bài đã xuất bản, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
+- **Nội dung:** họ tên, ảnh tác giả, trường, tỉnh, môn, khối dạy, số bài đã đăng, danh sách bài Đã xuất bản, lọc được theo lớp. Bấm tên tác giả ở mọi nơi đều mở trang này (chốt 27/12/2026).
+- **Tác giả đã xoá tài khoản:** giữ trang và ảnh tác giả (chốt 27/12/2026), liệt kê bài đã xuất bản, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
 - **Tác giả bị tạm khóa:** trang vẫn mở, liệt kê bài đã xuất bản, **không** ghi tài khoản bị khóa (chốt 22/12/2026).
 - **Biên tập viên, Admin:** có trang tác giả như giáo viên (chốt 22/12/2026).
 - **Thông tin hiển thị:** trang tác giả hiện hồ sơ hiện tại; trang bài hiện bản chụp lúc xuất bản (mục 4.3).
@@ -536,7 +591,7 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 
 **CD-09 Chia sẻ đường dẫn**
 - **Ai:** mọi người. Không cần đăng nhập.
-- **Kết quả:** sao chép hoặc chia sẻ đường dẫn bài. Đây là cách dùng lại bài **duy nhất** được phép.
+- **Kết quả:** bấm Chia sẻ thì hiện đường dẫn bài để sao chép (chốt 27/12/2026). Đây là cách dùng lại bài **duy nhất** được phép.
 
 **CD-10 Cài như ứng dụng (PWA)**
 - **Ai:** mọi người dùng điện thoại.
@@ -609,6 +664,7 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 
 **TK-08 Xem, sửa hồ sơ; gửi duyệt lại**
 - **Ai:** người đã đăng nhập.
+- **Trang tài khoản của tác giả** (chốt 27/12/2026): thông tin cá nhân, cài đặt, thống kê số bài. Mở từ tên tác giả ở Studio hoặc menu tài khoản.
 - **Luồng:** xem hồ sơ (**[Đề xuất]** hiện cả email để tự kiểm tra); sửa họ tên, email, hồ sơ tác giả.
 - **Tài khoản bị từ chối quyền viết bài:** xem lý do → sửa hồ sơ → gửi duyệt lại → quyền viết bài về Chờ duyệt.
 - **Tác giả đã duyệt sửa hồ sơ** (chốt 22/12/2026): có hiệu lực ngay, không chờ duyệt lại. Nhật ký ghi lại; Admin thấy dòng "đã sửa hồ sơ" trong hàng chờ tài khoản để xem sau, sai thì tạm khóa. Bài đã xuất bản vẫn hiện bản chụp lúc xuất bản.
@@ -641,11 +697,12 @@ Studio dùng trên máy tính và máy tính bảng nằm ngang. Trên điện t
 
 **ST-01 Bài của tôi**
 - **Ai:** giáo viên có quyền viết bài khác "Chưa xin"; BTV; Admin.
+- **Giao diện** (chốt 27/12/2026): câu chào có họ tên, đơn vị công tác, chữ chạy một lần rồi đứng yên; tổng số bài và số bài theo từng trạng thái, bấm vào ô thì lọc theo trạng thái đó; lọc theo từ khóa, môn, lớp; mỗi bài có tag môn và lớp.
 - **Kết quả:** danh sách bài của mình, lọc theo trạng thái (Nháp, Chờ duyệt, Cần chỉnh sửa, Từ chối, Đã xuất bản, Đã gỡ). Bài đã xuất bản có bản sửa thì hiện cả hai trạng thái **[Đề xuất]**. Bài Từ chối có nút "Chép thành nháp mới"; bài Đã gỡ hiện lý do gỡ (chốt 22/12/2026).
 
 **ST-02 Tạo bài, chọn thể loại**
 - **Ai:** như ST-01. Tài khoản Chờ duyệt hoặc Từ chối quyền viết bài vẫn tạo được.
-- **Luồng:** tạo bài mới → chọn thể loại → Studio chèn sẵn tiêu đề các phần của mẫu.
+- **Luồng:** bấm "Viết bài mới" → chọn thể loại trong popup → vào thẳng trang viết bài (chốt 27/12/2026); Studio chèn sẵn tiêu đề các phần của mẫu.
 - **Mẫu bài (4 thể loại, 3 bố cục):**
 
 | Thể loại | Các phần | Phần "Các bước thực hiện" |
@@ -659,10 +716,11 @@ Studio dùng trên máy tính và máy tính bảng nằm ngang. Trên điện t
 - **Kết quả:** bài ở trạng thái Nháp.
 
 **ST-03 Soạn nội dung theo khối**
-- **Thanh công cụ:** Đoạn · Tiêu đề · Công thức · Máy tính · Ảnh · Hình minh họa · Video · Bảng · Hộp ghi nhớ.
+- **Thanh công cụ** (chốt 27/12/2026): Công thức · Máy tính · Ảnh · Hình minh họa · Video · Bảng · Hộp ghi nhớ. Không có nút Đoạn và nút Tiêu đề: tiêu đề các phần có sẵn theo thể loại (sửa, xoá được); sau mỗi khối chèn vào có sẵn một đoạn trống để viết tiếp.
+- **Khung bên phải** (chốt 27/12/2026): Máy tính, Thông tin bài, Góp ý dùng chung một khung.
 - **Công thức:** soạn bằng MathLive (thao tác giống MathType), hiển thị bằng KaTeX.
 - **Video:** tải lên tối đa 20MB, hoặc nhúng YouTube. Gợi ý dùng YouTube cho video dài.
-- **Bảng thông tin bài:** cấp học, lớp, môn, chuyên đề, thể loại, thẻ, sa-pô, ảnh bìa, ô Phần mềm (chỉ hiện khi thể loại là Ứng dụng phần mềm).
+- **Bảng thông tin bài:** cấp học, lớp, môn, chuyên đề (thể loại Đề và lời giải: loại đề, PL-04), thể loại, thẻ, sa-pô, ảnh bìa, ô Phần mềm (chỉ hiện khi thể loại là Ứng dụng phần mềm).
 - **Quy tắc:** mỗi khối có mã cố định (mục 4.4).
 
 **ST-04 Lưu nháp tự động**
@@ -707,10 +765,10 @@ Studio dùng trên máy tính và máy tính bảng nằm ngang. Trên điện t
 - **Điều kiện:**
   - Tài khoản Hoạt động; quyền viết bài Đã duyệt (BTV, Admin luôn được).
   - Bài ở trạng thái Nháp hoặc Cần chỉnh sửa.
-  - Có đủ: tiêu đề (≤ 120 ký tự), sa-pô (≤ 300 ký tự), cấp học, lớp, môn, ít nhất một chuyên đề, thể loại, ảnh bìa.
+  - Có đủ: tiêu đề (≤ 120 ký tự), sa-pô (≤ 300 ký tự), cấp học, lớp, môn, ít nhất một chuyên đề (thể loại Đề và lời giải: ít nhất một loại đề), thể loại, ảnh bìa.
   - Phân loại đúng các ràng buộc ở PL-01. Máy chủ kiểm tra lại, không chỉ giao diện.
   - Ô Phần mềm không bắt buộc.
-- **Luồng:** bấm Gửi duyệt → hệ thống hiện danh sách điều kiện còn thiếu → đủ thì gửi.
+- **Luồng:** bấm Gửi duyệt → hệ thống hiện danh sách điều kiện còn thiếu, mỗi mục có nút Sửa đưa thẳng tới ô đó (chốt 27/12/2026) → đủ thì gửi.
 - **Ngoại lệ:** thiếu điều kiện thì không gửi, chỉ ra từng mục thiếu. Quyền viết bài chưa duyệt thì báo lý do.
 - **Kết quả:** bài sang Chờ duyệt (mục 5.2).
 
@@ -748,7 +806,7 @@ Studio dùng trên máy tính và máy tính bảng nằm ngang. Trên điện t
 - fx-580VN X: https://bitex-calculator-beta.netlify.app/
 - fx-880BTG PLUS: https://fx880btgplus.netlify.app/
 
-Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage` qua `bridge.js`. Giả lập hiện có 3 lệnh `hello`, `export`, `highlight`. Đã chọn **phương án C**: phía tạp chí viết thêm lệnh `keylog`, `screenshot` và sự kiện `keylog-changed`, rồi gửi người giữ mã đưa vào. Người giữ mã đưa lệnh mới vào giả lập hiện có, không ra phiên bản riêng (chốt 22/12/2026). Cam kết thời gian hiện có là trước tháng 6/2027; ra mắt cuối tháng 4/2027 nên cần ngày cụ thể (**[Mở]** M27). Khi ra mắt không có phương án dự phòng.
+Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage` qua `bridge.js`. An Yênnn chốt 28/12/2026: tạp chí dùng hai kho giả lập riêng của An Yênnn, `580vnx` và `880btgplus`, thay cho phương án C (gửi lệnh cho người giữ mã bản gốc). Hai kho có đủ `hello`, `export`, `highlight`, `keylog`, `screenshot` và sự kiện `keylog-changed` (đã ở `main` của hai kho từ 28/12/2026). Hai máy phải được đặt lên mạng tại một địa chỉ riêng trước khi thí điểm (**[Mở]** M27). Khi ra mắt không có phương án dự phòng.
 
 **CA-01 Mở giả lập trong Studio**
 - **Ai:** người đang soạn bài.
@@ -762,10 +820,13 @@ Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage`
 
 **CA-02 Chèn keylog, ảnh màn hình, khối CASIO**
 - **Luồng:** bấm một trong ba nút: Chèn keylog, Chèn ảnh màn hình, Chèn khối CASIO (cả hai). Khối chèn vào vị trí con trỏ.
+- **Bài nhiều bước** (chốt 27/12/2026):
+  - Chèn xong một bước thì keylog tự sang bước mới, máy giữ nguyên màn hình. Khối tự đánh số bước.
+  - "Làm lại từ đầu" đưa máy về ban đầu và mở một lượt đánh số mới, dùng khi sang bài toán khác.
 - **Kết quả:**
   - Keylog lưu dạng JSON, không lưu dạng ảnh.
   - **[Đề xuất]** Ảnh màn hình (PNG từ lệnh `screenshot`) được tải lên máy chủ thành tệp riêng, không để chuỗi base64 trong nội dung bài.
-- **Dữ liệu một khối [Đề xuất]:** đời máy; danh sách phím (bước, tên phím, nhãn, chế độ, phím bổ trợ); mã ảnh LCD; chú thích; kết quả; phiên bản bộ hình phím.
+- **Dữ liệu một khối [Đề xuất]:** đời máy; số lượt, số bước trong lượt; danh sách phím (bước, tên phím, nhãn, chế độ, phím bổ trợ), chia nhóm có tên việc; mã ảnh LCD kết quả; mã ảnh LCD sau từng phím (nếu có); chú thích; kết quả; phiên bản bộ hình phím.
 - **Máy chủ kiểm tra [Đề xuất]:**
   - Đời máy là một trong hai máy.
   - Tên phím chỉ gồm chữ thường, số, dấu gạch ngang (điều kiện của lệnh `highlight`).
@@ -780,23 +841,28 @@ Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage`
 - **Quy tắc:** chuỗi phím vẽ bằng bộ hình phím của giả lập đã **chép về máy chủ tạp chí**. **[Đề xuất]** Bộ hình phím lưu theo phiên bản; giả lập đổi hình phím thì chép thêm bộ mới, không ghi đè, để bài cũ hiển thị như lúc được duyệt.
 - **Kết quả:** chuỗi phím hiển thị đúng **kể cả khi trang giả lập bên ngoài không truy cập được**.
 
+- **Ba mức trình bày theo dữ liệu của bài** (chốt 27/12/2026):
+  - Có chuỗi phím và ảnh sau mỗi phím: phát lại từng phím, màn hình đổi theo.
+  - Có chuỗi phím và một ảnh kết quả: phát lại từng phím, màn hình hiện kết quả khi bấm xong.
+  - Chỉ có ảnh chụp: hiện ảnh, không có nút chạy và nút Bấm thử.
+- Phát lại từ dữ liệu keylog, không phải video.
+
 **CA-05 Bấm thử**
 - **Ai:** mọi người.
 - **Luồng:**
   1. Người đọc bấm "Bấm thử trên giả lập". **[Đề xuất]** Chỉ nạp khung giả lập lúc này.
-  2. Trang gửi `highlight` với chuỗi phím của khối.
+  2. Trang gửi `highlight` với chuỗi phím của khối. Khối là bước 2 trở đi thì dẫn từ bước 1 của lượt đó (chốt 27/12/2026).
   3. Người đọc bấm đúng phím đang sáng thì chuyển sang phím kế tiếp.
   4. **[Đề xuất]** Ghi một lượt "Bấm thử" (TT-08).
 - **Ngoại lệ:**
   - So số phím `highlight` trả về với số phím trong keylog. Thiếu thì báo: "Một số phím chưa tô được, xem chuỗi phím trong bài". **Không âm thầm bỏ bước.**
-  - Máy 880BTG PLUS chỉ tô được tên phím có trong bảng `KEYMAP`; tên không có bị bỏ qua. Hiện bảng có 56 tên (46 phím và 10 chữ số, kiểm tra 15/12/2026); khi người giữ mã thêm 8 tên ở CA-07 thì có 64 tên.
+  - Máy 880BTG PLUS chỉ tô được tên phím có trong bảng `KEYMAP`; tên không có bị bỏ qua. Bảng có 64 tên từ 28/12/2026 (trước đó 56), phủ đủ 48 phím của máy, nên bài viết bằng máy 880 không còn thiếu phím. Bài viết bằng máy 880 mở trên máy 580 vẫn thiếu 8 phím riêng của máy 880.
   - Giả lập không phản hồi: **[Đề xuất]** báo như CA-01, chuỗi phím trong bài vẫn đọc được.
 
-**CA-06 Tải keylog và ảnh màn hình**
-- **Ai:** mọi người.
-- **Kết quả:** tải được keylog và ảnh màn hình của khối.
+**CA-06 Tải keylog và ảnh màn hình: đã bỏ** (chốt 27/12/2026)
+- Người đọc và tác giả đều không có nút tải keylog, tải ảnh màn hình. Mã CA-06 giữ lại để không đánh số lại các chức năng sau.
 
-**CA-07 Giao thức cổng kết nối (phương án C)**
+**CA-07 Giao thức cổng kết nối**
 
 ```
 trang → máy: { bitex: 'keylog', id }
@@ -811,17 +877,20 @@ máy → trang: { bitex: 'screenshot', id, ok: true,
 máy → trang: { bitex: 'keylog-changed', count }   (máy tự báo khi có phím mới)
 ```
 
-- Hai máy đang xuất JSON khác định dạng (kiểm tra 22/12/2026), nên lệnh `keylog` phải đổi cả hai về định dạng trên. `keys` chỉ ghi phím vật lý; SHIFT là một bước riêng, để so được với số phím `highlight` trả về.
-- Tám phím 880 chưa có trong `KEYMAP` giữ tên máy 880 (chốt 22/12/2026, cần người giữ mã đồng ý): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
-- Máy 880BTG PLUS đang cấm nhúng khung (`X-Frame-Options: DENY`, `frame-ancestors 'none'`); người giữ mã sẽ bỏ (chốt 22/12/2026).
-- Trường `key` phải trùng tên phím mà `highlight` nhận. Bộ tên dùng cho cả hai máy gồm **bộ tên phím của fx-580VN X** (ví dụ `cursor-left`, `delete`, `equals`) **cộng 8 tên phím 880** ở dòng trên, vì 8 phím này không có phím tương ứng trên máy 580. Người giữ mã thêm 8 tên này vào `KEYMAP` của máy 880 (làm rõ câu chữ 23/12/2026).
-- Origin được phép khai báo trong meta `bitex-export-origins` của cả hai máy. Người giữ mã khai báo `https://bitexedujournal.com` ở cả hai máy (chốt 22/12/2026).
-- **Bộ bàn giao cho người giữ mã:** bản mô tả thay đổi, tệp sửa đổi cho cả hai máy, trang thử nghiệm, danh sách phím 880 còn thiếu trong `KEYMAP`.
+- Hai máy trả lệnh `keylog` cùng định dạng trên. `keys` chỉ ghi phím vật lý; SHIFT (và ALPHA ở máy 580) là một bước riêng, để so được với số phím `highlight` trả về. Máy giữ 500 phím gần nhất; trường `omitted` cho biết số phím cũ đã bỏ, khác 0 thì Studio phải báo chuỗi không đầy đủ (**[Đề xuất]**).
+- Tám phím riêng của máy 880 giữ tên máy 880 (chốt 22/12/2026, đã thêm vào `KEYMAP` 28/12/2026): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
+- Nhúng khung: bản đóng gói của mỗi kho chỉ cho phép đúng các tên miền khai báo bằng biến `BITEX_EXPORT_ORIGINS`; máy 880 tự bỏ `X-Frame-Options: DENY` khi biến này có giá trị. Không khai báo thì cả hai máy cấm mọi trang nhúng.
+- Trường `key` phải trùng tên phím mà `highlight` nhận. Bộ tên dùng cho cả hai máy gồm **bộ tên phím của fx-580VN X** (ví dụ `cursor-left`, `delete`, `equals`) **cộng 8 tên phím 880** ở dòng trên, vì 8 phím này không có phím tương ứng trên máy 580.
+- Origin được phép nằm trong meta `bitex-export-origins` của cả hai máy, do lúc đóng gói ghi vào. Khi tên miền đã đăng ký, đóng gói cả hai máy với `https://bitexedujournal.com`.
+- `keylog-changed` chỉ gửi sau khi trang đã gửi ít nhất một lệnh (thường là `hello`), và gửi tới đúng tên miền đó. `count` là số phím đang giữ, bằng 0 khi người dùng bấm Xóa trong Nhật ký phím.
+- `screenshot` trả ảnh rộng 960 điểm ảnh, bốn góc vuông, con trỏ luôn hiện.
+- Máy nằm trong khung của trang được phép thì hai nút tải PNG, JSON của Nhật ký phím bị ẩn. Hai nút Sao chép cần khung có `allow="clipboard-write"`.
+- **Đặc tả chi tiết** nằm trong hai kho: `580vnx/emulator/docs/CONG-XUAT-DU-LIEU.md` và `880btgplus/docs/CONG-TRAO-DOI-DU-LIEU.md`. Trang thử nghiệm: task T1.09.
 - **[Đề xuất]** Phía trang kiểm tra origin của mọi tin nhắn nhận về; gom việc gửi lệnh, chờ, kiểm tra origin vào một mô-đun `casio-bridge`.
 
 **CA-08 Thống kê phím 880 chưa có trong `KEYMAP` [Đề xuất]**
 - **Ai:** Admin.
-- **Kết quả:** danh sách tên phím dùng trong bài máy 880 nhưng không có trong `KEYMAP`, kèm số bài dùng. Danh sách này làm phụ lục gửi người giữ mã.
+- **Kết quả:** danh sách tên phím dùng trong bài máy 880 nhưng không có trong `KEYMAP`, kèm số bài dùng. Từ 28/12/2026 `KEYMAP` phủ đủ 48 phím nên danh sách này dự kiến trống; chỉ còn để phát hiện khi giả lập đổi `KEYMAP`.
 
 ### 6.5 Phân loại
 
@@ -859,6 +928,12 @@ Một cây duy nhất: **Môn → Lớp → Nhóm → Chuyên đề**, 281 mục
 
 **PL-03 Tỉnh thành**
 - 34 đơn vị hành chính cấp tỉnh từ 01/7/2025, dùng trong hồ sơ tác giả, bộ lọc Cộng đồng, báo cáo. Danh sách ở `References/danh-sach-34-tinh-thanh.md`.
+
+**PL-04 Loại đề** (chốt 27/12/2026)
+- Dùng cho thể loại Đề và lời giải, **thay cho chuyên đề**. Chọn được nhiều.
+- Bảy loại: Kiểm tra Học kì 1 · Kiểm tra Học kì 2 · Tuyển sinh 10 · Tốt nghiệp THPT · Học sinh giỏi · Đánh giá năng lực · Khác.
+- Chỉ hiện loại hợp với lớp đã chọn: Tuyển sinh 10 chỉ có ở lớp 9; Tốt nghiệp THPT và Đánh giá năng lực chỉ có ở lớp 10–12. **[Đề xuất]** Máy chủ kiểm tra lại quy tắc này khi gửi duyệt.
+- Cổng đọc lọc theo loại đề ở CD-02.
 
 ### 6.6 Duyệt bài
 
@@ -976,7 +1051,8 @@ Mọi bài phải qua duyệt mới được xuất bản. BTV duyệt chung m�
 
 **AD-01 Trang tổng quan**
 - **Ai:** Admin; BTV xem một phần.
-- **Nội dung:** số bài chờ duyệt, tài khoản chờ, bình luận bị báo cáo, lượt xem tháng; biểu đồ bài theo tháng, môn, tỉnh; giáo viên hoạt động.
+- **Nội dung:** việc cần xử lý đứng đầu (số bài chờ duyệt, tài khoản chờ, bình luận bị báo cáo), lượt xem tháng; số thực so với mục tiêu; biểu đồ bài theo tháng, môn, tỉnh; giáo viên hoạt động.
+- **Theo từng tháng** (chốt 27/12/2026): số tác giả, số người đăng ký, số lượt đọc, cùng trục tháng. BTV chỉ thấy lượt đọc, vì không xem báo cáo Giáo viên (mục 8.3).
 
 **AD-02 Hàng chờ tài khoản**
 - **Ai:** Admin.
@@ -1045,6 +1121,106 @@ Mọi bài phải qua duyệt mới được xuất bản. BTV duyệt chung m�
 - **Kết quả:** đăng phiên bản mới; hệ thống gửi thông báo theo TK-11.
 - **[Mở]** M5: phiên bản 1 còn chờ thông tin liên hệ và ngày hiệu lực.
 
+**AD-13 Lịch:** xem LC-01. Admin và BTV dùng cùng màn hình.
+
+**AD-14 Chuyên mục Diễn đàn**
+- **Ai:** Admin.
+- **Phạm vi:** 6 chuyên mục theo môn có sẵn; Admin tạo, sửa, sắp xếp, ẩn các chuyên mục chung (ví dụ: Máy tính CASIO, Phần mềm dạy học, Hỏi đáp chung).
+- **[Đề xuất]** Không xoá được chuyên mục đang có bài, chỉ ẩn (như AD-04).
+- **Kết quả:** mọi thay đổi ghi nhật ký.
+
+---
+
+### 6.9 Lịch
+
+Thêm ngày 28/12/2026. Ý định ở `docs/intent.md` mục 7.10.
+
+**LC-01 Tạo, sửa, huỷ, xoá sự kiện**
+- **Ai:** Admin, BTV. Không cần qua duyệt.
+- **Dữ liệu vào:** theo mục 4.9. Bắt buộc: tên, thời gian, đường dẫn đăng ký. Đường dẫn tham gia có thì nhập.
+- **Kiểm tra [Đề xuất]:** đường dẫn phải bắt đầu bằng `https://`. Thời gian nhập theo giờ Việt Nam (QT-15).
+- **Huỷ:** sự kiện vẫn hiện trên Lịch với nhãn "Đã huỷ" **[Đề xuất]**, và người đã nhận thông báo được báo lại (LC-04).
+- **Xoá [Đề xuất]:** chỉ dùng khi tạo nhầm. Sự kiện đã báo cho giáo viên thì dùng Huỷ.
+- **Kết quả:** mọi thao tác ghi nhật ký.
+
+**LC-02 Trang Lịch**
+- **Ai:** mọi người, không cần đăng nhập, chỉ bằng đường dẫn của tạp chí.
+- **Nội dung:**
+  - Sự kiện sắp tới, xếp theo thời gian.
+  - Phần "Đã diễn ra": sự kiện đã qua, vẫn xem được. **[Đề xuất]** Mới nhất trước.
+  - Mỗi sự kiện hiện tên, loại, thời gian, địa điểm (nếu có), mô tả, nút mở đường dẫn đăng ký và đường dẫn tham gia (nếu có).
+  - **[Đề xuất]** Lọc theo loại sự kiện.
+- **Khách** thấy nút **"Đăng ký nhận tin"**. Bấm vào mở trang đăng ký tài khoản giáo viên nhận tin (TK-01). Người đã đăng nhập không thấy nút này (chốt 28/12/2026).
+
+**LC-03 Trang một sự kiện [Đề xuất]**
+- Mỗi sự kiện có đường dẫn riêng và thẻ chia sẻ như CD-09, để gửi qua Facebook, Zalo.
+
+**LC-04 Thông báo sự kiện**
+- **Sự kiện mới:** mọi tài khoản giáo viên (nhận tin và tác giả) đang Hoạt động nhận thông báo **trong tài khoản**. **Không gửi email**, kể cả trong email tuần (chốt 28/12/2026).
+- **Đổi thời gian hoặc huỷ:** những người đã nhận thông báo sự kiện đó được báo lại trong tài khoản.
+- **[Đề xuất]** Đổi tên, mô tả hay đường dẫn thì không báo lại.
+- **[Đề xuất]** Tài khoản đăng ký sau khi sự kiện được tạo không nhận thông báo của sự kiện đó, nhưng vẫn thấy sự kiện trên trang Lịch.
+- **Cách tạo:** việc nền tạo thông báo theo lô qua outbox, nên Admin, BTV lưu sự kiện xong không phải chờ.
+
+### 6.10 Diễn đàn
+
+Thêm ngày 28/12/2026. Ý định ở `docs/intent.md` mục 7.11. Tên "Diễn đàn" để không nhầm với trang Cộng đồng tác giả (CD-07).
+
+**DD-01 Xem Diễn đàn**
+- **Ai:** mọi người. Khách, kể cả học sinh, chỉ đọc.
+- **Nội dung:** danh sách bài đang Hiển thị theo chuyên mục; trang bài gồm bài, bình luận và câu trả lời hay nhất.
+  - **[Đề xuất]** Danh sách xếp bài mới nhất trước; câu trả lời hay nhất hiện ngay dưới bài.
+  - **[Đề xuất]** Lọc "Chưa có câu trả lời hay nhất".
+- **Khách** không thấy ô đăng bài, ô bình luận; thấy nút **"Đăng ký nhận tin"** (mở trang đăng ký giáo viên nhận tin, TK-01) và nút Đăng nhập (chốt 28/12/2026).
+
+**DD-02 Đăng bài**
+- **Ai:** mọi tài khoản Hoạt động: giáo viên nhận tin, tác giả, BTV, Admin. Không cần quyền viết bài.
+- **Dữ liệu vào:** chuyên mục, tiêu đề, nội dung gồm chữ, ảnh và công thức toán.
+- **Không có khối CASIO**, vì máy giả lập chỉ dùng trong Studio trên máy tính. Thao tác phím đưa lên bằng ảnh chụp.
+- **Đăng được trên điện thoại.**
+- **Ảnh:** nén như ST-05; chỉ dùng cho đúng bài đó (như QT-13).
+- **Công thức [Đề xuất]:** dùng cùng công cụ soạn và hiển thị công thức với Studio.
+- **Giới hạn [Đề xuất]:** theo mục 4.9; mỗi tài khoản có tối đa 5 bài Chờ duyệt cùng lúc.
+- **Kết quả:** bài của giáo viên sang Chờ duyệt; bài của BTV, Admin hiện ngay (mục 5.6).
+
+**DD-03 Sửa, xoá bài của mình** (QT-28)
+- Sửa bài đã Hiển thị: bản sửa phải duyệt lại; trong lúc chờ, bản cũ vẫn hiện.
+- **[Đề xuất]** Sửa bài đang Chờ duyệt: được, hạn duyệt giữ nguyên.
+- **[Đề xuất]** Xoá: bài chưa hiện xoá được; bài đã hiện chỉ xoá được khi chưa có bình luận.
+
+**DD-04 Duyệt bài Diễn đàn**
+- **Ai:** BTV, Admin.
+- **Hàng chờ:** hàng chờ thứ tư trên Dashboard, riêng với hàng chờ bài tạp chí.
+- **Hạn:** 1 ngày làm việc kể từ lúc gửi, tính và lưu lúc gửi. Quá hạn thì đánh dấu.
+- **Hành động:** Duyệt; Từ chối kèm lý do (bắt buộc).
+- **[Đề xuất]** Không có "Cần chỉnh sửa", không góp ý theo đoạn, không có dấu "đang được xem", vì bài hỏi đáp ngắn và cần trả lời nhanh.
+- **[Đề xuất]** Gỡ bài đã hiện khi vi phạm, ghi mã quy tắc Q1–Q5.
+- **Kết quả:** theo mục 5.6; mọi quyết định ghi nhật ký.
+
+**DD-05 Duyệt bản sửa:** như DD-04. Duyệt thì bản sửa thay bản cũ; bản sửa chưa được duyệt thì bản cũ vẫn hiện.
+
+**DD-06 Bình luận Diễn đàn**
+- **Ai:** chỉ tài khoản đã đăng nhập. Khách không bình luận được, kể cả khi gọi thẳng API.
+- **Không cần duyệt**, dùng cùng quy tắc với bình luận bài tạp chí:
+  - Hiện ngay; lọc tự động, giới hạn tần suất và độ dài như TT-01.
+  - Báo cáo theo TT-02; kiểm duyệt theo TT-04 và nội quy Q1–Q5.
+  - Trả lời một tầng.
+  - Nhãn do hệ thống gắn: **Biên tập viên** (BTV, Admin) hoặc **Giáo viên**.
+- **Người đăng bài ẩn tạm** được bình luận trên bài của mình, như TT-03. Bình luận chuyển lên hàng chờ bình luận của BTV.
+- **[Đề xuất]** Bình luận chỉ có chữ, như bình luận bài tạp chí.
+
+**DD-07 Câu trả lời hay nhất**
+- **Ai:** người đăng bài (QT-28).
+- Đánh dấu **một** bình luận là câu trả lời hay nhất. **[Đề xuất]** Đổi hoặc bỏ đánh dấu được; chỉ chọn bình luận gốc, không chọn câu trả lời của bình luận.
+- **[Đề xuất]** Bình luận bị ẩn hoặc xoá thì mất đánh dấu.
+
+**DD-08 Tài khoản bị khoá hoặc xoá**
+- Bài và bình luận đã hiện trên Diễn đàn được giữ.
+- Tài khoản đã xoá: hiện tên kèm dòng "Thành viên không còn hoạt động".
+- **[Đề xuất]** Tài khoản bị tạm khóa: tên hiện bình thường, như trang tác giả bị khóa (M18).
+
+**Không tính vào chỉ số thành công:** bài, bình luận và lượt xem trên Diễn đàn không tính vào năm chỉ số ở mục 8.1 (chốt 28/12/2026).
+
 ---
 
 ## 7. Thông báo và email
@@ -1064,13 +1240,17 @@ Mọi bài phải qua duyệt mới được xuất bản. BTV duyệt chung m�
 | TB-09 | Đặt lại mật khẩu, mật khẩu vừa đổi | Chủ tài khoản | | ✓ (**[Đề xuất]** thư báo đã đổi) |
 | TB-10 | Bài bị Admin gỡ hoặc được khôi phục (kèm lý do) | Tác giả bài | ✓ | ✓ |
 | TB-11 | Bài có bình luận hoặc trả lời mới | Tác giả bài | ✓ | |
+| TB-12 | Sự kiện mới trên Lịch; sự kiện đổi thời gian hoặc bị huỷ | Mọi tài khoản giáo viên Hoạt động; khi đổi, huỷ: người đã nhận thông báo sự kiện đó | ✓ | Không (chốt 28/12/2026) |
+| TB-13 | Bài Diễn đàn được duyệt hoặc bị từ chối (kèm lý do); **[Đề xuất]** bị gỡ | Người đăng | ✓ | Không |
+| TB-14 | Bài Diễn đàn có bình luận mới; bình luận của mình có người trả lời | Người đăng bài; người viết bình luận | ✓ | Không |
+| TB-15 | Có bài Diễn đàn chờ duyệt | BTV, Admin | ✓ ngay | Trong email tóm tắt buổi sáng (M30, chốt 28/12/2026) |
 
-Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận email.
+Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận email. Lịch và Diễn đàn không gửi email cho giáo viên (chốt 28/12/2026); "chỉ thông báo trong tài khoản" nói về người đăng bài, không áp dụng cho email tóm tắt buổi sáng của BTV, Admin (M30).
 
 ### 7.2 Email tóm tắt buổi sáng (TB-06)
 
 - **Khi nào:** mỗi sáng ngày làm việc. **[Đề xuất]** 7 giờ sáng giờ Việt Nam. Không gửi vào thứ Bảy, Chủ nhật, ngày nghỉ lễ.
-- **Nội dung:** việc còn tồn, kể cả bài quá hạn.
+- **Nội dung:** việc còn tồn, kể cả bài quá hạn. Có cả bài Diễn đàn chờ duyệt và quá hạn (M30, chốt 28/12/2026).
 - **[Đề xuất]** Không có việc tồn thì không gửi. Chạy lại cũng không gửi hai lần trong một ngày.
 
 ### 7.3 Email tóm tắt bài mới hằng tuần (TB-07)
@@ -1104,6 +1284,7 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Duyệt đúng hạn | Bài có kết quả duyệt (xuất bản, trả về, từ chối) trong 3 ngày làm việc kể từ khi gửi | ≥ 90% số bài gửi duyệt mỗi tháng. Cách tính ở dưới bảng |
 
 - Báo cáo đặt số liệu thực cạnh mức mục tiêu.
+- Lịch và Diễn đàn **không tính** vào năm chỉ số trên (chốt 28/12/2026). Lượt xem bài Diễn đàn không tính vào Lượt đọc.
 - **[Đề xuất]** Báo cáo ghi thêm dòng "trong đó đã gỡ: N bài", vì báo cáo không trừ bài đã gỡ còn trang Cộng đồng thì có.
 - **Cách tính duyệt đúng hạn** (chốt 22/12/2026):
   - Dùng cùng số ngày với mốc quá hạn Admin cài (mặc định 3). Hạn của mỗi lần gửi tính và lưu lúc gửi; Admin đổi số ngày thì chỉ áp dụng cho lần gửi sau đó. Báo cáo ghi rõ số ngày đã dùng.
@@ -1123,6 +1304,7 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Người đọc | Lượt xem, bài đọc nhiều, thời gian đọc, lượt thích, lượt lưu, lượt "Bấm thử" |
 | Bình luận | Số bình luận, số bị báo cáo, số bị ẩn theo mã quy tắc, thiết bị bị chặn |
 | Khối CASIO | **[Đề xuất]** Phím 880 chưa có trong `KEYMAP` (CA-08) |
+| Lịch và Diễn đàn | Số sự kiện; số bài, số bình luận Diễn đàn (chốt 28/12/2026). **[Đề xuất]** Chia theo tháng, loại sự kiện, chuyên mục; tỉ lệ bài Diễn đàn có kết quả trong 1 ngày làm việc; số bài có câu trả lời hay nhất |
 
 ### 8.3 Phần Biên tập viên được xem (chốt 22/12/2026)
 
@@ -1131,6 +1313,7 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Báo cáo Duyệt bài, Nội dung, Người đọc, Bình luận | Xem, xuất Excel |
 | Báo cáo Mục tiêu giai đoạn đầu | Xem |
 | Báo cáo Giáo viên (số theo tỉnh, theo trường, tác giả tích cực, đăng ký mới) | Không |
+| Báo cáo Lịch và Diễn đàn | **[Đề xuất]** Xem, xuất Excel |
 | Lịch sử phiên bản của bài | Xem |
 | Nhật ký của bài và bình luận | Xem |
 | Nhật ký quản trị (tài khoản, vai trò, danh mục, cài đặt) | Không |
@@ -1148,6 +1331,8 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Số báo cáo từ thiết bị khác nhau để tự ẩn | 3 | Như trên |
 | Từ cấm | Admin khai báo | Chốt |
 | Ngày và giờ gửi email tuần | Thứ Bảy, 8:00 | Chốt 22/12/2026 |
+| Số ngày làm việc trước khi bài Diễn đàn tính là quá hạn | 1 | Mốc 1 ngày chốt 28/12/2026; Admin chỉnh được là **[Đề xuất]** |
+| Số bài Diễn đàn Chờ duyệt tối đa mỗi tài khoản | 5 | **[Đề xuất]** |
 | Thời hạn dấu "đang được xem" | 30 phút | **[Đề xuất]** |
 | Giờ gửi email tóm tắt buổi sáng | 7:00 | **[Đề xuất]** |
 | Số lần đăng nhập sai trước khi phải chờ | 5 / 15 phút | **[Đề xuất]** |
@@ -1172,7 +1357,7 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 
 - Số điện thoại và email không bao giờ hiển thị ở trang công khai.
 - Không đặt thêm yêu cầu tuân thủ quy định nào.
-- **[Đề xuất]** Dữ liệu ra trang công khai đi qua một kiểu "tác giả công khai" chỉ có họ tên, trường, tỉnh, môn, khối dạy, số bài. Có kiểm thử tự động quét HTML và JSON công khai để phát hiện số điện thoại, email của tài khoản thử.
+- **[Đề xuất]** Dữ liệu ra trang công khai đi qua một kiểu "tác giả công khai" chỉ có họ tên, ảnh tác giả, trường, tỉnh, môn, khối dạy, số bài. Có kiểm thử tự động quét HTML và JSON công khai để phát hiện số điện thoại, email của tài khoản thử.
 
 ### 10.3 Quy mô và hiệu năng
 
@@ -1195,14 +1380,18 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 
 | Hạng mục | Giá trị |
 |---|---|
-| Font tiêu đề | Noto Serif Display 700, 40px, giãn dòng 1,15 |
-| Font thân bài | Merriweather 400, 17px, giãn dòng 1,85, cột 640px |
-| Font giao diện, nhãn | Plus Jakarta Sans; nhãn chuyên mục 10px, đậm 800, viết hoa, giãn chữ |
+| Font tiêu đề | **Bricolage Grotesque** 700–800. Tên bài: 56px trên máy tính, 34px trên điện thoại, giãn dòng 1,08; tiêu đề phần trong bài 31px |
+| Font thân bài | **Be Vietnam Pro** 400, 17px, giãn dòng 1,85, cột 640px |
+| Font giao diện, nhãn | **Be Vietnam Pro**; nhãn chuyên mục 12px, đậm 700, chữ thường, có chấm tròn màu môn đứng trước |
+| Căn cứ font | Chốt cùng giao diện 27/12/2026, thay Noto Serif Display, Merriweather, Plus Jakarta Sans. Cả hai font có giấy phép OFL-1.1 và bộ chữ tiếng Việt (kiểm tra gói Fontsource 27/12/2026) |
 | Tệp xuất docx, xlsx, pptx | Arial |
-| Màu nhấn | `#C8322A` (chế độ tối `#FF7A6E`, làm sau) |
-| Màu chữ | `#1A1A1A` |
+| Bộ màu | "Titan đồng" (An Yênnn chốt 26/12/2026, thay "Đỏ son tạp chí") |
+| Màu nhấn | Đồng `#99532A`; nền nhấn nhạt `#F6E9DF`. Chế độ tối làm sau, **[Đề xuất]** `#ECBF9D` |
+| Nền | Trắng `#FFFFFF`, xám titan ấm `#EFEEEB`; mảng đậm nâu sâu `#4A3226` |
+| Màu chữ | `#2E2C2A` |
 | Logo | Đỏ `#EE2E24`, xanh `#0068B3`; đỏ logo không dùng cho chữ cỡ thường |
-| Màu môn | Toán `#1E3A8A`, Vật lý `#6D28D9`, Hóa học `#A16207`, Sinh học `#15803D`, KHTN `#0E7490`, Khác `#4B5563`. Chỉ dùng cho nhãn môn, khung ảnh trong kho, biểu đồ |
+| Màu môn (chốt 27/12/2026) | Toán `#264B85`, Vật lý `#715AAF`, Hóa học `#AE4677`, Sinh học `#4D6715`, KHTN `#007781`, Khác `#544C44`. Chỉ dùng cho nhãn môn, khung ảnh trong kho, biểu đồ. Đều đạt AA cho chữ trên nền trắng (thấp nhất 5,31:1) và nền titan (thấp nhất 4,58:1). Luôn kèm tên môn bằng chữ, không phân biệt môn chỉ bằng màu: Sinh học và KHTN khá gần nhau trên biểu đồ |
+| Chuyển động | Chạy một lần rồi dừng; tắt khi thiết bị yêu cầu giảm chuyển động |
 
 - **[Đề xuất]** Khai báo mọi màu thành biến, kể cả bộ màu tối.
 - **[Đề xuất]** Công thức hiển thị kèm MathML để trình đọc màn hình đọc được.
@@ -1215,6 +1404,14 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 - Công nghệ đã chốt một phần: PostgreSQL; Go + Gin; Asynq + Valkey kèm bảng outbox; SeaweedFS; Cloudflare + Nginx một cổng; Docker; Next.js (Cổng đọc), React (Studio, Admin); Prometheus + Grafana + Loki. Chi tiết ở `docs/phan-tich-backend.md` mục 3.
 - **[Mở]** M6: cấu hình máy chủ (tối thiểu 4GB RAM), quy định giấy phép AGPLv3.
 
+### 10.8 Giao diện đã chốt (27/12/2026)
+
+An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang chủ, danh sách bài, trang bài, Studio, hàng chờ duyệt, Tổng quan, đăng ký, đăng nhập, trang tác giả, Cộng đồng, thông báo, bài đã lưu, tài khoản. Bốn bản màu còn lại chỉ để so sánh.
+
+- **Chốt giao diện không gồm** các quy tắc mockup chưa thể hiện được hoặc mới là đề xuất về nghiệp vụ, bảo mật. Các điểm này vẫn là **[Đề xuất]**: mật khẩu tối thiểu 8 ký tự; giới hạn 5 lần sai trong 15 phút và đường dẫn hết hạn sau 30 phút (TK-04, TK-06); bằng số bài thì ai đạt trước xếp trên (CD-07); tạm khóa nút quyết định khi bài đang có người khác xem (DB-02).
+- **Chưa có trong mockup**, cần thiết kế thêm theo cùng phong cách: kết quả tìm kiếm, Giới thiệu, lưu trữ theo tháng, hướng dẫn cài trên điện thoại, hàng chờ tài khoản, hàng chờ bình luận, các trang quản trị khác, khung ảnh, hình minh họa, video và máy fx-880BTG PLUS trong Studio.
+- Tên, số liệu, chân dung trong mockup là ví dụ.
+
 ---
 
 ## 11. Giao tiếp với hệ thống bên ngoài
@@ -1225,7 +1422,7 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 | Máy chủ email | Máy chủ → hòm thư | Thông báo, tóm tắt buổi sáng, tóm tắt hằng tuần, đặt lại mật khẩu | **[Mở]** M7. Cần `List-Unsubscribe` một lần bấm cho email tuần |
 | YouTube | Trình duyệt | Nhúng video | **[Đề xuất]** Chỉ lưu mã video |
 | Cloudflare | Người dùng → máy chủ | Chặn tấn công, đệm trang công khai | **[Đề xuất]** Xoá đệm khi bài được duyệt, gỡ |
-| Người giữ mã giả lập | Ngoài hệ thống | Bộ bàn giao phương án C (CA-07) | Cần trước 31/3/2027 (**[Mở]** M27) |
+| Hai kho giả lập `580vnx`, `880btgplus` | Ngoài hệ thống | Bản đóng gói có tên miền tạp chí (CA-07) | Cần chạy ở địa chỉ thật trước 31/3/2027 (**[Mở]** M27) |
 
 ---
 
@@ -1242,7 +1439,9 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 | M5 | Điều khoản v1: thông tin liên hệ, ngày hiệu lực | TK-02, TK-03, AD-12 |
 | M6 | IT: cấu hình máy chủ, quy định AGPLv3 | 10.7 |
 | M7 | Gửi khoảng 15.000 email mỗi tuần mà không bị coi là thư rác; nếu dùng dịch vụ ngoài có thể vượt gói miễn phí | QT-02, QT-03, TB-07 |
-| M27 | Người giữ mã đưa các lệnh mới lên trước 31/3/2027 được không? Đã chốt 22/12/2026: giữ phương án C, không ra phiên bản giả lập riêng; người giữ mã bỏ lệnh cấm nhúng máy 880 và khai báo tên miền ở cả hai máy. Chỉ còn thiếu **ngày hoàn thành** | CA-01, CA-05, CA-07 |
+| M27 | Hai máy giả lập đặt ở địa chỉ nào, và BITEX xác nhận quyền dùng mã nền thuộc `bitexedu`? Câu cũ (ngày người giữ mã đưa lệnh mới lên) hết hiệu lực từ 28/12/2026, khi An Yênnn chốt dùng hai kho giả lập riêng của An Yênnn | CA-01, CA-05, CA-07 |
+| Câu 9 (intent) | **Đã chốt** 28/12/2026: thêm Lịch và Diễn đàn; thêm 2 người lập trình từ 04/01/2027; ra mắt cuối tháng 5/2027 | 1.2, 6.9, 6.10 |
+| M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không? **Đã chốt** 28/12/2026: có. "Chỉ thông báo trong tài khoản" nói về người đăng bài | TB-06, TB-15 |
 
 ### 12.2 Câu hỏi mới phát hiện khi viết đặc tả
 
@@ -1412,7 +1611,7 @@ Mỗi dòng là một tình huống phải đạt trước khi ra mắt. Mã tro
 6. Tài khoản bị từ chối sửa hồ sơ, gửi lại: quay về Chờ duyệt, lịch sử từ chối còn trong nhật ký (TK-08).
 7. Admin tạm khóa một tác giả đang đăng nhập: lệnh kế tiếp của tác giả bị từ chối; bài đã xuất bản vẫn đọc được; tên biến mất khỏi bảng xếp hạng (5.1).
 8. Quên mật khẩu với số chưa đăng ký và số đã đăng ký: trang báo cùng một câu (TK-06).
-9. Xoá tài khoản tác giả có 2 bài đã xuất bản, 1 nháp: 2 bài còn, ảnh trong bài còn, trang tác giả có dòng "Tác giả không còn hoạt động trên tạp chí", nháp mất, số điện thoại đăng ký lại được (4.8).
+9. Xoá tài khoản tác giả có 2 bài đã xuất bản, 1 nháp: 2 bài còn, ảnh trong bài còn, trang tác giả còn ảnh và có dòng "Tác giả không còn hoạt động trên tạp chí", nháp mất, số điện thoại đăng ký lại được (4.8).
 
 **Bài viết và duyệt**
 10. Gửi duyệt khi tiêu đề 121 ký tự hoặc thiếu ảnh bìa: không gửi được, chỉ rõ mục thiếu (ST-09).
@@ -1447,3 +1646,21 @@ Mỗi dòng là một tình huống phải đạt trước khi ra mắt. Mã tro
 31. Tác giả đổi trường sau khi có bài xuất bản: trang tác giả hiện trường mới, trang bài cũ hiện trường cũ (4.3, TK-08).
 32. Khách lưu 3 bài rồi đăng nhập: 3 bài có trong tài khoản; đăng xuất thì trình duyệt không còn danh sách (TT-06).
 33. Admin đổi số ngày quá hạn từ 3 sang 4: lần gửi trước thời điểm đổi vẫn tính hạn 3 ngày trong báo cáo duyệt đúng hạn (8.1).
+
+**Bổ sung theo giao diện chốt 27/12/2026**
+34. Trang bài và Studio không có nút tải keylog, tải ảnh màn hình (QT-07).
+35. Bài Đề và lời giải lớp 9: có loại Tuyển sinh 10, không có Tốt nghiệp THPT; thiếu loại đề thì không gửi duyệt được (PL-04, ST-09).
+36. Bài có ba bước CASIO: bấm thử bước 3 thì được dẫn từ bước 1 (CA-05).
+37. Khối chỉ có ảnh chụp: không hiện nút chạy và nút Bấm thử (CA-04).
+
+**Lịch và Diễn đàn (thêm 28/12/2026)**
+38. Khách mở trang Lịch không đăng nhập: thấy sự kiện sắp tới theo thời gian, sự kiện đã qua ở phần "Đã diễn ra"; nút "Đăng ký nhận tin" mở trang đăng ký giáo viên nhận tin (LC-02).
+39. BTV tạo sự kiện: mọi tài khoản giáo viên Hoạt động có thông báo trong tài khoản; không có email nào được xếp hàng; email tuần kế tiếp không có sự kiện (LC-04, TB-12).
+40. Đổi thời gian một sự kiện: những người đã nhận thông báo nhận thêm một thông báo; huỷ sự kiện cũng vậy (LC-04).
+41. Khách mở Diễn đàn: đọc được bài đã duyệt; không có ô đăng bài, ô bình luận; thấy nút "Đăng ký nhận tin". Gọi thẳng API đăng bình luận khi chưa đăng nhập: bị từ chối (DD-01, DD-06).
+42. Giáo viên nhận tin đăng bài Diễn đàn: bài không hiện công khai cho tới khi BTV duyệt. BTV từ chối mà không nhập lý do: không lưu được (DD-02, DD-04).
+43. Sửa bài Diễn đàn đã duyệt: người đọc thấy bản cũ cho tới khi bản sửa được duyệt (DD-03, DD-05).
+44. Bài Diễn đàn gửi chiều thứ Sáu: chưa quá hạn vào thứ Bảy, Chủ nhật; quá hạn khi hết thứ Hai (DD-04, QT-16).
+45. Người đăng đánh dấu một bình luận là câu trả lời hay nhất: chỉ một bình luận có dấu. Người khác không đánh dấu được, kể cả khi gọi thẳng API (DD-07, QT-28).
+46. Xoá tài khoản có bài Diễn đàn đã hiện: bài còn, tên người đăng kèm dòng "Thành viên không còn hoạt động" (DD-08, 4.8).
+47. Thêm bài và bình luận trên Diễn đàn, tạo sự kiện: năm chỉ số thành công không đổi (8.1).

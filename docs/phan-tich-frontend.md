@@ -39,7 +39,7 @@ Repo hiện **chưa có mã frontend**. Mọi nội dung về cách cài đặt 
   3. Hình minh họa có lớp chú thích
   4. Bộ chọn cây chuyên đề
 - Phần còn lại (trang đọc, form, bảng quản trị) là giao diện thông thường. Riêng phần tài khoản phức tạp hơn trước vì có hai nhánh đăng ký và hai trường trạng thái.
-- Rủi ro lớn nhất nằm ngoài đội lập trình: máy fx-880BTG PLUS **chưa nhúng được vào trang nào** cho tới khi người giữ mã bỏ lệnh cấm nhúng (P1). Trong lúc chờ, frontend làm trên bản sao hai máy (T1.09).
+- Hai máy giả lập đã có đủ lệnh cần cho tạp chí trong hai kho giả lập riêng của An Yênnn (28/12/2026), nhưng **chưa chạy ở địa chỉ thật nào** (M27). Trong lúc chờ, frontend làm trên bản đóng gói chạy tại máy (T1.09).
 - Bốn điểm phải làm đúng ở khối CASIO:
   - Cổng nối giả lập không trả lời khi chưa khai báo tên miền, nên trang phải tự đặt thời gian chờ **[Phát hiện]** 15/12.
   - Tên phím trong keylog phải trùng tên phím mà lệnh `highlight` nhận **[Phát hiện]** 15/12.
@@ -59,50 +59,52 @@ Repo hiện **chưa có mã frontend**. Mọi nội dung về cách cài đặt 
 
 So với bản cũ, các màn hình thêm đều xuất phát từ chức năng đã chốt trong đặc tả: TK-01 đến TK-03, TK-06, TK-09, TK-10 (tài khoản); CD-01 (ghim bài), CD-03 (bài đã gỡ), CD-10 (cài PWA); AD-10 đến AD-12. Cách gộp chúng thành màn hình là đề xuất. Đặc tả mục 1.3 chưa có các màn hình này (xem mục 6).
 
-**Thanh đầu trang** **[Chốt]**: logo · Toán · Vật lý · Hóa học · Sinh học · KHTN · Khác · Lớp · Chuyên đề · Tìm kiếm · Đăng ký · Đăng nhập.
+**Thanh đầu trang** **[Chốt]**: logo · Toán · Vật lý · Hóa học · Sinh học · KHTN · Khác · Lớp · Tìm kiếm · Đăng ký · Đăng nhập. Ngày 27/12/2026 bỏ mục Chuyên đề: chuyên đề chọn trong khung lọc sau khi chọn môn và lớp.
 
-**[Đề xuất]**
-- Trên điện thoại, các mục môn, Lớp và Chuyên đề gộp vào một nút menu; Tìm kiếm và Đăng nhập vẫn hiện.
+**[Chốt]** 27/12/2026 cùng giao diện:
+- Trên điện thoại, các mục môn và Lớp gộp vào nút "Chủ đề"; Tìm kiếm và Đăng nhập vẫn hiện.
 - Khi đã đăng nhập, Đăng ký và Đăng nhập thay bằng nút thông báo và menu tài khoản. Giáo viên nhận tin thấy mục "Đăng ký viết bài" (TK-03) thay cho "Bài của tôi", vì quyền viết bài "Chưa xin" thì chưa tạo được bài (ST-01).
 
 ---
 
 ## 3. Hệ thống thiết kế
 
+**[Chốt]** 27/12/2026: giao diện theo bản "Titan đồng" của `docs/mockup/`. Danh sách màn hình đã chốt, màn hình còn thiếu và các quy tắc vẫn là đề xuất ở đặc tả mục 10.8. Khi lập trình, lấy cỡ chữ, khoảng cách, góc bo và chuyển động từ mockup.
+
 ### 3.1 Font [Chốt]
 
 | Vai trò | Font | Cỡ chữ |
 |---|---|---|
-| Tiêu đề | Noto Serif Display 700 | 40px, giãn dòng 1,15 |
-| Thân bài | Merriweather 400 | 17px, giãn dòng 1,85, cột 640px |
-| Giao diện, nhãn | Plus Jakarta Sans | Nhãn chuyên mục 10px, đậm 800, viết hoa, giãn chữ |
+| Tiêu đề | Bricolage Grotesque 700–800 | Tên bài 56px (điện thoại 34px), giãn dòng 1,08; tiêu đề phần 31px |
+| Thân bài | Be Vietnam Pro 400 | 17px, giãn dòng 1,85, cột 640px |
+| Giao diện, nhãn | Be Vietnam Pro | Nhãn chuyên mục 12px, đậm 700, chữ thường, chấm tròn màu môn đứng trước |
+
+Hai font này thay Noto Serif Display, Merriweather, Plus Jakarta Sans từ 27/12/2026, khi An Yênnn chốt giao diện.
 
 Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví dụ báo cáo Excel) dùng Arial.
 
-- **[Phát hiện]** Trên npm, cả ba gói `@fontsource/noto-serif-display`, `@fontsource/merriweather`, `@fontsource/plus-jakarta-sans` đều có giấy phép OFL-1.1.
-- **[Đề xuất]** Đặt tệp font trên máy chủ công ty, không tải từ Google Fonts. Chỉ nạp bộ chữ Latin và tiếng Việt, và chỉ các độ đậm thật sự dùng. Ba font dễ làm trang tải chậm trên điện thoại. Đặc tả đã ghi ý này ở mục 10.3; kế hoạch giao ở T1.01 (tiêu chí: dấu tiếng Việt hiển thị đúng ở cả ba font, mọi độ đậm dùng tới).
+- **[Phát hiện]** Trên npm, hai gói `@fontsource/bricolage-grotesque` và `@fontsource/be-vietnam-pro` đều có giấy phép OFL-1.1 và có bộ chữ tiếng Việt ở đủ các độ đậm (kiểm tra 27/12/2026, bản 6.0.1).
+- **[Đề xuất]** Đặt tệp font trên máy chủ công ty, không tải từ Google Fonts. Chỉ nạp bộ chữ Latin và tiếng Việt, và chỉ các độ đậm thật sự dùng. Mỗi độ đậm là một tệp riêng, nạp thừa thì trang chậm trên điện thoại. Đặc tả đã ghi ý này ở mục 10.3; kế hoạch giao ở T1.01 (tiêu chí: dấu tiếng Việt hiển thị đúng ở cả hai font, mọi độ đậm dùng tới).
 
 ### 3.2 Màu [Chốt]
 
-- Màu nhấn `#C8322A`, chữ `#1A1A1A`.
+- Bộ màu "Titan đồng" (chốt 26/12/2026, thay "Đỏ son tạp chí"): nhấn `#99532A`, chữ `#2E2C2A`, nền titan `#EFEEEB`, mảng đậm `#4A3226`.
 - Đỏ logo `#EE2E24` không dùng cho chữ cỡ thường (chỉ đạt 4,16:1 trên nền trắng).
-- Màu môn: Toán `#1E3A8A`, Vật lý `#6D28D9`, Hóa học `#A16207`, Sinh học `#15803D`, KHTN `#0E7490`, Khác `#4B5563`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo.
+- Màu môn (chốt 27/12/2026): Toán `#264B85`, Vật lý `#715AAF`, Hóa học `#AE4677`, Sinh học `#4D6715`, KHTN `#007781`, Khác `#544C44`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo. Đều đạt AA trên nền trắng và nền titan. **Luôn kèm tên môn bằng chữ**: Sinh học và KHTN khá gần nhau trên biểu đồ.
 - **Chế độ tối làm sau khi ra mắt.** Khi ra mắt chỉ có giao diện sáng.
 
-**[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn `#FF7A6E`). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Đặc tả 10.6 và kế hoạch T1.01 đã nhận đề xuất này. Chế độ tối vẫn cần bản logo cho nền tối (M3), An Yênnn sẽ gửi sau.
+**[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn đề xuất `#ECBF9D`, chưa chốt). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Đặc tả 10.6 và kế hoạch T1.01 đã nhận đề xuất này. Chế độ tối vẫn cần bản logo cho nền tối (M3), An Yênnn sẽ gửi sau.
 
 ### 3.3 Bố cục trang bài
 
 - **[Chốt]** Ba cột theo kiểu Quanta:
   - Trái: tác giả, trường, tỉnh, môn, khối dạy, thẻ, tên phần mềm (bài Ứng dụng phần mềm), nút In/PDF.
   - Giữa: thân bài.
-  - Phải: mục lục, bài cùng chuyên đề.
+  - Phải: mục lục, khối Cùng chuyên đề.
+  - Đầu bài có số lượt xem, bình luận, lượt thích; cột trái có ảnh tác giả, không có thì ảnh mặc định (chốt 27/12/2026).
 - **[Chốt]** 22/12/2026: tên, trường, tỉnh ở cột trái là **bản chụp lúc xuất bản**, không phải hồ sơ hiện tại. Trang tác giả mới hiện hồ sơ hiện tại (kiểm thử 31). Frontend lấy hai nguồn khác nhau cho hai trang này.
 - **[Chốt]** Không bao giờ hiện số điện thoại, email của tác giả. Cấp học không hiện công khai.
-- **[Đề xuất]** Trên điện thoại gộp thành một cột:
-  - Thông tin tác giả đưa lên ngay dưới tiêu đề.
-  - Mục lục thu gọn thành nút mở.
-  - Bài cùng chuyên đề chuyển xuống cuối bài.
+- **[Chốt]** 27/12/2026: trên điện thoại gộp thành một cột, khối Cùng chuyên đề nằm ngay sau bài.
 
 ### 3.4 Mẫu bài theo thể loại [Chốt]
 
@@ -127,13 +129,14 @@ Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví d�
 
 **Đã chốt**
 - Giả lập là sản phẩm riêng của BITEX, nhúng bằng iframe và trao đổi qua `postMessage` (`bridge.js`). Máy giả lập không đi qua máy chủ tạp chí.
-- **Phương án C:** phía tạp chí viết lệnh `keylog`, `screenshot` và sự kiện `keylog-changed`, gửi người giữ mã đưa vào. Chốt 22/12/2026: người giữ mã đưa lệnh mới vào giả lập hiện có (không ra phiên bản riêng), bỏ lệnh cấm nhúng của máy 880, khai báo `https://bitexedujournal.com` ở cả hai máy. Khi ra mắt **không có phương án dự phòng**.
+- **An Yênnn chốt 28/12/2026: tạp chí dùng hai kho giả lập riêng của An Yênnn, `580vnx` và `880btgplus`, thay cho phương án C (gửi lệnh cho người giữ mã bản gốc).** Lệnh `keylog`, `screenshot` và sự kiện `keylog-changed` viết thẳng trong hai kho đó. Tên miền được phép khai báo lúc đóng gói (`BITEX_EXPORT_ORIGINS`). Khi ra mắt **không có phương án dự phòng**.
 - Keylog lưu dạng JSON, không lưu dạng ảnh.
 - Bộ hình phím của giả lập **chép về máy chủ tạp chí** để vẽ chuỗi phím trên trang bài và bản In/PDF (CA-04, kiểm thử 24).
+- **Chốt 27/12/2026:** bài nhiều bước thì mỗi bước một khối, tự đánh số, bấm thử bước sau dẫn từ bước 1; phát lại chuỗi phím theo ba mức dữ liệu của bài (đặc tả CA-02, CA-04, CA-05); bài nổi bật có khối CASIO thì máy ở trang chủ chạy chuỗi phím đó.
 - Thiếu phím khi "Bấm thử" (16/12/2026): trang so số phím `highlight` trả về với số phím trong keylog; thiếu thì báo "Một số phím chưa tô được, xem chuỗi phím trong bài" (CA-05, kiểm thử 23).
-- Tám phím 880 chưa có trong `KEYMAP` **giữ tên máy 880** (22/12/2026, còn chờ người giữ mã đồng ý): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
+- Tám phím riêng của máy 880 **giữ tên máy 880** (22/12/2026; đã thêm vào `KEYMAP` 28/12/2026): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
 
-**Còn mở:** M27, ngày người giữ mã hoàn thành. Cần trước 31/3/2027; cam kết hiện có chỉ là "trước tháng 6/2027".
+**Còn mở:** M27, địa chỉ đặt hai máy và quyền dùng mã nền. Cần trước 31/3/2027.
 
 **[Phát hiện] Từ việc đọc `bridge.js` của cả hai máy (15/12/2026)**
 
@@ -155,7 +158,7 @@ Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví d�
 
 | # | Phát hiện | Ảnh hưởng tới frontend |
 |---|---|---|
-| P1 | Máy 880 trả `X-Frame-Options: DENY` và `frame-ancestors 'none'`. Thử nhúng bằng Chromium: máy 580 hiện đủ bàn phím, máy 880 bị trình duyệt chặn | Chưa thử được khối CASIO máy 880 trên trang thật. Studio và trang bài làm trên bản sao hai máy cho tới khi người giữ mã đưa thay đổi lên (T6.05) |
+| P1 | Bản máy 880 gốc trả `X-Frame-Options: DENY` và `frame-ancestors 'none'` nên không nhúng được. Bản trong kho của An Yênnn đóng gói với tên miền được phép thì nhúng được (thử bằng Chromium 28/12/2026, tại máy) | Studio và trang bài làm trên bản đóng gói tại máy cho tới khi hai máy có địa chỉ thật (T6.05) |
 | P2 | Keylog hai máy khác định dạng. Máy 580 xuất `calculator`, `mode`, `modifier` và tên phím 580. Máy 880 xuất `model`, `shift`, `app` và tên phím 880 (ví dụ `exe`, `home`) | Frontend chỉ đọc một định dạng (CA-07). Lệnh `keylog` mới của máy 880 phải tự đổi tên trường và tên phím (T1.07) |
 | P3 | Máy 880 có 48 phím, 8 phím không có tên nào trong `KEYMAP` dẫn tới | Bộ hình phím và bản vẽ chuỗi phím phải có cả 8 phím này (T3.07: "vẽ đủ mọi phím vật lý của hai máy") |
 | P4 | Số `highlight` trả về đếm cả SHIFT tự thêm: tên `asin` cho ra 2 phím | Phép so số phím ở "Bấm thử" chỉ đúng khi keylog ghi phím vật lý, SHIFT là một bước riêng. Cần kiểm thử chuỗi có SHIFT (T4.12) |
@@ -178,7 +181,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 ```
 
 **[Đề xuất] Cách cài đặt phía tạp chí**
-- **Mô-đun `casio-bridge`** (T1.09). Gom việc gửi lệnh, chờ trả lời, kiểm tra origin và thời gian chờ vào một mô-đun. Mô-đun này dùng cho Studio, trang bài, và trang thử nghiệm gửi kèm người giữ mã.
+- **Mô-đun `casio-bridge`** (T1.09). Gom việc gửi lệnh, chờ trả lời, kiểm tra origin và thời gian chờ vào một mô-đun. Mô-đun này dùng cho Studio, trang bài, và trang thử nghiệm.
   - Thời gian chờ 3 giây cho `hello`. Hết thời gian thì báo "Chưa kết nối được giả lập" và gợi ý tải lại, không treo (CA-01, kiểm thử 22).
   - Bỏ qua mọi tin nhắn không đến từ đúng origin của giả lập.
   - Dùng kết quả `hello` để kiểm tra đúng đời máy trước khi chèn.
@@ -195,6 +198,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 ### 4.2 Trình soạn thảo theo khối
 
 **Yêu cầu đã chốt**
+- Thanh chèn khối không có nút Đoạn và Tiêu đề (chốt 27/12/2026); hai loại này vẫn là khối trong nội dung bài.
 - Các khối: đoạn văn, tiêu đề, công thức, khối CASIO, ảnh, hình minh họa, video (tải lên tối đa 20MB hoặc YouTube), bảng, hộp ghi nhớ.
 - Mẫu bài theo thể loại.
 - Lưu nháp tự động.
@@ -288,8 +292,8 @@ máy → trang: { bitex: 'keylog-changed', count }
 **[Chốt]**
 - Website không chặn sao chép bằng kỹ thuật: không chặn bôi đen, chuột phải hay Ctrl+C.
 - Điều khoản bản quyền giữ nguyên: bài đã xuất bản thuộc BITEX, người đọc chỉ chia sẻ đường dẫn (CD-09).
-- Cuối bài hiển thị dòng nhắc bản quyền.
-- Vẫn có In/PDF, tải keylog và ảnh màn hình, sao chép công thức.
+- Chân trang có dòng "Bài đã xuất bản thuộc BITEX."; bỏ câu nhắc chia sẻ bằng đường dẫn (chốt 27/12/2026).
+- Vẫn có In/PDF, sao chép công thức. Không có nút tải keylog và ảnh màn hình, kể cả ở Studio (chốt 27/12/2026).
 
 **[Đề xuất]** Bản in dùng CSS riêng cho chế độ in:
 - Ẩn thanh đầu, cột phải, bình luận và nút bấm.
@@ -375,7 +379,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 
 **Điểm phải làm đúng [Đề xuất]**
 - **Không kiểm tra quyền ở Next.js.** Mọi kiểm tra quyền nằm ở Go. Next.js từng có lỗi vượt qua middleware (bản backend mục 3.3), nên chỉ dùng Next.js để dựng trang.
-- **Cổng đọc đọc dữ liệu qua API công khai** của Go (P5, T4.06). Dữ liệu tác giả đi qua kiểu "tác giả công khai" chỉ có họ tên, trường, tỉnh, môn, khối dạy, số bài. Có phép quét tự động HTML và JSON công khai để phát hiện số điện thoại, email (kiểm thử 18).
+- **Cổng đọc đọc dữ liệu qua API công khai** của Go (P5, T4.06). Dữ liệu tác giả đi qua kiểu "tác giả công khai" chỉ có họ tên, ảnh tác giả, trường, tỉnh, môn, khối dạy, số bài. Có phép quét tự động HTML và JSON công khai để phát hiện số điện thoại, email (kiểm thử 18).
 - **Một PWA cho cả tên miền.** Hai ứng dụng nằm dưới cùng tên miền (`/` là Next.js; `/studio`, `/admin` là React theo sơ đồ bản backend mục 3.5). Cần một tệp mô tả ứng dụng (manifest) và một service worker có phạm vi bao cả hai, nếu không màn hình Bài của tôi sẽ mở ra ngoài ứng dụng đã cài.
 - **Bộ nhớ đệm ngoại tuyến** chỉ giữ khung giao diện và tệp tĩnh, không lưu Bài của tôi, góp ý hay dữ liệu cá nhân. Không làm đọc bài khi mất mạng ở bản ra mắt.
 - **Trang công khai được Cloudflare đệm.** Duyệt hoặc gỡ bài thì máy chủ xoá đệm các trang liên quan. Phía frontend: phần cá nhân hoá (nút đã thích, đã lưu, menu tài khoản) tải sau trên trình duyệt, để trang đệm không chứa dữ liệu của người khác.
@@ -405,7 +409,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 
 **Chờ thông tin**
 - M1: đăng ký tên miền `bitexedujournal.com` (tên đã chốt 22/12/2026), hạn đề xuất 08/01/2027. Cần trước khi thử khối CASIO trên tên miền thật và trước khi thử PWA trên điện thoại.
-- M27: ngày người giữ mã đưa lệnh mới lên, bỏ cấm nhúng máy 880 và khai báo tên miền (cần trước 31/3/2027).
+- M27: hai máy giả lập đặt ở địa chỉ nào, xác nhận quyền dùng mã nền (cần trước 31/3/2027).
 - M3: bản logo cho nền tối (cần khi làm chế độ tối, sau ra mắt; và cho chân trang nền đậm nếu có).
 - M2: ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 
@@ -420,7 +424,7 @@ Trích từ `docs/Plan.md`, chỉ gồm task có phần giao diện. Ngày theo 
 
 | Giai đoạn | Task | Nội dung |
 |---|---|---|
-| G1 (28/12/2026 – 15/01/2027) | T1.01 | Biến màu, 3 font tự lưu, các thành phần cơ bản |
+| G1 (28/12/2026 – 15/01/2027) | T1.01 | Biến màu, 2 font tự lưu, các thành phần cơ bản |
 | | T1.02, T1.03, T1.04, T1.05 | Mockup trang chủ và trang bài; Studio có khối CASIO; hàng chờ duyệt và Dashboard; An Yênnn duyệt |
 | | T1.07, T1.08, T1.09 | Lệnh `keylog`, `screenshot` cho hai máy; `casio-bridge` và trang thử nghiệm |
 | | T1.11, T1.12 | Thử nghiệm mã khối và góp ý theo khối; thử nghiệm in |
@@ -433,4 +437,4 @@ Trích từ `docs/Plan.md`, chỉ gồm task có phần giao diện. Ngày theo 
 **Ghi chú**
 - Kế hoạch ghi mốc này **rất gấp** với 2–3 người. Nếu chỉ có 2 người, người làm giao diện đảm nhận luôn luồng giả lập, nên T1.06–T1.09 phải xong trước G3 (kế hoạch mục 5).
 - Danh sách có thể hoãn sau ra mắt có hai điểm frontend: tô phần chữ thay đổi khi so sánh (DB-04), nút "Sao chép LaTeX" (CD-03). Việc hoãn cần An Yênnn đồng ý.
-- Rủi ro R2: nếu tới 31/3/2027 giả lập chưa có lệnh mới, kế hoạch đề xuất xét phương án A (bản sao giả lập trên tên miền tạp chí). Đã thử ngày 22/12/2026: lấy được keylog của cả hai máy mà không sửa mã; chụp LCD chưa thử; cần người giữ mã cho phép chép. Đây là đề xuất, chưa chốt; quyết định đang có là không có phương án dự phòng.
+- Rủi ro R2: từ 28/12/2026 tạp chí tự giữ hai bản giả lập nên không còn chờ người ngoài phát hành. Rủi ro còn lại: chưa có địa chỉ thật, chưa thử trên Safari, Firefox và điện thoại, và phải tự chép bản sửa lỗi từ bản gốc.
