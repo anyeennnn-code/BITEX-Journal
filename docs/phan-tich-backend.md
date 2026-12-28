@@ -43,7 +43,7 @@ Repo hiện **chưa có mã**. Bộ công nghệ đã chốt một phần ngày 
   4. Đếm 5 chỉ số thành công đúng định nghĩa đã duyệt, gồm 15.000 tài khoản và duyệt đúng hạn (mục 9).
   5. Không bao giờ để lộ số điện thoại và email ra trang công khai → tách hẳn kiểu dữ liệu công khai và nội bộ (mục 11).
   6. **Email tuần cho khoảng 15.000 người** vào hộp thư đến, không bị coi là thư rác, có nút hủy một lần bấm, đếm được lượt bấm vào bài, dừng giữa chừng rồi chạy tiếp không gửi trùng (mục 5.4). Có gửi được miễn phí hay không còn chờ IT (M7).
-- **Các câu hỏi đã chốt:** câu 1–15 (16/12/2026, mục 13), giáo viên nhận tin và tách hai trường trạng thái (21/12/2026), M9–M26 và K1–K9 (22/12/2026), tên môn "Vật lý" (23/12/2026). Danh sách 34 tỉnh đã có (22/12/2026). Câu 16, 17 ở mục 13 đã chốt 23/12/2026. Còn chờ: điều khoản (liên hệ, ngày hiệu lực), IT (M6, M7), người giữ mã giả lập (M27).
+- **Các câu hỏi đã chốt:** câu 1–15 (16/12/2026, mục 13), giáo viên nhận tin và tách hai trường trạng thái (21/12/2026), M9–M26 và K1–K9 (22/12/2026), tên môn "Vật lý" (23/12/2026). Danh sách 34 tỉnh đã có (22/12/2026). Câu 16, 17 ở mục 13 đã chốt 23/12/2026. Còn chờ: điều khoản (liên hệ, ngày hiệu lực), IT (M6, M7), nơi đặt hai máy giả lập (M27).
 
 ---
 
@@ -330,6 +330,7 @@ articles
 article_revisions
   id, article_id, number, state, lock_version,
   title (≤ 120), sapo (≤ 300), level, subject, genre,
+  exam_types              → loại đề, chỉ với thể loại Đề và lời giải (PL-04, chốt 27/12/2026)
   cover_media_id, cover_crop, software_name, software_version,
   content (JSONB), content_text (chữ thuần để tìm kiếm),
   author_name, author_school, author_province  → bản chụp lúc xuất bản
@@ -380,6 +381,7 @@ taxonomy_nodes
   - Vật lý, Hóa học, Sinh học **chỉ** gắn THPT (lớp 10–12) **[Chốt]** 16/12/2026; máy chủ từ chối cấp học khác.
   - Môn Khác: nút do Admin tạo (`source = admin`).
   - Chuyên đề chọn cho bài phải thuộc đúng môn và một trong các lớp đã chọn.
+  - Thể loại Đề và lời giải: cần ít nhất một **loại đề** thay cho chuyên đề **[Chốt]** 27/12/2026 (bảy loại, quy tắc theo lớp ở đặc tả PL-04). **[Đề xuất]** Máy chủ kiểm tra cả quy tắc theo lớp.
 - **Admin không xoá được chuyên đề đang có bài dùng**, chỉ ẩn (`is_active = false`). Lý do: xoá sẽ làm bài cũ mất phân loại và hỏng đường dẫn trang chuyên đề.
 - Các nút Môn và Lớp được tạo sẵn, nên trang môn, trang lớp, trang chuyên đề dùng chung một cách truy vấn.
 
@@ -450,7 +452,7 @@ Mọi lần đổi trạng thái chỉ đi qua một hàm duy nhất của mô-�
 **Xoá tài khoản.** Có hai đường **[Chốt]** 22/12/2026 (câu M12, phương án B):
 - **Xoá ngay:** tài khoản chưa có bài nào từng xuất bản và chưa từng xin quyền viết bài (phần lớn là giáo viên nhận tin). Máy chủ kiểm tra cả hai điều kiện trong cùng giao dịch xoá, rồi xoá toàn bộ dữ liệu của tài khoản. Không qua Admin.
 - **Qua Admin:** các tài khoản khác. Đề nghị vào hàng chờ tài khoản; giáo viên huỷ được khi Admin chưa xác nhận; Admin xác nhận hoặc từ chối kèm lý do.
-- Khi Admin xác nhận **[Chốt]** 16/12/2026: bài đã xuất bản giữ nguyên, kèm bản chụp tên, trường, tỉnh; ảnh tự tải lên nằm trong bài đã xuất bản (kể cả ảnh bìa) giữ, vẫn `scope = article`; ảnh đã vào kho chung giữ; trang tác giả giữ, kèm dòng "Tác giả không còn hoạt động trên tạp chí"; nháp, bài bị từ chối, bài chờ duyệt, cần chỉnh sửa, ảnh không nằm trong bài đã xuất bản bị xoá. **[Đề xuất]** Không xoá dòng `users` mà chuyển `account_status` sang Đã xoá, xoá trắng số điện thoại, email, mật khẩu, huỷ phiên; số điện thoại được giải phóng. Bài đã xuất bản đang có bản sửa thì chỉ xoá bản sửa. `review_events` của bài bị xoá chỉ giữ dòng "bài đã xoá theo tài khoản", không giữ nội dung. Việc xoá chạy trong một giao dịch và ghi `audit_log`.
+- Khi Admin xác nhận **[Chốt]** 16/12/2026: bài đã xuất bản giữ nguyên, kèm bản chụp tên, trường, tỉnh; ảnh tự tải lên nằm trong bài đã xuất bản (kể cả ảnh bìa) giữ, vẫn `scope = article`; ảnh đã vào kho chung giữ; trang tác giả giữ, cùng ảnh tác giả (chốt 27/12/2026), kèm dòng "Tác giả không còn hoạt động trên tạp chí"; nháp, bài bị từ chối, bài chờ duyệt, cần chỉnh sửa, ảnh không nằm trong bài đã xuất bản (trừ ảnh tác giả) bị xoá. **[Đề xuất]** Không xoá dòng `users` mà chuyển `account_status` sang Đã xoá, xoá trắng số điện thoại, email, mật khẩu, huỷ phiên; số điện thoại được giải phóng. Bài đã xuất bản đang có bản sửa thì chỉ xoá bản sửa. `review_events` của bài bị xoá chỉ giữ dòng "bài đã xoá theo tài khoản", không giữ nội dung. Việc xoá chạy trong một giao dịch và ghi `audit_log`.
 - Hệ quả cho số liệu **[Chốt]** 23/12/2026 (câu 16): chỉ số 15.000 và con số trên trang Cộng đồng chỉ đếm tài khoản chưa xoá, nên xoá ngay toàn bộ dữ liệu không làm sai chỉ số và không phải giữ dòng ẩn danh nào.
 
 ### 5.2 Bài viết
@@ -528,7 +530,7 @@ Dạng REST, dữ liệu JSON, tiền tố `/api/v1`. Mọi kiểm tra quyền n
 | Nhóm | Đường dẫn tiêu biểu | Ai gọi |
 |---|---|---|
 | Trang công khai (Next.js dựng) | `/bai/{slug}`, `/mon/{mon}`, `/lop/{lop}`, `/chuyen-de/{id}`, `/tac-gia/{id}`, `/cong-dong`, `/tim-kiem?q=`, `/luu-tru/{nam}/{thang}`, `/bai-da-luu` | Mọi người |
-| API đọc công khai | `GET /api/v1/public/articles/{id}`, `/public/home` (bài ghim, bài mới, đọc nhiều tuần này, 3 con số Cộng đồng), `/public/listing?subject=&grade=&topic=&genre=`, `/public/authors/{id}`, `/public/community?period=&subject=&level=&province=`, `/public/search?q=`, `/public/archive/{nam}/{thang}`, `/public/taxonomy`; thêm **[Chốt]** 24/12/2026: `/public/articles/{id}/comments`, `/public/provinces`, `/public/terms/current` | Next.js |
+| API đọc công khai | `GET /api/v1/public/articles/{id}`, `/public/home` (bài ghim, bài mới, đọc nhiều tuần này, 3 con số Cộng đồng), `/public/listing?subject=&grade=&topic=&genre=&exam=`, `/public/authors/{id}`, `/public/community?period=&subject=&level=&province=`, `/public/search?q=`, `/public/archive/{nam}/{thang}`, `/public/taxonomy`; thêm **[Chốt]** 24/12/2026: `/public/articles/{id}/comments`, `/public/provinces`, `/public/terms/current` | Next.js |
 | Tài khoản | `POST /api/v1/auth/register` (trường `kind`: nhận tin hoặc tác giả), `/login`, `/logout`, `/password-reset/request`, `/password-reset/confirm`; `GET/PUT /api/v1/me`, `PUT /me/password`, `PUT /me/interests`, `POST /me/author-application` (nâng lên tác giả hoặc gửi lại sau từ chối), `POST /me/delete` (xoá ngay hoặc tạo đề nghị, tuỳ điều kiện ở mục 5.1), `DELETE /me/delete-request` (huỷ đề nghị) | Giáo viên |
 | Studio | `POST /api/v1/articles`, `PUT /articles/{id}/draft` (kèm `lock_version`), `POST /articles/{id}/submit`, `/withdraw`, `/revise` (tạo bản sửa), `/copy` (chép bài bị từ chối), `DELETE /articles/{id}` (bài chưa từng xuất bản), `GET /articles/mine?status=`; thêm **[Chốt]** 24/12/2026: `GET /articles/{id}` (mở bài của mình kèm góp ý), `DELETE /articles/{id}/revision` (bỏ bản sửa đang soạn) | Tác giả |
 | Tệp | `POST /api/v1/media` (ảnh, video), `POST /api/v1/media/lcd` (ảnh màn hình giả lập) | Tác giả |
@@ -547,12 +549,12 @@ Dạng REST, dữ liệu JSON, tiền tố `/api/v1`. Mọi kiểm tra quyền n
 
 ## 7. Khối CASIO phía máy chủ
 
-**Đã chốt:** keylog lưu dạng JSON; bộ hình phím chép về máy chủ tạp chí; phương án C, người giữ mã đưa lệnh mới vào giả lập hiện có, không ra phiên bản riêng (22/12/2026); định dạng keylog theo đặc tả CA-07.
+**Đã chốt:** keylog lưu dạng JSON; bộ hình phím chép về máy chủ tạp chí; tạp chí dùng hai kho giả lập riêng của An Yênnn, lệnh mới viết thẳng trong đó (28/12/2026, thay phương án C); định dạng keylog theo đặc tả CA-07.
 
 **Phát hiện ngày 22/12/2026 ảnh hưởng tới máy chủ** (kế hoạch mục 2):
 - **P2.** Hai máy đang xuất JSON khác định dạng: máy 580 dùng `calculator`, `mode`, `modifier` và tên phím 580; máy 880 dùng `model`, `shift`, `app` và tên phím 880. Lệnh `keylog` mới sẽ đổi cả hai về định dạng CA-07, nên **máy chủ chỉ nhận định dạng CA-07** và từ chối định dạng cũ, không tự chuyển đổi.
 - **P4.** Số phím `highlight` trả về đếm cả SHIFT tự thêm (tên `asin` cho ra 2 phím). Keylog phải ghi **phím vật lý**, SHIFT là một bước riêng. **[Đề xuất]** Danh sách tên hợp lệ ở máy chủ (dưới đây) chỉ gồm tên phím vật lý, nên tên ghép kiểu `asin` bị từ chối khi lưu và phép so số phím ở "Bấm thử" luôn đúng.
-- **P1.** Máy 880 đang cấm nhúng khung (`X-Frame-Options: DENY`, `frame-ancestors 'none'`); người giữ mã sẽ bỏ. Việc này nằm ở phía giả lập, máy chủ tạp chí không làm được gì; chỉ cần CSP của tạp chí cho phép khung từ hai tên miền giả lập (mục 11).
+- **P1.** Bản máy 880 gốc cấm nhúng khung (`X-Frame-Options: DENY`, `frame-ancestors 'none'`). Bản trong kho của An Yênnn tự mở cho đúng tên miền khai báo lúc đóng gói (`BITEX_EXPORT_ORIGINS`). Phía tạp chí chỉ cần CSP của tạp chí cho phép khung từ hai tên miền giả lập (mục 11).
 
 **[Đề xuất] Dữ liệu một khối CASIO trong nội dung bài**
 
@@ -561,7 +563,10 @@ Dạng REST, dữ liệu JSON, tiền tố `/api/v1`. Mọi kiểm tra quyền n
   "type": "casio",
   "block_id": "b-7f3a",
   "model": "fx-580VN X",
-  "keys": [{ "step": 1, "key": "menu", "label": "MENU", "mode": "", "modifier": "" }],
+  "run": 1,
+  "step_no": 1,
+  "groups": [{ "name": "Mở Table", "from": 1, "to": 2 }],
+  "keys": [{ "step": 1, "key": "menu", "label": "MENU", "mode": "", "modifier": "", "lcd_media_id": null }],
   "exported_at": "2027-03-02T09:15:00+07:00",
   "lcd_media_id": 4812,
   "caption": "Lập bảng giá trị",
@@ -569,6 +574,8 @@ Dạng REST, dữ liệu JSON, tiền tố `/api/v1`. Mọi kiểm tra quyền n
   "keymap_snapshot": "2027-03"
 }
 ```
+
+Các trường thêm để đáp ứng giao diện chốt 27/12/2026 (tên trường là **[Đề xuất]**): `run` là lượt, `step_no` là số bước trong lượt (bấm thử bước 2 trở đi dẫn từ bước 1 cùng lượt); `groups` là nhóm phím có tên việc; `lcd_media_id` trong từng phím là ảnh sau phím đó, để trống khi bài chỉ có ảnh kết quả.
 
 Máy chủ kiểm tra khi lưu:
 - `model` thuộc một trong hai đời máy.
@@ -581,7 +588,7 @@ Máy chủ kiểm tra khi lưu:
 
 **Bộ hình phím.** Chép về thư mục tĩnh có số phiên bản, ví dụ `/static/keycaps/580vnx/2027-03/`. Khi giả lập đổi hình phím thì chép thêm bộ mới, không ghi đè bộ cũ, để bài cũ vẫn hiển thị đúng như lúc được duyệt.
 
-**Phím 880 chưa có trong `KEYMAP`** **[Chốt]** 16/12/2026: bản bổ sung gửi người giữ mã kèm danh sách phím còn thiếu. Ngày 22/12/2026 đã tìm ra danh sách này bằng cách so trang máy 880 với `KEYMAP` (P3): 8 phím ở trên; khi người giữ mã thêm vào thì `KEYMAP` có 64 tên thay vì 56. **[Đề xuất]** Máy chủ lưu bản sao danh sách tên trong `KEYMAP` của bản giả lập đang chạy (56 tên, sau đó 64). Báo cáo CA-08 "Phím dùng trong bài máy 880 nhưng chưa có trong `KEYMAP`", kèm số bài dùng, vẫn có ích để phát hiện khi giả lập đổi `KEYMAP` mà tạp chí chưa biết. CA-08 nằm trong danh sách có thể hoãn sau ra mắt (kế hoạch mục 7).
+**Phím 880 chưa có trong `KEYMAP`** **[Chốt]** 16/12/2026: tìm và bổ sung các phím còn thiếu. Ngày 22/12/2026 tìm ra 8 phím ở trên (P3); ngày 28/12/2026 đã thêm vào kho `880btgplus`, `KEYMAP` có 64 tên và phủ đủ 48 phím. **[Đề xuất]** Máy chủ lưu bản sao danh sách tên trong `KEYMAP` của bản giả lập đang chạy (64 tên). Báo cáo CA-08 "Phím dùng trong bài máy 880 nhưng chưa có trong `KEYMAP`", kèm số bài dùng, vẫn có ích để phát hiện khi giả lập đổi `KEYMAP` mà tạp chí chưa biết. CA-08 nằm trong danh sách có thể hoãn sau ra mắt (kế hoạch mục 7).
 
 **Tìm kiếm theo phím.** `content_text` của bài có thêm nhãn phím (ví dụ "MENU 8 ALPHA"), nên người đọc tìm được bài theo thao tác phím. Điều này khớp với lý do lưu keylog dạng JSON trong tài liệu đề xuất: "chữ sắc nét, tìm kiếm được".
 
@@ -688,7 +695,7 @@ Bộ lọc "năm học này" tính từ 01/8 đến 31/7 **[Chốt]** 16/12/2026
 
 **[Đề xuất] Cách làm**
 
-1. **Tách kiểu dữ liệu công khai và nội bộ.** Mọi dữ liệu trả ra trang công khai đi qua API đọc công khai (mục 6) và một kiểu `PublicAuthor` chỉ gồm: họ tên, trường, tỉnh, môn, khối dạy, số bài. Cấp học không có trong kiểu này (chỉ dùng để lọc). Giáo viên nhận tin không có `PublicAuthor`; bình luận của họ chỉ hiện tên hiển thị và nhãn "Giáo viên". Kiểu này không có trường số điện thoại hay email, nên không thể lỡ tay trả ra. Thêm kiểm thử tự động: quét HTML và JSON của mọi trang công khai, báo lỗi nếu thấy chuỗi giống số điện thoại hoặc email của tài khoản thử.
+1. **Tách kiểu dữ liệu công khai và nội bộ.** Mọi dữ liệu trả ra trang công khai đi qua API đọc công khai (mục 6) và một kiểu `PublicAuthor` chỉ gồm: họ tên, ảnh tác giả, trường, tỉnh, môn, khối dạy, số bài. Cấp học không có trong kiểu này (chỉ dùng để lọc). Giáo viên nhận tin không có `PublicAuthor`; bình luận của họ chỉ hiện tên hiển thị và nhãn "Giáo viên". Kiểu này không có trường số điện thoại hay email, nên không thể lỡ tay trả ra. Thêm kiểm thử tự động: quét HTML và JSON của mọi trang công khai, báo lỗi nếu thấy chuỗi giống số điện thoại hoặc email của tài khoản thử.
 2. **Phân quyền ở máy chủ theo bảng vai trò** (mục 3 tài liệu đề xuất). Ngoài quyền theo vai trò còn kiểm tra quyền theo đối tượng: giáo viên chỉ sửa bài của mình, chỉ ẩn bình luận trên bài của mình.
 3. **Đăng nhập:** giới hạn số lần sai theo cả số điện thoại và địa chỉ IP, ví dụ 5 lần trong 15 phút thì phải chờ. Băm mật khẩu bằng Argon2id. Cookie phiên đặt `HttpOnly`, `Secure`, `SameSite=Lax`; thêm mã chống giả mạo yêu cầu (CSRF) cho các lệnh thay đổi dữ liệu.
 4. **Chuẩn hoá số điện thoại** trước khi kiểm tra trùng: `0912 345 678`, `+84912345678` và `84912345678` phải được coi là một số. Nếu không, "mỗi số chỉ một tài khoản" **[Chốt]** bị vượt qua dễ dàng.
@@ -776,7 +783,7 @@ Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nh�
 | 11 | Nguồn danh sách 34 tỉnh thành | Đã có 22/12/2026: `References/danh-sach-34-tinh-thanh.md` |
 | 12 | Ai soạn điều khoản đăng ký? | Claude soạn nháp, An Yênnn và BITEX duyệt. Bản nháp: `docs/dieu-khoan-dang-ky-v1.md` (còn chờ duyệt) |
 | 13 | Xoá tài khoản: bài đã xuất bản xử lý thế nào? | Giữ bài cùng tên tác giả; xoá số điện thoại, email, mật khẩu |
-| 14 | Xoá tài khoản: ảnh trong bài đã xuất bản, trang tác giả, nháp và bài chưa xuất bản? (phát sinh từ câu 13) | Giữ ảnh trong bài, chỉ dùng cho bài đó; giữ trang tác giả, ghi "Tác giả không còn hoạt động trên tạp chí"; nháp và bài chưa xuất bản xoá theo tài khoản |
+| 14 | Xoá tài khoản: ảnh trong bài đã xuất bản, trang tác giả, nháp và bài chưa xuất bản? (phát sinh từ câu 13) | Giữ ảnh trong bài, chỉ dùng cho bài đó; giữ trang tác giả cùng ảnh tác giả (ảnh chốt 27/12/2026), ghi "Tác giả không còn hoạt động trên tạp chí"; nháp và bài chưa xuất bản xoá theo tài khoản |
 | 15 | Mốc 3 ngày làm việc có trừ ngày nghỉ lễ không? (phát sinh từ câu 5) | Trừ; Admin khai báo ngày nghỉ lễ trong Cài đặt |
 
 Các câu chốt sau ngày 16/12/2026 (giáo viên nhận tin, M9–M26, K1–K9, tên "Vật lý") ghi ở đặc tả mục 12.4, kế hoạch mục 9 và tài liệu đề xuất mục 1; tài liệu này chỉ dẫn lại ở từng mục.
@@ -818,8 +825,8 @@ Ba điểm kế hoạch đổi so với thứ tự cũ của mục này (kế ho
 **Chờ IT** (M6, M7)
 - Năm thông tin ở mục 12.4.
 
-**Chờ người giữ mã giả lập** (M27)
-- Ngày hoàn thành ba việc: đưa lệnh mới vào, bỏ cấm nhúng máy 880, khai báo tên miền ở cả hai máy (cần trước 31/3/2027).
+**Chờ An Yênnn về hai máy giả lập** (M27)
+- Địa chỉ đặt hai máy và xác nhận quyền dùng mã nền thuộc `bitexedu` (cần trước 31/3/2027). **[Đề xuất]** Đặt trên cùng máy chủ công ty, ở tên miền con riêng, để IT quản một chỗ.
 
 **Claude làm sau khi IT trả lời**
 - Cập nhật ước lượng RAM và dung lượng (mục 3.4e, 12.2) cho 15.000 tài khoản và email tuần (M8, T0.08).

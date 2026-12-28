@@ -33,7 +33,7 @@
 
 ## Điều 4. Thông tin được công khai
 
-1. Bằng việc đồng ý điều khoản này, giáo viên cho phép Tạp chí hiển thị công khai các thông tin sau: **họ tên, trường, tỉnh thành, môn, khối dạy và số bài đã đăng**.
+1. Bằng việc đồng ý điều khoản này, giáo viên cho phép Tạp chí hiển thị công khai các thông tin sau: **họ tên, ảnh tác giả (nếu có), trường, tỉnh thành, môn, khối dạy và số bài đã đăng**.
 2. Các thông tin trên được hiển thị trên bài viết, trang tác giả và bảng xếp hạng tác giả của Tạp chí.
 3. **Số điện thoại và email không bao giờ được hiển thị công khai.**
 
@@ -59,8 +59,8 @@ Tạp chí gửi thông báo trong website và qua email đã khai, gồm kết 
 1. Giáo viên đề nghị xoá tài khoản bằng nút "Xoá tài khoản" trong trang hồ sơ, sau khi nhập lại mật khẩu. Admin xác nhận đề nghị rồi mới xoá.
 2. Khi xoá tài khoản, Tạp chí xoá số điện thoại, email và mật khẩu của giáo viên.
 3. Các bài đã xuất bản được giữ lại trên Tạp chí, kèm tên tác giả, trường, tỉnh như lúc xuất bản, và kèm các ảnh giáo viên đã tải lên trong bài đó (kể cả ảnh bìa). Các ảnh này tiếp tục chỉ được dùng cho bài đó.
-4. Trang tác giả vẫn liệt kê các bài đã xuất bản, kèm dòng "Tác giả không còn hoạt động trên tạp chí". Giáo viên không còn có tên trên bảng xếp hạng tác giả.
-5. Bài nháp, bài bị từ chối và bài chưa được xuất bản bị xoá cùng tài khoản. Ảnh tự tải lên không nằm trong bài đã xuất bản cũng bị xoá, trừ ảnh đã được đưa vào kho ảnh chung.
+4. Trang tác giả vẫn giữ ảnh tác giả và liệt kê các bài đã xuất bản, kèm dòng "Tác giả không còn hoạt động trên tạp chí". Giáo viên không còn có tên trên bảng xếp hạng tác giả.
+5. Bài nháp, bài bị từ chối và bài chưa được xuất bản bị xoá cùng tài khoản. Ảnh tự tải lên không nằm trong bài đã xuất bản cũng bị xoá, trừ ảnh tác giả và ảnh đã được đưa vào kho ảnh chung.
 
 ## Điều 9. Thay đổi điều khoản
 
@@ -86,7 +86,7 @@ Mọi thắc mắc về tài khoản và điều khoản, giáo viên liên hệ
 | 3.1–3.2 | Admin duyệt, từ chối kèm lý do; tài khoản chờ duyệt soạn nháp được | Đã chốt: mục 3, 4 |
 | 3.3 | Tài khoản bị từ chối sửa hồ sơ, gửi lại, vẫn soạn nháp | Đã chốt 16/12/2026 |
 | 3.4 | Tạm khóa: bài giữ, rời bảng xếp hạng | Đã chốt 16/12/2026 |
-| 4 | Thông tin công khai; số điện thoại, email không công khai | Đã chốt: mục 1, 4. Danh sách công khai lấy đúng câu ở mục 4 (không có cấp học) |
+| 4 | Thông tin công khai; số điện thoại, email không công khai | Đã chốt: mục 1, 4. Danh sách công khai lấy đúng câu ở mục 4 (không có cấp học); ảnh tác giả thêm 27/12/2026, An Yênnn chốt |
 | 5 | Thông báo trong web và email; không SMS, Zalo | Đã chốt: mục 1, 2 |
 | 6.1–6.2, 6.4–6.5 | Duyệt bài, trả về, từ chối, duyệt lại bản sửa, gỡ bài | Đã chốt: mục 3, 4 |
 | 6.3 | Rút bài đang chờ duyệt | Đã chốt 16/12/2026 |
@@ -94,6 +94,7 @@ Mọi thắc mắc về tài khoản và điều khoản, giáo viên liên hệ
 | 8.2 | Xoá số điện thoại, email, mật khẩu | Đã chốt 16/12/2026 |
 | 8.1 | Nút xoá trong hồ sơ, nhập lại mật khẩu, Admin xác nhận | Đã chốt 16/12/2026 |
 | 8.3–8.5 | Giữ ảnh trong bài đã xuất bản; trang tác giả ghi ngừng hoạt động; xoá nháp và bài chưa xuất bản | Đã chốt 16/12/2026. Câu "trừ ảnh đã vào kho chung" ở 8.5 do Claude suy ra, An Yênnn duyệt 16/12/2026 |
+| 8.4 | Giữ ảnh tác giả trên trang tác giả | Đã chốt 27/12/2026 |
 | 9.2 | Phiên bản mới: chỉ thông báo, tiếp tục dùng là đồng ý | Đã chốt 16/12/2026 |
 | 10, ngày hiệu lực | Thông tin liên hệ, ngày hiệu lực | **Chờ An Yênnn điền** |
 | Không có | Chuyển bản quyền bài viết cho BITEX | Đã chốt: điều khoản không cần ghi rõ việc chuyển bản quyền |

@@ -38,7 +38,7 @@ Giáo viên đang chia sẻ cách dùng máy tính CASIO rải rác trên Facebo
 | Giáo viên tác giả | Khoảng 30 người lúc đầu. Viết bài, gửi duyệt, sửa bài của mình. |
 | Biên tập viên | 3–5 nhân viên BITEX. Duyệt bài tạp chí cho mọi môn. Cập nhật Lịch sự kiện, duyệt bài Diễn đàn. |
 | Admin | Nhân viên BITEX. Có mọi quyền của Biên tập viên, thêm quyền duyệt tài khoản tác giả, quản lý danh mục, người dùng và báo cáo. |
-| Người giữ mã máy tính giả lập | Ở ngoài website. Nhận các lệnh mà tạp chí cần rồi đưa vào máy giả lập. |
+| Người giữ mã bản giả lập gốc | Ở ngoài website. Không còn phải làm gì cho tạp chí từ 28/12/2026; tạp chí dùng hai bản giả lập riêng của An Yênnn. |
 | Bộ phận IT | Vận hành máy chủ của công ty. |
 
 - Bài viết phải dễ hiểu với học sinh nhưng vẫn đủ sâu để giáo viên dùng khi dạy.
@@ -85,8 +85,8 @@ Ra mắt **cuối tháng 5/2027**, đủ **11 phân hệ** ở mục 7: 9 phân 
   - Bài đã xuất bản thuộc BITEX. Người đọc không được sao chép hay dùng lại bài, chỉ được chia sẻ đường dẫn. Điều khoản không cần ghi rõ việc chuyển bản quyền.
   - Bài bị từ chối và ảnh giáo viên tự tải lên **không** thuộc BITEX.
   - Ngoại lệ: Admin được đưa ảnh giáo viên tải lên vào kho ảnh chung mà không cần giáo viên đồng ý. Ảnh đã vào kho chung thì mọi thành viên đều dùng được.
-  - Website **không chặn sao chép bằng kỹ thuật**. Cuối bài có dòng nhắc bản quyền.
-  - Vẫn cho phép In/PDF, tải keylog và ảnh màn hình, sao chép công thức.
+  - Website **không chặn sao chép bằng kỹ thuật**. Chân trang có dòng "Bài đã xuất bản thuộc BITEX."
+  - Vẫn cho phép In/PDF, sao chép công thức. Không có nút tải keylog và ảnh màn hình (chốt 27/12/2026).
 - **Dữ liệu cá nhân:**
   - Không đặt thêm yêu cầu tuân thủ quy định nào.
   - Số điện thoại và email **không bao giờ** hiển thị ở trang công khai.
@@ -94,7 +94,7 @@ Ra mắt **cuối tháng 5/2027**, đủ **11 phân hệ** ở mục 7: 9 phân 
 - **Ngày làm việc:** không tính thứ Bảy, Chủ nhật và ngày nghỉ lễ do Admin khai báo.
 - **Nhận diện:**
   - Tên chính thức là BITEXEDU JOURNAL, dùng logo BITEX EDU.
-  - Bộ màu, màu theo môn và font theo tài liệu đề xuất (mục 9, 10).
+  - Bộ màu, màu theo môn và font theo tài liệu đề xuất (mục 9, 10); giao diện theo mockup bản "Titan đồng" (chốt 27/12/2026).
   - Khi ra mắt chỉ có giao diện sáng; chế độ tối làm sau.
 - **Thiết bị:**
   - Cổng đọc dùng tốt trên điện thoại và cài được như một ứng dụng mà không cần qua kho ứng dụng.
@@ -170,7 +170,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - **Tạm khóa:** bài đã xuất bản vẫn hiển thị, trang tác giả vẫn mở và không ghi việc bị khóa. Giáo viên rời bảng xếp hạng và không được tính vào số tác giả.
 - **Xoá tài khoản:**
   - Giữ bài đã xuất bản cùng tên tác giả và ảnh trong bài; ảnh này chỉ dùng cho bài đó.
-  - Giữ trang tác giả, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
+  - Giữ trang tác giả cùng ảnh tác giả, kèm dòng "Tác giả không còn hoạt động trên tạp chí".
   - Xoá số điện thoại, email, mật khẩu, nháp và bài chưa xuất bản.
   - Ảnh đã vào kho chung không bị xoá.
 
@@ -195,7 +195,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - tiêu đề, tối đa 120 ký tự;
   - sa-pô, tối đa 300 ký tự;
   - cấp học, lớp, môn;
-  - ít nhất một chuyên đề;
+  - ít nhất một chuyên đề; riêng thể loại Đề và lời giải thì chọn ít nhất một loại đề thay cho chuyên đề (chốt 27/12/2026);
   - thể loại;
   - ảnh bìa. Chưa có ảnh bìa thì chọn từ kho ảnh; kho tự lọc theo môn và chuyên đề của bài.
 - Ảnh giáo viên tự tải lên chỉ dùng cho bài đó, cho đến khi Admin đưa vào kho chung (xem mục 5).
@@ -208,12 +208,12 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 
 - Giáo viên mở máy tính giả lập fx-580VN X hoặc fx-880BTG PLUS ngay cạnh bài đang soạn.
 - Giáo viên bấm phím trên giả lập, rồi chèn vào bài chuỗi phím đã bấm (keylog) và ảnh màn hình máy.
-- Người đọc xem chuỗi phím trên trang bài và trong bản In/PDF, "Bấm thử" trên giả lập, tải keylog và ảnh màn hình.
+- Người đọc xem chuỗi phím trên trang bài và trong bản In/PDF, "Bấm thử" trên giả lập. Bài có nhiều bước thì mỗi bước một khối, đánh số tự động; bấm thử bước sau được dẫn từ bước đầu (chốt 27/12/2026).
 - Khi "Bấm thử" không tô được đủ phím, trang bài báo cho người đọc biết và chỉ tới chuỗi phím trong bài. Không âm thầm bỏ bước.
 
 **Ràng buộc:**
-- Máy tính giả lập là sản phẩm riêng của BITEX. Tạp chí không sửa trực tiếp mã giả lập.
-- Phía tạp chí viết các lệnh còn thiếu, rồi gửi người giữ mã đưa vào giả lập. Người giữ mã đưa vào giả lập hiện có, không ra phiên bản riêng. Cam kết hiện có là xong trước tháng 6/2027; ra mắt cuối tháng 4/2027 nên cần ngày cụ thể (**[Mở]** câu 8). Khi ra mắt không có phương án dự phòng.
+- Máy tính giả lập là sản phẩm riêng của BITEX, tách khỏi tạp chí. Tạp chí dùng hai bản giả lập riêng của An Yênnn (An Yênnn chốt 28/12/2026).
+- Các lệnh tạp chí cần được viết thẳng vào hai bản giả lập đó. Bản sửa lỗi mới ở bản gốc phải được chép sang. Hai bản cần chạy ở một địa chỉ thật trước 31/3/2027 (**[Mở]** câu 8). Khi ra mắt không có phương án dự phòng.
 - Chuỗi phím trên trang bài và bản In/PDF vẫn hiển thị đúng khi trang giả lập bên ngoài không truy cập được.
 
 **[Mở]** câu 1.
@@ -231,6 +231,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - Vật lý, Hóa học, Sinh học chỉ gắn THPT. Bài THCS về các nội dung này chọn môn KHTN.
 - **Phân loại khác:**
   - Ngoài cây chuyên đề còn có thể loại và thẻ tự do.
+  - Thể loại Đề và lời giải phân theo bảy loại đề: Kiểm tra Học kì 1, Kiểm tra Học kì 2, Tuyển sinh 10, Tốt nghiệp THPT, Học sinh giỏi, Đánh giá năng lực, Khác. Chỉ hiện loại hợp với lớp (chốt 27/12/2026).
   - Kho ảnh bìa gắn nhãn theo môn và chuyên đề.
   - Thư viện hình minh họa phân loại theo chủ đề hình.
 - **Quản lý:** Admin quản lý danh mục. Danh mục trích từ thư mục `References/`.
@@ -350,7 +351,7 @@ Tên "Diễn đàn" dùng để không nhầm với trang Cộng đồng tác gi
 
 **Phát sinh ngày 22/12/2026** (ra mắt dời lên cuối tháng 4/2027):
 
-8. Người giữ mã đưa các lệnh mới lên trước 31/3/2027 được không? Đã chốt 22/12/2026: giữ phương án C, không ra phiên bản giả lập riêng; người giữ mã bỏ lệnh cấm nhúng máy 880 và khai báo tên miền ở cả hai máy. Chỉ còn thiếu **ngày hoàn thành**.
+8. Hai bản giả lập đặt ở địa chỉ nào, và BITEX xác nhận quyền dùng mã nền thuộc `bitexedu`? Câu cũ (ngày người giữ mã đưa lệnh mới lên) hết hiệu lực từ 28/12/2026: An Yênnn chốt dùng hai bản giả lập riêng.
 
 **Phát sinh ngày 28/12/2026** (thêm Lịch và Diễn đàn):
 

@@ -45,7 +45,7 @@ Các con số này cho thấy dữ liệu không lớn. Phần nặng nhất là
 | **Staff** | Biên tập viên, 3–5 người | Duyệt bài, góp ý, kiểm duyệt bình luận. Cũng viết được bài | Workspace |
 | **Admin** | Nhân viên BITEX | Mọi quyền của Staff, thêm quản lý tài khoản, danh mục, cài đặt, gỡ bài | Workspace |
 
-Có hai bên không dùng website nhưng ảnh hưởng tới hệ thống: **IT** (vận hành máy chủ) và **người giữ mã giả lập** (đưa lệnh mới vào hai máy giả lập).
+Có hai bên không dùng website nhưng ảnh hưởng tới hệ thống: **IT** (vận hành máy chủ) và **người giữ mã bản giả lập gốc** (tạp chí dùng hai kho riêng của An Yênnn từ 28/12/2026, nhưng bản sửa lỗi vẫn lấy từ bản gốc).
 
 ### 1.3 Sơ đồ và các khối lớn
 
@@ -274,7 +274,7 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | GET | `/public/home` | Dữ liệu trang chủ |
 | GET | `/public/articles/{id}` | Một bài đã xuất bản |
 | GET | `/public/articles/{id}/comments` ★ | Bình luận đang hiển thị của bài |
-| GET | `/public/listing?subject=&grade=&topic=&genre=` | Danh sách bài có lọc |
+| GET | `/public/listing?subject=&grade=&topic=&genre=&exam=` | Danh sách bài có lọc |
 | GET | `/public/authors/{id}` | Trang tác giả |
 | GET | `/public/community?period=&subject=&level=&province=` | Số liệu và bảng xếp hạng |
 | GET | `/public/search?q=` | Tìm kiếm |
@@ -404,12 +404,12 @@ Staff và Admin đang hoạt động luôn soạn và gửi duyệt được.
 
 Năm điểm này do Claude chọn theo hai tiêu chí: khả năng xảy ra và mức ảnh hưởng tới người dùng. Rủi ro về tiến độ nằm ở `docs/Plan.md` mục 7.
 
-### Rủi ro 1. Khối CASIO phụ thuộc giả lập bên ngoài
+### Rủi ro 1. Khối CASIO phụ thuộc hai máy giả lập
 
-- **Vì sao dễ hỏng:** tạp chí không giữ mã giả lập. Kiểm tra lại ngày 23/12/2026: máy 880BTG PLUS vẫn cấm nhúng khung, và cả hai máy chưa khai báo tên miền nào được phép kết nối. Lệnh `keylog` và `screenshot` chưa có. Người giữ mã chưa hẹn ngày xong.
+- **Vì sao dễ hỏng:** hai máy chạy ở địa chỉ riêng, ngoài mã nguồn tạp chí. Từ 28/12/2026 tạp chí dùng hai kho giả lập của An Yênnn, đã có đủ lệnh; nhưng hai máy chưa có địa chỉ thật (M27), và quên khai báo tên miền khi đóng gói thì máy im lặng.
 - **Dấu hiệu:** khung giả lập trống, hoặc gửi `hello` mà không có trả lời. Giả lập im lặng, không báo lỗi.
 - **Phòng trước:**
-  - Gửi sớm bộ bàn giao và xin ngày hoàn thành trước 31/3/2027.
+  - Có địa chỉ thật cho hai máy trước 31/3/2027, rồi thử cả hai trên tên miền thật.
   - Chép bộ hình phím về máy chủ tạp chí **[Chốt]**, để bài đã đăng vẫn đọc được khi giả lập lỗi.
   - Chờ 3 giây không có trả lời thì báo rõ cho người dùng.
   - Kiểm tra tự động mỗi ngày xem hai máy còn nhúng được không **[Chốt A5]**.
@@ -484,4 +484,4 @@ Năm điểm này do Claude chọn theo hai tiêu chí: khả năng xảy ra và
 | Đăng ký tên miền `bitexedujournal.com` | An Yênnn | HTTPS, email, khai báo với giả lập |
 | Cấu hình máy chủ, chỗ sao lưu, đường quản trị, giấy phép AGPLv3 (M6) | IT | Khối Giám sát, rủi ro 5 |
 | Có gửi được 15.000 thư mỗi tuần không (M7) | IT | Máy chủ email, rủi ro 2 |
-| Ngày đưa lệnh mới vào giả lập (M27) | Người giữ mã giả lập | Khối CASIO, rủi ro 1 |
+| Địa chỉ đặt hai máy giả lập, quyền dùng mã nền (M27) | An Yênnn | Khối CASIO, rủi ro 1 |
