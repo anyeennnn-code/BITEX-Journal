@@ -46,7 +46,7 @@ Giáo viên đang chia sẻ cách dùng máy tính CASIO rải rác trên Facebo
 
 ## 4. Kết quả mong muốn
 
-Ra mắt **cuối tháng 4/2027**, đủ **11 phân hệ** ở mục 7: 9 phân hệ ban đầu (đổi từ tháng 6/2027, chốt 22/12/2026) cùng Lịch và Diễn đàn (thêm ngày 28/12/2026). **[Mở]** câu 9: kế hoạch đã duyệt mới tính cho 9 phân hệ. Trước đó thí điểm với một nhóm nhỏ tác giả; khi ra mắt có sẵn khoảng 10 bài.
+Ra mắt **cuối tháng 5/2027**, đủ **11 phân hệ** ở mục 7: 9 phân hệ ban đầu (đổi từ tháng 6/2027, chốt 22/12/2026) cùng Lịch và Diễn đàn (thêm ngày 28/12/2026). Để làm kịp, đội lập trình có thêm 2 người từ 04/01/2027 và ngày ra mắt lùi từ cuối tháng 4 sang cuối tháng 5/2027 (chốt 28/12/2026). Trước đó thí điểm với một nhóm nhỏ tác giả; khi ra mắt có sẵn khoảng 10 bài.
 
 **Chỉ số thành công.** Giai đoạn đầu là tháng 7–12/2027. "Tháng 1–3" là tháng 7–9/2027, "tháng 4–6" là tháng 10–12/2027.
 
@@ -271,7 +271,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
   - Báo cáo không trừ bài về sau bị gỡ, khác với trang Cộng đồng.
 - Có bốn hàng chờ: tài khoản tác giả, bài viết, bài Diễn đàn, bình luận (gồm cả bình luận trên Diễn đàn).
 - Quản lý người dùng, vai trò, danh mục, kho ảnh bìa, thư viện hình, ngày nghỉ lễ, Lịch sự kiện và chuyên mục Diễn đàn.
-- Báo cáo thêm số sự kiện, số bài và bình luận Diễn đàn. Diễn đàn không tính vào các chỉ số thành công ở mục 4. **[Đề xuất]**
+- Báo cáo thêm số sự kiện, số bài và bình luận Diễn đàn. Diễn đàn không tính vào các chỉ số thành công ở mục 4.
 - Có nhật ký hoạt động.
 - Biên tập viên xem được một phần.
 
@@ -301,11 +301,12 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 
 - Admin và Biên tập viên tạo, sửa và xoá sự kiện, không cần qua duyệt.
 - Mỗi sự kiện có: tên, thời gian, đường dẫn đăng ký, đường dẫn tham gia (nếu có).
-- Có thêm: loại sự kiện (Thi, Tập huấn, Sự kiện), mô tả ngắn, địa điểm nếu tổ chức trực tiếp. **[Đề xuất]**
+- Có thêm: loại sự kiện (Thi, Tập huấn, Sự kiện), mô tả ngắn, địa điểm nếu tổ chức trực tiếp.
 - Ai cũng xem được Lịch chỉ bằng đường dẫn của tạp chí, không cần đăng nhập.
-- Sự kiện sắp tới xếp theo thời gian; sự kiện đã qua chuyển sang phần "Đã diễn ra", vẫn xem được. **[Đề xuất]**
+- Khách thấy nút **"Đăng ký nhận tin"** trên trang Lịch; bấm vào mở trang đăng ký tài khoản giáo viên nhận tin, để từ đó nhận thông báo sự kiện mới trong tài khoản (chốt 28/12/2026).
+- Sự kiện sắp tới xếp theo thời gian; sự kiện đã qua chuyển sang phần "Đã diễn ra", vẫn xem được.
 - Khi sự kiện mới được tạo, mọi tài khoản giáo viên (nhận tin và tác giả) nhận thông báo trong tài khoản. Không gửi email.
-- Sự kiện đổi thời gian hoặc bị huỷ thì những người đã nhận thông báo được báo lại trong tài khoản. **[Đề xuất]**
+- Sự kiện đổi thời gian hoặc bị huỷ thì những người đã nhận thông báo được báo lại trong tài khoản.
 
 ### 7.11 Diễn đàn
 
@@ -315,21 +316,21 @@ Tên "Diễn đàn" dùng để không nhầm với trang Cộng đồng tác gi
 
 - **Ai tham gia:**
   - Mọi tài khoản (giáo viên nhận tin, tác giả, Biên tập viên, Admin) đăng bài hỏi đáp và bình luận.
-  - Khách, kể cả học sinh, chỉ đọc.
+  - Khách, kể cả học sinh, chỉ đọc. Khách thấy nút **"Đăng ký nhận tin"** trên Diễn đàn; bấm vào mở trang đăng ký tài khoản giáo viên nhận tin, để từ đó được đăng bài và bình luận (chốt 28/12/2026).
 - **Duyệt bài:**
   - Bài đăng trên Diễn đàn phải được Admin hoặc Biên tập viên duyệt mới hiện công khai. Từ chối thì ghi lý do.
-  - Hạn duyệt 1 ngày làm việc, vì hỏi đáp cần trả lời nhanh. **[Đề xuất]**
-  - Bài của Biên tập viên và Admin hiện ngay. **[Đề xuất]**
-  - Sửa bài đã duyệt thì duyệt lại; trong lúc chờ, bản cũ vẫn hiện. **[Đề xuất]**
+  - Hạn duyệt 1 ngày làm việc, vì hỏi đáp cần trả lời nhanh.
+  - Bài của Biên tập viên và Admin hiện ngay.
+  - Sửa bài đã duyệt thì duyệt lại; trong lúc chờ, bản cũ vẫn hiện.
 - **Bình luận:**
   - Không cần duyệt, dùng cùng quy tắc với bình luận dưới bài tạp chí: hiện ngay, kiểm duyệt sau theo nội quy Q1–Q5, báo cáo được bình luận vi phạm, trả lời một tầng, có nhãn Biên tập viên hoặc Giáo viên.
-  - Người đăng bài ẩn tạm được bình luận trên bài của mình, như tác giả với bài tạp chí. **[Đề xuất]**
-  - Người đăng bài đánh dấu được một bình luận là câu trả lời hay nhất. **[Đề xuất]**
+  - Người đăng bài ẩn tạm được bình luận trên bài của mình, như tác giả với bài tạp chí.
+  - Người đăng bài đánh dấu được một bình luận là câu trả lời hay nhất.
 - **Nội dung bài:**
-  - Chuyên mục theo 6 môn, cộng các chuyên mục chung do Admin tạo (ví dụ: Máy tính CASIO, Phần mềm dạy học, Hỏi đáp chung). **[Đề xuất]**
-  - Bài có tiêu đề, nội dung chữ, ảnh và công thức toán; đăng được cả trên điện thoại. Không có khối CASIO, vì máy giả lập chỉ dùng trong Studio trên máy tính; thao tác phím đưa lên bằng ảnh chụp. **[Đề xuất]**
-- **Thông báo:** chỉ trong tài khoản, không gửi email. Người dùng được báo khi bài của mình được duyệt hoặc bị từ chối, khi bài có bình luận mới, và khi có người trả lời bình luận của mình. **[Đề xuất]** danh sách việc được báo.
-- **Tài khoản bị khoá hoặc xoá:** bài và bình luận đã hiện trên Diễn đàn được giữ; tài khoản đã xoá thì hiện tên kèm dòng "Thành viên không còn hoạt động". **[Đề xuất]**
+  - Chuyên mục theo 6 môn, cộng các chuyên mục chung do Admin tạo (ví dụ: Máy tính CASIO, Phần mềm dạy học, Hỏi đáp chung).
+  - Bài có tiêu đề, nội dung chữ, ảnh và công thức toán; đăng được cả trên điện thoại. Không có khối CASIO, vì máy giả lập chỉ dùng trong Studio trên máy tính; thao tác phím đưa lên bằng ảnh chụp.
+- **Thông báo:** chỉ trong tài khoản, không gửi email. Người dùng được báo khi bài của mình được duyệt hoặc bị từ chối, khi bài có bình luận mới, và khi có người trả lời bình luận của mình.
+- **Tài khoản bị khoá hoặc xoá:** bài và bình luận đã hiện trên Diễn đàn được giữ; tài khoản đã xoá thì hiện tên kèm dòng "Thành viên không còn hoạt động".
 
 ---
 
@@ -353,4 +354,4 @@ Tên "Diễn đàn" dùng để không nhầm với trang Cộng đồng tác gi
 
 **Phát sinh ngày 28/12/2026** (thêm Lịch và Diễn đàn):
 
-9. **Kịp ra mắt cuối tháng 4/2027 với 11 phân hệ không?** Kế hoạch `docs/Plan.md` đã duyệt chỉ tính cho 9 phân hệ, và bản thân kế hoạch đã ghi "rất gấp với 2–3 người" (52 task trong khoảng 13 tuần làm việc). Lịch và Diễn đàn thêm việc mới: tạo và hiển thị sự kiện, hàng chờ duyệt bài Diễn đàn, kiểm duyệt bình luận, thông báo trong tài khoản. Cần chọn một trong ba cách: thêm người, lùi ngày ra mắt, hoặc giảm phạm vi.
+9. **Đã chốt 28/12/2026:** thêm 2 người từ 04/01/2027 và lùi ra mắt sang cuối tháng 5/2027. Câu hỏi cũ: kịp ra mắt cuối tháng 4/2027 với 11 phân hệ không? Kế hoạch `docs/Plan.md` đã duyệt chỉ tính cho 9 phân hệ, và bản thân kế hoạch đã ghi "rất gấp với 2–3 người" (52 task trong khoảng 13 tuần làm việc). Lịch và Diễn đàn thêm việc mới: tạo và hiển thị sự kiện, hàng chờ duyệt bài Diễn đàn, kiểm duyệt bình luận, thông báo trong tài khoản. Cần chọn một trong ba cách: thêm người, lùi ngày ra mắt, hoặc giảm phạm vi.
