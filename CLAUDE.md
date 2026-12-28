@@ -42,8 +42,10 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - fx-580VN X: https://bitex-calculator-beta.netlify.app/
   - fx-880BTG PLUS: https://fx880btgplus.netlify.app/
   - Hai máy hiện có các lệnh `hello`, `export`, `highlight`. Origin được phép khai báo trong meta `bitex-export-origins`.
-  - Kiểm tra ngày 22/12/2026: máy 880BTG PLUS trả header `X-Frame-Options: DENY` và `frame-ancestors 'none'` nên **chưa nhúng được vào trang nào**; máy 580 nhúng được. Keylog máy 880 khác định dạng máy 580 (tên phím 880, trường `shift`, `app`). Chi tiết ở `docs/Plan.md` mục 2.
-  - Đã chọn **phương án C**: phía tạp chí viết thêm lệnh `keylog`, `screenshot` (kèm chụp LCD) và sự kiện `keylog-changed`, rồi gửi cho người giữ mã giả lập đưa vào. Không sửa trực tiếp mã giả lập.
+  - Bản gốc, kiểm tra ngày 22/12/2026: máy 880BTG PLUS trả header `X-Frame-Options: DENY` và `frame-ancestors 'none'` nên **chưa nhúng được vào trang nào**; máy 580 nhúng được. Keylog máy 880 khác định dạng máy 580 (tên phím 880, trường `shift`, `app`). Chi tiết ở `docs/Plan.md` mục 2.
+  - **An Yênnn chốt 28/12/2026: dùng hai kho giả lập riêng của An Yênnn** `anyeennnn-code/580vnx` và `anyeennnn-code/880btgplus`, thay phương án C (gửi lệnh cho người giữ mã). Được sửa mã trong hai kho này, trên nhánh `claude/...`; không đụng kho gốc `bitexedu`. Hai địa chỉ netlify ở trên chưa có lệnh mới.
+  - Hai kho đã có `keylog`, `screenshot`, `keylog-changed` và 8 tên phím 880 (28/12/2026; T1.06–T1.08). `chup-lcd.js` giống hệt nhau ở hai kho, sửa một nơi thì chép sang nơi kia. Tên miền khai báo khi đóng gói bằng `BITEX_EXPORT_ORIGINS`.
+  - Còn mở M27: hai máy đặt ở địa chỉ nào, BITEX xác nhận quyền dùng mã nền thuộc `bitexedu`. Bản sửa lỗi mới của bản gốc phải tự chép sang.
 - **Font web:**
   - Tiêu đề: Bricolage Grotesque.
   - Thân bài, giao diện và nhãn: Be Vietnam Pro. Nhãn chuyên mục 12px, chữ thường, chấm tròn màu môn.
@@ -68,9 +70,9 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
     - Hướng dẫn giải bằng CASIO và Ứng dụng phần mềm dùng chung 5 phần: Đề bài hoặc tình huống dạy học, Mục tiêu dùng trong bài dạy, Các bước thực hiện, Ví dụ áp dụng vào một chuyên đề, Lưu ý khi dùng trên lớp. Không có phần giới thiệu phần mềm. Các bước thực hiện: bài CASIO dùng khối CASIO, bài phần mềm dùng ảnh chụp hoặc video. Bài phần mềm có thêm ô "Phần mềm" (tên, phiên bản, không bắt buộc khi gửi duyệt) trong bảng thông tin bài.
     - Kinh nghiệm dạy học: Bối cảnh, Cách làm, Kết quả, Bài học rút ra.
     - Đề và lời giải: Thông tin đề, Đề bài, Đáp án, Lời giải chi tiết, Nhận xét đề.
-  - `bridge.js` không trả lời khi danh sách origin trống, nên lệnh `hello` cần thời gian chờ. Trường `key` của keylog phải trùng tên phím mà `highlight` nhận: bộ tên phím của fx-580VN X cộng 8 tên phím 880 không có trên máy 580. Máy 880BTG PLUS đổi bộ tên này sang phím 880 qua bảng `KEYMAP` (hiện 56 tên, thêm 8 tên thì 64); tên không có trong bảng bị bỏ qua.
+  - `bridge.js` không trả lời khi danh sách origin trống, nên lệnh `hello` cần thời gian chờ. Trường `key` của keylog phải trùng tên phím mà `highlight` nhận: bộ tên phím của fx-580VN X cộng 8 tên phím 880 không có trên máy 580. Máy 880BTG PLUS đổi bộ tên này sang phím 880 qua bảng `KEYMAP` (64 tên từ 28/12/2026); tên không có trong bảng bị bỏ qua.
   - Trạng thái bài bị Admin gỡ gọi là "Đã gỡ"; "Lưu trữ" chỉ dùng cho lưu trữ theo tháng ở Cổng đọc.
-  - Chốt 16/12/2026: khi "Bấm thử" tô thiếu phím (so số phím `highlight` trả về với số phím trong keylog), trang bài báo người đọc xem chuỗi phím trong bài. Bản bổ sung phương án C gửi kèm danh sách phím 880 còn thiếu trong `KEYMAP`.
+  - Chốt 16/12/2026: khi "Bấm thử" tô thiếu phím (so số phím `highlight` trả về với số phím trong keylog), trang bài báo người đọc xem chuỗi phím trong bài. `KEYMAP` đã đủ 48 phím 880 từ 28/12/2026.
 - **Tài khoản và duyệt bài (chốt 16/12/2026):**
   - Quên mật khẩu chỉ lấy lại qua đường dẫn gửi tới email đã khai; email khai sai thì không tự lấy lại được.
   - Tài khoản bị từ chối không tạo lại tài khoản mới: giáo viên sửa hồ sơ và gửi duyệt lại.
@@ -104,7 +106,7 @@ Chi tiết đầy đủ ở tài liệu đề xuất. Các điểm dễ làm sai
   - Có thí điểm trước ra mắt: tài khoản tính vào 15.000, bài được giữ và tính theo tháng xuất bản. Khi ra mắt có sẵn khoảng 10 bài.
   - Tám phím 880 chưa có trong `KEYMAP` giữ tên máy 880. Các điểm [Đề xuất] trong đặc tả duyệt theo từng lô.
   - Tên miền: `bitexedujournal.com`, **chưa đăng ký**.
-  - Giả lập giữ phương án C: người giữ mã đưa lệnh mới vào, không ra phiên bản riêng, bỏ lệnh cấm nhúng máy 880, khai báo tên miền ở cả hai máy. Còn mở M27: ngày hoàn thành (cần trước 31/3/2027; cam kết cũ là trước tháng 6/2027).
+  - Giả lập: phương án C đã được thay ngày 28/12/2026 bằng hai kho riêng của An Yênnn (xem mục Máy tính giả lập ở trên). Hai máy cần chạy ở địa chỉ thật trước 31/3/2027.
 - **Công nghệ (chốt một phần 16/12/2026, chi tiết ở `docs/phan-tich-backend.md` mục 3):**
   - Máy chủ của công ty, IT vận hành (không dùng VPS 220 nghìn đồng/tháng).
   - PostgreSQL; Go + Gin cho API và việc nền; Asynq + Valkey (không dùng Redis) kèm bảng outbox; SeaweedFS (không dùng MinIO vì bản cộng đồng không còn bảo trì); Cloudflare + Nginx một cổng; Docker.

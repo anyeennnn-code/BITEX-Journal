@@ -38,7 +38,7 @@ Giáo viên đang chia sẻ cách dùng máy tính CASIO rải rác trên Facebo
 | Giáo viên tác giả | Khoảng 30 người lúc đầu. Viết bài, gửi duyệt, sửa bài của mình. |
 | Biên tập viên | 3–5 nhân viên BITEX. Duyệt bài cho mọi môn. |
 | Admin | Nhân viên BITEX. Có mọi quyền của Biên tập viên, thêm quyền duyệt tài khoản tác giả, quản lý danh mục, người dùng và báo cáo. |
-| Người giữ mã máy tính giả lập | Ở ngoài website. Nhận các lệnh mà tạp chí cần rồi đưa vào máy giả lập. |
+| Người giữ mã bản giả lập gốc | Ở ngoài website. Không còn phải làm gì cho tạp chí từ 28/12/2026; tạp chí dùng hai bản giả lập riêng của An Yênnn. |
 | Bộ phận IT | Vận hành máy chủ của công ty. |
 
 - Bài viết phải dễ hiểu với học sinh nhưng vẫn đủ sâu để giáo viên dùng khi dạy.
@@ -209,8 +209,8 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - Khi "Bấm thử" không tô được đủ phím, trang bài báo cho người đọc biết và chỉ tới chuỗi phím trong bài. Không âm thầm bỏ bước.
 
 **Ràng buộc:**
-- Máy tính giả lập là sản phẩm riêng của BITEX. Tạp chí không sửa trực tiếp mã giả lập.
-- Phía tạp chí viết các lệnh còn thiếu, rồi gửi người giữ mã đưa vào giả lập. Người giữ mã đưa vào giả lập hiện có, không ra phiên bản riêng. Cam kết hiện có là xong trước tháng 6/2027; ra mắt cuối tháng 4/2027 nên cần ngày cụ thể (**[Mở]** câu 8). Khi ra mắt không có phương án dự phòng.
+- Máy tính giả lập là sản phẩm riêng của BITEX, tách khỏi tạp chí. Tạp chí dùng hai bản giả lập riêng của An Yênnn (An Yênnn chốt 28/12/2026).
+- Các lệnh tạp chí cần được viết thẳng vào hai bản giả lập đó. Bản sửa lỗi mới ở bản gốc phải được chép sang. Hai bản cần chạy ở một địa chỉ thật trước 31/3/2027 (**[Mở]** câu 8). Khi ra mắt không có phương án dự phòng.
 - Chuỗi phím trên trang bài và bản In/PDF vẫn hiển thị đúng khi trang giả lập bên ngoài không truy cập được.
 
 **[Mở]** câu 1.
@@ -308,4 +308,4 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 
 **Phát sinh ngày 22/12/2026** (ra mắt dời lên cuối tháng 4/2027):
 
-8. Người giữ mã đưa các lệnh mới lên trước 31/3/2027 được không? Đã chốt 22/12/2026: giữ phương án C, không ra phiên bản giả lập riêng; người giữ mã bỏ lệnh cấm nhúng máy 880 và khai báo tên miền ở cả hai máy. Chỉ còn thiếu **ngày hoàn thành**.
+8. Hai bản giả lập đặt ở địa chỉ nào, và BITEX xác nhận quyền dùng mã nền thuộc `bitexedu`? Câu cũ (ngày người giữ mã đưa lệnh mới lên) hết hiệu lực từ 28/12/2026: An Yênnn chốt dùng hai bản giả lập riêng.

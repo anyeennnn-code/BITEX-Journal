@@ -123,7 +123,7 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 | Biên tập viên (BTV) | 3–5 nhân viên BITEX, duyệt chung mọi môn | **[Đề xuất]** Admin tạo hoặc cấp vai trò; không đăng ký qua form công khai |
 | Admin | Nhân viên BITEX, có mọi quyền của BTV và thêm quyền quản trị | **[Đề xuất]** Như BTV |
 | Hệ thống (việc nền) | Gửi email, nén ảnh, tính quá hạn, dọn tệp | Không phải người |
-| Người giữ mã giả lập | Ngoài website. Nhận bản bổ sung lệnh và phát hành giả lập | Không có tài khoản |
+| Người giữ mã bản giả lập gốc | Ngoài website. Không còn phải phát hành gì cho tạp chí (28/12/2026); bản sửa lỗi mới ở bản gốc phải được chép sang hai kho của An Yênnn | Không có tài khoản |
 | IT | Vận hành máy chủ | Không dùng giao diện tạp chí |
 
 ### 2.2 Ma trận quyền theo vai trò
@@ -760,7 +760,7 @@ Studio dùng trên máy tính và máy tính bảng nằm ngang. Trên điện t
 - fx-580VN X: https://bitex-calculator-beta.netlify.app/
 - fx-880BTG PLUS: https://fx880btgplus.netlify.app/
 
-Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage` qua `bridge.js`. Giả lập hiện có 3 lệnh `hello`, `export`, `highlight`. Đã chọn **phương án C**: phía tạp chí viết thêm lệnh `keylog`, `screenshot` và sự kiện `keylog-changed`, rồi gửi người giữ mã đưa vào. Người giữ mã đưa lệnh mới vào giả lập hiện có, không ra phiên bản riêng (chốt 22/12/2026). Cam kết thời gian hiện có là trước tháng 6/2027; ra mắt cuối tháng 4/2027 nên cần ngày cụ thể (**[Mở]** M27). Khi ra mắt không có phương án dự phòng.
+Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage` qua `bridge.js`. An Yênnn chốt 28/12/2026: tạp chí dùng hai kho giả lập riêng của An Yênnn, `580vnx` và `880btgplus`, thay cho phương án C (gửi lệnh cho người giữ mã bản gốc). Hai kho có đủ `hello`, `export`, `highlight`, `keylog`, `screenshot` và sự kiện `keylog-changed` (viết ngày 28/12/2026, trên nhánh, chờ gộp vào `main` của hai kho). Hai máy phải được đặt lên mạng tại một địa chỉ riêng trước khi thí điểm (**[Mở]** M27). Khi ra mắt không có phương án dự phòng.
 
 **CA-01 Mở giả lập trong Studio**
 - **Ai:** người đang soạn bài.
@@ -810,13 +810,13 @@ Tạp chí nhúng giả lập bằng iframe và trao đổi bằng `postMessage`
   4. **[Đề xuất]** Ghi một lượt "Bấm thử" (TT-08).
 - **Ngoại lệ:**
   - So số phím `highlight` trả về với số phím trong keylog. Thiếu thì báo: "Một số phím chưa tô được, xem chuỗi phím trong bài". **Không âm thầm bỏ bước.**
-  - Máy 880BTG PLUS chỉ tô được tên phím có trong bảng `KEYMAP`; tên không có bị bỏ qua. Hiện bảng có 56 tên (46 phím và 10 chữ số, kiểm tra 15/12/2026); khi người giữ mã thêm 8 tên ở CA-07 thì có 64 tên.
+  - Máy 880BTG PLUS chỉ tô được tên phím có trong bảng `KEYMAP`; tên không có bị bỏ qua. Bảng có 64 tên từ 28/12/2026 (trước đó 56), phủ đủ 48 phím của máy, nên bài viết bằng máy 880 không còn thiếu phím. Bài viết bằng máy 880 mở trên máy 580 vẫn thiếu 8 phím riêng của máy 880.
   - Giả lập không phản hồi: **[Đề xuất]** báo như CA-01, chuỗi phím trong bài vẫn đọc được.
 
 **CA-06 Tải keylog và ảnh màn hình: đã bỏ** (chốt 27/12/2026)
 - Người đọc và tác giả đều không có nút tải keylog, tải ảnh màn hình. Mã CA-06 giữ lại để không đánh số lại các chức năng sau.
 
-**CA-07 Giao thức cổng kết nối (phương án C)**
+**CA-07 Giao thức cổng kết nối**
 
 ```
 trang → máy: { bitex: 'keylog', id }
@@ -831,17 +831,20 @@ máy → trang: { bitex: 'screenshot', id, ok: true,
 máy → trang: { bitex: 'keylog-changed', count }   (máy tự báo khi có phím mới)
 ```
 
-- Hai máy đang xuất JSON khác định dạng (kiểm tra 22/12/2026), nên lệnh `keylog` phải đổi cả hai về định dạng trên. `keys` chỉ ghi phím vật lý; SHIFT là một bước riêng, để so được với số phím `highlight` trả về.
-- Tám phím 880 chưa có trong `KEYMAP` giữ tên máy 880 (chốt 22/12/2026, cần người giữ mã đồng ý): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
-- Máy 880BTG PLUS đang cấm nhúng khung (`X-Frame-Options: DENY`, `frame-ancestors 'none'`); người giữ mã sẽ bỏ (chốt 22/12/2026).
-- Trường `key` phải trùng tên phím mà `highlight` nhận. Bộ tên dùng cho cả hai máy gồm **bộ tên phím của fx-580VN X** (ví dụ `cursor-left`, `delete`, `equals`) **cộng 8 tên phím 880** ở dòng trên, vì 8 phím này không có phím tương ứng trên máy 580. Người giữ mã thêm 8 tên này vào `KEYMAP` của máy 880 (làm rõ câu chữ 23/12/2026).
-- Origin được phép khai báo trong meta `bitex-export-origins` của cả hai máy. Người giữ mã khai báo `https://bitexedujournal.com` ở cả hai máy (chốt 22/12/2026).
-- **Bộ bàn giao cho người giữ mã:** bản mô tả thay đổi, tệp sửa đổi cho cả hai máy, trang thử nghiệm, danh sách phím 880 còn thiếu trong `KEYMAP`.
+- Hai máy trả lệnh `keylog` cùng định dạng trên. `keys` chỉ ghi phím vật lý; SHIFT (và ALPHA ở máy 580) là một bước riêng, để so được với số phím `highlight` trả về. Máy giữ 500 phím gần nhất; trường `omitted` cho biết số phím cũ đã bỏ, khác 0 thì Studio phải báo chuỗi không đầy đủ (**[Đề xuất]**).
+- Tám phím riêng của máy 880 giữ tên máy 880 (chốt 22/12/2026, đã thêm vào `KEYMAP` 28/12/2026): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
+- Nhúng khung: bản đóng gói của mỗi kho chỉ cho phép đúng các tên miền khai báo bằng biến `BITEX_EXPORT_ORIGINS`; máy 880 tự bỏ `X-Frame-Options: DENY` khi biến này có giá trị. Không khai báo thì cả hai máy cấm mọi trang nhúng.
+- Trường `key` phải trùng tên phím mà `highlight` nhận. Bộ tên dùng cho cả hai máy gồm **bộ tên phím của fx-580VN X** (ví dụ `cursor-left`, `delete`, `equals`) **cộng 8 tên phím 880** ở dòng trên, vì 8 phím này không có phím tương ứng trên máy 580.
+- Origin được phép nằm trong meta `bitex-export-origins` của cả hai máy, do lúc đóng gói ghi vào. Khi tên miền đã đăng ký, đóng gói cả hai máy với `https://bitexedujournal.com`.
+- `keylog-changed` chỉ gửi sau khi trang đã gửi ít nhất một lệnh (thường là `hello`), và gửi tới đúng tên miền đó. `count` là số phím đang giữ, bằng 0 khi người dùng bấm Xóa trong Nhật ký phím.
+- `screenshot` trả ảnh rộng 960 điểm ảnh, bốn góc vuông, con trỏ luôn hiện.
+- Máy nằm trong khung của trang được phép thì hai nút tải PNG, JSON của Nhật ký phím bị ẩn. Hai nút Sao chép cần khung có `allow="clipboard-write"`.
+- **Đặc tả chi tiết** nằm trong hai kho: `580vnx/emulator/docs/CONG-XUAT-DU-LIEU.md` và `880btgplus/docs/CONG-TRAO-DOI-DU-LIEU.md`. Trang thử nghiệm: task T1.09.
 - **[Đề xuất]** Phía trang kiểm tra origin của mọi tin nhắn nhận về; gom việc gửi lệnh, chờ, kiểm tra origin vào một mô-đun `casio-bridge`.
 
 **CA-08 Thống kê phím 880 chưa có trong `KEYMAP` [Đề xuất]**
 - **Ai:** Admin.
-- **Kết quả:** danh sách tên phím dùng trong bài máy 880 nhưng không có trong `KEYMAP`, kèm số bài dùng. Danh sách này làm phụ lục gửi người giữ mã.
+- **Kết quả:** danh sách tên phím dùng trong bài máy 880 nhưng không có trong `KEYMAP`, kèm số bài dùng. Từ 28/12/2026 `KEYMAP` phủ đủ 48 phím nên danh sách này dự kiến trống; chỉ còn để phát hiện khi giả lập đổi `KEYMAP`.
 
 ### 6.5 Phân loại
 
@@ -1264,7 +1267,7 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 | Máy chủ email | Máy chủ → hòm thư | Thông báo, tóm tắt buổi sáng, tóm tắt hằng tuần, đặt lại mật khẩu | **[Mở]** M7. Cần `List-Unsubscribe` một lần bấm cho email tuần |
 | YouTube | Trình duyệt | Nhúng video | **[Đề xuất]** Chỉ lưu mã video |
 | Cloudflare | Người dùng → máy chủ | Chặn tấn công, đệm trang công khai | **[Đề xuất]** Xoá đệm khi bài được duyệt, gỡ |
-| Người giữ mã giả lập | Ngoài hệ thống | Bộ bàn giao phương án C (CA-07) | Cần trước 31/3/2027 (**[Mở]** M27) |
+| Hai kho giả lập `580vnx`, `880btgplus` | Ngoài hệ thống | Bản đóng gói có tên miền tạp chí (CA-07) | Cần chạy ở địa chỉ thật trước 31/3/2027 (**[Mở]** M27) |
 
 ---
 
@@ -1281,7 +1284,7 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 | M5 | Điều khoản v1: thông tin liên hệ, ngày hiệu lực | TK-02, TK-03, AD-12 |
 | M6 | IT: cấu hình máy chủ, quy định AGPLv3 | 10.7 |
 | M7 | Gửi khoảng 15.000 email mỗi tuần mà không bị coi là thư rác; nếu dùng dịch vụ ngoài có thể vượt gói miễn phí | QT-02, QT-03, TB-07 |
-| M27 | Người giữ mã đưa các lệnh mới lên trước 31/3/2027 được không? Đã chốt 22/12/2026: giữ phương án C, không ra phiên bản giả lập riêng; người giữ mã bỏ lệnh cấm nhúng máy 880 và khai báo tên miền ở cả hai máy. Chỉ còn thiếu **ngày hoàn thành** | CA-01, CA-05, CA-07 |
+| M27 | Hai máy giả lập đặt ở địa chỉ nào, và BITEX xác nhận quyền dùng mã nền thuộc `bitexedu`? Câu cũ (ngày người giữ mã đưa lệnh mới lên) hết hiệu lực từ 28/12/2026, khi An Yênnn chốt dùng hai kho giả lập riêng của An Yênnn | CA-01, CA-05, CA-07 |
 
 ### 12.2 Câu hỏi mới phát hiện khi viết đặc tả
 

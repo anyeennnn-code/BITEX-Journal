@@ -43,7 +43,7 @@ Repo hiện **chưa có mã**. Bộ công nghệ đã chốt một phần ngày 
   4. Đếm 5 chỉ số thành công đúng định nghĩa đã duyệt, gồm 15.000 tài khoản và duyệt đúng hạn (mục 9).
   5. Không bao giờ để lộ số điện thoại và email ra trang công khai → tách hẳn kiểu dữ liệu công khai và nội bộ (mục 11).
   6. **Email tuần cho khoảng 15.000 người** vào hộp thư đến, không bị coi là thư rác, có nút hủy một lần bấm, đếm được lượt bấm vào bài, dừng giữa chừng rồi chạy tiếp không gửi trùng (mục 5.4). Có gửi được miễn phí hay không còn chờ IT (M7).
-- **Các câu hỏi đã chốt:** câu 1–15 (16/12/2026, mục 13), giáo viên nhận tin và tách hai trường trạng thái (21/12/2026), M9–M26 và K1–K9 (22/12/2026), tên môn "Vật lý" (23/12/2026). Danh sách 34 tỉnh đã có (22/12/2026). Câu 16, 17 ở mục 13 đã chốt 23/12/2026. Còn chờ: điều khoản (liên hệ, ngày hiệu lực), IT (M6, M7), người giữ mã giả lập (M27).
+- **Các câu hỏi đã chốt:** câu 1–15 (16/12/2026, mục 13), giáo viên nhận tin và tách hai trường trạng thái (21/12/2026), M9–M26 và K1–K9 (22/12/2026), tên môn "Vật lý" (23/12/2026). Danh sách 34 tỉnh đã có (22/12/2026). Câu 16, 17 ở mục 13 đã chốt 23/12/2026. Còn chờ: điều khoản (liên hệ, ngày hiệu lực), IT (M6, M7), nơi đặt hai máy giả lập (M27).
 
 ---
 
@@ -549,12 +549,12 @@ Dạng REST, dữ liệu JSON, tiền tố `/api/v1`. Mọi kiểm tra quyền n
 
 ## 7. Khối CASIO phía máy chủ
 
-**Đã chốt:** keylog lưu dạng JSON; bộ hình phím chép về máy chủ tạp chí; phương án C, người giữ mã đưa lệnh mới vào giả lập hiện có, không ra phiên bản riêng (22/12/2026); định dạng keylog theo đặc tả CA-07.
+**Đã chốt:** keylog lưu dạng JSON; bộ hình phím chép về máy chủ tạp chí; tạp chí dùng hai kho giả lập riêng của An Yênnn, lệnh mới viết thẳng trong đó (28/12/2026, thay phương án C); định dạng keylog theo đặc tả CA-07.
 
 **Phát hiện ngày 22/12/2026 ảnh hưởng tới máy chủ** (kế hoạch mục 2):
 - **P2.** Hai máy đang xuất JSON khác định dạng: máy 580 dùng `calculator`, `mode`, `modifier` và tên phím 580; máy 880 dùng `model`, `shift`, `app` và tên phím 880. Lệnh `keylog` mới sẽ đổi cả hai về định dạng CA-07, nên **máy chủ chỉ nhận định dạng CA-07** và từ chối định dạng cũ, không tự chuyển đổi.
 - **P4.** Số phím `highlight` trả về đếm cả SHIFT tự thêm (tên `asin` cho ra 2 phím). Keylog phải ghi **phím vật lý**, SHIFT là một bước riêng. **[Đề xuất]** Danh sách tên hợp lệ ở máy chủ (dưới đây) chỉ gồm tên phím vật lý, nên tên ghép kiểu `asin` bị từ chối khi lưu và phép so số phím ở "Bấm thử" luôn đúng.
-- **P1.** Máy 880 đang cấm nhúng khung (`X-Frame-Options: DENY`, `frame-ancestors 'none'`); người giữ mã sẽ bỏ. Việc này nằm ở phía giả lập, máy chủ tạp chí không làm được gì; chỉ cần CSP của tạp chí cho phép khung từ hai tên miền giả lập (mục 11).
+- **P1.** Bản máy 880 gốc cấm nhúng khung (`X-Frame-Options: DENY`, `frame-ancestors 'none'`). Bản trong kho của An Yênnn tự mở cho đúng tên miền khai báo lúc đóng gói (`BITEX_EXPORT_ORIGINS`). Phía tạp chí chỉ cần CSP của tạp chí cho phép khung từ hai tên miền giả lập (mục 11).
 
 **[Đề xuất] Dữ liệu một khối CASIO trong nội dung bài**
 
@@ -588,7 +588,7 @@ Máy chủ kiểm tra khi lưu:
 
 **Bộ hình phím.** Chép về thư mục tĩnh có số phiên bản, ví dụ `/static/keycaps/580vnx/2027-03/`. Khi giả lập đổi hình phím thì chép thêm bộ mới, không ghi đè bộ cũ, để bài cũ vẫn hiển thị đúng như lúc được duyệt.
 
-**Phím 880 chưa có trong `KEYMAP`** **[Chốt]** 16/12/2026: bản bổ sung gửi người giữ mã kèm danh sách phím còn thiếu. Ngày 22/12/2026 đã tìm ra danh sách này bằng cách so trang máy 880 với `KEYMAP` (P3): 8 phím ở trên; khi người giữ mã thêm vào thì `KEYMAP` có 64 tên thay vì 56. **[Đề xuất]** Máy chủ lưu bản sao danh sách tên trong `KEYMAP` của bản giả lập đang chạy (56 tên, sau đó 64). Báo cáo CA-08 "Phím dùng trong bài máy 880 nhưng chưa có trong `KEYMAP`", kèm số bài dùng, vẫn có ích để phát hiện khi giả lập đổi `KEYMAP` mà tạp chí chưa biết. CA-08 nằm trong danh sách có thể hoãn sau ra mắt (kế hoạch mục 7).
+**Phím 880 chưa có trong `KEYMAP`** **[Chốt]** 16/12/2026: tìm và bổ sung các phím còn thiếu. Ngày 22/12/2026 tìm ra 8 phím ở trên (P3); ngày 28/12/2026 đã thêm vào kho `880btgplus`, `KEYMAP` có 64 tên và phủ đủ 48 phím. **[Đề xuất]** Máy chủ lưu bản sao danh sách tên trong `KEYMAP` của bản giả lập đang chạy (64 tên). Báo cáo CA-08 "Phím dùng trong bài máy 880 nhưng chưa có trong `KEYMAP`", kèm số bài dùng, vẫn có ích để phát hiện khi giả lập đổi `KEYMAP` mà tạp chí chưa biết. CA-08 nằm trong danh sách có thể hoãn sau ra mắt (kế hoạch mục 7).
 
 **Tìm kiếm theo phím.** `content_text` của bài có thêm nhãn phím (ví dụ "MENU 8 ALPHA"), nên người đọc tìm được bài theo thao tác phím. Điều này khớp với lý do lưu keylog dạng JSON trong tài liệu đề xuất: "chữ sắc nét, tìm kiếm được".
 
@@ -825,8 +825,8 @@ Ba điểm kế hoạch đổi so với thứ tự cũ của mục này (kế ho
 **Chờ IT** (M6, M7)
 - Năm thông tin ở mục 12.4.
 
-**Chờ người giữ mã giả lập** (M27)
-- Ngày hoàn thành ba việc: đưa lệnh mới vào, bỏ cấm nhúng máy 880, khai báo tên miền ở cả hai máy (cần trước 31/3/2027).
+**Chờ An Yênnn về hai máy giả lập** (M27)
+- Địa chỉ đặt hai máy và xác nhận quyền dùng mã nền thuộc `bitexedu` (cần trước 31/3/2027). **[Đề xuất]** Đặt trên cùng máy chủ công ty, ở tên miền con riêng, để IT quản một chỗ.
 
 **Claude làm sau khi IT trả lời**
 - Cập nhật ước lượng RAM và dung lượng (mục 3.4e, 12.2) cho 15.000 tài khoản và email tuần (M8, T0.08).

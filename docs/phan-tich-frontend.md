@@ -39,7 +39,7 @@ Repo hiện **chưa có mã frontend**. Mọi nội dung về cách cài đặt 
   3. Hình minh họa có lớp chú thích
   4. Bộ chọn cây chuyên đề
 - Phần còn lại (trang đọc, form, bảng quản trị) là giao diện thông thường. Riêng phần tài khoản phức tạp hơn trước vì có hai nhánh đăng ký và hai trường trạng thái.
-- Rủi ro lớn nhất nằm ngoài đội lập trình: máy fx-880BTG PLUS **chưa nhúng được vào trang nào** cho tới khi người giữ mã bỏ lệnh cấm nhúng (P1). Trong lúc chờ, frontend làm trên bản sao hai máy (T1.09).
+- Hai máy giả lập đã có đủ lệnh cần cho tạp chí trong hai kho giả lập riêng của An Yênnn (28/12/2026), nhưng **chưa chạy ở địa chỉ thật nào** (M27). Trong lúc chờ, frontend làm trên bản đóng gói chạy tại máy (T1.09).
 - Bốn điểm phải làm đúng ở khối CASIO:
   - Cổng nối giả lập không trả lời khi chưa khai báo tên miền, nên trang phải tự đặt thời gian chờ **[Phát hiện]** 15/12.
   - Tên phím trong keylog phải trùng tên phím mà lệnh `highlight` nhận **[Phát hiện]** 15/12.
@@ -129,14 +129,14 @@ Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví d�
 
 **Đã chốt**
 - Giả lập là sản phẩm riêng của BITEX, nhúng bằng iframe và trao đổi qua `postMessage` (`bridge.js`). Máy giả lập không đi qua máy chủ tạp chí.
-- **Phương án C:** phía tạp chí viết lệnh `keylog`, `screenshot` và sự kiện `keylog-changed`, gửi người giữ mã đưa vào. Chốt 22/12/2026: người giữ mã đưa lệnh mới vào giả lập hiện có (không ra phiên bản riêng), bỏ lệnh cấm nhúng của máy 880, khai báo `https://bitexedujournal.com` ở cả hai máy. Khi ra mắt **không có phương án dự phòng**.
+- **An Yênnn chốt 28/12/2026: tạp chí dùng hai kho giả lập riêng của An Yênnn, `580vnx` và `880btgplus`, thay cho phương án C (gửi lệnh cho người giữ mã bản gốc).** Lệnh `keylog`, `screenshot` và sự kiện `keylog-changed` viết thẳng trong hai kho đó. Tên miền được phép khai báo lúc đóng gói (`BITEX_EXPORT_ORIGINS`). Khi ra mắt **không có phương án dự phòng**.
 - Keylog lưu dạng JSON, không lưu dạng ảnh.
 - Bộ hình phím của giả lập **chép về máy chủ tạp chí** để vẽ chuỗi phím trên trang bài và bản In/PDF (CA-04, kiểm thử 24).
 - **Chốt 27/12/2026:** bài nhiều bước thì mỗi bước một khối, tự đánh số, bấm thử bước sau dẫn từ bước 1; phát lại chuỗi phím theo ba mức dữ liệu của bài (đặc tả CA-02, CA-04, CA-05); bài nổi bật có khối CASIO thì máy ở trang chủ chạy chuỗi phím đó.
 - Thiếu phím khi "Bấm thử" (16/12/2026): trang so số phím `highlight` trả về với số phím trong keylog; thiếu thì báo "Một số phím chưa tô được, xem chuỗi phím trong bài" (CA-05, kiểm thử 23).
-- Tám phím 880 chưa có trong `KEYMAP` **giữ tên máy 880** (22/12/2026, còn chờ người giữ mã đồng ý): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
+- Tám phím riêng của máy 880 **giữ tên máy 880** (22/12/2026; đã thêm vào `KEYMAP` 28/12/2026): `ok`, `back`, `settings`, `variable`, `function`, `catalog`, `page-up`, `page-down`.
 
-**Còn mở:** M27, ngày người giữ mã hoàn thành. Cần trước 31/3/2027; cam kết hiện có chỉ là "trước tháng 6/2027".
+**Còn mở:** M27, địa chỉ đặt hai máy và quyền dùng mã nền. Cần trước 31/3/2027.
 
 **[Phát hiện] Từ việc đọc `bridge.js` của cả hai máy (15/12/2026)**
 
@@ -158,7 +158,7 @@ Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví d�
 
 | # | Phát hiện | Ảnh hưởng tới frontend |
 |---|---|---|
-| P1 | Máy 880 trả `X-Frame-Options: DENY` và `frame-ancestors 'none'`. Thử nhúng bằng Chromium: máy 580 hiện đủ bàn phím, máy 880 bị trình duyệt chặn | Chưa thử được khối CASIO máy 880 trên trang thật. Studio và trang bài làm trên bản sao hai máy cho tới khi người giữ mã đưa thay đổi lên (T6.05) |
+| P1 | Bản máy 880 gốc trả `X-Frame-Options: DENY` và `frame-ancestors 'none'` nên không nhúng được. Bản trong kho của An Yênnn đóng gói với tên miền được phép thì nhúng được (thử bằng Chromium 28/12/2026, tại máy) | Studio và trang bài làm trên bản đóng gói tại máy cho tới khi hai máy có địa chỉ thật (T6.05) |
 | P2 | Keylog hai máy khác định dạng. Máy 580 xuất `calculator`, `mode`, `modifier` và tên phím 580. Máy 880 xuất `model`, `shift`, `app` và tên phím 880 (ví dụ `exe`, `home`) | Frontend chỉ đọc một định dạng (CA-07). Lệnh `keylog` mới của máy 880 phải tự đổi tên trường và tên phím (T1.07) |
 | P3 | Máy 880 có 48 phím, 8 phím không có tên nào trong `KEYMAP` dẫn tới | Bộ hình phím và bản vẽ chuỗi phím phải có cả 8 phím này (T3.07: "vẽ đủ mọi phím vật lý của hai máy") |
 | P4 | Số `highlight` trả về đếm cả SHIFT tự thêm: tên `asin` cho ra 2 phím | Phép so số phím ở "Bấm thử" chỉ đúng khi keylog ghi phím vật lý, SHIFT là một bước riêng. Cần kiểm thử chuỗi có SHIFT (T4.12) |
@@ -181,7 +181,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 ```
 
 **[Đề xuất] Cách cài đặt phía tạp chí**
-- **Mô-đun `casio-bridge`** (T1.09). Gom việc gửi lệnh, chờ trả lời, kiểm tra origin và thời gian chờ vào một mô-đun. Mô-đun này dùng cho Studio, trang bài, và trang thử nghiệm gửi kèm người giữ mã.
+- **Mô-đun `casio-bridge`** (T1.09). Gom việc gửi lệnh, chờ trả lời, kiểm tra origin và thời gian chờ vào một mô-đun. Mô-đun này dùng cho Studio, trang bài, và trang thử nghiệm.
   - Thời gian chờ 3 giây cho `hello`. Hết thời gian thì báo "Chưa kết nối được giả lập" và gợi ý tải lại, không treo (CA-01, kiểm thử 22).
   - Bỏ qua mọi tin nhắn không đến từ đúng origin của giả lập.
   - Dùng kết quả `hello` để kiểm tra đúng đời máy trước khi chèn.
@@ -409,7 +409,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 
 **Chờ thông tin**
 - M1: đăng ký tên miền `bitexedujournal.com` (tên đã chốt 22/12/2026), hạn đề xuất 08/01/2027. Cần trước khi thử khối CASIO trên tên miền thật và trước khi thử PWA trên điện thoại.
-- M27: ngày người giữ mã đưa lệnh mới lên, bỏ cấm nhúng máy 880 và khai báo tên miền (cần trước 31/3/2027).
+- M27: hai máy giả lập đặt ở địa chỉ nào, xác nhận quyền dùng mã nền (cần trước 31/3/2027).
 - M3: bản logo cho nền tối (cần khi làm chế độ tối, sau ra mắt; và cho chân trang nền đậm nếu có).
 - M2: ai vẽ bổ sung hình minh họa theo chuẩn vẽ BITEX.
 
@@ -437,4 +437,4 @@ Trích từ `docs/Plan.md`, chỉ gồm task có phần giao diện. Ngày theo 
 **Ghi chú**
 - Kế hoạch ghi mốc này **rất gấp** với 2–3 người. Nếu chỉ có 2 người, người làm giao diện đảm nhận luôn luồng giả lập, nên T1.06–T1.09 phải xong trước G3 (kế hoạch mục 5).
 - Danh sách có thể hoãn sau ra mắt có hai điểm frontend: tô phần chữ thay đổi khi so sánh (DB-04), nút "Sao chép LaTeX" (CD-03). Việc hoãn cần An Yênnn đồng ý.
-- Rủi ro R2: nếu tới 31/3/2027 giả lập chưa có lệnh mới, kế hoạch đề xuất xét phương án A (bản sao giả lập trên tên miền tạp chí). Đã thử ngày 22/12/2026: lấy được keylog của cả hai máy mà không sửa mã; chụp LCD chưa thử; cần người giữ mã cho phép chép. Đây là đề xuất, chưa chốt; quyết định đang có là không có phương án dự phòng.
+- Rủi ro R2: từ 28/12/2026 tạp chí tự giữ hai bản giả lập nên không còn chờ người ngoài phát hành. Rủi ro còn lại: chưa có địa chỉ thật, chưa thử trên Safari, Firefox và điện thoại, và phải tự chép bản sửa lỗi từ bản gốc.
