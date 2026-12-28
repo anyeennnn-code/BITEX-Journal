@@ -35,7 +35,7 @@ function chuyenCanh(lam,dat,lop){const H=document.documentElement;if(!document.s
  H.classList.add('dang-doi',lop);ten();const v=document.startViewTransition(()=>{bo();lam();ten()});v.ready.catch(()=>{});v.updateCallbackDone.catch(()=>{});v.finished.catch(()=>{}).finally(()=>{if(v==chuyenCanh.v){bo();H.classList.remove('dang-doi','doi-trang','doi-ds')}});chuyenCanh.v=v}
 /* Tên bài bay từ thẻ sang đầu trang bài và ngược lại. */
 const tenBai=()=>{const h=$('.baidau h1');return [[h||$$('main :is(h1,h3)',man).find(e=>$('a[href="#bai-viet"]',e)&&trongKhung(e)),'ten-bai']]};
-const doiTrang=()=>chuyenCanh(ve,tenBai,'doi-trang');
+const doiTrang=()=>{capTrang=[ht,ten()];chuyenCanh(ve,()=>laCap()?capDD():tenBai(),'doi-trang')};
 /* Danh sách: dòng còn lại trượt tới chỗ mới, dòng bị lọc mờ đi. */
 const doiDS=(lam,s)=>chuyenCanh(lam,()=>$$(s).slice(0,16).map(e=>[e,maVT($('h3',e).textContent)]),'doi-ds');
 

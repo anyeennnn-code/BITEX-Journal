@@ -1416,6 +1416,7 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
   - Lịch và Diễn đàn đứng sau mục Lớp trên thanh đầu trang. Màn hình từ 1180px trở xuống: hai nút đứng đầu khung "Chủ đề".
   - Sự kiện gần nhất nằm ở mảng lớn đầu trang Lịch, không lặp lại trong danh sách "Sắp tới". Có ô lịch tháng, bấm một ngày thì tới sự kiện của ngày đó. Sự kiện đổi giờ ghi cả giờ cũ.
   - Hàng chờ bài tạp chí và hàng chờ bài Diễn đàn đổi qua lại bằng hai nút trên thanh đầu trang.
+  - Chuyển động (thêm 28/12/2026 theo góp ý của An Yênnn): các đối tượng lần lượt vào khi cuộn tới; ô ngày của sự kiện gần nhất bóc từng tờ lịch tới đúng ngày; tên và ô ngày bay từ danh sách sang trang riêng; bình luận được chọn hay nhất trượt lên đầu. Mỗi hiệu ứng chạy một lần rồi dừng, tắt khi thiết bị yêu cầu giảm chuyển động.
 - Tên, số liệu, chân dung, sự kiện trong mockup là ví dụ.
 
 ---
