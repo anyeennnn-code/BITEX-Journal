@@ -16,7 +16,7 @@ Cập nhật lần cuối: **28/12/2026** · Theo `docs/Plan.md` **phiên bản 
 
 | | |
 |---|---|
-| 🟨 **Claude đang làm** | T1.01: phần còn lại của bộ biến màu |
+| 🟨 **Claude đang làm** | T1.01: phần còn lại của bộ biến màu · T1.13: mockup Lịch và Diễn đàn (bắt đầu 28/12/2026) |
 | ⏭️ **Claude làm tiếp được ngay** | T1.09 mô-đun `casio-bridge` và trang thử nghiệm · chuẩn bị lô "tài khoản" cho T0.02 |
 | 🙋 **Đang chờ An Yênnn** | Duyệt kế hoạch phiên bản 2 (`docs/Plan.md` mục 11) · T0.01, T0.02, T0.04, T0.06, T0.07 |
 | 🏁 **Mốc gần nhất** | 08/01/2027: kết thúc G0 (cần T0.01, T0.03, T0.04 và lô "tài khoản" của T0.02) |
@@ -26,14 +26,14 @@ Cập nhật lần cuối: **28/12/2026** · Theo `docs/Plan.md` **phiên bản 
 | Giai đoạn | Thời gian | ⬜ | 🟨 | 🟩 | 🟪 | 🟥 | Xong / Tổng |
 |---|---|---|---|---|---|---|---|
 | [G0. Chốt điều kiện](#g0) | 23/12/2026 – 08/01/2027 | 1 | 0 | 1 | 6 | 0 | 1 / 8 |
-| [G1. Mockup, bộ bổ sung giả lập, thử phần rủi ro](#g1) | 28/12/2026 – 22/01/2027 | 6 | 1 | 7 | 0 | 0 | 7 / 14 |
+| [G1. Mockup, bộ bổ sung giả lập, thử phần rủi ro](#g1) | 28/12/2026 – 22/01/2027 | 5 | 2 | 7 | 0 | 0 | 7 / 14 |
 | [G2. Nền tảng và tài khoản](#g2) | 04/01 – 29/01/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
 | [G3. Studio và khối CASIO](#g3) | 25/01 – 19/03/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
 | [G4. Duyệt bài và Cổng đọc](#g4) | 01/03 – 09/04/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
 | [G5. Tương tác, thông báo, Admin, Lịch, Diễn đàn](#g5) | 15/03 – 29/04/2027 | 20 | 0 | 0 | 0 | 0 | 0 / 20 |
 | [G6. Nghiệm thu và thí điểm](#g6) | 04/05 – 21/05/2027 | 11 | 0 | 0 | 0 | 0 | 0 / 11 |
 | [G7. Ra mắt và theo dõi](#g7) | 25/05 – 31/12/2027 | 5 | 0 | 0 | 0 | 0 | 0 / 5 |
-| **Cộng** | | **82** | **1** | **8** | **6** | **0** | **8 / 97** |
+| **Cộng** | | **81** | **2** | **8** | **6** | **0** | **8 / 97** |
 
 ---
 
@@ -91,7 +91,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T1.10 | An Yênnn gộp hai kho giả lập, chốt địa chỉ đặt hai máy và quyền dùng mã nền (M27) | An Yênnn | T1.09 | Đã gộp cả hai kho vào `main` 28/12/2026. Còn địa chỉ và quyền dùng mã nền |
 | ⬜ Chưa làm | T1.11 | Thử nghiệm trình soạn thảo: mã khối và góp ý theo khối | – | – |  |
 | ⬜ Chưa làm | T1.12 | Thử nghiệm in: công thức trong hình minh họa, chuỗi phím | – | – |  |
-| ⬜ Chưa làm | T1.13 | Mockup Lịch và Diễn đàn, theo bản Titan đồng | – | T1.05 | Thêm 28/12/2026 (kế hoạch phiên bản 2) |
+| 🟨 Đang làm | T1.13 | Mockup Lịch và Diễn đàn, theo bản Titan đồng | Claude | T1.05 | Thêm 28/12/2026 (kế hoạch phiên bản 2) |
 | ⬜ Chưa làm | T1.14 | An Yênnn duyệt mockup Lịch và Diễn đàn | An Yênnn | T1.13 | Thêm 28/12/2026 |
 
 <a id="g2"></a>
