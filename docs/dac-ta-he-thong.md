@@ -1409,7 +1409,8 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang chủ, danh sách bài, trang bài, Studio, hàng chờ duyệt, Tổng quan, đăng ký, đăng nhập, trang tác giả, Cộng đồng, thông báo, bài đã lưu, tài khoản. Bốn bản màu còn lại chỉ để so sánh.
 
 - **Chốt giao diện không gồm** các quy tắc mockup chưa thể hiện được hoặc mới là đề xuất về nghiệp vụ, bảo mật. Các điểm này vẫn là **[Đề xuất]**: mật khẩu tối thiểu 8 ký tự; giới hạn 5 lần sai trong 15 phút và đường dẫn hết hạn sau 30 phút (TK-04, TK-06); bằng số bài thì ai đạt trước xếp trên (CD-07); tạm khóa nút quyết định khi bài đang có người khác xem (DB-02).
-- **Chưa có trong mockup**, cần thiết kế thêm theo cùng phong cách: kết quả tìm kiếm, Giới thiệu, lưu trữ theo tháng, hướng dẫn cài trên điện thoại, hàng chờ tài khoản, hàng chờ bình luận, các trang quản trị khác, khung ảnh, hình minh họa, video và máy fx-880BTG PLUS trong Studio.
+- **Chưa có trong mockup**, cần thiết kế thêm theo cùng phong cách: kết quả tìm kiếm, Giới thiệu, lưu trữ theo tháng, hướng dẫn cài trên điện thoại, hàng chờ tài khoản, hàng chờ bình luận, các trang quản trị khác, khung ảnh, hình minh họa, video trong Studio.
+- **Hai máy giả lập mới** (An Yênnn yêu cầu 28/12/2026): bản Titan đồng dùng hình máy, tên phím và ảnh màn hình lấy từ hai kho `580vnx`, `880btgplus`, có cả fx-880BTG PLUS trong Studio, trang bài, Bấm thử và bài nổi bật. Đây là ảnh chụp sẵn theo một chuỗi mẫu cho mỗi máy, không phải giả lập đang chạy. **[Đề xuất]** Trong Studio, mỗi máy giữ chuỗi phím và màn hình riêng, đánh số bước riêng.
 - Tên, số liệu, chân dung trong mockup là ví dụ.
 
 ---
