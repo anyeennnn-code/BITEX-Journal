@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Đặc tả hệ thống (Spec)
 
-Ngày 21/12/2026, cập nhật 27/12/2026 (chốt giao diện, dãy màu môn, font) · Phiên bản 1 · Người nhận: An Yênnn · Bản để xem lại
+Ngày 21/12/2026, cập nhật 28/12/2026 (thêm Lịch và Diễn đàn; ra mắt cuối tháng 5/2027) · Phiên bản 1 · Người nhận: An Yênnn · Bản để xem lại
 
 Tài liệu này đặc tả **hệ thống phải làm gì**: chức năng, luồng nghiệp vụ, dữ liệu, quyền hạn, điều kiện và kết quả của từng thao tác. Tài liệu viết để đội lập trình, kiểm thử và thiết kế dùng chung một bản mô tả.
 
@@ -28,6 +28,7 @@ Tài liệu này đặc tả **hệ thống phải làm gì**: chức năng, lu�
 | ST | Studio soạn bài | AD | Admin Dashboard |
 | CA | Khối CASIO | TB | Thông báo |
 | PL | Phân loại | QT | Quy tắc nghiệp vụ dùng chung |
+| LC | Lịch | DD | Diễn đàn |
 
 ---
 
@@ -59,7 +60,7 @@ BITEXEDU JOURNAL là tạp chí trực tuyến. Giáo viên viết và chia sẻ
 
 ### 1.2 Phạm vi ra mắt
 
-Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027, chốt 22/12/2026):
+Ra mắt **cuối tháng 5/2027**, đủ **11 phân hệ**: 9 phân hệ ban đầu cùng Lịch và Diễn đàn. Ngày ra mắt đổi từ tháng 6/2027 sang cuối tháng 4/2027 (chốt 22/12/2026), rồi lùi sang cuối tháng 5/2027 khi thêm hai phân hệ, cùng với việc thêm 2 người lập trình (chốt 28/12/2026):
 
 | # | Phân hệ | Chức năng chính |
 |---|---|---|
@@ -70,8 +71,10 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 | 5 | Phân loại | Cây chuyên đề 281 mục lá, thể loại, thẻ, kho ảnh bìa, thư viện hình minh họa |
 | 6 | Duyệt bài | Hàng chờ, góp ý theo đoạn, trả về, từ chối, duyệt lại bản sửa, lịch sử phiên bản |
 | 7 | Tương tác | Bình luận, thích, lưu bài, chia sẻ, báo cáo bình luận |
-| 8 | Admin Dashboard | Báo cáo, ba hàng chờ, người dùng, danh mục, kho ảnh, thư viện hình, nhật ký, cài đặt |
-| 9 | Thông báo | Trong web và email; email tóm tắt buổi sáng cho nhân viên; email tuần cho người nhận tin |
+| 8 | Admin Dashboard | Báo cáo, bốn hàng chờ (tài khoản, bài, bài Diễn đàn, bình luận), người dùng, danh mục, kho ảnh, thư viện hình, Lịch, chuyên mục Diễn đàn, nhật ký, cài đặt |
+| 9 | Thông báo | Trong web và email; email tóm tắt buổi sáng cho nhân viên; email tuần cho người nhận tin. Lịch và Diễn đàn chỉ thông báo trong tài khoản |
+| 10 | Lịch | Lịch thi, tập huấn, sự kiện của BITEXEDU do Admin, BTV cập nhật; ai cũng xem; báo sự kiện mới trong tài khoản (mục 6.9) |
+| 11 | Diễn đàn | Hỏi đáp, trao đổi giữa các thành viên; bài qua duyệt, bình luận hiện ngay; khách chỉ đọc (mục 6.10) |
 
 **Ngoài phạm vi ra mắt:**
 - Chế độ tối (làm sau ra mắt; khai báo sẵn biến màu).
@@ -85,14 +88,15 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 
 | Khu vực | Màn hình | Ai dùng | Thiết bị |
 |---|---|---|---|
-| Cổng đọc (Next.js) | Trang chủ (có bài nổi bật được ghim), môn, lớp, chuyên đề, bài, tác giả, Cộng đồng, tìm kiếm, lưu trữ theo tháng, bài đã lưu, bản In/PDF, trang "Bài đã được gỡ", hướng dẫn cài ứng dụng trên iPhone | Mọi người | Điện thoại, máy tính bảng, máy tính |
+| Cổng đọc (Next.js) | Trang chủ (có bài nổi bật được ghim), môn, lớp, chuyên đề, bài, tác giả, Cộng đồng, tìm kiếm, lưu trữ theo tháng, bài đã lưu, bản In/PDF, trang "Bài đã được gỡ", hướng dẫn cài ứng dụng trên iPhone, Lịch, Diễn đàn (đăng bài và bình luận Diễn đàn cần đăng nhập) | Mọi người | Điện thoại, máy tính bảng, máy tính |
 | Tài khoản | Đăng ký hai nhánh (Nhận tin, Viết bài), đăng nhập, quên mật khẩu, đặt lại mật khẩu, hồ sơ, nâng lên tác giả, đổi môn và lớp quan tâm, đổi mật khẩu, xoá tài khoản, thông báo trong web | Giáo viên nhận tin, giáo viên tác giả, nhân viên | Mọi thiết bị **[Đề xuất]** |
 | Studio (React) | Bài của tôi (lọc theo trạng thái), trình soạn thảo, khung giả lập, khung hình minh họa, kho ảnh bìa, bảng thông tin bài, xem trước, kiểm tra trước khi gửi | Giáo viên đã xin quyền viết bài, BTV, Admin | Máy tính, máy tính bảng nằm ngang. Điện thoại: chỉ Bài của tôi và đọc góp ý |
-| Biên tập và Admin (React) | Hàng chờ bài (xem trước, so sánh bản cũ, góp ý theo đoạn, ghim bài nổi bật), hàng chờ bình luận, hàng chờ tài khoản, người dùng, danh mục, kho ảnh bìa, thư viện hình, báo cáo, nhật ký, cài đặt, ngày nghỉ lễ, từ cấm, phiên bản điều khoản | BTV (một phần, mục 8.3), Admin | Máy tính **[Đề xuất]** |
+| Biên tập và Admin (React) | Hàng chờ bài (xem trước, so sánh bản cũ, góp ý theo đoạn, ghim bài nổi bật), hàng chờ bình luận, hàng chờ tài khoản, hàng chờ bài Diễn đàn, Lịch, chuyên mục Diễn đàn, người dùng, danh mục, kho ảnh bìa, thư viện hình, báo cáo, nhật ký, cài đặt, ngày nghỉ lễ, từ cấm, phiên bản điều khoản | BTV (một phần, mục 8.3), Admin | Máy tính **[Đề xuất]** |
 
 **Thanh đầu trang** (chốt 27/12/2026): logo · Toán · Vật lý · Hóa học · Sinh học · KHTN · Khác · Lớp · Tìm kiếm · Đăng ký · Đăng nhập. Không có mục Chuyên đề: người đọc chọn chuyên đề trong khung lọc, sau khi chọn môn và lớp (CD-02).
 - Trên điện thoại, các mục môn và Lớp gộp vào nút **"Chủ đề"**; Tìm kiếm và Đăng nhập vẫn hiện.
 - Khi đã đăng nhập, Đăng ký và Đăng nhập thay bằng chuông thông báo (có số chưa đọc) và menu tài khoản.
+- **[Đề xuất]** Thêm **Lịch** và **Diễn đàn** vào thanh đầu trang, sau mục Lớp; trên điện thoại đưa vào menu. Vị trí chốt khi duyệt mockup Lịch, Diễn đàn (Plan T1.14).
 
 ### 1.4 Ràng buộc chung
 
@@ -135,6 +139,9 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 | Đọc bài đã xuất bản, tìm kiếm, lọc | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Bình luận, thích, lưu bài, chia sẻ, báo cáo bình luận | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Bấm thử, In/PDF | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Xem Lịch, đọc Diễn đàn | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Nhận thông báo sự kiện mới trong tài khoản | | ✓ | ✓ | | |
+| Đăng bài, bình luận trên Diễn đàn | | ✓ | ✓ | ✓ | ✓ |
 | Nhận email tóm tắt bài mới mỗi tuần | | ✓ | ✓ nếu chọn môn, lớp | Nếu tự chọn | Nếu tự chọn |
 | Viết bài, gửi duyệt, sửa bài của mình | | | ✓ (gửi duyệt cần quyền viết bài Đã duyệt) | ✓ | ✓ |
 | Có trang tác giả | | | ✓ | ✓ | ✓ |
@@ -142,10 +149,13 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 | Ẩn tạm bình luận trên bài của mình | | | ✓ | ✓ | ✓ |
 | Duyệt, trả về, từ chối bài (kể cả tự duyệt bài của mình) | | | | ✓ | ✓ |
 | Kiểm duyệt bình luận, chặn thiết bị hoặc IP | | | | ✓ | ✓ |
+| Tạo, sửa, huỷ, xoá sự kiện trên Lịch | | | | ✓ | ✓ |
+| Duyệt, từ chối bài Diễn đàn | | | | ✓ | ✓ |
 | Gỡ bài đã xuất bản, khôi phục bài đã gỡ | | | | | ✓ |
 | Ghim bài nổi bật trên trang chủ | | | | ✓ | ✓ |
 | Duyệt tài khoản tác giả, tạm khóa, xác nhận xoá tài khoản | | | | | ✓ |
 | Quản lý danh mục, người dùng, vai trò | | | | | ✓ |
+| Quản lý chuyên mục Diễn đàn | | | | | ✓ |
 | Quản lý kho ảnh bìa, thư viện hình, đưa ảnh giáo viên vào kho chung | | | | | ✓ |
 | Cài đặt (tham số, ngày nghỉ lễ, từ cấm, phiên bản điều khoản) | | | | | ✓ |
 | Xem báo cáo | | | | Một phần (mục 8.3) | ✓ |
@@ -158,6 +168,7 @@ Ra mắt **cuối tháng 4/2027**, đủ 9 phân hệ (đổi từ tháng 6/2027
 | QT-11 | Giáo viên chỉ xem, sửa, gửi duyệt, rút bài **của mình**. |
 | QT-12 | Giáo viên chỉ ẩn tạm bình luận trên **bài của mình**. |
 | QT-13 | Ảnh giáo viên tự tải lên chỉ chèn được vào **đúng bài** đã tải ảnh, cho đến khi Admin đưa ảnh vào kho chung. |
+| QT-28 | Người đăng bài Diễn đàn chỉ sửa, xoá **bài Diễn đàn của mình**, và chỉ ẩn tạm bình luận, chọn câu trả lời hay nhất trên bài đó. |
 | QT-14 | Mọi kiểm tra quyền thực hiện ở máy chủ, không chỉ ở giao diện. **[Đề xuất]** Không dựa vào lớp dựng trang (Next.js) để kiểm tra quyền. |
 
 ### 2.4 Ảnh hưởng của trạng thái tài khoản lên quyền
@@ -172,6 +183,8 @@ Tách hai trường: **trạng thái tài khoản** và **trạng thái quyền 
 | Quyền viết bài: Đã duyệt | ✓ | ✓ | ✓ | ✓ nếu chọn | ✓ | Hiển thị |
 | Tài khoản Tạm khóa | Không; mọi phiên bị huỷ | | | **[Đề xuất]** Không | Không | Vẫn hiển thị |
 | Tài khoản Đã xoá | Không | | | Không | Không | Vẫn hiển thị kèm tên tác giả |
+
+Đăng bài và bình luận Diễn đàn: mọi tài khoản Hoạt động, không phụ thuộc quyền viết bài. Tài khoản Tạm khóa và Đã xoá thì không.
 
 ---
 
@@ -357,6 +370,18 @@ Nội dung lưu dạng dữ liệu có cấu trúc (**[Đề xuất]** JSON theo
 | Bài đã xuất bản có bản sửa đang chờ khi xoá tài khoản | **[Đề xuất]** Bản đang hiển thị | **[Đề xuất]** Bản sửa |
 | Tệp không còn bài nào dùng | Tệp thuộc bài đã từng xuất bản (**[Đề xuất]**, vì phiên bản cũ còn trỏ tới) | **[Đề xuất]** Việc nền dọn sau 30 ngày |
 | IP của người bình luận | **[Đề xuất]** Bản băm có khóa | **[Đề xuất]** Không giữ IP gốc lâu dài |
+| Xoá tài khoản có bài, bình luận Diễn đàn đã hiện | Bài và bình luận đã hiện; tên người đăng kèm dòng "Thành viên không còn hoạt động" (chốt 28/12/2026) | **[Đề xuất]** Bài Diễn đàn đang chờ duyệt hoặc bị từ chối |
+
+### 4.9 Lịch và Diễn đàn
+
+| Dữ liệu | Trường chính |
+|---|---|
+| Sự kiện | Tên, thời gian, đường dẫn đăng ký, đường dẫn tham gia (nếu có); loại (Thi, Tập huấn, Sự kiện), mô tả ngắn, địa điểm nếu tổ chức trực tiếp; trạng thái (Bình thường, Đã huỷ); người tạo, thời điểm tạo và sửa. **[Đề xuất]** Thời gian kết thúc không bắt buộc. "Đã diễn ra" tính từ thời gian, không lưu thành trạng thái |
+| Thông báo sự kiện đã gửi | Sự kiện, tài khoản đã nhận. Dùng để báo lại đúng người khi đổi thời gian hoặc huỷ |
+| Chuyên mục Diễn đàn | Tên, loại (theo môn hoặc chung), môn (với chuyên mục theo môn), thứ tự, ẩn hay hiện. Có sẵn 6 chuyên mục theo 6 môn |
+| Bài Diễn đàn | Người đăng, chuyên mục, trạng thái (mục 5.6), bản đang hiển thị, bản đang chờ duyệt, câu trả lời hay nhất (một bình luận), thời điểm |
+| Phiên bản bài Diễn đàn | Tiêu đề, nội dung (chữ, ảnh, công thức; không có khối CASIO), thời điểm gửi, hạn duyệt (tính và lưu lúc gửi), kết quả, người duyệt, lý do từ chối. **[Đề xuất]** Tiêu đề ≤ 150 ký tự, nội dung ≤ 10.000 ký tự, tối đa 5 ảnh |
+| Bình luận Diễn đàn | **[Đề xuất]** Dùng chung dữ liệu bình luận ở mục 4.6, gắn với bài Diễn đàn thay cho bài tạp chí. Luôn có tài khoản, vì khách không bình luận trên Diễn đàn |
 
 ---
 
@@ -457,6 +482,27 @@ Ghi chú:
 | Chờ xác nhận | Bị từ chối | Admin | Bắt buộc lý do (ví dụ nghi người khác dùng tài khoản) |
 
 Tài khoản chưa có bài xuất bản và chưa từng xin quyền viết bài không đi qua máy trạng thái này: xoá ngay (mục 5.1) (chốt 22/12/2026).
+
+### 5.6 Bài Diễn đàn
+
+| Trạng thái | Người đọc thấy |
+|---|---|
+| Chờ duyệt | Không (người đăng thấy trong mục bài của mình) |
+| Hiển thị | Có. Nếu có bản sửa đang chờ duyệt thì vẫn thấy bản cũ |
+| Từ chối | Không. Người đăng thấy lý do |
+| Đã gỡ **[Đề xuất]** | Không |
+
+| Từ | Sang | Ai | Điều kiện | Kết quả |
+|---|---|---|---|---|
+| (gửi) | Chờ duyệt | Giáo viên | Tài khoản Hoạt động | Hạn duyệt 1 ngày làm việc, tính và lưu lúc gửi (như QT-17). BTV, Admin nhận thông báo trong web |
+| (gửi) | Hiển thị | BTV, Admin | Bài của chính BTV, Admin | Hiện ngay. Nhật ký ghi rõ |
+| Chờ duyệt | Hiển thị | BTV, Admin | | Người đăng nhận thông báo trong tài khoản |
+| Chờ duyệt | Từ chối | BTV, Admin | **Bắt buộc lý do** | Người đăng nhận thông báo trong tài khoản, kèm lý do |
+| Từ chối | Chờ duyệt | Người đăng | **[Đề xuất]** Sửa rồi gửi lại; tính là một lần gửi mới | Hạn duyệt tính lại từ lúc gửi |
+| Hiển thị | Hiển thị, có bản sửa chờ duyệt | Người đăng | Sửa bài đã duyệt | Bản cũ vẫn hiện tới khi bản sửa được duyệt. **[Đề xuất]** Bản sửa bị từ chối thì bản cũ giữ nguyên |
+| Hiển thị | Đã gỡ | BTV, Admin | **[Đề xuất]** Ghi mã quy tắc Q1–Q5 | Bài không còn hiện. Người đăng nhận thông báo kèm lý do |
+| Chờ duyệt, Từ chối | (xoá hẳn) | Người đăng | **[Đề xuất]** | |
+| Hiển thị | (xoá hẳn) | Người đăng | **[Đề xuất]** Bài chưa có bình luận nào | |
 
 ---
 
@@ -1075,6 +1121,106 @@ Mọi bài phải qua duyệt mới được xuất bản. BTV duyệt chung m�
 - **Kết quả:** đăng phiên bản mới; hệ thống gửi thông báo theo TK-11.
 - **[Mở]** M5: phiên bản 1 còn chờ thông tin liên hệ và ngày hiệu lực.
 
+**AD-13 Lịch:** xem LC-01. Admin và BTV dùng cùng màn hình.
+
+**AD-14 Chuyên mục Diễn đàn**
+- **Ai:** Admin.
+- **Phạm vi:** 6 chuyên mục theo môn có sẵn; Admin tạo, sửa, sắp xếp, ẩn các chuyên mục chung (ví dụ: Máy tính CASIO, Phần mềm dạy học, Hỏi đáp chung).
+- **[Đề xuất]** Không xoá được chuyên mục đang có bài, chỉ ẩn (như AD-04).
+- **Kết quả:** mọi thay đổi ghi nhật ký.
+
+---
+
+### 6.9 Lịch
+
+Thêm ngày 28/12/2026. Ý định ở `docs/intent.md` mục 7.10.
+
+**LC-01 Tạo, sửa, huỷ, xoá sự kiện**
+- **Ai:** Admin, BTV. Không cần qua duyệt.
+- **Dữ liệu vào:** theo mục 4.9. Bắt buộc: tên, thời gian, đường dẫn đăng ký. Đường dẫn tham gia có thì nhập.
+- **Kiểm tra [Đề xuất]:** đường dẫn phải bắt đầu bằng `https://`. Thời gian nhập theo giờ Việt Nam (QT-15).
+- **Huỷ:** sự kiện vẫn hiện trên Lịch với nhãn "Đã huỷ" **[Đề xuất]**, và người đã nhận thông báo được báo lại (LC-04).
+- **Xoá [Đề xuất]:** chỉ dùng khi tạo nhầm. Sự kiện đã báo cho giáo viên thì dùng Huỷ.
+- **Kết quả:** mọi thao tác ghi nhật ký.
+
+**LC-02 Trang Lịch**
+- **Ai:** mọi người, không cần đăng nhập, chỉ bằng đường dẫn của tạp chí.
+- **Nội dung:**
+  - Sự kiện sắp tới, xếp theo thời gian.
+  - Phần "Đã diễn ra": sự kiện đã qua, vẫn xem được. **[Đề xuất]** Mới nhất trước.
+  - Mỗi sự kiện hiện tên, loại, thời gian, địa điểm (nếu có), mô tả, nút mở đường dẫn đăng ký và đường dẫn tham gia (nếu có).
+  - **[Đề xuất]** Lọc theo loại sự kiện.
+- **Khách** thấy nút **"Đăng ký nhận tin"**. Bấm vào mở trang đăng ký tài khoản giáo viên nhận tin (TK-01). Người đã đăng nhập không thấy nút này (chốt 28/12/2026).
+
+**LC-03 Trang một sự kiện [Đề xuất]**
+- Mỗi sự kiện có đường dẫn riêng và thẻ chia sẻ như CD-09, để gửi qua Facebook, Zalo.
+
+**LC-04 Thông báo sự kiện**
+- **Sự kiện mới:** mọi tài khoản giáo viên (nhận tin và tác giả) đang Hoạt động nhận thông báo **trong tài khoản**. **Không gửi email**, kể cả trong email tuần (chốt 28/12/2026).
+- **Đổi thời gian hoặc huỷ:** những người đã nhận thông báo sự kiện đó được báo lại trong tài khoản.
+- **[Đề xuất]** Đổi tên, mô tả hay đường dẫn thì không báo lại.
+- **[Đề xuất]** Tài khoản đăng ký sau khi sự kiện được tạo không nhận thông báo của sự kiện đó, nhưng vẫn thấy sự kiện trên trang Lịch.
+- **Cách tạo:** việc nền tạo thông báo theo lô qua outbox, nên Admin, BTV lưu sự kiện xong không phải chờ.
+
+### 6.10 Diễn đàn
+
+Thêm ngày 28/12/2026. Ý định ở `docs/intent.md` mục 7.11. Tên "Diễn đàn" để không nhầm với trang Cộng đồng tác giả (CD-07).
+
+**DD-01 Xem Diễn đàn**
+- **Ai:** mọi người. Khách, kể cả học sinh, chỉ đọc.
+- **Nội dung:** danh sách bài đang Hiển thị theo chuyên mục; trang bài gồm bài, bình luận và câu trả lời hay nhất.
+  - **[Đề xuất]** Danh sách xếp bài mới nhất trước; câu trả lời hay nhất hiện ngay dưới bài.
+  - **[Đề xuất]** Lọc "Chưa có câu trả lời hay nhất".
+- **Khách** không thấy ô đăng bài, ô bình luận; thấy nút **"Đăng ký nhận tin"** (mở trang đăng ký giáo viên nhận tin, TK-01) và nút Đăng nhập (chốt 28/12/2026).
+
+**DD-02 Đăng bài**
+- **Ai:** mọi tài khoản Hoạt động: giáo viên nhận tin, tác giả, BTV, Admin. Không cần quyền viết bài.
+- **Dữ liệu vào:** chuyên mục, tiêu đề, nội dung gồm chữ, ảnh và công thức toán.
+- **Không có khối CASIO**, vì máy giả lập chỉ dùng trong Studio trên máy tính. Thao tác phím đưa lên bằng ảnh chụp.
+- **Đăng được trên điện thoại.**
+- **Ảnh:** nén như ST-05; chỉ dùng cho đúng bài đó (như QT-13).
+- **Công thức [Đề xuất]:** dùng cùng công cụ soạn và hiển thị công thức với Studio.
+- **Giới hạn [Đề xuất]:** theo mục 4.9; mỗi tài khoản có tối đa 5 bài Chờ duyệt cùng lúc.
+- **Kết quả:** bài của giáo viên sang Chờ duyệt; bài của BTV, Admin hiện ngay (mục 5.6).
+
+**DD-03 Sửa, xoá bài của mình** (QT-28)
+- Sửa bài đã Hiển thị: bản sửa phải duyệt lại; trong lúc chờ, bản cũ vẫn hiện.
+- **[Đề xuất]** Sửa bài đang Chờ duyệt: được, hạn duyệt giữ nguyên.
+- **[Đề xuất]** Xoá: bài chưa hiện xoá được; bài đã hiện chỉ xoá được khi chưa có bình luận.
+
+**DD-04 Duyệt bài Diễn đàn**
+- **Ai:** BTV, Admin.
+- **Hàng chờ:** hàng chờ thứ tư trên Dashboard, riêng với hàng chờ bài tạp chí.
+- **Hạn:** 1 ngày làm việc kể từ lúc gửi, tính và lưu lúc gửi. Quá hạn thì đánh dấu.
+- **Hành động:** Duyệt; Từ chối kèm lý do (bắt buộc).
+- **[Đề xuất]** Không có "Cần chỉnh sửa", không góp ý theo đoạn, không có dấu "đang được xem", vì bài hỏi đáp ngắn và cần trả lời nhanh.
+- **[Đề xuất]** Gỡ bài đã hiện khi vi phạm, ghi mã quy tắc Q1–Q5.
+- **Kết quả:** theo mục 5.6; mọi quyết định ghi nhật ký.
+
+**DD-05 Duyệt bản sửa:** như DD-04. Duyệt thì bản sửa thay bản cũ; bản sửa chưa được duyệt thì bản cũ vẫn hiện.
+
+**DD-06 Bình luận Diễn đàn**
+- **Ai:** chỉ tài khoản đã đăng nhập. Khách không bình luận được, kể cả khi gọi thẳng API.
+- **Không cần duyệt**, dùng cùng quy tắc với bình luận bài tạp chí:
+  - Hiện ngay; lọc tự động, giới hạn tần suất và độ dài như TT-01.
+  - Báo cáo theo TT-02; kiểm duyệt theo TT-04 và nội quy Q1–Q5.
+  - Trả lời một tầng.
+  - Nhãn do hệ thống gắn: **Biên tập viên** (BTV, Admin) hoặc **Giáo viên**.
+- **Người đăng bài ẩn tạm** được bình luận trên bài của mình, như TT-03. Bình luận chuyển lên hàng chờ bình luận của BTV.
+- **[Đề xuất]** Bình luận chỉ có chữ, như bình luận bài tạp chí.
+
+**DD-07 Câu trả lời hay nhất**
+- **Ai:** người đăng bài (QT-28).
+- Đánh dấu **một** bình luận là câu trả lời hay nhất. **[Đề xuất]** Đổi hoặc bỏ đánh dấu được; chỉ chọn bình luận gốc, không chọn câu trả lời của bình luận.
+- **[Đề xuất]** Bình luận bị ẩn hoặc xoá thì mất đánh dấu.
+
+**DD-08 Tài khoản bị khoá hoặc xoá**
+- Bài và bình luận đã hiện trên Diễn đàn được giữ.
+- Tài khoản đã xoá: hiện tên kèm dòng "Thành viên không còn hoạt động".
+- **[Đề xuất]** Tài khoản bị tạm khóa: tên hiện bình thường, như trang tác giả bị khóa (M18).
+
+**Không tính vào chỉ số thành công:** bài, bình luận và lượt xem trên Diễn đàn không tính vào năm chỉ số ở mục 8.1 (chốt 28/12/2026).
+
 ---
 
 ## 7. Thông báo và email
@@ -1094,13 +1240,17 @@ Mọi bài phải qua duyệt mới được xuất bản. BTV duyệt chung m�
 | TB-09 | Đặt lại mật khẩu, mật khẩu vừa đổi | Chủ tài khoản | | ✓ (**[Đề xuất]** thư báo đã đổi) |
 | TB-10 | Bài bị Admin gỡ hoặc được khôi phục (kèm lý do) | Tác giả bài | ✓ | ✓ |
 | TB-11 | Bài có bình luận hoặc trả lời mới | Tác giả bài | ✓ | |
+| TB-12 | Sự kiện mới trên Lịch; sự kiện đổi thời gian hoặc bị huỷ | Mọi tài khoản giáo viên Hoạt động; khi đổi, huỷ: người đã nhận thông báo sự kiện đó | ✓ | Không (chốt 28/12/2026) |
+| TB-13 | Bài Diễn đàn được duyệt hoặc bị từ chối (kèm lý do); **[Đề xuất]** bị gỡ | Người đăng | ✓ | Không |
+| TB-14 | Bài Diễn đàn có bình luận mới; bình luận của mình có người trả lời | Người đăng bài; người viết bình luận | ✓ | Không |
+| TB-15 | Có bài Diễn đàn chờ duyệt | BTV, Admin | ✓ ngay | Trong email tóm tắt buổi sáng (M30, chốt 28/12/2026) |
 
-Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận email.
+Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận email. Lịch và Diễn đàn không gửi email cho giáo viên (chốt 28/12/2026); "chỉ thông báo trong tài khoản" nói về người đăng bài, không áp dụng cho email tóm tắt buổi sáng của BTV, Admin (M30).
 
 ### 7.2 Email tóm tắt buổi sáng (TB-06)
 
 - **Khi nào:** mỗi sáng ngày làm việc. **[Đề xuất]** 7 giờ sáng giờ Việt Nam. Không gửi vào thứ Bảy, Chủ nhật, ngày nghỉ lễ.
-- **Nội dung:** việc còn tồn, kể cả bài quá hạn.
+- **Nội dung:** việc còn tồn, kể cả bài quá hạn. Có cả bài Diễn đàn chờ duyệt và quá hạn (M30, chốt 28/12/2026).
 - **[Đề xuất]** Không có việc tồn thì không gửi. Chạy lại cũng không gửi hai lần trong một ngày.
 
 ### 7.3 Email tóm tắt bài mới hằng tuần (TB-07)
@@ -1134,6 +1284,7 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Duyệt đúng hạn | Bài có kết quả duyệt (xuất bản, trả về, từ chối) trong 3 ngày làm việc kể từ khi gửi | ≥ 90% số bài gửi duyệt mỗi tháng. Cách tính ở dưới bảng |
 
 - Báo cáo đặt số liệu thực cạnh mức mục tiêu.
+- Lịch và Diễn đàn **không tính** vào năm chỉ số trên (chốt 28/12/2026). Lượt xem bài Diễn đàn không tính vào Lượt đọc.
 - **[Đề xuất]** Báo cáo ghi thêm dòng "trong đó đã gỡ: N bài", vì báo cáo không trừ bài đã gỡ còn trang Cộng đồng thì có.
 - **Cách tính duyệt đúng hạn** (chốt 22/12/2026):
   - Dùng cùng số ngày với mốc quá hạn Admin cài (mặc định 3). Hạn của mỗi lần gửi tính và lưu lúc gửi; Admin đổi số ngày thì chỉ áp dụng cho lần gửi sau đó. Báo cáo ghi rõ số ngày đã dùng.
@@ -1153,6 +1304,7 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Người đọc | Lượt xem, bài đọc nhiều, thời gian đọc, lượt thích, lượt lưu, lượt "Bấm thử" |
 | Bình luận | Số bình luận, số bị báo cáo, số bị ẩn theo mã quy tắc, thiết bị bị chặn |
 | Khối CASIO | **[Đề xuất]** Phím 880 chưa có trong `KEYMAP` (CA-08) |
+| Lịch và Diễn đàn | Số sự kiện; số bài, số bình luận Diễn đàn (chốt 28/12/2026). **[Đề xuất]** Chia theo tháng, loại sự kiện, chuyên mục; tỉ lệ bài Diễn đàn có kết quả trong 1 ngày làm việc; số bài có câu trả lời hay nhất |
 
 ### 8.3 Phần Biên tập viên được xem (chốt 22/12/2026)
 
@@ -1161,6 +1313,7 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Báo cáo Duyệt bài, Nội dung, Người đọc, Bình luận | Xem, xuất Excel |
 | Báo cáo Mục tiêu giai đoạn đầu | Xem |
 | Báo cáo Giáo viên (số theo tỉnh, theo trường, tác giả tích cực, đăng ký mới) | Không |
+| Báo cáo Lịch và Diễn đàn | **[Đề xuất]** Xem, xuất Excel |
 | Lịch sử phiên bản của bài | Xem |
 | Nhật ký của bài và bình luận | Xem |
 | Nhật ký quản trị (tài khoản, vai trò, danh mục, cài đặt) | Không |
@@ -1178,6 +1331,8 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Số báo cáo từ thiết bị khác nhau để tự ẩn | 3 | Như trên |
 | Từ cấm | Admin khai báo | Chốt |
 | Ngày và giờ gửi email tuần | Thứ Bảy, 8:00 | Chốt 22/12/2026 |
+| Số ngày làm việc trước khi bài Diễn đàn tính là quá hạn | 1 | Mốc 1 ngày chốt 28/12/2026; Admin chỉnh được là **[Đề xuất]** |
+| Số bài Diễn đàn Chờ duyệt tối đa mỗi tài khoản | 5 | **[Đề xuất]** |
 | Thời hạn dấu "đang được xem" | 30 phút | **[Đề xuất]** |
 | Giờ gửi email tóm tắt buổi sáng | 7:00 | **[Đề xuất]** |
 | Số lần đăng nhập sai trước khi phải chờ | 5 / 15 phút | **[Đề xuất]** |
@@ -1286,6 +1441,8 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 | M6 | IT: cấu hình máy chủ, quy định AGPLv3 | 10.7 |
 | M7 | Gửi khoảng 15.000 email mỗi tuần mà không bị coi là thư rác; nếu dùng dịch vụ ngoài có thể vượt gói miễn phí | QT-02, QT-03, TB-07 |
 | M27 | Hai máy giả lập đặt ở địa chỉ nào, và BITEX xác nhận quyền dùng mã nền thuộc `bitexedu`? Câu cũ (ngày người giữ mã đưa lệnh mới lên) hết hiệu lực từ 28/12/2026, khi An Yênnn chốt dùng hai kho giả lập riêng của An Yênnn | CA-01, CA-05, CA-07 |
+| Câu 9 (intent) | **Đã chốt** 28/12/2026: thêm Lịch và Diễn đàn; thêm 2 người lập trình từ 04/01/2027; ra mắt cuối tháng 5/2027 | 1.2, 6.9, 6.10 |
+| M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không? **Đã chốt** 28/12/2026: có. "Chỉ thông báo trong tài khoản" nói về người đăng bài | TB-06, TB-15 |
 
 ### 12.2 Câu hỏi mới phát hiện khi viết đặc tả
 
@@ -1496,3 +1653,15 @@ Mỗi dòng là một tình huống phải đạt trước khi ra mắt. Mã tro
 35. Bài Đề và lời giải lớp 9: có loại Tuyển sinh 10, không có Tốt nghiệp THPT; thiếu loại đề thì không gửi duyệt được (PL-04, ST-09).
 36. Bài có ba bước CASIO: bấm thử bước 3 thì được dẫn từ bước 1 (CA-05).
 37. Khối chỉ có ảnh chụp: không hiện nút chạy và nút Bấm thử (CA-04).
+
+**Lịch và Diễn đàn (thêm 28/12/2026)**
+38. Khách mở trang Lịch không đăng nhập: thấy sự kiện sắp tới theo thời gian, sự kiện đã qua ở phần "Đã diễn ra"; nút "Đăng ký nhận tin" mở trang đăng ký giáo viên nhận tin (LC-02).
+39. BTV tạo sự kiện: mọi tài khoản giáo viên Hoạt động có thông báo trong tài khoản; không có email nào được xếp hàng; email tuần kế tiếp không có sự kiện (LC-04, TB-12).
+40. Đổi thời gian một sự kiện: những người đã nhận thông báo nhận thêm một thông báo; huỷ sự kiện cũng vậy (LC-04).
+41. Khách mở Diễn đàn: đọc được bài đã duyệt; không có ô đăng bài, ô bình luận; thấy nút "Đăng ký nhận tin". Gọi thẳng API đăng bình luận khi chưa đăng nhập: bị từ chối (DD-01, DD-06).
+42. Giáo viên nhận tin đăng bài Diễn đàn: bài không hiện công khai cho tới khi BTV duyệt. BTV từ chối mà không nhập lý do: không lưu được (DD-02, DD-04).
+43. Sửa bài Diễn đàn đã duyệt: người đọc thấy bản cũ cho tới khi bản sửa được duyệt (DD-03, DD-05).
+44. Bài Diễn đàn gửi chiều thứ Sáu: chưa quá hạn vào thứ Bảy, Chủ nhật; quá hạn khi hết thứ Hai (DD-04, QT-16).
+45. Người đăng đánh dấu một bình luận là câu trả lời hay nhất: chỉ một bình luận có dấu. Người khác không đánh dấu được, kể cả khi gọi thẳng API (DD-07, QT-28).
+46. Xoá tài khoản có bài Diễn đàn đã hiện: bài còn, tên người đăng kèm dòng "Thành viên không còn hoạt động" (DD-08, 4.8).
+47. Thêm bài và bình luận trên Diễn đàn, tạo sự kiện: năm chỉ số thành công không đổi (8.1).
