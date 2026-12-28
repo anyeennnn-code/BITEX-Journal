@@ -36,3 +36,8 @@
 @media(prefers-reduced-motion:no-preference){[data-mau=cam] .nb .khoi3d.vao{animation:none}.bia-nb{animation:nb-mo .8s cubic-bezier(.16,.9,.25,1) both}.bia-nb svg{animation:nb-anh 1.5s cubic-bezier(.16,.9,.25,1) both}.nb .may{animation:nb-may .9s cubic-bezier(.16,.9,.25,1) both}}
 @keyframes nb-mo{from{clip-path:inset(0 0 0 100% round 22px)}to{clip-path:inset(-60px round 22px)}}@keyframes nb-anh{from{transform:scale(1.18)}}@keyframes nb-may{from{opacity:0;transform:translateZ(0) translateY(40px)}}
 @media(max-width:900px){.mo-dau.nb{grid-template-columns:minmax(0,1fr)}.nb .loi{padding:32px 24px 0}.nb .khoi3d{position:relative;padding:28px 24px}.nb .khoi3d:has(.may){height:430px}}
+
+/* Hai máy giả lập mới (gl.js): ảnh lệnh screenshot trả về có góc vuông nên bo ở đây cho khớp mặt máy. */
+[data-sac=dong] .may .man{border-radius:2.6%/6.6%}[data-sac=dong] .casio .manhinh img{border-radius:8px}[data-sac=dong] .cap [class=""]{border-radius:5px}[data-sac=dong] .pm[data-phim^=page-]{border-radius:30%}
+[data-sac=dong] .chon-mk+.chon-mk{margin-top:0}
+[data-sac=dong] .mk b{flex:none}
