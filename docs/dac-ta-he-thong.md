@@ -520,7 +520,7 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
   - Bài mới nhất.
   - **Thư viện bài viết** (chốt 27/12/2026): sáu thẻ môn lật 3D. Mặt trước: hình minh họa và số bài. Mặt sau: số bài theo lớp và các chủ đề tiêu biểu.
   - Đọc nhiều tuần này. **[Đề xuất]** Tính theo lượt đọc (QT-20) của 7 ngày gần nhất.
-  - Cộng đồng: số tác giả, số bài đã đăng, số giáo viên đã đăng ký; top 5 tác giả; nút "Xem toàn bộ" mở CD-07.
+  - Cộng đồng: số tác giả, số bài đã đăng, số giáo viên đã đăng ký; top 5 tác giả; nút "Xem toàn bộ" mở CD-07. Khu này dùng cho tác giả có nhiều bài nhất (An Yênnn yêu cầu 28/12/2026). **[Đề xuất]** Người đứng đầu có khung lớn (ảnh, trường, tỉnh, môn, số bài, bài mới nhất), hạng 2–5 là danh sách, ba con số nằm một hàng bên dưới; đổi được theo toàn thời gian, năm học này, tháng này, mở sẵn toàn thời gian; cùng cách xếp hạng với CD-07.
   - Chuỗi chuyên đề.
   - **Nhận tin tức bài viết** (chốt 27/12/2026): chọn môn, lớp bằng danh sách sổ xuống, nhập số điện thoại và email. Bấm Đăng ký thì sang trang đăng ký (TK-01), giữ nội dung đã nhập để bổ sung họ tên và mật khẩu.
   - Chân trang: thông tin liên hệ, ba kênh Facebook, YouTube, TikTok, các đường dẫn phụ, dòng "Bài đã xuất bản thuộc BITEX." Chỉ hiện ở trang bạn đọc.
