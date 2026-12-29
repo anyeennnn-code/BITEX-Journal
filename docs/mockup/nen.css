@@ -45,7 +45,15 @@
  .tbg li{margin:0;border-bottom:1px solid var(--vien)}.tbg li button,.tbg .moi button{background:none;border-radius:0;padding:18px 4px}.tbg li button:hover,.tbg .moi button:hover{background:none}.tbg li button:hover b{text-decoration:underline;text-underline-offset:4px}
  .chon-vai span{border-radius:var(--la);padding:28px 32px;border-color:var(--ti-dam)}.chon-vai input:checked+span{border-color:var(--nhan)}
  .dkg>aside{border-radius:var(--la-to);padding:40px 36px}
- .dng>aside{border-radius:999px 999px 44px 44px;padding-top:72px}.dng>aside>p{background:none!important}
+ .dng>aside{border-radius:230px 230px 44px 44px;padding:64px 32px 36px;background:var(--nhan-nhat);color:var(--chu);align-content:center}
+ .mon-dn{position:relative;width:100%;max-width:396px;aspect-ratio:1/1.16;margin-inline:auto}
+ .mon-dn::before{content:"";position:absolute;inset:12% 7% auto;aspect-ratio:1;border-radius:50%;background:var(--nen)}
+ .mon-dn>img{position:absolute;height:auto;filter:drop-shadow(10px 14px 12px #4a322638)}
+ .mon-dn .may-dn{position:absolute;left:32%;top:8%;width:36%;margin:0;filter:drop-shadow(16px 22px 18px #4a322655)}
+ .mon-dn .m-ly{width:36%;left:1%;top:2%}.mon-dn .m-toan{width:43%;left:62%;top:4%}
+ .mon-dn .m-khtn{width:38%;left:-7%;top:31%}.mon-dn .m-hoa{width:38%;left:70%;top:34%}
+ .mon-dn .m-sinh{width:40%;left:-2%;top:63%}.mon-dn .m-khac{width:44%;left:61%;top:65%}
+.dng>aside>p{background:none!important}
  .ds-the{border:0;padding:0}
 
  /* Lịch, Diễn đàn */
@@ -99,5 +107,5 @@
  .tk-bai{gap:14px 4px}.tk-bai button b{width:70px;height:70px;font-size:28px}.tk-bai button span{font-size:13px}
  .bd{overflow-x:clip}dialog .nd{padding:26px 22px}
  .baidau{border-radius:0 0 50% 50%/0 0 28px 28px;padding-bottom:48px}.tg-dau,.cg-dau{border-radius:0 0 50% 50%/0 0 28px 28px;padding-bottom:60px}
- .ds-hinh .anh{border-radius:24px 6px 24px 6px}.tq-viec{gap:20px}.tq-viec .chinh{padding:24px}.dng>aside{border-radius:200px 200px 36px 36px}}}
+ .ds-hinh .anh{border-radius:24px 6px 24px 6px}.tq-viec{gap:20px}.tq-viec .chinh{padding:24px}.dng>aside{border-radius:var(--la);padding:18px 22px}.mon-dn{display:none}}}
 @media print{[data-sac=dong] :is(.baidau,.the-tg,.chan){border-radius:0;background:none}}

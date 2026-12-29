@@ -12,7 +12,7 @@ const VAO={'trang-chu':[['.muc>h2,.vd-tren>*,.vd-duoi dl>div,.vd-duoi>.nut,.lt-t
  'danh-sach':[['.dsb>:is(.vet,.hang,.phu)'],['.dsb>.chip-cd>*','',.08],BIA_DS],
  'tai-khoan':[['.tk>h1,.tk>.tk-tab'],['.tk .tk-dau .chan-dung','nay',.1],['.tk .tk-dau>div,.tk .tk-dau>.nut','',.12],['.tk-nd>section,.tkn>section,.tkn>form','',.18],['.hd-so>li,.hd-ln>li','',.2]],
  'dang-ky':[['main h1'],['.chon-vai>*','khoi',.06],['main form .hai-o>*,main form>:not(.hai-o),.chuyen','',.16],['#dk-mau','',.2]],
- 'dang-nhap':[['.dng h1'],['.dng form>*,.dng .chuyen','',.08],['.dng>aside','khoi',.06]],
+ 'dang-nhap':[['.dng h1'],['.dng form>*,.dng .chuyen','',.08],['.dng>aside','khoi',.06],['.mon-dn>.may-dn','',.12],['.mon-dn>img','nay',.2]],
  'tac-gia':[['.tg-dau .chan-dung','nay'],['.tg-dau .w>div>:not(dl),.tg-dau dl>div','',.08],['.tg-bai>:is(h2,.nut)'],['.tg-bai>.chip-cd>*','',.1],BIA_DS],
  'cong-dong':[['.cg-dau h1,.cg-dau dl>div,.cg-dau .nut'],['.cg-bang>.tk-tab,.dt-h,.dt-diem>div,.cg-bang>.hang>*,.cg-loc>*,#cg-ds>p','',.1],['.xhg>li','trai',.1]],
  'thong-bao':[['.tbg>.hang>*,.tbg>.ky'],['.tbg section>h2','',.1],['.tbg section li','trai',.12]],
