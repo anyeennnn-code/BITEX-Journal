@@ -722,7 +722,7 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 |---|---|---|
 | Bài Diễn đàn | 10 | Tính khi bài được duyệt; bài bị gỡ thì trừ lại |
 | Bình luận, trả lời | 2 | Tối đa 5 bình luận mỗi ngày; bình luận bị ẩn thì trừ lại |
-| Chia sẻ bài viết hoặc sự kiện Lịch | 3 | Tính ngay khi bấm nút Chia sẻ, không cần có người mở đường dẫn (**An Yênnn chốt 29/12/2026**); mỗi bài, mỗi sự kiện một lần |
+| Chia sẻ bài viết hoặc sự kiện Lịch | 3 | Tính ngay khi bấm nút Chia sẻ, không cần có người mở đường dẫn (**An Yênnn chốt 29/12/2026**); không giới hạn số lượt chia sẻ được tính điểm mỗi ngày (**An Yênnn chốt 29/12/2026**); mỗi bài, mỗi sự kiện một lần |
 | Người truy cập từ đường dẫn | 1 | Tối đa 100 người mỗi tháng cho một đường dẫn |
 
 - **Lý do chọn mức điểm:** người truy cập là kết quả của việc lan tỏa nên chiếm phần lớn điểm; bài Diễn đàn tốn công nhất nên mỗi bài được nhiều điểm nhất. Các giới hạn để không tăng điểm được bằng cách bình luận dồn hoặc tự mở một đường dẫn nhiều lần. Admin chỉnh được các mức; đổi mức không tính lại tháng đã qua.
@@ -1504,7 +1504,7 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 | M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không? **Đã chốt** 28/12/2026: có. "Chỉ thông báo trong tài khoản" nói về người đăng bài | TB-06, TB-15 |
 | M31 | Giáo viên nhận tin đăng bài, bình luận trên Diễn đàn thì hiện tên nào: họ tên tài khoản hay tên hiển thị sửa được như bình luận bài tạp chí (M22)? Các quyết định 28/12/2026 chưa nói; giáo viên nhận tin chưa đồng ý công khai họ tên. **[Đề xuất]** Như M22: điền sẵn họ tên, sửa được, nhãn do hệ thống gắn. Mockup đang hiện họ tên tài khoản | DD-02, DD-06 |
 | M32 | Điều khoản có áp dụng khi giáo viên nhận tin đăng bài Diễn đàn không? Bản nháp điều khoản chỉ áp dụng cho người đăng ký viết bài và chưa nhắc tới Diễn đàn (nội dung và ảnh đăng lên, gỡ bài, giữ bài khi xoá tài khoản). **[Đề xuất]** Hiện nội quy Q1–Q5 và một câu đồng ý ngay ở khung đăng bài lần đầu, không bắt đồng ý điều khoản tác giả | DD-02, DD-08, Điều khoản |
-| M33 | *(Thêm 29/12/2026: có đặt số lượt chia sẻ tối đa mỗi ngày không, vì bấm Chia sẻ là có điểm.)* Số liệu hoạt động theo ID có dùng để tính điểm, xếp hạng không? **Đã chốt** 29/12/2026: có, tên "Đại sứ Lan tỏa", trang chủ vinh danh 5 người. **Còn chờ duyệt:** mức điểm và giới hạn, quy tắc hiện tên, không tính bài đăng trên tạp chí (TK-13); có quà hoặc giấy chứng nhận không | TK-12, TK-13, AD-15 |
+| M33 | Số liệu hoạt động theo ID có dùng để tính điểm, xếp hạng không? **Đã chốt** 29/12/2026: có, tên "Đại sứ Lan tỏa", trang chủ vinh danh 5 người; không giới hạn số lượt chia sẻ được tính điểm mỗi ngày. **Còn chờ duyệt:** mức điểm và các giới hạn còn lại (bình luận, người truy cập), quy tắc hiện tên, không tính bài đăng trên tạp chí (TK-13); có quà hoặc giấy chứng nhận không | TK-12, TK-13, AD-15 |
 | M34 | Báo cho giáo viên biết việc ghi nhận hoạt động theo ID bằng cách nào? Giáo viên nhận tin không đồng ý điều khoản, và bản nháp điều khoản chưa nhắc tới ID. **[Đề xuất]** Một câu ở màn hình đăng ký xong và mục Hoạt động (mockup đã có), thêm vào điều khoản cho tác giả một khoản về ID và một ý ở Điều 4 (bảng Đại sứ Lan tỏa hiện họ tên, ảnh, trường, tỉnh, điểm). Trả lời cùng M32 | TK-12, Điều khoản |
 | M35 | Chọn phông nền nào? **Đã chốt** 29/12/2026: nền trơn `#F2F1EF`, bỏ phông "Ánh đồng". | |
 
@@ -1735,6 +1735,6 @@ Mỗi dòng là một tình huống phải đạt trước khi ra mắt. Mã tro
 49. Đã đăng nhập, bấm Chia sẻ ở bài viết và ở sự kiện: đường dẫn có ID. Khách bấm Chia sẻ: đường dẫn không có ID (CD-09, LC-03).
 50. Một thiết bị mở đường dẫn có ID ba lần: tính một người. Người chia sẻ tự mở, nhân viên BITEX mở: không tính. Đường dẫn có ID sai hoặc của tài khoản đã xoá: trang vẫn mở bình thường (QT-30).
 51. Đăng một bình luận khi đã đăng nhập: số bình luận tăng 1. Bài Diễn đàn chỉ được tính sau khi duyệt. Giáo viên không xem được số của người khác, BTV không xem được báo cáo này, kể cả khi gọi thẳng API (TK-12, AD-15).
-52. Tính điểm theo TK-13: bấm Chia sẻ một bài được cộng 3 điểm ngay dù chưa ai mở đường dẫn, bấm lại cùng bài không cộng thêm; bình luận thứ sáu trong ngày không có điểm; một đường dẫn có 126 người truy cập trong tháng chỉ được 100 điểm.
+52. Tính điểm theo TK-13: bấm Chia sẻ một bài được cộng 3 điểm ngay dù chưa ai mở đường dẫn, bấm lại cùng bài không cộng thêm; chia sẻ sáu bài khác nhau trong một ngày được đủ 18 điểm; bình luận thứ sáu trong ngày không có điểm; một đường dẫn có 126 người truy cập trong tháng chỉ được 100 điểm.
 53. Trang chủ hiện đúng 5 người có điểm tháng cao nhất. Người thứ hai tắt hiện tên: người thứ ba lên hạng 2, người thứ sáu vào bảng.
 54. Giáo viên nhận tin chưa bật hiện tên: không có trong HTML và JSON công khai dù đủ điểm. Tài khoản bị tạm khóa: rời bảng.
