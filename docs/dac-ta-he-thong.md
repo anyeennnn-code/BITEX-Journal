@@ -355,6 +355,7 @@ Nội dung lưu dạng dữ liệu có cấu trúc (**[Đề xuất]** JSON theo
 | Bài đã lưu | Tài khoản, bài. Khách: chỉ lưu trên trình duyệt |
 | Lượt đọc | Bài, mã thiết bị, ngày. Duy nhất theo (bài, thiết bị, ngày) |
 | Đường dẫn đã chia sẻ | Tài khoản, loại (bài viết, sự kiện Lịch), bài hoặc sự kiện, thời điểm chia sẻ lần đầu. Duy nhất theo (tài khoản, bài hoặc sự kiện) **[Đề xuất]** |
+| Điểm Đại sứ | Tài khoản, tháng, bốn thành phần điểm, tổng điểm; lựa chọn hiện tên lưu ở tài khoản **[Đề xuất]** |
 | Người truy cập từ đường dẫn | Đường dẫn đã chia sẻ, mã thiết bị, thời điểm. Duy nhất theo (đường dẫn, thiết bị) **[Đề xuất]** |
 | Sự kiện người đọc | Thời gian đọc, lượt bấm "Bấm thử" |
 
@@ -713,7 +714,24 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 - **[Đề xuất]** Một lần chia sẻ là một lần bấm Sao chép. Chép lại cùng một đường dẫn không tính thêm.
 - **[Đề xuất]** Tài khoản nhân viên BITEX không có ID; đường dẫn của họ không gắn gì thêm.
 - **Giới hạn:** hệ thống biết đường dẫn đã được sao chép, không biết đã gửi đi đâu. Đường dẫn chép từ thanh địa chỉ của trình duyệt không có ID nên không tính. Cùng một người mở trên hai thiết bị được tính hai.
-- **Chưa chốt:** có tính điểm, xếp hạng hay khen thưởng không (M33); giáo viên nhận tin được báo thế nào (M34).
+- **Chưa chốt:** giáo viên nhận tin được báo thế nào (M34).
+
+**TK-13 Đại sứ Lan tỏa** (An Yênnn chốt 29/12/2026: có tính điểm, có xếp hạng, trang chủ vinh danh 5 người dẫn đầu, tên "Đại sứ Lan tỏa"; các điểm dưới đây là **[Đề xuất]**, chờ duyệt ở M33)
+
+| Hoạt động | Điểm | Giới hạn |
+|---|---|---|
+| Bài Diễn đàn | 10 | Tính khi bài được duyệt; bài bị gỡ thì trừ lại |
+| Bình luận, trả lời | 2 | Tối đa 5 bình luận mỗi ngày; bình luận bị ẩn thì trừ lại |
+| Chia sẻ bài viết hoặc sự kiện Lịch | 3 | Chỉ tính khi đường dẫn có ít nhất một người truy cập (QT-30); mỗi bài, mỗi sự kiện một lần |
+| Người truy cập từ đường dẫn | 1 | Tối đa 100 người mỗi tháng cho một đường dẫn |
+
+- **Lý do chọn mức điểm:** người truy cập là kết quả của việc lan tỏa nên chiếm phần lớn điểm; bài Diễn đàn tốn công nhất nên mỗi bài được nhiều điểm nhất. Các giới hạn để không tăng điểm được bằng cách bình luận dồn hoặc tự mở một đường dẫn nhiều lần. Admin chỉnh được các mức; đổi mức không tính lại tháng đã qua.
+- **Hai mốc:** Tháng này (tính lại từ ngày 1) và Toàn thời gian (cộng điểm các tháng). Trang chủ mở sẵn Tháng này. Đầu tháng chưa đủ 5 người có điểm thì hiện kết quả tháng trước, ghi rõ tên tháng.
+- **Bằng điểm:** ai có nhiều người truy cập hơn xếp trên; vẫn bằng thì ai đạt trước xếp trên.
+- **Ai có tên:** tài khoản giáo viên Hoạt động, cả tác giả và nhận tin. Không gồm nhân viên BITEX, tài khoản tạm khóa hoặc đã xoá.
+- **Hiện tên công khai:** tác giả hiện sẵn, tắt được trong mục Hoạt động. Giáo viên nhận tin **chỉ hiện khi tự bật**, vì chưa đồng ý công khai họ tên; bảng chỉ hiện họ tên và dòng "Thành viên cộng đồng". Người tắt tên vẫn có điểm, người dưới được đẩy lên.
+- **Không tính bài viết đăng trên tạp chí**, vì đã có bảng xếp hạng tác giả (CD-07).
+- **Vị trí:** trang chủ, sau khu Tác giả đóng góp nhiều nhất; trang Cộng đồng có hai bảng Tác giả và Đại sứ Lan tỏa, kèm cách tính điểm; mục Hoạt động hiện điểm và hạng của mình.
 
 ### 6.3 Studio soạn bài
 
@@ -1155,7 +1173,7 @@ Mọi bài phải qua duyệt mới được xuất bản. BTV duyệt chung m�
 
 **AD-15 Hoạt động tài khoản** (An Yênnn yêu cầu ghi nhận 29/12/2026; màn hình là **[Đề xuất]**)
 - **Ai:** Admin. BTV không xem, như báo cáo Giáo viên (8.3).
-- **Nội dung:** mỗi dòng một tài khoản giáo viên với ID, họ tên, nhóm và năm số ở TK-12; tìm theo ID hoặc họ tên, lọc theo nhóm, bấm tên cột để xếp.
+- **Nội dung:** mỗi dòng một tài khoản giáo viên với ID, họ tên, nhóm năm số ở TK-12 và điểm ở TK-13; tìm theo ID hoặc họ tên, lọc theo nhóm, bấm tên cột để xếp.
 - **Kết quả:** xem và xuất Excel, font Arial. Không hiện công khai.
 
 ---
@@ -1332,7 +1350,7 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Bình luận | Số bình luận, số bị báo cáo, số bị ẩn theo mã quy tắc, thiết bị bị chặn |
 | Khối CASIO | **[Đề xuất]** Phím 880 chưa có trong `KEYMAP` (CA-08) |
 | Lịch và Diễn đàn | Số sự kiện; số bài, số bình luận Diễn đàn (chốt 28/12/2026). **Số bài Diễn đàn theo tháng**, trình bày như số bài xuất bản theo tháng; **Lịch theo hoạt động**: Thi, Tập huấn, Sự kiện (An Yênnn yêu cầu 29/12/2026). **[Đề xuất]** Bài Diễn đàn tính vào tháng bài hiện công khai lần đầu, chia theo 6 môn và một nhóm chuyên mục chung, bài về sau bị gỡ không trừ (như báo cáo bài xuất bản); mỗi loại hoạt động chia đã diễn ra, sắp tới, đã huỷ; bài theo chuyên mục; tỉ lệ bài Diễn đàn có kết quả trong 1 ngày làm việc |
-| Hoạt động tài khoản | Theo từng ID: bài Diễn đàn, bình luận, bài viết đã chia sẻ, sự kiện đã chia sẻ, người truy cập từ đường dẫn (An Yênnn yêu cầu 29/12/2026). Không tính vào năm chỉ số thành công **[Đề xuất]** |
+| Hoạt động tài khoản | Theo từng ID: bài Diễn đàn, bình luận, bài viết đã chia sẻ, sự kiện đã chia sẻ, người truy cập từ đường dẫn và điểm Đại sứ (An Yênnn yêu cầu 29/12/2026). Không tính vào năm chỉ số thành công **[Đề xuất]** |
 
 ### 8.3 Phần Biên tập viên được xem (chốt 22/12/2026)
 
@@ -1441,6 +1459,7 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 - **Chưa có trong mockup**, cần thiết kế thêm theo cùng phong cách: kết quả tìm kiếm, Giới thiệu, lưu trữ theo tháng, hướng dẫn cài trên điện thoại, hàng chờ tài khoản, hàng chờ bình luận, các trang quản trị khác, khung ảnh, hình minh họa, video trong Studio.
 - **Hai máy giả lập mới** (An Yênnn yêu cầu 28/12/2026): bản Titan đồng dùng hình máy, tên phím và ảnh màn hình lấy từ hai kho `580vnx`, `880btgplus`, có cả fx-880BTG PLUS trong Studio, trang bài, Bấm thử và bài nổi bật. Đây là ảnh chụp sẵn theo một chuỗi mẫu cho mỗi máy, không phải giả lập đang chạy. **[Đề xuất]** Trong Studio, mỗi máy giữ chuỗi phím và màn hình riêng, đánh số bước riêng.
 - **ID tài khoản và Hoạt động** (An Yênnn yêu cầu 29/12/2026, cách trình bày là **[Đề xuất]**): ID ở màn hình đăng ký xong, mục Hoạt động trong tài khoản, dòng giải thích ở khung Chia sẻ của bài viết và sự kiện, trang Hoạt động tài khoản cho Admin.
+- **Đại sứ Lan tỏa** (An Yênnn yêu cầu 29/12/2026, cách trình bày là **[Đề xuất]**): khu vinh danh 5 người ở trang chủ, bảng xếp hạng và cách tính điểm ở trang Cộng đồng, điểm và công tắc hiện tên ở mục Hoạt động.
 - **Lịch và Diễn đàn** (T1.13, thêm 28/12/2026 ở bản Titan đồng): **chưa được duyệt, chờ An Yênnn (T1.14)**. Quy tắc ở mục 6.9, 6.10 giữ nguyên trạng thái chốt hay đề xuất; cách trình bày dưới đây là **[Đề xuất]**.
   - Màn hình: trang Lịch, trang một sự kiện, Diễn đàn (danh sách, trang bài, khung đăng và sửa bài, Bài của tôi), hàng chờ bài Diễn đàn, quản lý Lịch, chuyên mục Diễn đàn; thẻ và số liệu trên Tổng quan; thông báo TB-12 đến TB-15.
   - Lịch và Diễn đàn đứng sau mục Lớp trên thanh đầu trang. Màn hình từ 1180px trở xuống: hai nút đứng đầu khung "Chủ đề".
@@ -1481,8 +1500,8 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 | M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không? **Đã chốt** 28/12/2026: có. "Chỉ thông báo trong tài khoản" nói về người đăng bài | TB-06, TB-15 |
 | M31 | Giáo viên nhận tin đăng bài, bình luận trên Diễn đàn thì hiện tên nào: họ tên tài khoản hay tên hiển thị sửa được như bình luận bài tạp chí (M22)? Các quyết định 28/12/2026 chưa nói; giáo viên nhận tin chưa đồng ý công khai họ tên. **[Đề xuất]** Như M22: điền sẵn họ tên, sửa được, nhãn do hệ thống gắn. Mockup đang hiện họ tên tài khoản | DD-02, DD-06 |
 | M32 | Điều khoản có áp dụng khi giáo viên nhận tin đăng bài Diễn đàn không? Bản nháp điều khoản chỉ áp dụng cho người đăng ký viết bài và chưa nhắc tới Diễn đàn (nội dung và ảnh đăng lên, gỡ bài, giữ bài khi xoá tài khoản). **[Đề xuất]** Hiện nội quy Q1–Q5 và một câu đồng ý ngay ở khung đăng bài lần đầu, không bắt đồng ý điều khoản tác giả | DD-02, DD-08, Điều khoản |
-| M33 | Số liệu hoạt động theo ID chỉ để ghi nhận, hay dùng để tính điểm, xếp hạng, khen thưởng? Bài viết đăng trên tạp chí có tính vào hoạt động không? **[Đề xuất]** Lúc ra mắt chỉ ghi nhận, chưa tính điểm. Nếu khen thưởng thì cần thêm cách chống tự tăng số truy cập, vì mã thiết bị giả được (QT-25) | TK-12, AD-15 |
-| M34 | Báo cho giáo viên biết việc ghi nhận hoạt động theo ID bằng cách nào? Giáo viên nhận tin không đồng ý điều khoản, và bản nháp điều khoản chưa nhắc tới ID. **[Đề xuất]** Một câu ở màn hình đăng ký xong và mục Hoạt động (mockup đã có), thêm một khoản vào điều khoản cho tác giả. Trả lời cùng M32 | TK-12, Điều khoản |
+| M33 | Số liệu hoạt động theo ID có dùng để tính điểm, xếp hạng không? **Đã chốt** 29/12/2026: có, tên "Đại sứ Lan tỏa", trang chủ vinh danh 5 người. **Còn chờ duyệt:** mức điểm và giới hạn, quy tắc hiện tên, không tính bài đăng trên tạp chí (TK-13); có quà hoặc giấy chứng nhận không | TK-12, TK-13, AD-15 |
+| M34 | Báo cho giáo viên biết việc ghi nhận hoạt động theo ID bằng cách nào? Giáo viên nhận tin không đồng ý điều khoản, và bản nháp điều khoản chưa nhắc tới ID. **[Đề xuất]** Một câu ở màn hình đăng ký xong và mục Hoạt động (mockup đã có), thêm vào điều khoản cho tác giả một khoản về ID và một ý ở Điều 4 (bảng Đại sứ Lan tỏa hiện họ tên, ảnh, trường, tỉnh, điểm). Trả lời cùng M32 | TK-12, Điều khoản |
 
 ### 12.2 Câu hỏi mới phát hiện khi viết đặc tả
 
@@ -1711,3 +1730,6 @@ Mỗi dòng là một tình huống phải đạt trước khi ra mắt. Mã tro
 49. Đã đăng nhập, bấm Chia sẻ ở bài viết và ở sự kiện: đường dẫn có ID. Khách bấm Chia sẻ: đường dẫn không có ID (CD-09, LC-03).
 50. Một thiết bị mở đường dẫn có ID ba lần: tính một người. Người chia sẻ tự mở, nhân viên BITEX mở: không tính. Đường dẫn có ID sai hoặc của tài khoản đã xoá: trang vẫn mở bình thường (QT-30).
 51. Đăng một bình luận khi đã đăng nhập: số bình luận tăng 1. Bài Diễn đàn chỉ được tính sau khi duyệt. Giáo viên không xem được số của người khác, BTV không xem được báo cáo này, kể cả khi gọi thẳng API (TK-12, AD-15).
+52. Tính điểm theo TK-13: đường dẫn chưa ai mở không có điểm chia sẻ; bình luận thứ sáu trong ngày không có điểm; một đường dẫn có 126 người truy cập trong tháng chỉ được 100 điểm.
+53. Trang chủ hiện đúng 5 người có điểm tháng cao nhất. Người thứ hai tắt hiện tên: người thứ ba lên hạng 2, người thứ sáu vào bảng.
+54. Giáo viên nhận tin chưa bật hiện tên: không có trong HTML và JSON công khai dù đủ điểm. Tài khoản bị tạm khóa: rời bảng.

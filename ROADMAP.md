@@ -187,7 +187,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T5.17 | Hàng chờ và duyệt bài Diễn đàn, hạn 1 ngày làm việc | – | T5.16, T5.02 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.18 | Bình luận Diễn đàn, người đăng ẩn tạm, số bình luận | – | T5.04, T5.16 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.19 | Thông báo Diễn đàn trong tài khoản | – | T5.17, T5.18, T4.11 | Thêm 28/12/2026. Bài Diễn đàn chờ duyệt có trong email buổi sáng (M30 chốt 28/12/2026) |
-| ⬜ Chưa làm | T5.20 | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | – | T5.11, T5.14, T5.17 | Thêm 28/12/2026; 29/12/2026 thêm trang Hoạt động tài khoản |
+| ⬜ Chưa làm | T5.20 | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | – | T5.11, T5.14, T5.17 | Thêm 28/12/2026; 29/12/2026 thêm trang Hoạt động tài khoản và Đại sứ Lan tỏa |
 
 <a id="g6"></a>
 
@@ -197,7 +197,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
-| ⬜ Chưa làm | T6.01 | Chạy lại đủ 51 kiểm thử chấp nhận | – | T2.09, T3.05, T5.05, T5.06, T5.08, T5.09, T5.10, T5.11, T5.12, T5.13, T5.15, T5.19, T5.20, T4.05, T4.13 |  |
+| ⬜ Chưa làm | T6.01 | Chạy lại đủ 54 kiểm thử chấp nhận | – | T2.09, T3.05, T5.05, T5.06, T5.08, T5.09, T5.10, T5.11, T5.12, T5.13, T5.15, T5.19, T5.20, T4.05, T4.13 |  |
 | ⬜ Chưa làm | T6.02 | Rà soát bảo mật | – | T6.01 |  |
 | ⬜ Chưa làm | T6.03 | Thử tải với 15.000 tài khoản, một đợt email tuần và một đợt thông báo sự kiện | – | T6.01 |  |
 | ⬜ Chưa làm | T6.04 | Máy thật, sao lưu, giám sát | – | T0.03, T2.02 |  |

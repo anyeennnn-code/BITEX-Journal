@@ -3,7 +3,7 @@
    số và thanh chạy tới đúng giá trị; chữ trong thân bài đứng yên để đọc. Mỗi hiệu ứng chạy một lần, tắt khi thiết bị yêu cầu giảm chuyển động. */
 /* 1. Thứ tự vào trang: [đối tượng, kiểu, trễ]. Kiểu: trai, khoi, bia (mở khung ảnh bìa), nay (nảy lên). vaoDD ở cd.js đọc bảng này. */
 const BIA_DS=[':is(.dsb,.tg-bai) .ds-hinh>li','bia',.16];
-const VAO={'trang-chu':[['.muc>h2,.vd-tren>*,.vd-duoi dl>div,.vd-duoi>.nut'],['.nhantin>*,.nhantin .w>*']],
+const VAO={'trang-chu':[['.muc>h2,.vd-tren>*,.vd-duoi dl>div,.vd-duoi>.nut,.lt-tren>*,.lt-duoi>*'],['.nhantin>*,.nhantin .w>*']],
  'bai-viet':[['.baidau>:not(h1)','',.06],['.ba>aside:first-child .dinh','trai',.16],['.phai-bai .ml','',.2],['.ba .than>figure,.ba .than>table','bia'],['.phai-bai .cung li,.cung.ngang li','',.24],['.bl>:is(h2,details,form),#dsbl>*']],
  studio:[['.bct>.hang>*'],['.tk-bai>button','nay',.06],['.loc-bai','',.2],['.kq-loc,.hangbai','',.26]],
  'hang-cho':[['.hc .ds li','trai'],['.hc .doc .trong>*','',.14],['.hc .ys>div>*','',.24]],
@@ -13,7 +13,7 @@ const VAO={'trang-chu':[['.muc>h2,.vd-tren>*,.vd-duoi dl>div,.vd-duoi>.nut'],['.
  'dang-ky':[['main h1'],['.chon-vai>*','khoi',.06],['main form .hai-o>*,main form>:not(.hai-o),.chuyen','',.16],['#dk-mau','',.2]],
  'dang-nhap':[['.dng h1'],['.dng form>*,.dng .chuyen','',.08],['.dng>aside','khoi',.06]],
  'tac-gia':[['.tg-dau .chan-dung','nay'],['.tg-dau .w>div>:not(dl),.tg-dau dl>div','',.08],['.tg-bai>:is(h2,.nut)'],['.tg-bai>.chip-cd>*','',.1],BIA_DS],
- 'cong-dong':[['.cg-dau h1,.cg-dau dl>div,.cg-dau .nut'],['.cg-bang>.hang>*,.cg-loc>*,#cg-ds>p','',.1],['.xhg>li','trai',.1]],
+ 'cong-dong':[['.cg-dau h1,.cg-dau dl>div,.cg-dau .nut'],['.cg-bang>.tk-tab,.dt-h,.dt-diem>div,.cg-bang>.hang>*,.cg-loc>*,#cg-ds>p','',.1],['.xhg>li','trai',.1]],
  'thong-bao':[['.tbg>.hang>*,.tbg>.ky'],['.tbg section>h2','',.1],['.tbg section li','trai',.12]],
  'hoat-dong':[['.ql>.hang>*'],['.ql .tq-the>p,.hd-loc>*','',.08],['#hd-ds','',.16]],
  'da-luu':[['.dsb>h1,#so-luu,.nhac'],BIA_DS]};

@@ -303,6 +303,7 @@ Tên bảng, tên cột là **[Đề xuất]**. Trường nào do nghiệp vụ 
 | Số liệu | `article_views`, `reader_events` | Lượt đọc theo thiết bị và ngày, lượt "Bấm thử", thời gian đọc |
 | | `share_links` **[Đề xuất]** 29/12/2026 | Tài khoản, loại, bài hoặc sự kiện, lúc chia sẻ lần đầu; duy nhất theo (tài khoản, bài hoặc sự kiện). Cột `public_id` (duy nhất) thêm vào `users` |
 | | `share_visits` **[Đề xuất]** 29/12/2026 | Người truy cập từ đường dẫn: duy nhất theo (`share_link_id`, mã thiết bị), bỏ qua người chia sẻ và nhân viên |
+| | `ambassador_scores` **[Đề xuất]** 29/12/2026 | Điểm theo (tài khoản, tháng): bốn thành phần và tổng. Việc nền tính lại tháng hiện tại mỗi giờ từ dữ liệu gốc, nên bài bị gỡ, bình luận bị ẩn tự trừ điểm; tháng đã qua thì khóa. Trang chủ đọc bảng này, không tính lúc mở trang |
 | Thông báo | `notifications`, `outbox` | Thông báo trong web; hộp thư đi của mọi việc nền (mục 3.4b) |
 | | `email_messages` | Mỗi email đã xếp gửi: người nhận, mẫu thư, trạng thái, số lần thử, lỗi trả về |
 | | `digest_runs`, `digest_deliveries`, `digest_clicks` | Email tuần: mỗi đợt gửi (mốc "bài mới" từ lần gửi trước), mỗi người nhận trong đợt, mỗi lượt bấm vào bài (mục 5.4) |

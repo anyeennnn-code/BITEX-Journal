@@ -189,7 +189,7 @@ Các lời gọi chính giữa module:
 
 ### 2.3 Database gồm những bảng nào
 
-Có 57 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chốt A3]**, 6 bảng của Lịch, Diễn đàn (thêm 28/12/2026) và 2 bảng đường dẫn chia sẻ (thêm 29/12/2026). Tên của 47 bảng đầu và 8 bảng mới là **[Đề xuất]**. Chi tiết cột ở `docs/phan-tich-backend.md` mục 4.
+Có 58 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chốt A3]**, 6 bảng của Lịch, Diễn đàn (thêm 28/12/2026) và 3 bảng đường dẫn chia sẻ và điểm Đại sứ (thêm 29/12/2026). Tên của 47 bảng đầu và 9 bảng mới là **[Đề xuất]**. Chi tiết cột ở `docs/phan-tich-backend.md` mục 4.
 
 **Tài khoản: 13 bảng** (module chủ: Tài khoản)
 
@@ -235,7 +235,7 @@ Có 57 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chố
 | `cover_library` | Kho ảnh bìa chung |
 | `illustrations`, `illustration_variants` | Hình minh họa và các kiểu nét, màu |
 
-**Tương tác và số liệu: 10 bảng** (Tương tác)
+**Tương tác và số liệu: 11 bảng** (Tương tác)
 
 | Bảng | Lưu gì |
 |---|---|
@@ -246,6 +246,7 @@ Có 57 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chố
 | `reader_events` | Thời gian đọc, lượt "Bấm thử" |
 | `share_links` **[Đề xuất]** | Bài hoặc sự kiện mỗi tài khoản đã chia sẻ |
 | `share_visits` **[Đề xuất]** | Người truy cập từ đường dẫn, không trùng theo (đường dẫn, thiết bị) |
+| `ambassador_scores` **[Đề xuất]** | Điểm Đại sứ Lan tỏa theo (tài khoản, tháng) |
 
 **Thông báo: 6 bảng** (Thông báo; riêng `outbox` thuộc Nền tảng chung, module nào cũng ghi được)
 
