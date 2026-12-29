@@ -130,7 +130,7 @@ function xongBai(c){const h=HC.ds.find(q=>q.id==HC.id);HC.ds=HC.ds.filter(q=>q!=
 const MANH={'trang-chu':()=>laCam()?trangChuMoi():trangChu(),'bai-viet':trangBai,studio,'hang-cho':hangCho,'tong-quan':tongQuan,'danh-sach':trangMuc,'tai-khoan':()=>laDong()&&PHIEN=='nhantin'?tkNhanTin():taiKhoan(),'dang-ky':dangKy,'dang-nhap':dangNhap,'tac-gia':tacGiaTrang,'cong-dong':congDong,'thong-bao':thongBao,'da-luu':baiLuu,lich:trangLich,'su-kien':trangSK,'dien-dan':dienDan,'bai-dd':trangBD,'dang-dd':dangBD,'cho-dd':choDD,'ql-lich':qlLich,'chuyen-muc':qlCM,'hoat-dong':qlHD};
 let ht='';const ten=()=>{const h=location.hash.slice(1);return MANH[h]&&(laDong()||!MANTV.includes(h))?h:'trang-chu'};
 function ve(){const t=ten();vaoVai(t);const giu=ht==t?['.doc','.ds','.giay','.bd'].map(s=>[s,$(s,man)?.scrollTop]):[];man.innerHTML=MANH[t]();giu.forEach(([s,v])=>{if(v&&$(s,man))$(s,man).scrollTop=v});
- $$('.mk a').forEach(a=>a.getAttribute('href')=='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const doi=ht!=t;if(doi){scrollTo(0,0);ht=t}if(t=='bai-viet')songBai();else dungTua();chuyenDong(doi);vaoDD(doi);vaoTrang(doi);chayChao();chayTQ(doi)}
+ $$('.mk a').forEach(a=>a.getAttribute('href')=='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const doi=ht!=t;if(doi){scrollTo(0,0);ht=t}if(t=='bai-viet')songBai();else dungTua();chuyenDong(doi);vaoDD(doi);songMon();vaoTrang(doi);chayChao();chayTQ(doi)}
 addEventListener('hashchange',()=>{$$('dialog[open]').forEach(d=>d.close());doiTrang()});
 // Quy tắc nghiệp vụ, bảo mật chưa chốt dù giao diện Titan đồng đã chốt 27/12/2026 (đặc tả 10.8)
 const CHODUYET=/Mật khẩu ít nhất|Sai 5 lần|ai đạt trước xếp trên|tạm khóa nút/;

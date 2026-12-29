@@ -50,3 +50,10 @@ document.addEventListener('submit',()=>{if(coDong())setTimeout(()=>$$('.o-dk.sai
 /* 5. Mục lục trang bài: vạch chỉ mục đang đọc trượt theo vị trí đọc. */
 function mocMuc(){const m=$('.phai-bai .ml');if(!m)return;const i=document.createElement('i');i.className='moc';i.setAttribute('aria-hidden',true);m.append(i);m.classList.add('co-moc');
  const dat=()=>{const a=$('[aria-current]',m);i.style.opacity=a?1:0;if(a){i.style.transform=`translateY(${a.offsetTop}px)`;i.style.height=a.offsetHeight+'px'}};dat();new MutationObserver(dat).observe(m,{subtree:true,attributeFilter:['aria-current']})}
+
+/* 6. Trang đăng nhập (An Yênnn yêu cầu 29/12/2026): sáu hình môn chuyển động nhẹ, liên tục, không có nút dừng; mỗi hình một kiểu. Đây là chỗ duy nhất
+   chuyển động lặp lại. Tắt khi thiết bị yêu cầu giảm chuyển động. Dùng translate, rotate riêng để không đụng hiệu ứng vào trang (transform). */
+const MONSONG={ly:[5200,'0 5px',-9,'0 -8px',9],toan:[6000,'0 5px',3,'0 -9px',-4],khtn:[5600,'0 0',-2,'0 -4px',5],hoa:[3800,'0 0',-6,'0 0',6],sinh:[6400,'0 6px',-5,'0 -7px',5],khac:[5000,'0 3px',2,'0 -7px',-3]};
+function songMon(){const o=$('.mon-dn');if(!o||itDong())return;
+ Object.entries(MONSONG).forEach(([k,[ms,t1,r1,t2,r2]],i)=>{const e=$('.m-'+k,o);if(!e)return;if(k=='hoa'||k=='khtn')e.style.transformOrigin='50% 90%';
+  e.animate([{translate:'0 0',rotate:'0deg',easing:'ease-out'},{translate:t2,rotate:r2+'deg',offset:.25,easing:'ease-in-out'},{translate:t1,rotate:r1+'deg',offset:.75,easing:'ease-in'},{translate:'0 0',rotate:'0deg'}],{duration:ms,delay:900+i*140,iterations:Infinity})})}
