@@ -1,4 +1,4 @@
-/* Bản "Xanh navy" (?mau=navy), 29/12/2026. Sáu mã màu do An Yênnn cung cấp: chính #174A8B, đậm #102A50, vàng #D6AD60, nền #F5F7FA, bề mặt #FFFFFF, chữ #263445.
+/* Bản "Xanh navy", bản chính từ 29/12/2026 (An Yênnn chọn), mở mặc định. Sáu mã màu do An Yênnn cung cấp: chính #174A8B, đậm #102A50, vàng #D6AD60, nền #F5F7FA, bề mặt #FFFFFF, chữ #263445.
    Bố cục, font, chuyển động lấy nguyên từ Titan đồng (data-sac=dong), ở đây chỉ đổi màu. Các tông phụ dưới đây do Claude pha từ sáu màu trên.
    Vàng #D6AD60 trên nền sáng chỉ đạt 1,96:1 nên không dùng cho chữ ở đó; chỉ làm mảng, đường nét, và làm chữ trên nền navy (6,81:1). */
 :root[data-bo=navy]{

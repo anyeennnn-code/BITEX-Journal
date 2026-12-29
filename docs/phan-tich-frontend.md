@@ -69,7 +69,7 @@ So với bản cũ, các màn hình thêm đều xuất phát từ chức năng 
 
 ## 3. Hệ thống thiết kế
 
-**[Chốt]** 27/12/2026: giao diện theo bản "Titan đồng" của `docs/mockup/`. Danh sách màn hình đã chốt, màn hình còn thiếu và các quy tắc vẫn là đề xuất ở đặc tả mục 10.8. Khi lập trình, lấy cỡ chữ, khoảng cách, góc bo và chuyển động từ mockup.
+**[Chốt]** Giao diện theo bản "Xanh navy" của `docs/mockup/` (bố cục chốt 27/12/2026, bộ màu chốt 29/12/2026). Danh sách màn hình đã chốt, màn hình còn thiếu và các quy tắc vẫn là đề xuất ở đặc tả mục 10.8. Khi lập trình, lấy cỡ chữ, khoảng cách, góc bo và chuyển động từ mockup.
 
 ### 3.1 Font [Chốt]
 
@@ -88,12 +88,12 @@ Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví d�
 
 ### 3.2 Màu [Chốt]
 
-- Bộ màu "Titan đồng" (chốt 26/12/2026, thay "Đỏ son tạp chí"): nhấn `#99532A`, chữ `#2E2C2A`, nền mọi trang titan `#F2F1EF` (`#EFEEEB` pha thêm 20% trắng, 29/12/2026), mảng đậm `#4A3226`.
+- Bộ màu "Xanh navy" (chốt 29/12/2026, thay "Titan đồng"): chính `#174A8B`, mảng đậm `#102A50`, vàng `#D6AD60` (không dùng cho chữ trên nền sáng), nền mọi trang `#F5F7FA`, bề mặt `#FFFFFF`, chữ `#263445`.
 - Đỏ logo `#EE2E24` không dùng cho chữ cỡ thường (chỉ đạt 4,16:1 trên nền trắng).
 - Màu môn (chốt 27/12/2026): Toán `#264B85`, Vật lý `#715AAF`, Hóa học `#AE4677`, Sinh học `#4D6715`, KHTN `#007781`, Khác `#544C44`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo. Đều đạt AA trên nền trắng và nền titan. **Luôn kèm tên môn bằng chữ**: Sinh học và KHTN khá gần nhau trên biểu đồ.
 - **Chế độ tối làm sau khi ra mắt.** Khi ra mắt chỉ có giao diện sáng.
 
-**[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn đề xuất `#ECBF9D`, chưa chốt). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Đặc tả 10.6 và kế hoạch T1.01 đã nhận đề xuất này. Chế độ tối vẫn cần bản logo cho nền tối (M3), An Yênnn sẽ gửi sau.
+**[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn đề xuất `#D6AD60`, chưa chốt). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Đặc tả 10.6 và kế hoạch T1.01 đã nhận đề xuất này. Chế độ tối vẫn cần bản logo cho nền tối (M3), An Yênnn sẽ gửi sau.
 
 ### 3.3 Bố cục trang bài
 

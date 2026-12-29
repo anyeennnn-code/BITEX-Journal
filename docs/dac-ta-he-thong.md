@@ -6,7 +6,7 @@ Tài liệu này đặc tả **hệ thống phải làm gì**: chức năng, lu�
 
 **Căn cứ.** Đặc tả chỉ tổng hợp lại các tài liệu đã có trong repo, không thêm quyết định mới:
 - `docs/de-xuat-tong-quan.html`: **nguồn sự thật**. Nếu tài liệu này khác tài liệu đề xuất thì theo tài liệu đề xuất.
-- `docs/mockup/`, bản "Titan đồng": giao diện An Yênnn chốt 27/12/2026. Bố cục, cách trình bày và thao tác xem ở mockup; quy tắc nghiệp vụ theo đặc tả này (mục 10.8).
+- `docs/mockup/`, bản "Xanh navy" (An Yênnn chọn 29/12/2026): bố cục và giao diện chốt 27/12/2026 trên bản Titan đồng, đổi sang bộ màu mới. Bố cục, cách trình bày và thao tác xem ở mockup; quy tắc nghiệp vụ theo đặc tả này (mục 10.8).
 - `docs/intent.md`: ý định sản phẩm (rà soát 21/12/2026).
 - `docs/phan-tich-frontend.md` (15/12/2026), `docs/phan-tich-backend.md` (16/12/2026).
 - `docs/dieu-khoan-dang-ky-v1.md`: bản nháp điều khoản.
@@ -110,7 +110,7 @@ Ra mắt **cuối tháng 5/2027**, đủ **11 phân hệ**: 9 phân hệ ban đ�
 | QT-06 | Kênh thông báo: trong web và email. Không SMS, Zalo, thông báo đẩy. |
 | QT-07 | Không chặn sao chép bằng kỹ thuật. Chân trang có dòng "Bài đã xuất bản thuộc BITEX." Vẫn cho In/PDF, sao chép công thức. Không có nút tải keylog và tải ảnh màn hình ở mọi nơi, kể cả Studio (chốt 27/12/2026). |
 | QT-08 | Ngày làm việc không tính thứ Bảy, Chủ nhật và ngày nghỉ lễ do Admin khai báo. |
-| QT-09 | Nhận diện: tên BITEXEDU JOURNAL, logo BITEX EDU (không chỉnh logo), bộ màu "Titan đồng", font theo mục 10.6. Ra mắt chỉ có giao diện sáng. |
+| QT-09 | Nhận diện: tên BITEXEDU JOURNAL, logo BITEX EDU (không chỉnh logo), bộ màu "Xanh navy", font theo mục 10.6. Ra mắt chỉ có giao diện sáng. |
 | QT-10 | Tạp chí không sửa trực tiếp mã máy tính giả lập. |
 
 ---
@@ -1432,10 +1432,10 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 | Font giao diện, nhãn | **Plus Jakarta Sans** (An Yênnn chốt lại 29/12/2026); nhãn chuyên mục 12px, đậm 700, chữ thường, có chấm tròn màu môn đứng trước. **[Đề xuất]** Con số thống kê cũng dùng font này vì Noto Serif Display quá mảnh ở cỡ nhỏ |
 | Căn cứ font | Chốt cùng giao diện 27/12/2026, thay Noto Serif Display, Merriweather, Plus Jakarta Sans. Cả hai font có giấy phép OFL-1.1 và bộ chữ tiếng Việt (kiểm tra gói Fontsource 27/12/2026) |
 | Tệp xuất docx, xlsx, pptx | Arial |
-| Bộ màu | "Titan đồng" (An Yênnn chốt 26/12/2026, thay "Đỏ son tạp chí") |
-| Màu nhấn | Đồng `#99532A`; nền nhấn nhạt `#F6E9DF`. Chế độ tối làm sau, **[Đề xuất]** `#ECBF9D` |
-| Nền | Titan ấm `#F2F1EF` cho mọi trang (`#EFEEEB` pha thêm 20% trắng, An Yênnn yêu cầu 29/12/2026), không còn nền trắng (An Yênnn yêu cầu bớt nền trắng 29/12/2026); mảng phụ `#E7E3DD`, đồng nhạt `#F3E0D2`, ô nhập `#FAF8F6` **[Đề xuất]**; mảng đậm nâu sâu `#4A3226` |
-| Màu chữ | `#2E2C2A` |
+| Bộ màu | "Xanh navy" (An Yênnn cung cấp mã màu và chọn 29/12/2026, thay "Titan đồng" chọn 26/12/2026) |
+| Màu nhấn | Xanh `#174A8B` cho nút, đường dẫn, số liệu cần chú ý; vàng `#D6AD60` cho mảng, đường nét và chữ trên nền navy, không dùng cho chữ trên nền sáng (1,96:1). **[Đề xuất]** Nền nhấn nhạt `#F8EFDD`; chế độ tối làm sau, nhấn `#D6AD60` |
+| Nền | `#F5F7FA` cho mọi trang; bề mặt `#FFFFFF` cho thanh đầu trang, ô nhập, hộp thoại; mảng đậm navy `#102A50`; mảng phụ `#E9EEF5` **[Đề xuất]** |
+| Màu chữ | `#263445`; chữ phụ `#526178` **[Đề xuất]** |
 | Logo | Đỏ `#EE2E24`, xanh `#0068B3`; đỏ logo không dùng cho chữ cỡ thường |
 | Màu môn (chốt 27/12/2026) | Toán `#264B85`, Vật lý `#715AAF`, Hóa học `#AE4677`, Sinh học `#4D6715`, KHTN `#007781`, Khác `#544C44`. Chỉ dùng cho nhãn môn, khung ảnh trong kho, biểu đồ. Đều đạt AA cho chữ trên nền trắng (thấp nhất 5,31:1) và nền titan (thấp nhất 4,58:1). Luôn kèm tên môn bằng chữ, không phân biệt môn chỉ bằng màu: Sinh học và KHTN khá gần nhau trên biểu đồ |
 | Chuyển động | Chạy một lần rồi dừng; tắt khi thiết bị yêu cầu giảm chuyển động. An Yênnn yêu cầu 29/12/2026: có ở tất cả các trang, sinh động nhưng khoa học, chuyên nghiệp. **[Đề xuất]** Năm quy tắc: (1) đối tượng vào theo thứ tự đọc; (2) thứ đang có thì trượt tới chỗ mới; (3) bấm là thấy phản hồi; (4) số và thanh chạy tới đúng giá trị; (5) chữ trong thân bài đứng yên để đọc |
@@ -1453,14 +1453,14 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 
 ### 10.8 Giao diện đã chốt (27/12/2026)
 
-An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang chủ, danh sách bài, trang bài, Studio, hàng chờ duyệt, Tổng quan, đăng ký, đăng nhập, trang tác giả, Cộng đồng, thông báo, bài đã lưu, tài khoản. Bốn bản màu còn lại chỉ để so sánh.
+An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang chủ, danh sách bài, trang bài, Studio, hàng chờ duyệt, Tổng quan, đăng ký, đăng nhập, trang tác giả, Cộng đồng, thông báo, bài đã lưu, tài khoản. Ngày 29/12/2026 đổi bộ màu sang "Xanh navy", bố cục giữ nguyên. Năm bản màu còn lại chỉ để so sánh.
 
 - **Chốt giao diện không gồm** các quy tắc mockup chưa thể hiện được hoặc mới là đề xuất về nghiệp vụ, bảo mật. Các điểm này vẫn là **[Đề xuất]**: mật khẩu tối thiểu 8 ký tự; giới hạn 5 lần sai trong 15 phút và đường dẫn hết hạn sau 30 phút (TK-04, TK-06); bằng số bài thì ai đạt trước xếp trên (CD-07); tạm khóa nút quyết định khi bài đang có người khác xem (DB-02).
 - **Chưa có trong mockup**, cần thiết kế thêm theo cùng phong cách: kết quả tìm kiếm, Giới thiệu, lưu trữ theo tháng, hướng dẫn cài trên điện thoại, hàng chờ tài khoản, hàng chờ bình luận, các trang quản trị khác, khung ảnh, hình minh họa, video trong Studio.
-- **Hai máy giả lập mới** (An Yênnn yêu cầu 28/12/2026): bản Titan đồng dùng hình máy, tên phím và ảnh màn hình lấy từ hai kho `580vnx`, `880btgplus`, có cả fx-880BTG PLUS trong Studio, trang bài, Bấm thử và bài nổi bật. Đây là ảnh chụp sẵn theo một chuỗi mẫu cho mỗi máy, không phải giả lập đang chạy. **[Đề xuất]** Trong Studio, mỗi máy giữ chuỗi phím và màn hình riêng, đánh số bước riêng.
+- **Hai máy giả lập mới** (An Yênnn yêu cầu 28/12/2026): bản Xanh navy và Titan đồng dùng hình máy, tên phím và ảnh màn hình lấy từ hai kho `580vnx`, `880btgplus`, có cả fx-880BTG PLUS trong Studio, trang bài, Bấm thử và bài nổi bật. Đây là ảnh chụp sẵn theo một chuỗi mẫu cho mỗi máy, không phải giả lập đang chạy. **[Đề xuất]** Trong Studio, mỗi máy giữ chuỗi phím và màn hình riêng, đánh số bước riêng.
 - **ID tài khoản và Hoạt động** (An Yênnn yêu cầu 29/12/2026, cách trình bày là **[Đề xuất]**): ID ở màn hình đăng ký xong, mục Hoạt động trong tài khoản, dòng giải thích ở khung Chia sẻ của bài viết và sự kiện, trang Hoạt động tài khoản cho Admin.
 - **Nền và hình khối** (An Yênnn yêu cầu 29/12/2026: bớt nền trắng, bớt ô chữ nhật và ô vuông; cách làm là **[Đề xuất]**): hình tròn cho ngày, số đếm, môn; mép cong cho dải lớn, riêng chân trang giữ hình chữ nhật (An Yênnn yêu cầu 29/12/2026); hình lá cho ảnh bìa và khối nhấn; viên tròn dài cho nút, ô nhập; danh sách và thống kê không có ô nền.
-- **Bản màu "Xanh navy"** (An Yênnn yêu cầu làm thêm 29/12/2026 để xem, **chưa chọn thay Titan đồng**): chính `#174A8B`, đậm `#102A50`, vàng `#D6AD60`, nền `#F5F7FA`, bề mặt `#FFFFFF`, chữ `#263445`. Mở bằng nút "Xanh navy" hoặc `?mau=navy`. Bố cục, font, chuyển động như Titan đồng. Các tông phụ và cách dùng màu là **[Đề xuất]**; vàng không dùng cho chữ trên nền sáng (1,96:1).
+- **Bộ màu "Xanh navy"** (An Yênnn chọn 29/12/2026 làm bản chính, thay Titan đồng): mở mặc định. Bố cục, font, chuyển động như Titan đồng. Các tông phụ và cách phân màu là **[Đề xuất]**. Sáu màu môn giữ nguyên: `#264B85` của Toán gần màu chính, nhưng các màu cam, nâu thử thay đều khó phân biệt với Sinh học khi bị mù màu.
 - **Phông nền:** trơn. An Yênnn đã chọn rồi bỏ phông "Ánh đồng" trong ngày 29/12/2026.
 - **Tiêu đề các phần ở trang chủ** (An Yênnn yêu cầu 29/12/2026): viết in hoa, từng chữ cái hiện ra khi cuộn tới, chạy một lần. In hoa bằng cách hiển thị, nội dung lưu vẫn là chữ thường để trình đọc màn hình đọc đúng. Màu và nhịp của hiệu ứng là **[Đề xuất]**.
 - **Chuyển động đồng nhất** (An Yênnn yêu cầu 29/12/2026): đổi mục, bộ lọc, mốc thời gian hay vai đều dùng một kiểu, nội dung mới đi lên lần lượt, không phụ thuộc vai hay dữ liệu. Dòng chỉ trượt khi chính nó đổi chỗ (duyệt xong, sắp lại thứ tự, bình luận mới). Ngoại lệ duy nhất chạy lặp lại: sáu hình môn ở trang đăng nhập chuyển động liên tục, không có nút dừng (An Yênnn yêu cầu 29/12/2026).
@@ -1507,7 +1507,7 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 | M32 | Điều khoản có áp dụng khi giáo viên nhận tin đăng bài Diễn đàn không? Bản nháp điều khoản chỉ áp dụng cho người đăng ký viết bài và chưa nhắc tới Diễn đàn (nội dung và ảnh đăng lên, gỡ bài, giữ bài khi xoá tài khoản). **[Đề xuất]** Hiện nội quy Q1–Q5 và một câu đồng ý ngay ở khung đăng bài lần đầu, không bắt đồng ý điều khoản tác giả | DD-02, DD-08, Điều khoản |
 | M33 | Số liệu hoạt động theo ID có dùng để tính điểm, xếp hạng không? **Đã chốt** 29/12/2026: có, tên "Đại sứ Lan tỏa", trang chủ vinh danh 5 người; không giới hạn số lượt chia sẻ được tính điểm mỗi ngày. Mức điểm 10, 2, 3, 1 và các giới hạn (5 bình luận mỗi ngày, 100 người truy cập mỗi tháng cho một đường dẫn, mỗi bài hay sự kiện tính một lần) đã duyệt 29/12/2026. **Còn chờ duyệt:** quy tắc hiện tên, không tính bài đăng trên tạp chí (TK-13); có quà hoặc giấy chứng nhận không | TK-12, TK-13, AD-15 |
 | M34 | Báo cho giáo viên biết việc ghi nhận hoạt động theo ID bằng cách nào? Giáo viên nhận tin không đồng ý điều khoản, và bản nháp điều khoản chưa nhắc tới ID. **[Đề xuất]** Một câu ở màn hình đăng ký xong và mục Hoạt động (mockup đã có), thêm vào điều khoản cho tác giả một khoản về ID và một ý ở Điều 4 (bảng Đại sứ Lan tỏa hiện họ tên, ảnh, trường, tỉnh, điểm). Trả lời cùng M32 | TK-12, Điều khoản |
-| M35 | Chọn phông nền nào? **Đã chốt** 29/12/2026: nền trơn `#F2F1EF`, bỏ phông "Ánh đồng". | |
+| M35 | Chọn phông nền nào? **Đã chốt** 29/12/2026: nền trơn, bỏ phông "Ánh đồng"; từ khi chọn Xanh navy nền là `#F5F7FA`. | |
 
 ### 12.2 Câu hỏi mới phát hiện khi viết đặc tả
 

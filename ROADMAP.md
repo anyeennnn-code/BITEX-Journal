@@ -83,7 +83,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | 🟩 Xong | T1.02 | Mockup tương tác trang chủ và trang bài | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
 | 🟩 Xong | T1.03 | Mockup Studio có khối CASIO | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
 | 🟩 Xong | T1.04 | Mockup hàng chờ duyệt và Dashboard | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
-| 🟩 Xong | T1.05 | An Yênnn duyệt mockup | An Yênnn | T1.02, T1.03, T1.04 | 27/12/2026: chốt giao diện bản Titan đồng (đặc tả 10.8) |
+| 🟩 Xong | T1.05 | An Yênnn duyệt mockup | An Yênnn | T1.02, T1.03, T1.04 | 27/12/2026: chốt giao diện bản Titan đồng; 29/12/2026 đổi bộ màu sang Xanh navy (đặc tả 10.8) |
 | 🟩 Xong | T1.06 | Đặc tả thay đổi, ghi ngay trong hai kho giả lập | Claude | – | 28/12/2026. [580vnx](https://github.com/anyeennnn-code/580vnx/tree/main), [880btgplus](https://github.com/anyeennnn-code/880btgplus/tree/main) |
 | 🟩 Xong | T1.07 | Viết lệnh `keylog`, sự kiện `keylog-changed` cho cả hai máy | Claude | T1.06 | 28/12/2026. [580vnx](https://github.com/anyeennnn-code/580vnx/tree/main), [880btgplus](https://github.com/anyeennnn-code/880btgplus/tree/main) |
 | 🟩 Xong | T1.08 | Viết lệnh `screenshot` cho cả hai máy | Claude | T1.06 | 28/12/2026. Đối chiếu trên Chromium; chưa thử Safari, Firefox, điện thoại thật |

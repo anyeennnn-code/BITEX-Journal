@@ -94,7 +94,7 @@ Ra mắt **cuối tháng 5/2027**, đủ **11 phân hệ** ở mục 7: 9 phân 
 - **Ngày làm việc:** không tính thứ Bảy, Chủ nhật và ngày nghỉ lễ do Admin khai báo.
 - **Nhận diện:**
   - Tên chính thức là BITEXEDU JOURNAL, dùng logo BITEX EDU.
-  - Bộ màu, màu theo môn và font theo tài liệu đề xuất (mục 9, 10); giao diện theo mockup bản "Titan đồng" (chốt 27/12/2026).
+  - Bộ màu, màu theo môn và font theo tài liệu đề xuất (mục 9, 10); giao diện theo mockup bản "Xanh navy" (bố cục chốt 27/12/2026, bộ màu chốt 29/12/2026).
   - Khi ra mắt chỉ có giao diện sáng; chế độ tối làm sau.
 - **Thiết bị:**
   - Cổng đọc dùng tốt trên điện thoại và cài được như một ứng dụng mà không cần qua kho ứng dụng.
