@@ -186,7 +186,7 @@ document.addEventListener('click',e=>{if(!laDong())return;const c=s=>e.target.cl
  if(c('[data-cm-ve]'))return dongMon();if(c('[data-ddminh]')){DDX.tab='minh';if(ten()=='dien-dan'){e.preventDefault();giuY(ve)}return}
  if(t=c('[data-ddk]')){DKY={...DKY,vai:'nhantin',xong:''};return}
  if(t=c('[data-dd]')){e.preventDefault();return VDD[t.dataset.dd](t)}
- if(t=c('[data-den]')){location.hash=t.dataset.den;return}
+ if(t=c('[data-den]:not([data-a])')){location.hash=t.dataset.den;return}
  if(t=c('[data-vaidd]')){PHIEN=t.dataset.vaidd;const v=PHIEN;giuY(ve);return $(`[data-vaidd="${v}"]`)?.focus({preventScroll:true})}
  if(t=c('[data-sk]')){e.preventDefault();return denSK(+t.dataset.sk)}if(t=c('[data-bd]')){e.preventDefault();return denBD(+t.dataset.bd)}
  if(t=c('[data-lsk]')){LL=t.dataset.lsk;$$('[data-lsk]').forEach(b=>b.setAttribute('aria-pressed',b==t));$('#thang').innerHTML=lichThang();return doiDS(()=>{$('#ds-sk').innerHTML=dsSuKien()},'.ds-sk li')}

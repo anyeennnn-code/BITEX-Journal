@@ -35,7 +35,7 @@ function vaoDD(moi){ioDD?.disconnect();const t=ten(),lap=trangCu==t;trangCu=t;if
 /* 4. Phản hồi sau một thao tác. Dùng Web Animations để không để lại lớp CSS trong nội dung bài. */
 const nhichVao=(e,tre=0)=>coDong()&&e?.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:tre,easing:EM,fill:'backwards'});
 const moiVao=e=>coDong()&&e?.animate([{opacity:0,transform:'translateY(18px) scale(.96)'},{opacity:1,transform:'none'}],{duration:480,easing:EM});
-const sangLen=e=>coDong()&&e?.animate([{backgroundColor:'#f6e9df',boxShadow:'0 0 0 12px #f6e9df',borderRadius:'4px',offset:0},{backgroundColor:'#f6e9df',boxShadow:'0 0 0 12px #f6e9df',borderRadius:'4px',offset:.5},{backgroundColor:'transparent',boxShadow:'0 0 0 12px transparent',borderRadius:'4px'}],{duration:1500,easing:'ease-out'});
+const sangLen=e=>coDong()&&e?.animate([{backgroundColor:mauNhat(),boxShadow:'0 0 0 12px '+mauNhat(),borderRadius:'4px',offset:0},{backgroundColor:mauNhat(),boxShadow:'0 0 0 12px '+mauNhat(),borderRadius:'4px',offset:.5},{backgroundColor:'transparent',boxShadow:'0 0 0 12px transparent',borderRadius:'4px'}],{duration:1500,easing:'ease-out'});
 /* Bình luận trượt tới chỗ mới. */
 const doiBL=sau=>chuyenCanh(()=>{veBLdd();sau?.()},()=>$$('#ds-bl>article[id]').map(e=>[e,'v'+e.id]),'doi-ds');
 /* Đổi tháng: các ô ngày vào từ phía tháng vừa chọn. */

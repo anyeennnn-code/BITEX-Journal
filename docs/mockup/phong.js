@@ -1,7 +1,7 @@
 /* 29/12/2026, chỉ ở bản Titan đồng (An Yênnn yêu cầu): tiêu đề các phần ở trang chủ. */
 /* Tiêu đề in hoa: khi cuộn tới, từng chữ cái đi lên và chuyển từ màu đồng sang màu mực, chạy một lần rồi trả lại chữ thường trong mã để trình đọc màn hình đọc liền câu. */
 let ioTD;
-function chayTD(h){const t=h.textContent,mau=getComputedStyle(h).color,sang=h.closest('.cong-dong')?'#ecbf9d':'#c9713c';let n=0;h.setAttribute('aria-label',t);
+function chayTD(h){const t=h.textContent,mau=getComputedStyle(h).color,sang=boMau()=='navy'?(h.closest('.cong-dong')?'#d6ad60':'#3f78c4'):h.closest('.cong-dong')?'#ecbf9d':'#c9713c';let n=0;h.setAttribute('aria-label',t);
  h.innerHTML=t.normalize('NFC').split(' ').map(w=>`<span class="tu">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(' ');h.classList.remove('td-cho');
  const L=$$('i',h).map(i=>i.animate([{opacity:0,transform:'translateY(.7em) rotate(7deg)',color:sang},{opacity:1,transform:'none',color:sang,offset:.55},{opacity:1,transform:'none',color:mau}],{duration:760,delay:n++*30,easing:EM,fill:'both'}).finished);
  Promise.allSettled(L).then(()=>{h.textContent=t;h.removeAttribute('aria-label')})}

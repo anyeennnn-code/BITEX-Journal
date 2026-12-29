@@ -151,7 +151,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - **ID riêng (An Yênnn yêu cầu 29/12/2026):** mỗi tài khoản giáo viên có một ID ngay khi đăng ký. ID ghi nhận hoạt động tham gia: bài trên Diễn đàn, chia sẻ bài viết, bình luận, chia sẻ lịch, số người truy cập từ đường dẫn của người chia sẻ.
   - *Đề xuất, chờ duyệt:* giáo viên xem số của mình trong tài khoản; Admin xem của mọi tài khoản.
 - **Đại sứ Lan tỏa (An Yênnn chốt 29/12/2026):** hoạt động theo ID được tính điểm và xếp hạng; trang chủ vinh danh 5 người dẫn đầu.
-  - *Đề xuất, chờ duyệt:* mức điểm, giới hạn và quy tắc hiện tên (đặc tả TK-13).
+  - **Đã duyệt 29/12/2026:** mức điểm và giới hạn. *Đề xuất, chờ duyệt:* quy tắc hiện tên (đặc tả TK-13).
 - Đăng ký bằng số điện thoại. Không xác minh số; mỗi số chỉ đăng ký được một tài khoản.
 - Email bắt buộc, không xác minh. Email dùng để nhận thông báo và lấy lại mật khẩu.
 - Quên mật khẩu chỉ lấy lại qua đường dẫn gửi tới email đã khai. Email khai sai thì không tự lấy lại được tài khoản.
@@ -366,5 +366,5 @@ Tên "Diễn đàn" dùng để không nhầm với trang Cộng đồng tác gi
 
 **Phát sinh ngày 29/12/2026** (ID tài khoản):
 
-11. **Đã chốt 29/12/2026:** số liệu hoạt động theo ID dùng để tính điểm, xếp hạng, tên Đại sứ Lan tỏa. Còn chờ duyệt mức điểm và có quà, giấy chứng nhận hay không. (Đặc tả M33, TK-13.)
+11. **Đã chốt 29/12/2026:** số liệu hoạt động theo ID dùng để tính điểm, xếp hạng, tên Đại sứ Lan tỏa. Mức điểm và giới hạn đã duyệt cùng ngày. Còn chờ duyệt quy tắc hiện tên và có quà, giấy chứng nhận hay không. (Đặc tả M33, TK-13.)
 12. Báo cho giáo viên nhận tin biết việc ghi nhận này bằng cách nào, vì nhóm này không đồng ý điều khoản? (Đặc tả M34.)

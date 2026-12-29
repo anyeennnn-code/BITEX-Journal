@@ -410,7 +410,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 | M8 | Cập nhật ước lượng tài nguyên | Claude, sau khi có M6, M7 | 1 tuần sau khi IT trả lời | T0.08 |
 | M27 | Hai máy giả lập đặt ở địa chỉ nào, và BITEX xác nhận quyền dùng mã nền thuộc `bitexedu` | An Yênnn | 29/01/2027 | T1.10, T6.05, T6.09 |
 | M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không | An Yênnn | **Đã chốt 28/12/2026:** có | – |
-| M33, M34 | Mức điểm và quy tắc Đại sứ Lan tỏa (có tính điểm: đã chốt 29/12/2026); báo cho giáo viên nhận tin thế nào | An Yênnn | 26/02/2027 **[Đề xuất]** | T5.07, T5.20, T6.09 |
+| M33, M34 | Quy tắc hiện tên và quà của Đại sứ Lan tỏa (cách tính điểm: đã duyệt 29/12/2026); báo cho giáo viên nhận tin thế nào | An Yênnn | 26/02/2027 **[Đề xuất]** | T5.07, T5.20, T6.09 |
 
 ---
 

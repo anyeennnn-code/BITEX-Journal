@@ -1,5 +1,6 @@
 // Trang chủ của phiên bản "Cam tươi" và toàn bộ chuyển động của phiên bản này.
-const sac=()=>document.documentElement.dataset.sac||'';
+const sac=()=>document.documentElement.dataset.sac||'',boMau=()=>document.documentElement.dataset.bo||sac();
+const mauNhat=()=>boMau()=='navy'?'#f8efdd':'#f6e9df';
 const laCam=()=>document.documentElement.dataset.mau=='cam',dong=()=>laCam()&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Thư viện bài viết: số bài là ví dụ; số chủ đề và tên chủ đề lấy từ References/danh-muc-chu-de-theo-mon-lop.md.
 const THUVIEN=[['toan',41,'Lớp 1 đến 12. 102 chủ đề và 9 chuyên đề học tập.',[['Đường tròn',9],['Hàm số và đồ thị',10],['Đạo hàm',11]]],
@@ -11,7 +12,7 @@ const THUVIEN=[['toan',41,'Lớp 1 đến 12. 102 chủ đề và 9 chuyên đ�
 // Số bài theo lớp: số ví dụ, cộng lại đúng bằng số bài của môn.
 const THEOLOP={toan:[1,1,2,2,2,4,4,4,5,7,5,4],ly:[7,7,5],hoa:[5,5,4],sinh:[3,2,3],khtn:[3,2,3,2],khac:[0,1,0,1,1,0,1,0,1,0,1,0]};
 // Hình 3D dựng riêng cho tạp chí, xuất thành ảnh nền trong suốt.
-const bieu=k=>`<img class="bieu" src="assets/mon/${sac()?sac()+'/':''}${k}.webp" width="720" height="720" alt="">`,LAT='<svg class="lat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg>';
+const bieu=k=>`<img class="bieu" src="assets/mon/${sac()?boMau()+'/':''}${k}.webp" width="720" height="720" alt="">`,LAT='<svg class="lat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg>';
 const theoLop=k=>{const S=THEOLOP[k],m=Math.max(...S),d=CAY[k]?+Object.keys(CAY[k])[0]:1;return `<div class="theo-lop" role="group" aria-label="Số bài ${MON[k]} theo lớp"><b>Số bài theo lớp</b><div>${S.map((n,i)=>`<button type="button" data-ds="${k}|${d+i}|" aria-label="Lớp ${d+i}: ${n} bài"><span>${n}</span><i style="--c:${n/m}"></i><small>${d+i}</small></button>`).join('')}</div></div>`};
 function trangChuMoi(){const Xx=v=>50+v*85,Yy=v=>352-v*82,bai=(b,i)=>`<li data-hien style="--i:${i%3}"><div data-nghieng="7"><a class="bia" href="#" data-a="chua" tabindex="-1" aria-hidden="true">${HINH[b[0]]()}</a></div>${nhan(b[1],b[2])}<h3><a href="#" data-a="chua">${b[3]}</a></h3><p class="phu nho">${tacGia(b[4])}</p></li>`;
  const mon=THUVIEN.map((m,i)=>`<li data-hien data-lat style="--i:${i};--mon:var(--${m[0]});--o:${['var(--noi)','var(--vang)','#ffd3bd','var(--lcd)','#ffe9a8','var(--nhan)'][i]}"><div class="the-lat"><button type="button" class="truoc" aria-expanded="false" aria-label="${MON[m[0]]}, ${m[1]} bài viết. Lật thẻ để xem chủ đề"><span class="ten"><b>${MON[m[0]]}</b><small>${m[1]} bài viết</small></span>${bieu(m[0])}${LAT}</button><div class="sau" inert><div class="hang"><h3>${MON[m[0]]}</h3><button type="button" class="ve-truoc" aria-label="Lật lại mặt trước">${LAT}</button></div><p><b>${m[1]} bài viết</b><span>${m[2]}</span></p>${theoLop(m[0])}<ul>${m[3].map(t=>`<li><span>${t[0]}</span>${t[1]?`<small>Lớp ${t[1]}</small>`:''}</li>`).join('')}</ul><a href="#" data-ds="${m[0]}||">Xem bài ${MON[m[0]]}</a></div></div></li>`).join('');

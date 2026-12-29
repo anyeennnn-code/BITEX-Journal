@@ -134,11 +134,12 @@ function ve(){const t=ten();vaoVai(t);const giu=ht==t?['.doc','.ds','.giay','.bd
 addEventListener('hashchange',()=>{$$('dialog[open]').forEach(d=>d.close());doiTrang()});
 // Quy tắc nghiệp vụ, bảo mật chưa chốt dù giao diện Titan đồng đã chốt 27/12/2026 (đặc tả 10.8)
 const CHODUYET=/Mật khẩu ít nhất|Sai 5 lần|ai đạt trước xếp trên|tạm khóa nút/;
-const ghichu=()=>{const d=$('#ghichu');d.innerHTML=`<div class="nd"><div class="hang"><h2 id="gc-td">Ghi chú thiết kế</h2><button type="button" class="nut nho" data-a="dong">Đóng</button></div><ul>${[...GHICHUMAU[sac()||document.documentElement.dataset.mau]||[],...GHICHU[ten()].filter(g=>!g[2]||(g[2]=='!dong'?!laDong():g[2]==sac()))].map(g=>`<li><b class="${g[0]=='Chốt'||laDong()&&g[0]=='Đề xuất'&&!CHODUYET.test(g[1])?'chot':''}">${g[0]=='Chốt'?'An Yênnn đã chốt':g[0]=='Đề xuất'?(laDong()&&!CHODUYET.test(g[1])?'Đã chốt cùng giao diện':'Claude đề xuất'):g[0]}</b>${g[1]}</li>`).join('')}</ul></div>`;d.showModal()};
+const ghichu=()=>{const d=$('#ghichu');d.innerHTML=`<div class="nd"><div class="hang"><h2 id="gc-td">Ghi chú thiết kế</h2><button type="button" class="nut nho" data-a="dong">Đóng</button></div><ul>${[...GHICHUMAU[boMau()||document.documentElement.dataset.mau]||[],...GHICHU[ten()].filter(g=>!g[2]||(g[2]=='!dong'?!laDong():g[2]==sac()))].map(g=>`<li><b class="${g[0]=='Chốt'||laDong()&&g[0]=='Đề xuất'&&!CHODUYET.test(g[1])?'chot':''}">${g[0]=='Chốt'?'An Yênnn đã chốt':g[0]=='Đề xuất'?(laDong()&&!CHODUYET.test(g[1])?'Đã chốt cùng giao diện':'Claude đề xuất'):g[0]}</b>${g[1]}</li>`).join('')}</ul></div>`;d.showModal()};
 // Phiên bản: mặc định là Titan đồng (An Yênnn chọn 26/12/2026). Titan ngọc và Titan đồng giữ bố cục, font của Cam tươi, chỉ đổi màu (sac.css).
-// ?mau= nhận ngoc, dong, cam, do (Đỏ son), dem (Đen tuyền).
-const datMau=m=>{const D=document.documentElement.dataset,s=m=='ngoc'||m=='dong';D.mau=s?'cam':m;if(s)D.sac=m;else delete D.sac;$$('[data-a=mau]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m))};
-datMau({do:'',dem:'dem',cam:'cam',ngoc:'ngoc'}[new URLSearchParams(location.search).get('mau')]??'dong');
+// Xanh navy (29/12/2026) là Titan đồng đổi màu: data-sac=dong kèm data-bo=navy, màu ở navy.css.
+// ?mau= nhận navy, ngoc, dong, cam, do (Đỏ son), dem (Đen tuyền).
+const datMau=m=>{const D=document.documentElement.dataset,s=/^(ngoc|dong|navy)$/.test(m);D.mau=s?'cam':m;if(s)D.sac=m=='navy'?'dong':m;else delete D.sac;if(m=='navy')D.bo=m;else delete D.bo;$$('[data-a=mau]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m))};
+datMau({do:'',dem:'dem',cam:'cam',ngoc:'ngoc',navy:'navy'}[new URLSearchParams(location.search).get('mau')]??'dong');
 const VIEC={ghichu,mau:e=>{datMau(e.dataset.m);ht='';ve()},chua:e=>moTV(e)||bao('Trang này chưa có trong mockup.'),dong:e=>e.closest('dialog').close(),
  thu(e){const d=e.dataset;const m=TATCAMAY[d.may]||layMay();TH=d.den?{may:m.id,tu:+d.tu,den:+d.den,so:+d.so}:{may:m.id,tu:0,den:m.chuoi.length,so:0};bt=0;veThu();$('#thu').showModal()},lui(){bt--;veThu()},lai(){bt=0;veThu()},
  tim(){dongMon();moTim(!$('.otim').classList.contains('mo'),true)},
