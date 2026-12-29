@@ -1391,7 +1391,7 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 | Màu chữ | `#2E2C2A` |
 | Logo | Đỏ `#EE2E24`, xanh `#0068B3`; đỏ logo không dùng cho chữ cỡ thường |
 | Màu môn (chốt 27/12/2026) | Toán `#264B85`, Vật lý `#715AAF`, Hóa học `#AE4677`, Sinh học `#4D6715`, KHTN `#007781`, Khác `#544C44`. Chỉ dùng cho nhãn môn, khung ảnh trong kho, biểu đồ. Đều đạt AA cho chữ trên nền trắng (thấp nhất 5,31:1) và nền titan (thấp nhất 4,58:1). Luôn kèm tên môn bằng chữ, không phân biệt môn chỉ bằng màu: Sinh học và KHTN khá gần nhau trên biểu đồ |
-| Chuyển động | Chạy một lần rồi dừng; tắt khi thiết bị yêu cầu giảm chuyển động |
+| Chuyển động | Chạy một lần rồi dừng; tắt khi thiết bị yêu cầu giảm chuyển động. An Yênnn yêu cầu 29/12/2026: có ở tất cả các trang, sinh động nhưng khoa học, chuyên nghiệp. **[Đề xuất]** Năm quy tắc: (1) đối tượng vào theo thứ tự đọc; (2) thứ đang có thì trượt tới chỗ mới; (3) bấm là thấy phản hồi; (4) số và thanh chạy tới đúng giá trị; (5) chữ trong thân bài đứng yên để đọc |
 
 - **[Đề xuất]** Khai báo mọi màu thành biến, kể cả bộ màu tối.
 - **[Đề xuất]** Công thức hiển thị kèm MathML để trình đọc màn hình đọc được.

@@ -1,7 +1,7 @@
 /* ---- 28/12/2026, chỉ ở bản Titan đồng: chuyển động của Lịch và Diễn đàn (góp ý T1.14 của An Yênnn) ---- */
 /* Mỗi hiệu ứng chạy một lần khi đối tượng vào màn hình rồi dừng; tắt hết khi thiết bị yêu cầu giảm chuyển động. */
 const MANDD=['lich','su-kien','dien-dan','bai-dd','dang-dd','cho-dd','ql-lich','chuyen-muc'],EM='cubic-bezier(.16,.9,.25,1)';
-let ioDD,capTrang=['',''],docCu=0;
+let ioDD,capTrang=['',''],docCu=0,trangCu='';
 const coDong=()=>laDong()&&dong();
 
 /* 1. Tên bài, tên sự kiện và ô ngày bay từ danh sách sang trang riêng, và ngược lại. */
@@ -17,19 +17,20 @@ function bocLich(o,s){if(!o||s.bd<NAY)return;const L=[];for(let i=1;i<=6;i++){co
 
 /* 3. Các đối tượng lần lượt vào khi cuộn tới. */
 const veNet=o=>$$('.loai-sk svg *,.dau-hay svg *,.khi svg *',o).forEach(p=>p.setAttribute('pathLength',1));
-function vaoDD(moi){ioDD?.disconnect();const t=ten();if(!MANDD.includes(t)||!coDong())return;
+function vaoDD(moi){ioDD?.disconnect();const t=ten(),lap=trangCu==t;trangCu=t;if(!MANDD.includes(t)&&!VAO[t]||!coDong())return;
  if(t=='cho-dd'&&CD.id!=docCu&&!moi)$$('.hc-dd .doc .trong>*,.hc-dd .ys>div>*').forEach((e,i)=>nhichVao(e,i*35));docCu=CD.id;
- if(!moi)return;veNet(man);const bay=laCap()&&document.documentElement.classList.contains('dang-doi');
+ if(!moi||lap)return;veNet(man);const bay=laCap()&&document.documentElement.classList.contains('dang-doi');
  ioDD=new IntersectionObserver(L=>L.forEach(({isIntersecting:v,target:e})=>{if(!v)return;ioDD.unobserve(e);e.classList.remove('cd-cho');e.classList.add('cd-vao');$$('[data-demdd]',e).forEach(b=>{b.dataset.dem=b.dataset.demdd;demSo(b)})}),{threshold:.1,rootMargin:'0px 0px -4% 0px'});
- const cho=(s,kieu='',dau=0)=>{let n=0;$$(s,man).forEach(e=>{const r=e.getBoundingClientRect(),thay=r.top<innerHeight;e.style.setProperty('--d',(dau+(thay?Math.min(n++,9):0)*.07).toFixed(2)+'s');if(kieu)e.classList.add('cd-'+kieu);e.classList.add('cd-cho');ioDD.observe(e)})};
- $$('.dem-bl b').forEach(b=>{b.dataset.demdd=b.textContent});
+ const cho=(s,kieu='',dau=0)=>{let n=0;$$(s,man).forEach(e=>{if(e.matches('[data-hien],.cd-cho,.chon-mk')||boBay(e))return;const r=e.getBoundingClientRect(),thay=r.top<innerHeight;e.style.setProperty('--d',(dau+(thay?Math.min(n++,9):0)*.07).toFixed(2)+'s');if(kieu)e.classList.add('cd-'+kieu);e.classList.add('cd-cho');ioDD.observe(e)})};
+ $$('.dem-bl b,.tk-bai b').forEach(b=>{b.dataset.demdd=b.textContent});
  if(t=='lich'){cho('.dau-dd>*');cho('.sk-gan','khoi',.08);cho('.lich .luoi-lich>div>.ky','',.3);cho('#ds-sk h2','',.34);cho('.ds-sk>li','',.38);cho('.thang','thang',.3);cho('.moi-dk','',.45);if(!bay)bocLich($('.sk-gan .ngay-lon'),skGan())}
  if(t=='su-kien'){cho(`.khung-sk>div:last-child>*${bay?':not(h1)':''}`,'',.12);cho('.mot-sk>.moi-dk','',.3);if(!bay){cho('.khung-sk .ngay-lon');bocLich($('.khung-sk .ngay-lon'),laySK())}}
  if(t=='dien-dan'){cho('.dau-dd>*');cho('.dd>:is(.ky,.moi-dk)','',.1);cho('.loc-dd','',.16);cho('#ds-dd>p,.trong-tv','',.2);cho('.ds-dd>li','',.24)}
  if(t=='bai-dd'){cho(`.mot-bd>:is(.vet,.bang-tt),.bai-dd>:is(${bay?'':'h1,'}.ai-dd),.bai-dd>.than>*,.viec-bd`);cho('.mot-bd .bl>:is(h2,details,form,.moi-dk)','',.1);cho('#ds-bl>article','',.14)}
  if(t=='dang-dd')cho('.dang-dd>*,.dang-dd form>*');
  if(t=='cho-dd'){cho('.hc-dd .ds li','trai');cho('.hc-dd .doc .trong>*','',.14);cho('.hc-dd .ys>div>*','',.24)}
- if(t=='ql-lich'||t=='chuyen-muc'){cho('.ql>.hang>*');cho('.ds-ql>li','',.16)}}
+ if(t=='ql-lich'||t=='chuyen-muc'){cho('.ql>.hang>*');cho('.ds-ql>li','',.16)}
+ (VAO[t]||[]).forEach(a=>cho(...a));if(t=='bai-viet'&&!document.documentElement.classList.contains('dang-doi'))cho('.baidau>h1');cho('.chan .lh>*')}
 
 /* 4. Phản hồi sau một thao tác. Dùng Web Animations để không để lại lớp CSS trong nội dung bài. */
 const nhichVao=(e,tre=0)=>coDong()&&e?.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:tre,easing:EM,fill:'backwards'});
