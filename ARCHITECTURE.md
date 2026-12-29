@@ -189,13 +189,13 @@ Các lời gọi chính giữa module:
 
 ### 2.3 Database gồm những bảng nào
 
-Có 55 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chốt A3]** và 6 bảng của Lịch, Diễn đàn (thêm 28/12/2026). Tên của 47 bảng đầu và 6 bảng mới là **[Đề xuất]**. Chi tiết cột ở `docs/phan-tich-backend.md` mục 4.
+Có 57 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chốt A3]**, 6 bảng của Lịch, Diễn đàn (thêm 28/12/2026) và 2 bảng đường dẫn chia sẻ (thêm 29/12/2026). Tên của 47 bảng đầu và 8 bảng mới là **[Đề xuất]**. Chi tiết cột ở `docs/phan-tich-backend.md` mục 4.
 
 **Tài khoản: 13 bảng** (module chủ: Tài khoản)
 
 | Bảng | Lưu gì |
 |---|---|
-| `users` | Số điện thoại, email, mật khẩu đã băm, họ tên, vai trò, trạng thái tài khoản, quyền viết bài |
+| `users` | ID tài khoản (`public_id`), số điện thoại, email, mật khẩu đã băm, họ tên, vai trò, trạng thái tài khoản, quyền viết bài |
 | `author_profiles` | Trường, tỉnh, khối dạy, môn của tác giả |
 | `user_interests` | Môn và lớp quan tâm để nhận email tuần |
 | `email_preferences` | Có nhận email tuần không |
@@ -235,7 +235,7 @@ Có 55 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chố
 | `cover_library` | Kho ảnh bìa chung |
 | `illustrations`, `illustration_variants` | Hình minh họa và các kiểu nét, màu |
 
-**Tương tác và số liệu: 8 bảng** (Tương tác)
+**Tương tác và số liệu: 10 bảng** (Tương tác)
 
 | Bảng | Lưu gì |
 |---|---|
@@ -244,6 +244,8 @@ Có 55 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chố
 | `article_likes`, `saved_articles` | Lượt thích theo thiết bị, bài đã lưu theo tài khoản |
 | `article_views` | Lượt đọc, không trùng theo (bài, thiết bị, ngày) |
 | `reader_events` | Thời gian đọc, lượt "Bấm thử" |
+| `share_links` **[Đề xuất]** | Bài hoặc sự kiện mỗi tài khoản đã chia sẻ |
+| `share_visits` **[Đề xuất]** | Người truy cập từ đường dẫn, không trùng theo (đường dẫn, thiết bị) |
 
 **Thông báo: 6 bảng** (Thông báo; riêng `outbox` thuộc Nền tảng chung, module nào cũng ghi được)
 
@@ -326,6 +328,7 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | DELETE | `/me/delete-request` | Huỷ đề nghị xoá |
 | GET, POST, DELETE | `/me/saved` | Bài đã lưu |
 | POST | `/me/saved/merge` | Gộp bài đã lưu trên trình duyệt |
+| GET, POST | `/me/activity`, `/me/shares` **[Đề xuất]** | Xem hoạt động của mình; ghi một lần chia sẻ |
 | GET | `/notifications` | Danh sách thông báo |
 | POST | `/notifications/read` | Đánh dấu đã đọc |
 

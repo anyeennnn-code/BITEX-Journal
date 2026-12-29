@@ -274,6 +274,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 - Bình luận hiện ngay; tối đa 3 bình luận trong 5 phút trên mỗi thiết bị, tối đa 2.000 ký tự. Nội quy Q1–Q5 hiện ở đầu khung bình luận.
 - Bẫy chống máy gửi tự động bằng trường ẩn; mã kiểm tra khi gửi dồn dập.
 - Thích tính theo thiết bị.
+- Đường dẫn chia sẻ mang ID của người đang đăng nhập (An Yênnn yêu cầu 29/12/2026). **[Đề xuất]** Dạng `?gt=<ID>`; trang đọc xong thì bỏ `gt` khỏi thanh địa chỉ (đặc tả CD-09, TK-12).
 - Chốt 22/12/2026:
   - **Trả lời bình luận một tầng**, nằm dưới bình luận gốc, cùng giới hạn như bình luận gốc.
   - **Nhãn do hệ thống gắn**, người dùng không sửa được: Tác giả (của chính bài đó), Biên tập viên (cả BTV và Admin), Giáo viên (giáo viên đã đăng nhập khác).

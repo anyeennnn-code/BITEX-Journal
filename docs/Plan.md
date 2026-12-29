@@ -9,7 +9,7 @@ Tài liệu này chia việc xây dựng BITEXEDU JOURNAL thành giai đoạn, m
 
 **Căn cứ**
 - `docs/de-xuat-tong-quan.html`: nguồn sự thật. Nếu kế hoạch khác tài liệu này thì theo tài liệu đề xuất.
-- `docs/dac-ta-he-thong.md` (gọi tắt "đặc tả"): các mã chức năng CD, TK, ST, CA, PL, DB, TT, AD, TB, LC (Lịch), DD (Diễn đàn); câu hỏi mở M1–M8, M27; M30 đã chốt 28/12/2026; 47 kiểm thử chấp nhận ở mục 13.
+- `docs/dac-ta-he-thong.md` (gọi tắt "đặc tả"): các mã chức năng CD, TK, ST, CA, PL, DB, TT, AD, TB, LC (Lịch), DD (Diễn đàn); câu hỏi mở M1–M8, M27; M30 đã chốt 28/12/2026; 51 kiểm thử chấp nhận ở mục 13.
 - `docs/phan-tich-backend.md` mục 3 và 14, `docs/phan-tich-frontend.md`, `docs/dieu-khoan-dang-ky-v1.md`.
 - Mã và phản hồi máy chủ của hai máy giả lập, kiểm tra ngày 22/12/2026 (mục 2).
 
@@ -34,7 +34,7 @@ Tài liệu này chia việc xây dựng BITEXEDU JOURNAL thành giai đoạn, m
 | **G3** | Studio và khối CASIO | 25/01 – 19/03/2027 | Soạn được một bài hoàn chỉnh có khối CASIO |
 | **G4** | Duyệt bài và Cổng đọc | 01/03 – 09/04/2027 | Bài đi hết đường: soạn → duyệt → người đọc xem |
 | **G5** | Tương tác, thông báo, Admin, Lịch, Diễn đàn | 15/03 – 29/04/2027 | Đủ 11 phân hệ |
-| **G6** | Nghiệm thu và thí điểm | 04/05 – 21/05/2027 | Đạt 47 kiểm thử, giáo viên thật dùng thử |
+| **G6** | Nghiệm thu và thí điểm | 04/05 – 21/05/2027 | Đạt 51 kiểm thử, giáo viên thật dùng thử |
 | **G7** | Ra mắt và theo dõi | 25/05 – 31/12/2027 | Ra mắt 25–28/5; đo mức mục tiêu tháng 7–12 |
 
 - Ra mắt từ thứ Ba 25/5 đến thứ Sáu 28/5, để còn vài ngày làm việc trước hết tháng 5 nếu phải lùi.
@@ -175,7 +175,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T2.02 | Hạ tầng | Máy thử: Nginx, Cloudflare, HTTPS | 10.1 | T0.03, T0.04, T2.01 | Mở được qua tên miền thử bằng HTTPS. Gọi thẳng IP máy chủ bị từ chối. Nhật ký ghi đúng IP người dùng, không phải IP Cloudflare |
 | T2.03 | Hạ tầng | Cơ sở dữ liệu và migration: tài khoản, danh mục, cài đặt, nhật ký, hộp thư đi (outbox) | 4.1, 4.2, 4.7 | T2.01 | Migration chạy tới và lùi được trên cơ sở dữ liệu trống |
 | T2.04 | Hạ tầng | Thư viện quy tắc chung: NFC, đếm ký tự, số điện thoại, giờ Việt Nam, ngày làm việc, năm học | 3 | T2.01 | Giao diện và máy chủ cho cùng kết quả trên một bộ dữ liệu thử chung, có chữ dán từ Word, 3 cách viết số điện thoại, khoảng nghỉ Tết |
-| T2.05 | Tài khoản | Đăng ký nhận tin, đăng ký tác giả, đăng nhập, đăng xuất | TK-01, TK-02, TK-04, TK-05 | T2.03, T2.04, T2.10 | Đạt kiểm thử 1, 2, 3. Sai mật khẩu 5 lần thì phải chờ. Lưu đúng thời điểm và phiên bản điều khoản |
+| T2.05 | Tài khoản | Đăng ký nhận tin, đăng ký tác giả, đăng nhập, đăng xuất | TK-01, TK-02, TK-04, TK-05 | T2.03, T2.04, T2.10 | Đạt kiểm thử 1, 2, 3, 48. Mỗi tài khoản giáo viên có một ID riêng, không trùng khi nhiều người đăng ký cùng lúc. Sai mật khẩu 5 lần thì phải chờ. Lưu đúng thời điểm và phiên bản điều khoản |
 | T2.06 | Tài khoản | Phân quyền theo vai trò và theo đối tượng; nhật ký | 2.2, 2.3 | T2.05 | Mỗi ô trong ma trận quyền mục 2.2 có một kiểm thử, cả ô được phép và ô bị cấm |
 | T2.07 | Tài khoản | Hồ sơ, nâng lên tác giả, gửi duyệt lại, đổi môn và lớp quan tâm | TK-03, TK-08, TK-09 | T2.06, T2.11 | Đổi trạng thái luôn kèm nhật ký trong cùng một giao dịch. Cấp học tự điền từ khối dạy |
 | T2.08 | Thông báo | Việc nền: outbox, Asynq, Valkey, gửi email qua SMTP | 4.7 | T2.03 | Tắt Valkey giữa chừng rồi bật lại: không mất thư, không gửi trùng |
@@ -237,13 +237,13 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 
 | Mã | Module | Công việc | Đặc tả | Sau | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|
-| T5.01 | Tương tác | Thích, lưu bài, gộp bài đã lưu, chia sẻ | TT-05, TT-06, TT-07 | T4.07 | Đạt kiểm thử 32. Một thiết bị một lượt thích |
+| T5.01 | Tương tác | Thích, lưu bài, gộp bài đã lưu, chia sẻ | TT-05, TT-06, TT-07 | T4.07 | Đạt kiểm thử 32, 49 (phần sự kiện Lịch kiểm tra khi xong T5.14). Một thiết bị một lượt thích |
 | T5.02 | Admin | Cài đặt tham số, ngày nghỉ lễ, từ cấm | AD-09, AD-10, AD-11 | T2.06, T4.02 | Đạt kiểm thử 15. Đổi tham số có hiệu lực không cần khởi động lại, có nhật ký |
 | T5.03 | Tương tác | Bình luận, trả lời một tầng, lọc tự động | TT-01, TB-11 | T4.07, T4.11, T5.02 | Đạt kiểm thử 20. Nhãn do hệ thống gắn, không giả được. Từ cấm viết không dấu vẫn bị giữ lại |
 | T5.04 | Tương tác | Báo cáo, tác giả ẩn tạm, kiểm duyệt, chặn | TT-02, TT-03, TT-04, TB-05 | T5.03 | Đạt kiểm thử 21. Mọi thao tác có mã quy tắc Q1–Q5 và có nhật ký |
 | T5.05 | Thông báo | Email tóm tắt buổi sáng | TB-06 | T5.02, T5.04 | Đạt kiểm thử 26. Chạy lại trong ngày không gửi lần hai |
 | T5.06 | Thông báo | Email tóm tắt bài mới hằng tuần | TB-07 | T2.07, T2.13, T4.03, T5.02 | Đạt kiểm thử 25. Bấm tên bài trong thư mở đúng bài và lượt bấm được đếm. Đang gửi mà dừng rồi chạy tiếp thì không ai nhận hai thư. Email đặt lại mật khẩu không phải chờ sau email tuần (A6). Nút "Hủy đăng ký" của Gmail có tác dụng |
-| T5.07 | Tương tác | Lượt đọc, thời gian đọc, lượt bấm thử | TT-08 | T4.07, T4.12 | Đạt kiểm thử 19. Lượt đọc lúc 0 giờ 30 tính đúng ngày Việt Nam |
+| T5.07 | Tương tác | Lượt đọc, thời gian đọc, lượt bấm thử | TT-08 | T4.07, T4.12 | Đạt kiểm thử 19, 50. Đếm người truy cập từ đường dẫn có ID (TK-12). Lượt đọc lúc 0 giờ 30 tính đúng ngày Việt Nam |
 | T5.08 | Tài khoản | Xoá tài khoản | TK-10, DD-08 | T2.12, T4.09, T5.16 | Đạt kiểm thử 9, 27, 46. Mọi dòng ở đặc tả 4.8 đều có kiểm thử giữ và xoá, kể cả bài Diễn đàn |
 | T5.09 | Admin | Quản lý danh mục | AD-04 | T2.11, T3.11 | Admin tạo được chuyên đề môn Khác. Chuyên đề đang có bài dùng chỉ ẩn được, không xoá được |
 | T5.10 | Admin | Phiên bản điều khoản | AD-12, TK-11, TB-08 | T2.05, T4.11 | Đăng phiên bản 2: tác giả nhận thông báo, giáo viên nhận tin không nhận |
@@ -256,7 +256,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T5.17 | Diễn đàn | Hàng chờ và duyệt bài Diễn đàn, hạn 1 ngày làm việc, duyệt lại bản sửa | DD-04, DD-05 | T5.16, T5.02 | Đạt kiểm thử 42, 43, 44. Mỗi dòng chuyển trạng thái ở đặc tả 5.6 có kiểm thử, cả chuyển không được phép. Bài của BTV, Admin hiện ngay, nhật ký ghi rõ |
 | T5.18 | Diễn đàn | Bình luận Diễn đàn, người đăng ẩn tạm, số bình luận | DD-01, DD-06 | T5.04, T5.16 | Đạt kiểm thử 45. Dùng chung lọc tự động, báo cáo, kiểm duyệt và hàng chờ với bình luận bài tạp chí. Khách không gửi được bình luận Diễn đàn, kể cả khi gọi thẳng API |
 | T5.19 | Thông báo | Thông báo Diễn đàn trong tài khoản | TB-13, TB-14, TB-15 | T5.17, T5.18, T4.11 | Mỗi sự kiện tới đúng người theo ma trận ở đặc tả 7.1, không trùng, không có email cho giáo viên. Bài Diễn đàn chờ duyệt và quá hạn có trong email tóm tắt buổi sáng của BTV, Admin (M30) |
-| T5.20 | Admin | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | AD-01, AD-13, AD-14, 8.2 | T5.11, T5.14, T5.17 | Đạt kiểm thử 47. Có số bài Diễn đàn theo tháng và Lịch theo hoạt động (đặc tả 8.2). Chuyên mục đang có bài chỉ ẩn được, không xoá được. Năm chỉ số thành công không đổi khi thêm bài, bình luận Diễn đàn |
+| T5.20 | Admin | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | AD-01, AD-13, AD-14, 8.2 | T5.11, T5.14, T5.17 | Đạt kiểm thử 47, 51. Có mục Hoạt động trong tài khoản và trang Hoạt động tài khoản cho Admin (TK-12, AD-15). Có số bài Diễn đàn theo tháng và Lịch theo hoạt động (đặc tả 8.2). Chuyên mục đang có bài chỉ ẩn được, không xoá được. Năm chỉ số thành công không đổi khi thêm bài, bình luận Diễn đàn |
 
 **Điều kiện kết thúc G5:** mọi mã chức năng trong đặc tả đã làm xong trên máy thử. Từ đây không thêm chức năng mới, chỉ sửa lỗi.
 
@@ -266,7 +266,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 
 | Mã | Module | Công việc | Đặc tả | Sau | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|
-| T6.01 | Nghiệm thu | Chạy lại đủ 47 kiểm thử chấp nhận | 13 | T2.09, T3.05, T5.05, T5.06, T5.08, T5.09, T5.10, T5.11, T5.12, T5.13, T5.15, T5.19, T5.20, T4.05, T4.13 | Đạt 47/47, có biên bản ghi ngày, người chạy, kết quả |
+| T6.01 | Nghiệm thu | Chạy lại đủ 51 kiểm thử chấp nhận | 13 | T2.09, T3.05, T5.05, T5.06, T5.08, T5.09, T5.10, T5.11, T5.12, T5.13, T5.15, T5.19, T5.20, T4.05, T4.13 | Đạt 51/51, có biên bản ghi ngày, người chạy, kết quả |
 | T6.02 | Nghiệm thu | Rà soát bảo mật | 10.1 | T6.01 | Không còn lỗi mức nghiêm trọng hoặc cao. Thư viện, nhất là Next.js, đã cập nhật bản vá |
 | T6.03 | Nghiệm thu | Thử tải với 15.000 tài khoản, một đợt email tuần và một đợt thông báo sự kiện | QT-03, 10.3 | T6.01 | Gửi hết đợt thư trong thời gian đã định mà trang vẫn dùng được. Tạo xong thông báo sự kiện cho 15.000 tài khoản mà trang vẫn dùng được. Ghi lại RAM và thời gian đo được, thay cho số ước lượng ở bản backend |
 | T6.04 | Hạ tầng | Máy thật, sao lưu, giám sát | 10.7 | T0.03, T2.02 | Khôi phục được cả dữ liệu và tệp lên một máy khác từ bản sao lưu nằm ngoài máy chủ. Cảnh báo thử tới được IT, kể cả khi tắt hẳn máy chủ. Mỗi khối có giới hạn RAM; cảnh báo khi RAM hoặc đĩa trên 80% (A8). Phép kiểm tra hằng ngày báo được khi máy giả lập không nhúng được (A5) |
@@ -279,7 +279,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T6.11 | Điều kiện | An Yênnn quyết định ra mắt | – | T6.10 | Biên bản có đủ điều kiện dưới đây, An Yênnn đồng ý |
 
 **Điều kiện kết thúc G6 (điều kiện ra mắt):**
-- 47/47 kiểm thử đạt.
+- 51/51 kiểm thử đạt.
 - Không còn lỗi nghiêm trọng về bảo mật hoặc dữ liệu.
 - Đã khôi phục thử thành công từ bản sao lưu.
 - Cả hai máy giả lập chạy trên tên miền thật.
@@ -337,13 +337,13 @@ So với thứ tự ở bản backend mục 14, kế hoạch đổi ba điểm:
 
 ---
 
-## 6. Đối chiếu 47 kiểm thử chấp nhận
+## 6. Đối chiếu 51 kiểm thử chấp nhận
 
 Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có thể đạt trọn vẹn. T6.01 chạy lại tất cả.
 
 | Task | Kiểm thử số |
 |---|---|
-| T2.05 Đăng ký nhận tin, đăng ký tác giả, đăng nhập, đăng xuất | 1, 2, 3 |
+| T2.05 Đăng ký nhận tin, đăng ký tác giả, đăng nhập, đăng xuất | 1, 2, 3, 48 |
 | T2.09 Quên mật khẩu, đổi mật khẩu | 8 |
 | T2.12 Hàng chờ tài khoản, người dùng, vai trò | 5, 6 |
 | T3.08 Mở giả lập, chèn và sửa khối trong Studio | 22 |
@@ -355,13 +355,13 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 | T4.10 Tìm kiếm có dấu và không dấu | 17 |
 | T4.12 Phát lại chuỗi phím, bấm thử | 23, 34, 36, 37 |
 | T4.13 In/PDF | 24 |
-| T5.01 Thích, lưu bài, gộp bài đã lưu, chia sẻ | 32 |
+| T5.01 Thích, lưu bài, gộp bài đã lưu, chia sẻ | 32, 49 |
 | T5.02 Cài đặt tham số, ngày nghỉ lễ, từ cấm | 15 |
 | T5.03 Bình luận, trả lời một tầng, lọc tự động | 20 |
 | T5.04 Báo cáo, tác giả ẩn tạm, kiểm duyệt, chặn | 21 |
 | T5.05 Email tóm tắt buổi sáng | 26 |
 | T5.06 Email tóm tắt bài mới hằng tuần | 25 |
-| T5.07 Lượt đọc, thời gian đọc, lượt bấm thử | 19 |
+| T5.07 Lượt đọc, thời gian đọc, lượt bấm thử | 19, 50 |
 | T5.08 Xoá tài khoản | 9, 27, 46 |
 | T5.11 Trang tổng quan, báo cáo, xuất Excel | 16, 28, 29, 33 |
 | T5.14 Lịch: sự kiện, trang Lịch | 38 |
@@ -369,7 +369,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 | T5.16 Diễn đàn: chuyên mục, bài | 41 |
 | T5.17 Duyệt bài Diễn đàn | 42, 43, 44 |
 | T5.18 Bình luận Diễn đàn, số bình luận | 45 |
-| T5.20 Chuyên mục, báo cáo Lịch và Diễn đàn | 47 |
+| T5.20 Chuyên mục, báo cáo Lịch và Diễn đàn | 47, 51 |
 
 ---
 
@@ -410,6 +410,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 | M8 | Cập nhật ước lượng tài nguyên | Claude, sau khi có M6, M7 | 1 tuần sau khi IT trả lời | T0.08 |
 | M27 | Hai máy giả lập đặt ở địa chỉ nào, và BITEX xác nhận quyền dùng mã nền thuộc `bitexedu` | An Yênnn | 29/01/2027 | T1.10, T6.05, T6.09 |
 | M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không | An Yênnn | **Đã chốt 28/12/2026:** có | – |
+| M33, M34 | Hoạt động theo ID có tính điểm, xếp hạng không; báo cho giáo viên nhận tin thế nào | An Yênnn | 26/02/2027 **[Đề xuất]** | T5.07, T5.20, T6.09 |
 
 ---
 
@@ -463,6 +464,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 - Thêm 9 task, từ 88 lên **97 task**: T1.13, T1.14 (mockup Lịch, Diễn đàn), T5.14–T5.20 (Lịch, Diễn đàn, thông báo, Admin).
 - Sửa tiêu chí của T5.08, T5.11, T6.01, T6.03, T6.07, T6.08, T7.01, T7.03 để gồm Lịch và Diễn đàn.
 - Số kiểm thử chấp nhận từ 37 lên **47** (thêm 38–47 ở đặc tả mục 13). Phiên bản 1 vẫn ghi 33 dù đặc tả đã có 37 kiểm thử từ ngày 27/12/2026; nay sửa luôn: kiểm thử 35 gắn với T4.01, các kiểm thử 34, 36, 37 đã gắn với T4.12.
+- Thêm 29/12/2026 theo yêu cầu của An Yênnn: ID tài khoản và ghi nhận hoạt động tham gia (đặc tả TK-12, AD-15). Không thêm task, ghép vào T2.05, T5.01, T5.07, T5.20; kiểm thử lên **51** (thêm 48–51). Khối lượng G5 tăng, cần xem lại khi duyệt phiên bản 2.
 
 **Thứ tự và rủi ro**
 - Thêm luồng E (Lịch, Diễn đàn) cho hai người mới.

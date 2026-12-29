@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Bảng việc (Roadmap)
 
-Cập nhật lần cuối: **28/12/2026** · Theo `docs/Plan.md` **phiên bản 2** (28/12/2026, chờ An Yênnn duyệt: ra mắt cuối tháng 5/2027, 11 phân hệ, 97 task). Phiên bản 1 (88 task) An Yênnn duyệt 23/12/2026
+Cập nhật lần cuối: **29/12/2026** · Theo `docs/Plan.md` **phiên bản 2** (28/12/2026, chờ An Yênnn duyệt: ra mắt cuối tháng 5/2027, 11 phân hệ, 97 task). Phiên bản 1 (88 task) An Yênnn duyệt 23/12/2026
 
 | Ô | Trạng thái | Nghĩa |
 |---|---|---|
@@ -106,7 +106,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T2.02 | Máy thử: Nginx, Cloudflare, HTTPS | – | T0.03, T0.04, T2.01 |  |
 | ⬜ Chưa làm | T2.03 | Cơ sở dữ liệu và migration: tài khoản, danh mục, cài đặt, nhật ký, hộp thư đi (outbox) | – | T2.01 |  |
 | ⬜ Chưa làm | T2.04 | Thư viện quy tắc chung: NFC, đếm ký tự, số điện thoại, giờ Việt Nam, ngày làm việc, năm học | – | T2.01 |  |
-| ⬜ Chưa làm | T2.05 | Đăng ký nhận tin, đăng ký tác giả, đăng nhập, đăng xuất | – | T2.03, T2.04, T2.10 |  |
+| ⬜ Chưa làm | T2.05 | Đăng ký nhận tin, đăng ký tác giả, đăng nhập, đăng xuất | – | T2.03, T2.04, T2.10 | 29/12/2026: thêm cấp ID tài khoản |
 | ⬜ Chưa làm | T2.06 | Phân quyền theo vai trò và theo đối tượng; nhật ký | – | T2.05 |  |
 | ⬜ Chưa làm | T2.07 | Hồ sơ, nâng lên tác giả, gửi duyệt lại, đổi môn và lớp quan tâm | – | T2.06, T2.11 |  |
 | ⬜ Chưa làm | T2.08 | Việc nền: outbox, Asynq, Valkey, gửi email qua SMTP | – | T2.03 |  |
@@ -174,7 +174,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T5.04 | Báo cáo, tác giả ẩn tạm, kiểm duyệt, chặn | – | T5.03 |  |
 | ⬜ Chưa làm | T5.05 | Email tóm tắt buổi sáng | – | T5.02, T5.04 |  |
 | ⬜ Chưa làm | T5.06 | Email tóm tắt bài mới hằng tuần | – | T2.07, T2.13, T4.03, T5.02 |  |
-| ⬜ Chưa làm | T5.07 | Lượt đọc, thời gian đọc, lượt bấm thử | – | T4.07, T4.12 |  |
+| ⬜ Chưa làm | T5.07 | Lượt đọc, thời gian đọc, lượt bấm thử | – | T4.07, T4.12 | 29/12/2026: thêm đếm người truy cập từ đường dẫn có ID |
 | ⬜ Chưa làm | T5.08 | Xoá tài khoản | – | T2.12, T4.09, T5.16 | 28/12/2026: thêm phần bài Diễn đàn |
 | ⬜ Chưa làm | T5.09 | Quản lý danh mục | – | T2.11, T3.11 |  |
 | ⬜ Chưa làm | T5.10 | Phiên bản điều khoản | – | T2.05, T4.11 |  |
@@ -187,7 +187,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T5.17 | Hàng chờ và duyệt bài Diễn đàn, hạn 1 ngày làm việc | – | T5.16, T5.02 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.18 | Bình luận Diễn đàn, người đăng ẩn tạm, số bình luận | – | T5.04, T5.16 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.19 | Thông báo Diễn đàn trong tài khoản | – | T5.17, T5.18, T4.11 | Thêm 28/12/2026. Bài Diễn đàn chờ duyệt có trong email buổi sáng (M30 chốt 28/12/2026) |
-| ⬜ Chưa làm | T5.20 | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | – | T5.11, T5.14, T5.17 | Thêm 28/12/2026 |
+| ⬜ Chưa làm | T5.20 | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | – | T5.11, T5.14, T5.17 | Thêm 28/12/2026; 29/12/2026 thêm trang Hoạt động tài khoản |
 
 <a id="g6"></a>
 
@@ -197,7 +197,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
-| ⬜ Chưa làm | T6.01 | Chạy lại đủ 47 kiểm thử chấp nhận | – | T2.09, T3.05, T5.05, T5.06, T5.08, T5.09, T5.10, T5.11, T5.12, T5.13, T5.15, T5.19, T5.20, T4.05, T4.13 |  |
+| ⬜ Chưa làm | T6.01 | Chạy lại đủ 51 kiểm thử chấp nhận | – | T2.09, T3.05, T5.05, T5.06, T5.08, T5.09, T5.10, T5.11, T5.12, T5.13, T5.15, T5.19, T5.20, T4.05, T4.13 |  |
 | ⬜ Chưa làm | T6.02 | Rà soát bảo mật | – | T6.01 |  |
 | ⬜ Chưa làm | T6.03 | Thử tải với 15.000 tài khoản, một đợt email tuần và một đợt thông báo sự kiện | – | T6.01 |  |
 | ⬜ Chưa làm | T6.04 | Máy thật, sao lưu, giám sát | – | T0.03, T2.02 |  |

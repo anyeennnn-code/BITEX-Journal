@@ -43,7 +43,7 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let t;
  if(dangMo()&&!c('.chonmon')&&t!==undefined&&document.contains(e.target))dongMon()});
 document.addEventListener('change',e=>{const k=e.target.dataset?.cm;if(k){CM[k]=e.target.value;veMon('#cm-'+k)}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&dangMo())dongMon(true)});
-addEventListener('resize',()=>{const d=$('.dau');if(dangMo())d.style.setProperty('--duoi',Math.round(d.getBoundingClientRect().bottom)+'px')});
+addEventListener('load',()=>addEventListener('resize',()=>{const d=$('.dau');if(dangMo())d.style.setProperty('--duoi',Math.round(d.getBoundingClientRect().bottom)+'px')}));
 // Danh sách sổ xuống chọn được nhiều mục, dùng ở phần nhận tin.
 const chuSo=(k,t)=>!t.length?(k=='mon'?'Chọn môn':'Chọn lớp'):k=='mon'||k=='day'?t.join(', '):'Lớp '+t.map(x=>x.replace('Lớp ','')).join(', ');
 const soNhieu=(k,n,ds,co)=>`<div class="so-xuong" data-so="${k}"><span class="nhan-o" id="so-${k}">${n}</span><details><summary aria-labelledby="so-${k} so-${k}-gt"><span id="so-${k}-gt">${chuSo(k,ds.filter(d=>co.includes(d[0])).map(d=>d[1]))}</span></summary><div class="so-ds" role="group" aria-labelledby="so-${k}">${ds.map(([g,t])=>`<label><input type="checkbox" name="${k}" value="${g}" ${co.includes(g)?'checked':''}>${t}</label>`).join('')}</div></details></div>`;

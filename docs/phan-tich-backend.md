@@ -301,6 +301,8 @@ Tên bảng, tên cột là **[Đề xuất]**. Trường nào do nghiệp vụ 
 | | `device_blocks` | Thiết bị hoặc IP bị chặn, thời hạn |
 | | `article_likes`, `saved_articles` | Thích theo thiết bị; lưu bài cho tài khoản |
 | Số liệu | `article_views`, `reader_events` | Lượt đọc theo thiết bị và ngày, lượt "Bấm thử", thời gian đọc |
+| | `share_links` **[Đề xuất]** 29/12/2026 | Tài khoản, loại, bài hoặc sự kiện, lúc chia sẻ lần đầu; duy nhất theo (tài khoản, bài hoặc sự kiện). Cột `public_id` (duy nhất) thêm vào `users` |
+| | `share_visits` **[Đề xuất]** 29/12/2026 | Người truy cập từ đường dẫn: duy nhất theo (`share_link_id`, mã thiết bị), bỏ qua người chia sẻ và nhân viên |
 | Thông báo | `notifications`, `outbox` | Thông báo trong web; hộp thư đi của mọi việc nền (mục 3.4b) |
 | | `email_messages` | Mỗi email đã xếp gửi: người nhận, mẫu thư, trạng thái, số lần thử, lỗi trả về |
 | | `digest_runs`, `digest_deliveries`, `digest_clicks` | Email tuần: mỗi đợt gửi (mốc "bài mới" từ lần gửi trước), mỗi người nhận trong đợt, mỗi lượt bấm vào bài (mục 5.4) |
@@ -655,6 +657,7 @@ Như vậy người gõ "vat li" chỉ tìm được bài qua phần gợi ý g�
 - **Không tính tác giả và nhân viên:** máy chủ bỏ qua lượt đọc khi người xem đang đăng nhập là tác giả bài, Biên tập viên hoặc Admin.
   - **Giới hạn cần biết:** nhân viên BITEX đọc bài khi **chưa đăng nhập** thì máy chủ không phân biệt được. Có thể giảm sai số bằng cách khi nhân viên đăng nhập trên một thiết bị, đánh dấu mã thiết bị đó là "nội bộ" và bỏ qua cả về sau.
 - Cùng tín hiệu đó ghi thêm thời gian đọc (gửi lúc rời trang) và lượt bấm "Bấm thử", phục vụ nhóm chỉ số Người đọc ở mục 12.
+- **Người truy cập từ đường dẫn chia sẻ [Đề xuất]** (đặc tả TK-12, QT-30): trang đọc `gt` trên địa chỉ rồi gửi kèm tín hiệu này; trang sự kiện Lịch gửi tín hiệu riêng. Máy chủ kiểm tra ID có thật trước khi ghi. Cloudflare và Nginx **bỏ `gt` khỏi khóa đệm**, nếu không mỗi người chia sẻ sẽ tạo một bản đệm riêng cho cùng một trang.
 
 ### 9.3 Trang Cộng đồng tác giả
 

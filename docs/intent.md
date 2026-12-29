@@ -148,6 +148,8 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 - Giáo viên chỉ muốn nhận tin thì không phải chờ duyệt.
 
 **Chung cho mọi tài khoản:**
+- **ID riêng (An Yênnn yêu cầu 29/12/2026):** mỗi tài khoản giáo viên có một ID ngay khi đăng ký. ID ghi nhận hoạt động tham gia: bài trên Diễn đàn, chia sẻ bài viết, bình luận, chia sẻ lịch, số người truy cập từ đường dẫn của người chia sẻ.
+  - *Đề xuất, chờ duyệt:* giáo viên xem số của mình trong tài khoản; Admin xem của mọi tài khoản; chưa tính điểm hay xếp hạng.
 - Đăng ký bằng số điện thoại. Không xác minh số; mỗi số chỉ đăng ký được một tài khoản.
 - Email bắt buộc, không xác minh. Email dùng để nhận thông báo và lấy lại mật khẩu.
 - Quên mật khẩu chỉ lấy lại qua đường dẫn gửi tới email đã khai. Email khai sai thì không tự lấy lại được tài khoản.
@@ -256,6 +258,7 @@ Giáo viên nhận tin muốn viết bài thì dùng **chính tài khoản đó*
 
 **Vấn đề:** muốn thành một cộng đồng thì người đọc phải trao đổi được với tác giả.
 
+- Giáo viên đã đăng nhập chia sẻ bài hoặc sự kiện thì đường dẫn mang ID của người đó, để biết bao nhiêu người truy cập từ đường dẫn này (29/12/2026).
 - Bình luận, thích, lưu bài, chia sẻ đường dẫn đều không cần đăng nhập. Học sinh cũng bình luận được như vậy.
 - Bình luận hiện ngay, được kiểm duyệt sau theo nội quy Q1–Q5 (tài liệu đề xuất, mục 11).
 - Người đọc báo cáo được bình luận vi phạm.
@@ -358,3 +361,8 @@ Tên "Diễn đàn" dùng để không nhầm với trang Cộng đồng tác gi
 9. **Đã chốt 28/12/2026:** thêm 2 người từ 04/01/2027 và lùi ra mắt sang cuối tháng 5/2027. Kế hoạch đã tính lại thành `docs/Plan.md` phiên bản 2 (chờ duyệt). Câu hỏi cũ: kịp ra mắt cuối tháng 4/2027 với 11 phân hệ không? Kế hoạch `docs/Plan.md` đã duyệt chỉ tính cho 9 phân hệ, và bản thân kế hoạch đã ghi "rất gấp với 2–3 người" (52 task trong khoảng 13 tuần làm việc). Lịch và Diễn đàn thêm việc mới: tạo và hiển thị sự kiện, hàng chờ duyệt bài Diễn đàn, kiểm duyệt bình luận, thông báo trong tài khoản. Cần chọn một trong ba cách: thêm người, lùi ngày ra mắt, hoặc giảm phạm vi.
 
 10. **Đã chốt 28/12/2026:** email tóm tắt buổi sáng gửi Biên tập viên, Admin có kể bài Diễn đàn chờ duyệt. Câu "chỉ thông báo trong tài khoản" ở mục 7.11 nói về người đăng bài. (Đặc tả M30.)
+
+**Phát sinh ngày 29/12/2026** (ID tài khoản):
+
+11. Số liệu hoạt động theo ID chỉ để ghi nhận, hay dùng để tính điểm, xếp hạng, khen thưởng? Bài đăng trên tạp chí có tính không? (Đặc tả M33.)
+12. Báo cho giáo viên nhận tin biết việc ghi nhận này bằng cách nào, vì nhóm này không đồng ý điều khoản? (Đặc tả M34.)

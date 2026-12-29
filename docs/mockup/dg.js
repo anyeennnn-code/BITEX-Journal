@@ -9,12 +9,13 @@ const VAO={'trang-chu':[['.muc>h2,.vd-tren>*,.vd-duoi dl>div,.vd-duoi>.nut'],['.
  'hang-cho':[['.hc .ds li','trai'],['.hc .doc .trong>*','',.14],['.hc .ys>div>*','',.24]],
  'tong-quan':[['.bd>h1,.tq-muc>h2']],
  'danh-sach':[['.dsb>:is(.vet,.hang,.phu)'],['.dsb>.chip-cd>*','',.08],BIA_DS],
- 'tai-khoan':[['.tk>h1,.tk>.tk-tab'],['.tk .tk-dau .chan-dung','nay',.1],['.tk .tk-dau>div,.tk .tk-dau>.nut','',.12],['.tk-nd>section,.tkn>section,.tkn>form','',.18]],
+ 'tai-khoan':[['.tk>h1,.tk>.tk-tab'],['.tk .tk-dau .chan-dung','nay',.1],['.tk .tk-dau>div,.tk .tk-dau>.nut','',.12],['.tk-nd>section,.tkn>section,.tkn>form','',.18],['.hd-so>li,.hd-ln>li','',.2]],
  'dang-ky':[['main h1'],['.chon-vai>*','khoi',.06],['main form .hai-o>*,main form>:not(.hai-o),.chuyen','',.16],['#dk-mau','',.2]],
  'dang-nhap':[['.dng h1'],['.dng form>*,.dng .chuyen','',.08],['.dng>aside','khoi',.06]],
  'tac-gia':[['.tg-dau .chan-dung','nay'],['.tg-dau .w>div>:not(dl),.tg-dau dl>div','',.08],['.tg-bai>:is(h2,.nut)'],['.tg-bai>.chip-cd>*','',.1],BIA_DS],
  'cong-dong':[['.cg-dau h1,.cg-dau dl>div,.cg-dau .nut'],['.cg-bang>.hang>*,.cg-loc>*,#cg-ds>p','',.1],['.xhg>li','trai',.1]],
  'thong-bao':[['.tbg>.hang>*,.tbg>.ky'],['.tbg section>h2','',.1],['.tbg section li','trai',.12]],
+ 'hoat-dong':[['.ql>.hang>*'],['.ql .tq-the>p,.hd-loc>*','',.08],['#hd-ds','',.16]],
  'da-luu':[['.dsb>h1,#so-luu,.nhac'],BIA_DS]};
 /* Tên bài đang bay sang trang mới thì không cho vào lần nữa. */
 const boBay=e=>document.documentElement.classList.contains('dang-doi')&&capTrang[0]=='bai-viet'&&!!$('h3 a[href="#bai-viet"]',e);
