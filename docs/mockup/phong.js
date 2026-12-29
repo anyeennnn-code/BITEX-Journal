@@ -1,8 +1,4 @@
-/* 29/12/2026, chỉ ở bản Titan đồng (An Yênnn yêu cầu): phông nền và tiêu đề các phần ở trang chủ. */
-const PHONG=[['cong','Đường cong hàm số'],['oly','Giấy ô ly'],['anh','Ánh đồng'],['tron','Trơn như cũ']];
-const datPhong=k=>document.documentElement.dataset.phong=k;datPhong('cong');
-document.addEventListener('click',e=>{const t=e.target.closest?.('.chon-mk [data-phongnen]');if(!t)return;datPhong(t.dataset.phongnen);$$('[data-phongnen]').forEach(b=>b.setAttribute('aria-pressed',b==t))});
-
+/* 29/12/2026, chỉ ở bản Titan đồng (An Yênnn yêu cầu): tiêu đề các phần ở trang chủ. Phông nền ở phong.css. */
 /* Tiêu đề in hoa: khi cuộn tới, từng chữ cái đi lên và chuyển từ màu đồng sang màu mực, chạy một lần rồi trả lại chữ thường trong mã để trình đọc màn hình đọc liền câu. */
 let ioTD;
 function chayTD(h){const t=h.textContent,mau=getComputedStyle(h).color,sang=h.closest('.cong-dong')?'#ecbf9d':'#c9713c';let n=0;h.setAttribute('aria-label',t);
