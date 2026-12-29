@@ -1,6 +1,6 @@
 /* 29/12/2026, chỉ ở bản Titan đồng: bỏ nền trắng, bớt ô khối vuông (An Yênnn yêu cầu; cách làm là đề xuất của Claude).
-   Nền trang là titan ấm #EFEEEB đã chốt. Bốn hình thay cho ô vuông: hình tròn (ngày, số đếm, môn), mép cong (dải lớn), hình lá (ảnh bìa, khối nhấn), viên tròn dài (nút, ô nhập). Phần còn lại để trống, chỉ ngăn bằng đường kẻ mảnh. */
-:root[data-sac=dong]{--nen:#efeeeb;--nen-phu:#e8e5e0;--ti:#e7e3dd;--ti-dam:#d2ccc3;--vien:#d9d4cc;--ray:#dbd6ce;--phu:#5c5751;--nhan-nhat:#f3e0d2;--sang:#faf8f6;--la:52px 14px 52px 14px;--la-to:88px 24px 88px 24px;--la-nho:26px 8px 26px 8px}
+   Nền trang là titan ấm #F2F1EF: #EFEEEB pha thêm 20% trắng (An Yênnn yêu cầu 29/12/2026). Bốn hình thay cho ô vuông: hình tròn (ngày, số đếm, môn), mép cong (dải lớn), hình lá (ảnh bìa, khối nhấn), viên tròn dài (nút, ô nhập). Phần còn lại để trống, chỉ ngăn bằng đường kẻ mảnh. */
+:root[data-sac=dong]{--nen:#f2f1ef;--nen-phu:#e8e5e0;--ti:#e7e3dd;--ti-dam:#d2ccc3;--vien:#d9d4cc;--ray:#dbd6ce;--phu:#5c5751;--nhan-nhat:#f3e0d2;--sang:#faf8f6;--la:52px 14px 52px 14px;--la-to:88px 24px 88px 24px;--la-nho:26px 8px 26px 8px}
 [data-sac=dong]{
  /* Khung chung */
  .dau{border-bottom-color:transparent}.dau.cuon,.dau:has(.otim){box-shadow:none}

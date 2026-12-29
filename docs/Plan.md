@@ -148,7 +148,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 
 | Mã | Module | Công việc | Đặc tả | Sau | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|
-| T1.01 | Thiết kế | Biến màu (kể cả bộ tối), 2 font tự lưu, nút, ô nhập, thẻ bài, bảng | 10.6 | – | Dấu tiếng Việt hiển thị đúng ở cả 2 font, ở mọi độ đậm dùng tới. Màu lấy hết từ biến |
+| T1.01 | Thiết kế | Biến màu (kể cả bộ tối), 3 font tự lưu, nút, ô nhập, thẻ bài, bảng | 10.6 | – | Dấu tiếng Việt hiển thị đúng ở cả 3 font, ở mọi độ đậm dùng tới. Màu lấy hết từ biến |
 | T1.02 | Thiết kế | Mockup tương tác trang chủ và trang bài | CD-01, CD-03 | T1.01 | Xem được ở cỡ điện thoại và máy tính. Đủ các khối nội dung đặc tả liệt kê. Dùng một bài mẫu có công thức và khối CASIO |
 | T1.03 | Thiết kế | Mockup Studio có khối CASIO | ST-03, CA-01, CA-02 | T1.01 | Đi hết luồng: chọn thể loại → soạn → bấm phím → chèn khối → kiểm tra trước khi gửi. Dùng được ở cỡ máy tính bảng nằm ngang |
 | T1.04 | Thiết kế | Mockup hàng chờ duyệt và Dashboard | DB-01, DB-03, DB-05, AD-01 | T1.01 | Có trạng thái quá hạn, "đang được xem", góp ý cạnh đoạn, số liệu cạnh mức mục tiêu |

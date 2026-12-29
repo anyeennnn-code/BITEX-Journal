@@ -1,13 +1,10 @@
-/* 29/12/2026, chỉ ở bản Titan đồng (An Yênnn yêu cầu): phông nền thay nền trơn, tiêu đề các phần ở trang chủ in hoa.
-   Phông "Ánh đồng", An Yênnn chọn 29/12/2026: chỉ chuyển màu mềm. Các mảng giữ độ sáng gần bằng nền #EFEEEB để chữ nhỏ và màu môn vẫn đạt 4,5:1; đổi màu thì đo lại. */
+/* 29/12/2026, chỉ ở bản Titan đồng (An Yênnn yêu cầu): dùng lại ba font đã duyệt trước đây; tiêu đề các phần ở trang chủ in hoa.
+   Noto Serif Display cho tiêu đề, Merriweather cho thân bài, Plus Jakarta Sans cho giao diện và nhãn. */
+:root[data-sac=dong]{--tieu-de:"Noto Serif Display",Georgia,serif;--than:"Merriweather",Georgia,serif;--ui:"Plus Jakarta Sans",system-ui,sans-serif}
 [data-sac=dong]{
- body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(56vw 72vh at 106% -6%,#fad3b6,#fde4d200),radial-gradient(58vw 76vh at -4% 104%,#fdeadb,#feecdf00),radial-gradient(44vw 50vh at 32% 22%,#fbf7f2,#fbf7f200),var(--nen)}
- /* Trang nhiều chữ và số liệu: phông nhạt hơn để đọc không bị rối. */
- body:has(.ba,.bd,.hc,.ql,.giay,.dkx,.bai-dd)::before{opacity:.5}
- .qt,.qt>*{background:none}
- .dau{background:none}.dau::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--nen) 84%,transparent);backdrop-filter:blur(14px)}.dau:has(.chonmon,.otim.mo)::before{background:var(--nen)}
+ /* Con số thống kê thuộc phần giao diện: nét của Noto Serif Display quá mảnh ở cỡ nhỏ. */
+ :is(.hot b,.cong-dong dd,.bxh .so,.tk-bai b,.cg-dau dd,.xhg .hg,.xhg .so b,.vd-n b,.vd-hg,.ngay-lon b,.ngay-sk b,.dem-bl b,.tq-viec b,.vong>b,.so-mt b,.tq-duong .lon,.ds-anh>b,.ds-so b,.dt-diem dd b,.ds-the dd b,.the-id b,.thang h2,.hd-so b,.hd-n b){font-family:var(--ui)}
  /* Tiêu đề in hoa. Chữ Việt in hoa có dấu cao nên dòng phải thoáng. */
- .td-hoa{text-transform:uppercase;letter-spacing:.01em;line-height:1.24;font-size:clamp(24px,2.7vw,34px)}.chuoi-moi .td-hoa{font-size:clamp(20px,2vw,25px)}
+ .td-hoa{text-transform:uppercase;letter-spacing:.02em;line-height:1.3;font-size:clamp(20px,2.7vw,34px)}.chuoi-moi .td-hoa{font-size:clamp(19px,2vw,25px)}
  .td-cho{visibility:hidden}.td-hoa .tu{display:inline-block;white-space:nowrap}.td-hoa .tu i{display:inline-block;font-style:normal}
 }
-@media print{[data-sac=dong] body::before{display:none}}

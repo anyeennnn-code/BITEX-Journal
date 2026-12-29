@@ -79,7 +79,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
-| 🟨 Đang làm | T1.01 | Biến màu (kể cả bộ tối), 2 font tự lưu, nút, ô nhập, thẻ bài, bảng | Claude | – | Bắt đầu 24/12/2026. Màu, màu môn, font chốt 27/12/2026. Còn: bộ màu tối, đưa nốt các mã màu viết thẳng trong mockup thành biến |
+| 🟨 Đang làm | T1.01 | Biến màu (kể cả bộ tối), 3 font tự lưu, nút, ô nhập, thẻ bài, bảng | Claude | – | Bắt đầu 24/12/2026. Màu, màu môn, font chốt 27/12/2026. Còn: bộ màu tối, đưa nốt các mã màu viết thẳng trong mockup thành biến |
 | 🟩 Xong | T1.02 | Mockup tương tác trang chủ và trang bài | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
 | 🟩 Xong | T1.03 | Mockup Studio có khối CASIO | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
 | 🟩 Xong | T1.04 | Mockup hàng chờ duyệt và Dashboard | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |

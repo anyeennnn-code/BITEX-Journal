@@ -1,4 +1,4 @@
-/* 29/12/2026, chỉ ở bản Titan đồng (An Yênnn yêu cầu): tiêu đề các phần ở trang chủ. Phông nền ở phong.css. */
+/* 29/12/2026, chỉ ở bản Titan đồng (An Yênnn yêu cầu): tiêu đề các phần ở trang chủ. */
 /* Tiêu đề in hoa: khi cuộn tới, từng chữ cái đi lên và chuyển từ màu đồng sang màu mực, chạy một lần rồi trả lại chữ thường trong mã để trình đọc màn hình đọc liền câu. */
 let ioTD;
 function chayTD(h){const t=h.textContent,mau=getComputedStyle(h).color,sang=h.closest('.cong-dong')?'#ecbf9d':'#c9713c';let n=0;h.setAttribute('aria-label',t);

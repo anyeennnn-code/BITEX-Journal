@@ -75,9 +75,9 @@ So với bản cũ, các màn hình thêm đều xuất phát từ chức năng 
 
 | Vai trò | Font | Cỡ chữ |
 |---|---|---|
-| Tiêu đề | Bricolage Grotesque 700–800 | Tên bài 56px (điện thoại 34px), giãn dòng 1,08; tiêu đề phần 31px |
-| Thân bài | Be Vietnam Pro 400 | 17px, giãn dòng 1,85, cột 640px |
-| Giao diện, nhãn | Be Vietnam Pro | Nhãn chuyên mục 12px, đậm 700, chữ thường, chấm tròn màu môn đứng trước |
+| Tiêu đề | Noto Serif Display 700 | Tên bài 56px (điện thoại 34px), giãn dòng 1,08; tiêu đề phần 31px |
+| Thân bài | Merriweather 400 | 17px, giãn dòng 1,85, cột 640px |
+| Giao diện, nhãn | Plus Jakarta Sans | Nhãn chuyên mục 12px, đậm 700, chữ thường, chấm tròn màu môn đứng trước |
 
 Hai font này thay Noto Serif Display, Merriweather, Plus Jakarta Sans từ 27/12/2026, khi An Yênnn chốt giao diện.
 
@@ -88,7 +88,7 @@ Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví d�
 
 ### 3.2 Màu [Chốt]
 
-- Bộ màu "Titan đồng" (chốt 26/12/2026, thay "Đỏ son tạp chí"): nhấn `#99532A`, chữ `#2E2C2A`, nền mọi trang titan `#EFEEEB` (bỏ nền trắng 29/12/2026), mảng đậm `#4A3226`.
+- Bộ màu "Titan đồng" (chốt 26/12/2026, thay "Đỏ son tạp chí"): nhấn `#99532A`, chữ `#2E2C2A`, nền mọi trang titan `#F2F1EF` (`#EFEEEB` pha thêm 20% trắng, 29/12/2026), mảng đậm `#4A3226`.
 - Đỏ logo `#EE2E24` không dùng cho chữ cỡ thường (chỉ đạt 4,16:1 trên nền trắng).
 - Màu môn (chốt 27/12/2026): Toán `#264B85`, Vật lý `#715AAF`, Hóa học `#AE4677`, Sinh học `#4D6715`, KHTN `#007781`, Khác `#544C44`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo. Đều đạt AA trên nền trắng và nền titan. **Luôn kèm tên môn bằng chữ**: Sinh học và KHTN khá gần nhau trên biểu đồ.
 - **Chế độ tối làm sau khi ra mắt.** Khi ra mắt chỉ có giao diện sáng.
