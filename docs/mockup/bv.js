@@ -36,8 +36,11 @@ function chuyenCanh(lam,dat,lop){const H=document.documentElement;if(!document.s
 /* Tên bài bay từ thẻ sang đầu trang bài và ngược lại. */
 const tenBai=()=>{const h=$('.baidau h1');return [[h||$$('main :is(h1,h3)',man).find(e=>$('a[href="#bai-viet"]',e)&&trongKhung(e)),'ten-bai']]};
 const doiTrang=()=>{capTrang=[ht,ten()];chuyenCanh(ve,()=>laCap()?capDD():tenBai(),'doi-trang')};
-/* Danh sách: dòng còn lại trượt tới chỗ mới, dòng bị lọc mờ đi. */
-const doiDS=(lam,s)=>chuyenCanh(lam,()=>$$(s).slice(0,16).map(e=>[e,maVT($('h3',e).textContent)]),'doi-ds');
+/* Đổi mục, bộ lọc, mốc thời gian, vai: ở mọi trang chỉ một kiểu, nội dung mới đi lên lần lượt, không phụ thuộc hai danh sách có dòng chung hay không. */
+let dangDM=false;
+const doiDS=(lam,s)=>{dangDM=true;try{lam()}finally{dangDM=false}$$(s,man).filter(trongKhung).slice(0,14).forEach((e,i)=>nhichVao(e,i*35))};
+/* Chỉ khi một dòng thật sự đổi chỗ hoặc rời danh sách (duyệt xong, sắp lại thứ tự) thì các dòng còn lại mới trượt tới chỗ mới. */
+const xepLai=(lam,s)=>chuyenCanh(lam,()=>$$(s).slice(0,16).map(e=>[e,maVT($('h3',e).textContent)]),'doi-ds');
 
 /* 3. Trang danh sách: hình bìa và lọc nhanh theo chuyên đề. */
 const BIA={'Bốn lỗi bấm máy hay gặp khi tính lượng giác':()=>svg(XAM,net('M50 90H270M160 12V168',DEN,1.5)+`<circle cx="160" cy="90" r="62" fill="none" stroke="${DEN}" stroke-width="3"/>`+net('M160 90L204 46',DO,4)+net('M204 46V90M160 46H204',DEN,1.5,'stroke-dasharray="4 5"')+cham(204,46,8,DO),'Đường tròn lượng giác'),

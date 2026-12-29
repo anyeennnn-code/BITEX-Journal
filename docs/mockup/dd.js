@@ -130,7 +130,7 @@ function choDD(){const L=choDuyet();if(!L.some(b=>b.id==CD.id))CD={id:L[0]?.id||
 const vaiCua=b=>b.ng==TGLAN?'tacgia':b.ng==TN.ten?'nhantin':'';
 function xongDD(ok,ld=''){const b=BD.find(q=>q.id==CD.id),td=(b.moi||b).td,sua=!!b.moi;if(ok){if(sua)Object.assign(b,b.moi);else b.g='Vừa xong';b.tt='hien';b.ld=''}else if(!sua){b.tt='tu';b.ld=ld}delete b.moi;
  const v=vaiCua(b);if(v)TBAO[v].unshift({...tbao('bl',`${sua?'Bản sửa của bài':'Bài'} Diễn đàn “${td}” ${ok?'đã được duyệt':'bị từ chối'}`,ld?'Lý do: '+ld:'','Vừa xong','',1,0),mo:()=>denBD(b.id)});
- if(ok&&!sua){BD=[b,...BD.filter(q=>q!=b)]}CD={id:0,tuchoi:false,ss:true};doiDS(ve,'.hc-dd .ds li');bao(`${ok?'Đã duyệt':'Đã từ chối'} “${td}”. Người đăng được báo trong tài khoản.`)}
+ if(ok&&!sua){BD=[b,...BD.filter(q=>q!=b)]}CD={id:0,tuchoi:false,ss:true};xepLai(ve,'.hc-dd .ds li');bao(`${ok?'Đã duyệt':'Đã từ chối'} “${td}”. Người đăng được báo trong tài khoản.`)}
 
 /* 5. Quản trị: thanh bên dùng chung, quản lý Lịch, chuyên mục Diễn đàn */
 function navQT(k,a){const c=choDuyet().length;return `<nav aria-label="Quản trị">${[['tong-quan','Tổng quan'],['hang-cho','Hàng chờ bài',HC.ds.length],['cho-dd','Hàng chờ Diễn đàn',c],...(a?[['','Tài khoản chờ',4]]:[]),['','Bình luận',3],['ql-lich','Lịch'],...(a?[['chuyen-muc','Chuyên mục Diễn đàn'],['hoat-dong','Hoạt động tài khoản'],['','Người dùng'],['','Danh mục'],['','Kho ảnh bìa'],['','Thư viện hình']]:[]),['','Báo cáo'],...(a?[['','Nhật ký'],['','Cài đặt']]:[])].map(([h,t,n])=>`<button type="button" ${h==k?'aria-current="page"':h?`data-den="${h}"`:'data-a="chua"'}>${t}${n?`<span>${n}</span>`:''}</button>`).join('')}</nav>`}
@@ -173,7 +173,7 @@ const tbm=(k,t,ct,g,mo,nay,doc)=>({...tbao(k,t,ct,g,'',nay,doc),mo});
 /* 7. Thao tác */
 const giuY=lam=>{const y=scrollY;lam();scrollTo(0,y)};
 const VDD={'toi-bl':()=>{$('#bl-dd').scrollIntoView({behavior:coDong()?'smooth':'auto'});const h=$('#bl-dd h2');h.tabIndex=-1;h.focus({preventScroll:true})},'mo-dk':()=>bao('Bản thật mở đường dẫn đăng ký do Biên tập viên nhập, ở thẻ mới.'),'mo-tg':()=>bao('Bản thật mở đường dẫn tham gia do Biên tập viên nhập, ở thẻ mới.'),
- chiase(){const s=laySK();moHop(`<h2 id="hop-td">Chia sẻ sự kiện</h2><label for="link-bai">Đường dẫn sự kiện</label><div class="ln-sk"><input id="link-bai" readonly value="https://bitexedujournal.com/lich/${khongDau(s.ten).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}${ganID('')}"><button type="button" class="nut chinh" data-a="chepln">Sao chép</button></div>${cauLink()}<button type="button" class="nut nho" data-a="dong">Đóng</button>`);$('#link-bai').select()},
+ chiase(){const s=laySK();moHop(`<h2 id="hop-td">Chia sẻ sự kiện</h2><label for="link-bai">Đường dẫn sự kiện</label><div class="ln-sk"><input id="link-bai" readonly value="https://bitexedujournal.com/lich/${khongDau(s.ten).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}${ganID('')}"><button type="button" class="nut chinh" data-a="chepln">Sao chép</button></div>${cauLink()}<button type="button" class="nut nho" data-a="dong">Đóng</button>`);$('#link-bai').select();ghiChiaSe()},
  dang(){moDang();denTV('dang-dd')},sua(){moDang(layBD());denTV('dang-dd')},
  xoabd(){const b=layBD();moHop(`<h2 id="hop-td">Xoá bài này?</h2><p>“${esc(b.td)}” sẽ bị xoá hẳn, không lấy lại được.</p><div class="hang" style="margin-top:20px"><button type="button" class="nut" data-a="dong">Giữ lại</button><button type="button" class="nut chinh" data-dd="xoahan">Xoá bài</button></div>`)},
  xoahan(){BD=BD.filter(b=>b!=layBD());BDID=BD[0].id;dongHop();DDX.tab='minh';denTV('dien-dan');bao('Đã xoá bài.')},
@@ -183,7 +183,7 @@ const VDD={'toi-bl':()=>{$('#bl-dd').scrollIntoView({behavior:coDong()?'smooth':
  anh(){if($$('#nd-dd img').length>=5)return bao('Mỗi bài tối đa 5 ảnh.');$('#tep-dd').click()}};
 document.addEventListener('click',e=>{if(!laDong())return;const c=s=>e.target.closest(s);let t;
  if(t=c('.bo-anh')){t.parentElement.remove();return luuDang()}
- if(c('[data-cm-ve]'))return dongMon();if(c('[data-ddminh]')){DDX.tab='minh';if(ten()=='dien-dan'){e.preventDefault();ve()}return}
+ if(c('[data-cm-ve]'))return dongMon();if(c('[data-ddminh]')){DDX.tab='minh';if(ten()=='dien-dan'){e.preventDefault();giuY(ve)}return}
  if(t=c('[data-ddk]')){DKY={...DKY,vai:'nhantin',xong:''};return}
  if(t=c('[data-dd]')){e.preventDefault();return VDD[t.dataset.dd](t)}
  if(t=c('[data-den]')){location.hash=t.dataset.den;return}
@@ -196,7 +196,7 @@ document.addEventListener('click',e=>{if(!laDong())return;const c=s=>e.target.cl
  if(t=c('[data-cmdd]')){DDX.cm=t.dataset.cmdd;doiLoc();return $('.loc-cm summary').focus({preventScroll:true})}
  if(t=c('[data-cmth]'))return locCotDD(t.dataset.cmth);
  if(c('[data-boloc]')){DDX.cm='';doiLoc();return $('.loc-cm summary').focus({preventScroll:true})}
- if(t=c('[data-tabdd]')){DDX.tab=t.dataset.tabdd;return doiDS(()=>{giuY(ve);$(`[data-tabdd=${DDX.tab}]`).focus({preventScroll:true})},'.ds-dd li')}
+ if(t=c('[data-tabdd]')){DDX.tab=t.dataset.tabdd;giuY(ve);return $(`[data-tabdd=${DDX.tab}]`).focus({preventScroll:true})}
  if(t=c('[data-tldd]')){const a=t.closest('article');if(!$('form',a)){a.insertAdjacentHTML('beforeend',fBL(t.dataset.tldd,'Trả lời'));$('textarea',a).focus();moiVao(a.lastElementChild)}return}
  if(t=c('[data-andd]')){const b=layBD(),x=b.bl.find(q=>q.id==t.dataset.andd);x.an=!x.an;doiBL(()=>$(`[data-andd="${x.id}"]`).focus({preventScroll:true}));return bao(x.an?'Đã ẩn tạm. Bình luận chuyển tới hàng chờ của Biên tập viên.':'Bình luận hiện lại.')}
  if(t=c('[data-cdd]')){CD={id:+t.dataset.cdd,tuchoi:false,ss:true};if(t.tagName=='A')return;ve();$('.doc').scrollTop=0;if(innerWidth<=900)$('.doc').scrollIntoView();return}
@@ -206,7 +206,7 @@ document.addEventListener('click',e=>{if(!laDong())return;const c=s=>e.target.cl
  if(t=c('[data-qxoa]')){const s=SK.find(q=>q.id==t.dataset.qxoa),h=!s.huy&&!daQua(s);return moHop(`<h2 id="hop-td">Xoá hẳn sự kiện này?</h2><p>Chỉ xoá khi tạo nhầm. “${esc(s.ten)}” sẽ biến mất khỏi Lịch và giáo viên không được báo.${h?' Nếu sự kiện không tổ chức nữa, hãy dùng Huỷ.':''}</p><div class="hang" style="margin-top:20px"><button type="button" class="nut" data-a="dong">Giữ lại</button><span class="nut-hang">${h?`<button type="button" class="nut" data-qxoaok="${s.id}">Xoá hẳn</button><button type="button" class="nut chinh" data-qhuyok="${s.id}">Huỷ sự kiện</button>`:`<button type="button" class="nut chinh" data-qxoaok="${s.id}">Xoá hẳn</button>`}</span></div>`)}
  if(t=c('[data-qxoaok]')){SK=SK.filter(q=>q.id!=t.dataset.qxoaok);dongHop();giuY(ve);return bao('Đã xoá sự kiện.')}
  if(t=c('[data-cmsua]')){const m=CMUC.find(q=>q.id==t.dataset.cmsua);return moHop(`<h2 id="hop-td">Đổi tên chuyên mục</h2><form data-f="dd-cm" data-id="${m.id}" class="f-sk" novalidate><div class="o-dk" data-odk="ten"><label for="cm-moi">Tên chuyên mục</label><input id="cm-moi" name="ten" maxlength="40" value="${esc(m.ten)}"><p class="loi-o"></p></div><div class="hang"><button type="button" class="nut" data-a="dong">Bỏ qua</button><button class="nut chinh">Lưu tên</button></div></form>`)}
- for(const [k,d] of [['cmlen',-1],['cmxuong',1]])if(t=c(`[data-${k}]`)){const i=CMUC.findIndex(q=>q.id==t.dataset[k]),j=i+d;[CMUC[i],CMUC[j]]=[CMUC[j],CMUC[i]];const id=CMUC[j].id;doiDS(()=>giuY(ve),'.ds-ql li');const n=$(`[data-${k}="${id}"]`);return (n&&!n.disabled?n:$(`[data-cmsua="${id}"]`))?.focus({preventScroll:true})}
+ for(const [k,d] of [['cmlen',-1],['cmxuong',1]])if(t=c(`[data-${k}]`)){const i=CMUC.findIndex(q=>q.id==t.dataset[k]),j=i+d;[CMUC[i],CMUC[j]]=[CMUC[j],CMUC[i]];const id=CMUC[j].id;xepLai(()=>giuY(ve),'.ds-ql li');const n=$(`[data-${k}="${id}"]`);return (n&&!n.disabled?n:$(`[data-cmsua="${id}"]`))?.focus({preventScroll:true})}
  if(t=c('[data-cman]')){const m=CMUC.find(q=>q.id==t.dataset.cman);m.an=!m.an;if(m.an&&DDX.cm==m.id)DDX.cm='';giuY(ve);return $(`[data-cman="${m.id}"]`).focus({preventScroll:true})}
  if(t=c('[data-cmxoa]')){CMUC=CMUC.filter(q=>q.id!=t.dataset.cmxoa);giuY(ve);return bao('Đã xoá chuyên mục trống.')}});
 document.addEventListener('input',e=>{const t=e.target;if(!laDong())return;const o=t.closest('.o-dk.sai');if(o&&/^dd-/.test(t.closest('form')?.dataset.f)){o.classList.remove('sai');$('.loi-o',o).textContent=''}

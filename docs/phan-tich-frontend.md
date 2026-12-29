@@ -88,7 +88,7 @@ Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví d�
 
 ### 3.2 Màu [Chốt]
 
-- Bộ màu "Titan đồng" (chốt 26/12/2026, thay "Đỏ son tạp chí"): nhấn `#99532A`, chữ `#2E2C2A`, nền titan `#EFEEEB`, mảng đậm `#4A3226`.
+- Bộ màu "Titan đồng" (chốt 26/12/2026, thay "Đỏ son tạp chí"): nhấn `#99532A`, chữ `#2E2C2A`, nền mọi trang titan `#EFEEEB` (bỏ nền trắng 29/12/2026), mảng đậm `#4A3226`.
 - Đỏ logo `#EE2E24` không dùng cho chữ cỡ thường (chỉ đạt 4,16:1 trên nền trắng).
 - Màu môn (chốt 27/12/2026): Toán `#264B85`, Vật lý `#715AAF`, Hóa học `#AE4677`, Sinh học `#4D6715`, KHTN `#007781`, Khác `#544C44`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo. Đều đạt AA trên nền trắng và nền titan. **Luôn kèm tên môn bằng chữ**: Sinh học và KHTN khá gần nhau trên biểu đồ.
 - **Chế độ tối làm sau khi ra mắt.** Khi ra mắt chỉ có giao diện sáng.

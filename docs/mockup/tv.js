@@ -172,5 +172,5 @@ const congDongTC=()=>`<section class="cong-dong vd"><div class="w"><div class="v
  <div class="vd-than" id="vd" data-hien>${vinhDanh()}</div>
  <div class="vd-duoi"><dl><div><dt>giáo viên tham gia cộng đồng</dt><dd data-dem="12480">12.480</dd></div><div><dt>tác giả</dt><dd data-dem="32">32</dd></div><div><dt>bài đã đăng</dt><dd data-dem="${tongVD()}">${tongVD()}</dd></div></dl><a class="nut" href="#cong-dong">Xem toàn bộ</a></div></div></section><div class="w">${nutMK('tác giả dẫn đầu',[['lan','Tác giả có ảnh'],['vuot','Tác giả khác vượt lên, chưa có ảnh']],VDM,'vdm')}</div>`;
 /* Đổi hạng: từng tác giả trượt tới chỗ mới. */
-const doiVD=()=>chuyenCanh(()=>{$('#vd').innerHTML=vinhDanh();const n=$('.vd-duoi dl div:last-child dd');n.textContent=n.dataset.dem=tongVD()},()=>$$('#vd [data-vdten]').map(e=>[e,maVT(e.dataset.vdten)]),'doi-ds');
+const doiVD=()=>doiDS(()=>{$('#vd').innerHTML=vinhDanh();const n=$('.vd-duoi dl div:last-child dd');n.textContent=n.dataset.dem=tongVD()},'#vd [data-vdten]');
 document.addEventListener('click',e=>{if(!laDong())return;const k=e.target.closest('[data-vdk]'),m=e.target.closest('[data-vdm]'),b=k||m;if(!b)return;if(k)VDK=k.dataset.vdk;else VDM=m.dataset.vdm;$$(k?'[data-vdk]':'[data-vdm]').forEach(x=>x.setAttribute('aria-pressed',x==b));doiVD()});

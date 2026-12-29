@@ -1,7 +1,8 @@
 /* ---- 29/12/2026, chỉ ở bản Titan đồng: chuyển động cho các trang còn lại (An Yênnn yêu cầu; cách làm là đề xuất) ----
-   Năm quy tắc: vào theo thứ tự đọc; thứ đang có thì trượt tới chỗ mới, không biến mất rồi hiện lại; bấm là thấy phản hồi;
+   Một kiểu cho mọi trang và mọi vai (An Yênnn góp ý 29/12/2026): đổi mục, bộ lọc, mốc hay vai thì nội dung mới đi lên lần lượt (doiDS ở bv.js);
+   chỉ dòng thật sự đổi chỗ mới trượt (xepLai); vào trang thì chữ đi lên, hình tròn nảy, ảnh bìa mở ra; bấm là thấy phản hồi;
    số và thanh chạy tới đúng giá trị; chữ trong thân bài đứng yên để đọc. Mỗi hiệu ứng chạy một lần, tắt khi thiết bị yêu cầu giảm chuyển động. */
-/* 1. Thứ tự vào trang: [đối tượng, kiểu, trễ]. Kiểu: trai, khoi, bia (mở khung ảnh bìa), nay (nảy lên). vaoDD ở cd.js đọc bảng này. */
+/* 1. Thứ tự vào trang: [đối tượng, kiểu, trễ]. Kiểu: bia (mở khung ảnh bìa), nay (nảy lên); trai, khoi và để trống đều đi lên. vaoDD ở cd.js đọc bảng này. */
 const BIA_DS=[':is(.dsb,.tg-bai) .ds-hinh>li','bia',.16];
 const VAO={'trang-chu':[['.muc>h2,.vd-tren>*,.vd-duoi dl>div,.vd-duoi>.nut,.lt-tren>*,.lt-duoi>*'],['.nhantin>*,.nhantin .w>*']],
  'bai-viet':[['.baidau>:not(h1)','',.06],['.ba>aside:first-child .dinh','trai',.16],['.phai-bai .ml','',.2],['.ba .than>figure,.ba .than>table','bia'],['.phai-bai .cung li,.cung.ngang li','',.24],['.bl>:is(h2,details,form),#dsbl>*']],
@@ -22,9 +23,9 @@ const boBay=e=>document.documentElement.classList.contains('dang-doi')&&capTrang
 
 /* 2. Vẽ lại trong cùng một trang: chỉ phần vừa đổi vào nhẹ. */
 let dgCu={};
-function doiPhan(moi){const t=ten(),k={'tai-khoan':TKM.tab+TKM.sua,'hang-cho':HC.id,'dang-ky':DKY.vai+DKY.xong,'dang-nhap':DN.buoc,studio:ST.man}[t],cu=dgCu;dgCu={t,k};if(moi||cu.t!=t||cu.k==k)return;
- const s={'tai-khoan':'.tk-nd>*','hang-cho':'.hc .doc .trong>*,.hc .ys>div>*','dang-ky':'main form .hai-o>*,#dk-mau>*','dang-nhap':'.dng>div>*',studio:ST.man=='ds'?'.tk-bai>button,.hangbai':'.giay .cc>*,.trang>*,.ben>*'}[t];
- $$(s,man).slice(0,14).forEach((e,i)=>nhichVao(e,i*35))}
+function doiPhan(moi){const t=ten(),k=PHIEN+{'dien-dan':DDX.tab,'cong-dong':BANG,'tong-quan':TQ.vai,'tai-khoan':TKM.tab+TKM.sua,'hang-cho':HC.id,'dang-ky':DKY.vai+DKY.xong,'dang-nhap':DN.buoc,studio:ST.man}[t],cu=dgCu;dgCu={t,k};if(moi||dangDM||cu.t!=t||cu.k==k)return;
+ const s={'dien-dan':'.luoi-dd .loc-dd,#ds-dd>p,.trong-tv,.ds-dd>li','cong-dong':'.cg-bang>:not(.tk-tab,div,ol),.cg-loc>*,.xhg>li','tong-quan':'.bd>h1,.tq-viec>*,.tq-the','thong-bao':'.tbg section>h2,.tbg section li',lich:'.sk-gan,.ds-sk>li','bai-dd':'.bai-dd>*,#ds-bl>article','tai-khoan':'.tk-nd>*','hang-cho':'.hc .doc .trong>*,.hc .ys>div>*','dang-ky':'main form .hai-o>*,#dk-mau>*','dang-nhap':'.dng>div>*',studio:ST.man=='ds'?'.tk-bai>button,.hangbai':'.giay .cc>*,.trang>*,.ben>*'}[t];
+ if(s)$$(s,man).filter(trongKhung).slice(0,14).forEach((e,i)=>nhichVao(e,i*35))}
 function vaoTrang(moi){if(!laDong())return;mocMuc();if(coDong())doiPhan(moi)}
 
 /* 3. Nền của nút đang chọn trượt từ lựa chọn cũ sang lựa chọn mới. */
