@@ -13,8 +13,7 @@
  .cd-vao .ngay-sk{animation:cd-lat .7s calc(var(--d,0s) + .12s) cubic-bezier(.2,.9,.3,1.2) backwards;transform-origin:50% 0}
  .cd-vao .dem-bl{animation:cd-nay .6s calc(var(--d,0s) + .12s) cubic-bezier(.2,.9,.3,1.4) backwards}
  .cd-vao>.chan-dung{animation:cd-nay .6s calc(var(--d,0s) + .1s) cubic-bezier(.2,.9,.3,1.4) backwards}
- .cd-vao :is(.loai-sk,.dau-hay,.khi) svg *,.cd-net .dau-hay svg *{animation:cd-net .9s calc(var(--d,0s) + .35s) cubic-bezier(.5,0,.2,1) backwards}
- .la-hay.cd-vao{animation:cd-quet .8s var(--d,0s) cubic-bezier(.16,.9,.25,1) backwards}
+ .cd-vao :is(.loai-sk,.khi) svg *{animation:cd-net .9s calc(var(--d,0s) + .35s) cubic-bezier(.5,0,.2,1) backwards}
  .cd-thang.cd-vao .o-ngay>*{animation:cd-o .4s backwards ease-out}.cd-thang.cd-vao .o-ngay>.co{animation:cd-nay .5s cubic-bezier(.2,.9,.3,1.5) backwards}
  .cd-doith>*{animation:cd-ngang .32s backwards ease-out}.cd-doith>.co{animation:cd-nay .5s cubic-bezier(.2,.9,.3,1.5) backwards}
  .o-ngay{--c:0s}.o-ngay>:nth-child(7n+2){--c:.04s}.o-ngay>:nth-child(7n+3){--c:.08s}.o-ngay>:nth-child(7n+4){--c:.12s}.o-ngay>:nth-child(7n+5){--c:.16s}.o-ngay>:nth-child(7n+6){--c:.2s}.o-ngay>:nth-child(7n){--c:.24s}
@@ -26,7 +25,6 @@
 @keyframes cd-lat{from{opacity:0;transform:perspective(400px) rotateX(-88deg)}}
 @keyframes cd-nay{from{opacity:0;transform:scale(.4)}}
 @keyframes cd-net{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}12%{opacity:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
-@keyframes cd-quet{from{opacity:0;clip-path:inset(0 100% 0 0 round 20px)}to{clip-path:inset(0 round 20px)}}
 @keyframes cd-o{from{opacity:0;transform:translateY(-10px)}}
 @keyframes cd-ngang{from{opacity:0;transform:translateX(calc(var(--huong,1)*26px))}}
 @media print{.cd-cho{opacity:1!important}}

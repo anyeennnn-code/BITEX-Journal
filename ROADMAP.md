@@ -185,7 +185,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T5.15 | Thông báo sự kiện mới, đổi thời gian, huỷ, chỉ trong tài khoản | – | T5.14, T4.11 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.16 | Diễn đàn: chuyên mục; đăng, sửa, xoá bài; danh sách và trang bài | – | T2.06, T3.03, T3.05, T3.06, T1.14 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.17 | Hàng chờ và duyệt bài Diễn đàn, hạn 1 ngày làm việc | – | T5.16, T5.02 | Thêm 28/12/2026 |
-| ⬜ Chưa làm | T5.18 | Bình luận Diễn đàn, người đăng ẩn tạm, câu trả lời hay nhất | – | T5.04, T5.16 | Thêm 28/12/2026 |
+| ⬜ Chưa làm | T5.18 | Bình luận Diễn đàn, người đăng ẩn tạm, số bình luận | – | T5.04, T5.16 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.19 | Thông báo Diễn đàn trong tài khoản | – | T5.17, T5.18, T4.11 | Thêm 28/12/2026. Bài Diễn đàn chờ duyệt có trong email buổi sáng (M30 chốt 28/12/2026) |
 | ⬜ Chưa làm | T5.20 | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | – | T5.11, T5.14, T5.17 | Thêm 28/12/2026 |
 

@@ -326,7 +326,7 @@ Tên "Diễn đàn" dùng để không nhầm với trang Cộng đồng tác gi
 - **Bình luận:**
   - Không cần duyệt, dùng cùng quy tắc với bình luận dưới bài tạp chí: hiện ngay, kiểm duyệt sau theo nội quy Q1–Q5, báo cáo được bình luận vi phạm, trả lời một tầng, có nhãn Biên tập viên hoặc Giáo viên.
   - Người đăng bài ẩn tạm được bình luận trên bài của mình, như tác giả với bài tạp chí.
-  - Người đăng bài đánh dấu được một bình luận là câu trả lời hay nhất.
+  - Mỗi bài hiện số lượng bình luận. Không có câu trả lời hay nhất (An Yênnn bỏ ngày 29/12/2026).
 - **Nội dung bài:**
   - Chuyên mục theo 6 môn, cộng các chuyên mục chung do Admin tạo (ví dụ: Máy tính CASIO, Phần mềm dạy học, Hỏi đáp chung).
   - Bài có tiêu đề, nội dung chữ, ảnh và công thức toán; đăng được cả trên điện thoại. Không có khối CASIO, vì máy giả lập chỉ dùng trong Studio trên máy tính; thao tác phím đưa lên bằng ảnh chụp.

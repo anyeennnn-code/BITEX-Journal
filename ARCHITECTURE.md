@@ -146,7 +146,7 @@ Backend có 11 module nghiệp vụ, đúng theo 11 phân hệ **[Chốt]** (L�
 | **8. Admin** | Tổng quan, báo cáo, xuất Excel (font Arial), nhật ký, cài đặt, ngày nghỉ lễ, từ cấm, điều khoản | Không ghi thẳng vào dữ liệu của module khác. Muốn khóa tài khoản thì gọi module Tài khoản |
 | **9. Thông báo** | Thông báo trong web, email kết quả, email tóm tắt buổi sáng, email tuần; tạo thông báo theo lô cho 15.000 tài khoản | Không SMS, Zalo, thông báo đẩy. Không quyết định khi nào có sự kiện, chỉ gửi khi được báo. Không gửi email cho Lịch và Diễn đàn |
 | **10. Lịch** | Sự kiện (tạo, sửa, huỷ, xoá), trang Lịch công khai, phần "Đã diễn ra", danh sách ai đã nhận thông báo | Không qua duyệt. Không gửi email. Không giữ danh sách người đăng ký tham gia sự kiện (đường dẫn đăng ký trỏ ra ngoài) |
-| **11. Diễn đàn** | Chuyên mục, bài và phiên bản bài, hàng chờ duyệt với hạn 1 ngày làm việc, câu trả lời hay nhất | Không có khối CASIO. Không tự làm bình luận: gọi module Tương tác. Không tính vào chỉ số thành công |
+| **11. Diễn đàn** | Chuyên mục, bài và phiên bản bài, hàng chờ duyệt với hạn 1 ngày làm việc, số bình luận mỗi bài | Không có khối CASIO. Không tự làm bình luận: gọi module Tương tác. Không tính vào chỉ số thành công |
 | **Nền tảng chung** | Kết nối database, outbox, kho tệp, giờ Việt Nam, ngày làm việc, chuẩn hoá chữ và số điện thoại, giới hạn tần suất | Không chứa luật nghiệp vụ của riêng module nào |
 
 Phần giao diện cũng có giới hạn rõ:
@@ -266,7 +266,7 @@ Có 55 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chố
 | Bảng | Lưu gì |
 |---|---|
 | `forum_categories` | 6 chuyên mục theo môn và các chuyên mục chung do Admin tạo |
-| `forum_posts` | Mỗi bài một dòng: người đăng, chuyên mục, trạng thái, bản đang hiển thị, bản chờ duyệt, câu trả lời hay nhất |
+| `forum_posts` | Mỗi bài một dòng: người đăng, chuyên mục, trạng thái, bản đang hiển thị, bản chờ duyệt, ngày hiện lần đầu, số bình luận |
 | `forum_revisions` | Tiêu đề, nội dung (chữ, ảnh, công thức), thời điểm gửi, hạn duyệt tính lúc gửi |
 | `forum_reviews` | Kết quả duyệt từng phiên bản, người duyệt, lý do từ chối hoặc gỡ |
 
@@ -310,7 +310,7 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | GET | `/public/events?loai=&da-dien-ra=` | Lịch: sự kiện sắp tới hoặc đã diễn ra |
 | GET | `/public/events/{id}` | Một sự kiện |
 | GET | `/public/forum?category=` | Danh sách bài Diễn đàn đang hiển thị |
-| GET | `/public/forum/{id}` | Một bài Diễn đàn, kèm bình luận và câu trả lời hay nhất |
+| GET | `/public/forum/{id}` | Một bài Diễn đàn, kèm bình luận và số bình luận |
 
 **Tài khoản**
 
@@ -373,7 +373,6 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | POST | `/forum` | Đăng bài |
 | PUT, DELETE | `/forum/{id}` | Sửa bài (bản sửa chờ duyệt), xoá bài của mình |
 | POST | `/forum/{id}/comments` | Bình luận, trả lời |
-| POST | `/forum/{id}/best-answer` | Đánh dấu, đổi hoặc bỏ câu trả lời hay nhất |
 | POST | `/forum/comments/{id}/owner-hide` | Người đăng ẩn tạm bình luận trên bài của mình |
 
 Đường dẫn `/events` ở trên là sự kiện người đọc, có sẵn từ trước. Để khỏi nhầm, sự kiện của Lịch dùng `/public/events` và `/admin/calendar` **[Đề xuất]**.
@@ -411,7 +410,7 @@ Backend kiểm tra theo **bốn lớp**, thiếu một lớp là từ chối:
 1. **Đăng nhập chưa?** Phiên lưu ở database, trình duyệt giữ cookie. Nhờ vậy khóa tài khoản có hiệu lực ngay **[Đề xuất]**.
 2. **Vai trò có quyền không?** Theo bảng dưới.
 3. **Trạng thái có cho phép không?** Theo hai trường trạng thái của tài khoản.
-4. **Có phải của mình không?** Tác giả chỉ sửa bài của mình, chỉ ẩn tạm bình luận trên bài của mình. Ảnh tự tải lên chỉ chèn được vào đúng bài đó. Người đăng bài Diễn đàn chỉ sửa bài, ẩn tạm bình luận và chọn câu trả lời hay nhất trên bài của mình.
+4. **Có phải của mình không?** Tác giả chỉ sửa bài của mình, chỉ ẩn tạm bình luận trên bài của mình. Ảnh tự tải lên chỉ chèn được vào đúng bài đó. Người đăng bài Diễn đàn chỉ sửa bài và ẩn tạm bình luận trên bài của mình.
 
 **Quyền theo vai trò [Chốt]**
 

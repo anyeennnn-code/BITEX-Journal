@@ -107,7 +107,7 @@ Bốn điểm đầu có được khi đọc mã và tải thử hai máy giả 
 | 8. Admin | Hàng chờ, danh mục, báo cáo, cài đặt | G2–G5 | AD |
 | 9. Thông báo | Trong web, email | G2, G4, G5 | TB |
 | 10. Lịch | Sự kiện, trang Lịch, thông báo sự kiện trong tài khoản | G5 | LC |
-| 11. Diễn đàn | Chuyên mục, bài hỏi đáp, duyệt bài, bình luận, câu trả lời hay nhất | G5 | DD |
+| 11. Diễn đàn | Chuyên mục, bài hỏi đáp, duyệt bài, bình luận, số bình luận | G5 | DD |
 | Nội dung | Ảnh bìa, hình minh họa, bài mở đầu, hướng dẫn, tập huấn | G3, G6 | AD-05, AD-06 |
 | Nghiệm thu | Kiểm thử chấp nhận, bảo mật, thử tải, thí điểm | G6 | Đặc tả 13 |
 
@@ -160,7 +160,7 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T1.10 | Giả lập | An Yênnn gộp nhánh vào `main` của hai kho giả lập, chốt địa chỉ đặt hai máy và quyền dùng mã nền | M27 | T1.09 | Hai kho có lệnh mới trên `main`; có địa chỉ cho từng máy; BITEX xác nhận quyền dùng mã nền |
 | T1.11 | Studio | Thử nghiệm trình soạn thảo: mã khối và góp ý theo khối | ST-12, DB-03 | – | Tách, gộp, kéo, chép dán, hoàn tác: mã khối không trùng, góp ý vẫn bám đúng khối. Không đạt thì đổi thư viện trước khi vào G3 |
 | T1.12 | Cổng đọc | Thử nghiệm in: công thức trong hình minh họa, chuỗi phím | CD-08, ST-07 | – | In ra PDF trên Chrome, Safari, Firefox không mất hoặc lệch công thức. Chỗ không đạt có cách thay thế |
-| T1.13 | Thiết kế | Mockup Lịch và Diễn đàn, theo bản Titan đồng | LC-02, DD-01, DD-02, DD-04 | T1.05 | Có trang Lịch (sắp tới, Đã diễn ra, nút "Đăng ký nhận tin"), Diễn đàn (danh sách theo chuyên mục, trang bài có câu trả lời hay nhất, khung đăng bài trên điện thoại) và hàng chờ bài Diễn đàn. Xem được ở cỡ điện thoại và máy tính. Có vị trí Lịch, Diễn đàn trên thanh đầu trang |
+| T1.13 | Thiết kế | Mockup Lịch và Diễn đàn, theo bản Titan đồng | LC-02, DD-01, DD-02, DD-04 | T1.05 | Có trang Lịch (sắp tới, Đã diễn ra, nút "Đăng ký nhận tin"), Diễn đàn (danh sách theo chuyên mục, trang bài có số bình luận, khung đăng bài trên điện thoại) và hàng chờ bài Diễn đàn. Xem được ở cỡ điện thoại và máy tính. Có vị trí Lịch, Diễn đàn trên thanh đầu trang |
 | T1.14 | Thiết kế | An Yênnn duyệt mockup Lịch và Diễn đàn | – | T1.13 | An Yênnn xác nhận bằng văn bản; mọi góp ý đã sửa hoặc ghi lý do không sửa |
 
 **Điều kiện kết thúc G1:** mockup đã duyệt (T1.05, T1.14), hai kho giả lập đã gộp và có địa chỉ (T1.10), hai thử nghiệm có kết luận (T1.11, T1.12).
@@ -254,9 +254,9 @@ Một task chỉ tính là xong khi đạt **cả** tiêu chí riêng trong bả
 | T5.15 | Lịch | Thông báo sự kiện mới, đổi thời gian, huỷ, chỉ trong tài khoản | LC-04, TB-12 | T5.14, T4.11 | Đạt kiểm thử 39, 40. Tạo thông báo cho 15.000 tài khoản bằng việc nền, BTV không phải chờ. Không có email nào được xếp hàng, kể cả trong email tuần |
 | T5.16 | Diễn đàn | Chuyên mục; đăng, sửa, xoá bài; danh sách và trang bài | DD-01, DD-02, DD-03 | T2.06, T3.03, T3.05, T3.06, T1.14 | Đạt kiểm thử 41. Đăng được bài có ảnh và công thức trên điện thoại. Không chèn được khối CASIO, kể cả khi gọi thẳng API. Ảnh của bài này không chèn được vào bài khác |
 | T5.17 | Diễn đàn | Hàng chờ và duyệt bài Diễn đàn, hạn 1 ngày làm việc, duyệt lại bản sửa | DD-04, DD-05 | T5.16, T5.02 | Đạt kiểm thử 42, 43, 44. Mỗi dòng chuyển trạng thái ở đặc tả 5.6 có kiểm thử, cả chuyển không được phép. Bài của BTV, Admin hiện ngay, nhật ký ghi rõ |
-| T5.18 | Diễn đàn | Bình luận Diễn đàn, người đăng ẩn tạm, câu trả lời hay nhất | DD-06, DD-07 | T5.04, T5.16 | Đạt kiểm thử 45. Dùng chung lọc tự động, báo cáo, kiểm duyệt và hàng chờ với bình luận bài tạp chí. Khách không gửi được bình luận Diễn đàn, kể cả khi gọi thẳng API |
+| T5.18 | Diễn đàn | Bình luận Diễn đàn, người đăng ẩn tạm, số bình luận | DD-01, DD-06 | T5.04, T5.16 | Đạt kiểm thử 45. Dùng chung lọc tự động, báo cáo, kiểm duyệt và hàng chờ với bình luận bài tạp chí. Khách không gửi được bình luận Diễn đàn, kể cả khi gọi thẳng API |
 | T5.19 | Thông báo | Thông báo Diễn đàn trong tài khoản | TB-13, TB-14, TB-15 | T5.17, T5.18, T4.11 | Mỗi sự kiện tới đúng người theo ma trận ở đặc tả 7.1, không trùng, không có email cho giáo viên. Bài Diễn đàn chờ duyệt và quá hạn có trong email tóm tắt buổi sáng của BTV, Admin (M30) |
-| T5.20 | Admin | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | AD-01, AD-13, AD-14, 8.2 | T5.11, T5.14, T5.17 | Đạt kiểm thử 47. Chuyên mục đang có bài chỉ ẩn được, không xoá được. Năm chỉ số thành công không đổi khi thêm bài, bình luận Diễn đàn |
+| T5.20 | Admin | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | AD-01, AD-13, AD-14, 8.2 | T5.11, T5.14, T5.17 | Đạt kiểm thử 47. Có số bài Diễn đàn theo tháng và Lịch theo hoạt động (đặc tả 8.2). Chuyên mục đang có bài chỉ ẩn được, không xoá được. Năm chỉ số thành công không đổi khi thêm bài, bình luận Diễn đàn |
 
 **Điều kiện kết thúc G5:** mọi mã chức năng trong đặc tả đã làm xong trên máy thử. Từ đây không thêm chức năng mới, chỉ sửa lỗi.
 
@@ -368,7 +368,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 | T5.15 Thông báo sự kiện | 39, 40 |
 | T5.16 Diễn đàn: chuyên mục, bài | 41 |
 | T5.17 Duyệt bài Diễn đàn | 42, 43, 44 |
-| T5.18 Bình luận Diễn đàn, câu trả lời hay nhất | 45 |
+| T5.18 Bình luận Diễn đàn, số bình luận | 45 |
 | T5.20 Chuyên mục, báo cáo Lịch và Diễn đàn | 47 |
 
 ---
@@ -393,8 +393,7 @@ Mỗi kiểm thử ở đặc tả mục 13 gắn với task đầu tiên có th
 - Nút "Sao chép LaTeX" – CD-03. Người đọc vẫn phải sao chép được công thức (đã chốt).
 - Máy chủ tự gợi ý mức chặn theo số lần vi phạm – TT-04. Biên tập viên vẫn áp dụng thang xử lý đã chốt.
 - Trang riêng cho từng sự kiện – LC-03. Trang Lịch vẫn có đủ thông tin.
-- Lọc "Chưa có câu trả lời hay nhất" trên Diễn đàn – DD-01.
-- Báo cáo riêng cho Lịch và Diễn đàn – đặc tả 8.2. Số liệu vẫn được ghi để làm báo cáo sau.
+- Phần còn là [Đề xuất] trong báo cáo Lịch và Diễn đàn – đặc tả 8.2: chia theo tình trạng sự kiện, tỉ lệ duyệt trong 1 ngày làm việc. Số bài Diễn đàn theo tháng và Lịch theo hoạt động là yêu cầu của An Yênnn (29/12/2026), không hoãn.
 
 ---
 

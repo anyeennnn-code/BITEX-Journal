@@ -168,7 +168,7 @@ Ra mắt **cuối tháng 5/2027**, đủ **11 phân hệ**: 9 phân hệ ban đ�
 | QT-11 | Giáo viên chỉ xem, sửa, gửi duyệt, rút bài **của mình**. |
 | QT-12 | Giáo viên chỉ ẩn tạm bình luận trên **bài của mình**. |
 | QT-13 | Ảnh giáo viên tự tải lên chỉ chèn được vào **đúng bài** đã tải ảnh, cho đến khi Admin đưa ảnh vào kho chung. |
-| QT-28 | Người đăng bài Diễn đàn chỉ sửa, xoá **bài Diễn đàn của mình**, và chỉ ẩn tạm bình luận, chọn câu trả lời hay nhất trên bài đó. |
+| QT-28 | Người đăng bài Diễn đàn chỉ sửa, xoá **bài Diễn đàn của mình**, và chỉ ẩn tạm bình luận trên bài đó. |
 | QT-14 | Mọi kiểm tra quyền thực hiện ở máy chủ, không chỉ ở giao diện. **[Đề xuất]** Không dựa vào lớp dựng trang (Next.js) để kiểm tra quyền. |
 
 ### 2.4 Ảnh hưởng của trạng thái tài khoản lên quyền
@@ -379,7 +379,7 @@ Nội dung lưu dạng dữ liệu có cấu trúc (**[Đề xuất]** JSON theo
 | Sự kiện | Tên, thời gian, đường dẫn đăng ký, đường dẫn tham gia (nếu có); loại (Thi, Tập huấn, Sự kiện), mô tả ngắn, địa điểm nếu tổ chức trực tiếp; trạng thái (Bình thường, Đã huỷ); người tạo, thời điểm tạo và sửa. **[Đề xuất]** Thời gian kết thúc không bắt buộc. "Đã diễn ra" tính từ thời gian, không lưu thành trạng thái |
 | Thông báo sự kiện đã gửi | Sự kiện, tài khoản đã nhận. Dùng để báo lại đúng người khi đổi thời gian hoặc huỷ |
 | Chuyên mục Diễn đàn | Tên, loại (theo môn hoặc chung), môn (với chuyên mục theo môn), thứ tự, ẩn hay hiện. Có sẵn 6 chuyên mục theo 6 môn |
-| Bài Diễn đàn | Người đăng, chuyên mục, trạng thái (mục 5.6), bản đang hiển thị, bản đang chờ duyệt, câu trả lời hay nhất (một bình luận), thời điểm |
+| Bài Diễn đàn | Người đăng, chuyên mục, trạng thái (mục 5.6), bản đang hiển thị, bản đang chờ duyệt, thời điểm |
 | Phiên bản bài Diễn đàn | Tiêu đề, nội dung (chữ, ảnh, công thức; không có khối CASIO), thời điểm gửi, hạn duyệt (tính và lưu lúc gửi), kết quả, người duyệt, lý do từ chối. **[Đề xuất]** Tiêu đề ≤ 150 ký tự, nội dung ≤ 10.000 ký tự, tối đa 5 ảnh |
 | Bình luận Diễn đàn | **[Đề xuất]** Dùng chung dữ liệu bình luận ở mục 4.6, gắn với bài Diễn đàn thay cho bài tạp chí. Luôn có tài khoản, vì khách không bình luận trên Diễn đàn |
 
@@ -1168,9 +1168,9 @@ Thêm ngày 28/12/2026. Ý định ở `docs/intent.md` mục 7.11. Tên "Diễn
 
 **DD-01 Xem Diễn đàn**
 - **Ai:** mọi người. Khách, kể cả học sinh, chỉ đọc.
-- **Nội dung:** danh sách bài đang Hiển thị theo chuyên mục; trang bài gồm bài, bình luận và câu trả lời hay nhất.
-  - **[Đề xuất]** Danh sách xếp bài mới nhất trước; câu trả lời hay nhất hiện ngay dưới bài.
-  - Chuyên mục là bộ lọc phía trên danh sách, không liệt kê thành cột (An Yênnn yêu cầu 28/12/2026). **[Đề xuất]** Một nút mở bảng chọn hai nhóm Theo môn, Chung kèm số bài; công tắc "Chưa có câu trả lời hay nhất"; nút "Bỏ lọc" chỉ hiện khi đang lọc.
+- **Nội dung:** danh sách bài đang Hiển thị theo chuyên mục; trang bài gồm bài và bình luận. Mỗi bài hiện **số lượng bình luận** (An Yênnn yêu cầu 29/12/2026).
+  - **[Đề xuất]** Danh sách xếp bài mới nhất trước. Số bình luận gồm cả câu trả lời, không tính bình luận đang ẩn; hiện ở danh sách, ở "Bài của tôi" và cạnh tên người đăng trên trang bài, bấm vào thì tới phần bình luận. Bình luận xếp theo thứ tự gửi.
+  - Chuyên mục là bộ lọc phía trên danh sách, không liệt kê thành cột (An Yênnn yêu cầu 28/12/2026). **[Đề xuất]** Một nút mở bảng chọn hai nhóm Theo môn, Chung kèm số bài; nút "Bỏ lọc" chỉ hiện khi đang lọc.
 - **Khách** không thấy ô đăng bài, ô bình luận; thấy nút **"Đăng ký nhận tin"** (mở trang đăng ký giáo viên nhận tin, TK-01) và nút Đăng nhập (chốt 28/12/2026).
 
 **DD-02 Đăng bài**
@@ -1209,10 +1209,7 @@ Thêm ngày 28/12/2026. Ý định ở `docs/intent.md` mục 7.11. Tên "Diễn
 - **Người đăng bài ẩn tạm** được bình luận trên bài của mình, như TT-03. Bình luận chuyển lên hàng chờ bình luận của BTV.
 - **[Đề xuất]** Bình luận chỉ có chữ, như bình luận bài tạp chí.
 
-**DD-07 Câu trả lời hay nhất**
-- **Ai:** người đăng bài (QT-28).
-- Đánh dấu **một** bình luận là câu trả lời hay nhất. **[Đề xuất]** Đổi hoặc bỏ đánh dấu được; chỉ chọn bình luận gốc, không chọn câu trả lời của bình luận.
-- **[Đề xuất]** Bình luận bị ẩn hoặc xoá thì mất đánh dấu.
+**DD-07 Câu trả lời hay nhất: đã bỏ** theo yêu cầu của An Yênnn ngày 29/12/2026. Mã DD-07 để trống, không dùng lại.
 
 **DD-08 Tài khoản bị khoá hoặc xoá**
 - Bài và bình luận đã hiện trên Diễn đàn được giữ.
@@ -1304,7 +1301,7 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Người đọc | Lượt xem, bài đọc nhiều, thời gian đọc, lượt thích, lượt lưu, lượt "Bấm thử" |
 | Bình luận | Số bình luận, số bị báo cáo, số bị ẩn theo mã quy tắc, thiết bị bị chặn |
 | Khối CASIO | **[Đề xuất]** Phím 880 chưa có trong `KEYMAP` (CA-08) |
-| Lịch và Diễn đàn | Số sự kiện; số bài, số bình luận Diễn đàn (chốt 28/12/2026). **[Đề xuất]** Chia theo tháng, loại sự kiện, chuyên mục; tỉ lệ bài Diễn đàn có kết quả trong 1 ngày làm việc; số bài có câu trả lời hay nhất |
+| Lịch và Diễn đàn | Số sự kiện; số bài, số bình luận Diễn đàn (chốt 28/12/2026). **Số bài Diễn đàn theo tháng**, trình bày như số bài xuất bản theo tháng; **Lịch theo hoạt động**: Thi, Tập huấn, Sự kiện (An Yênnn yêu cầu 29/12/2026). **[Đề xuất]** Bài Diễn đàn tính vào tháng bài hiện công khai lần đầu, chia theo 6 môn và một nhóm chuyên mục chung, bài về sau bị gỡ không trừ (như báo cáo bài xuất bản); mỗi loại hoạt động chia đã diễn ra, sắp tới, đã huỷ; bài theo chuyên mục; tỉ lệ bài Diễn đàn có kết quả trong 1 ngày làm việc |
 
 ### 8.3 Phần Biên tập viên được xem (chốt 22/12/2026)
 
@@ -1416,7 +1413,7 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
   - Lịch và Diễn đàn đứng sau mục Lớp trên thanh đầu trang. Màn hình từ 1180px trở xuống: hai nút đứng đầu khung "Chủ đề".
   - Sự kiện gần nhất nằm ở mảng lớn đầu trang Lịch, không lặp lại trong danh sách "Sắp tới". Có ô lịch tháng, bấm một ngày thì tới sự kiện của ngày đó. Sự kiện đổi giờ ghi cả giờ cũ.
   - Hàng chờ bài tạp chí và hàng chờ bài Diễn đàn đổi qua lại bằng hai nút trên thanh đầu trang.
-  - Chuyển động (thêm 28/12/2026 theo góp ý của An Yênnn): các đối tượng lần lượt vào khi cuộn tới; ô ngày của sự kiện gần nhất bóc từng tờ lịch tới đúng ngày; tên và ô ngày bay từ danh sách sang trang riêng; bình luận được chọn hay nhất trượt lên đầu. Mỗi hiệu ứng chạy một lần rồi dừng, tắt khi thiết bị yêu cầu giảm chuyển động.
+  - Chuyển động (thêm 28/12/2026 theo góp ý của An Yênnn): các đối tượng lần lượt vào khi cuộn tới; ô ngày của sự kiện gần nhất bóc từng tờ lịch tới đúng ngày; tên và ô ngày bay từ danh sách sang trang riêng. Mỗi hiệu ứng chạy một lần rồi dừng, tắt khi thiết bị yêu cầu giảm chuyển động.
 - Tên, số liệu, chân dung, sự kiện trong mockup là ví dụ.
 
 ---
@@ -1670,6 +1667,6 @@ Mỗi dòng là một tình huống phải đạt trước khi ra mắt. Mã tro
 42. Giáo viên nhận tin đăng bài Diễn đàn: bài không hiện công khai cho tới khi BTV duyệt. BTV từ chối mà không nhập lý do: không lưu được (DD-02, DD-04).
 43. Sửa bài Diễn đàn đã duyệt: người đọc thấy bản cũ cho tới khi bản sửa được duyệt (DD-03, DD-05).
 44. Bài Diễn đàn gửi chiều thứ Sáu: chưa quá hạn vào thứ Bảy, Chủ nhật; quá hạn khi hết thứ Hai (DD-04, QT-16).
-45. Người đăng đánh dấu một bình luận là câu trả lời hay nhất: chỉ một bình luận có dấu. Người khác không đánh dấu được, kể cả khi gọi thẳng API (DD-07, QT-28).
+45. Thêm một bình luận và một câu trả lời trên bài Diễn đàn: số bình luận tăng 2 ở danh sách và ở trang bài. Người đăng ẩn tạm một bình luận: số giảm theo; người khác không ẩn được, kể cả khi gọi thẳng API (DD-01, DD-06, QT-28).
 46. Xoá tài khoản có bài Diễn đàn đã hiện: bài còn, tên người đăng kèm dòng "Thành viên không còn hoạt động" (DD-08, 4.8).
 47. Thêm bài và bình luận trên Diễn đàn, tạo sự kiện: năm chỉ số thành công không đổi (8.1).

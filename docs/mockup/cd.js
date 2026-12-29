@@ -16,7 +16,7 @@ function bocLich(o,s){if(!o||s.bd<NAY)return;const L=[];for(let i=1;i<=6;i++){co
   t.animate([{transform:'none',opacity:1},{transform:'rotateX(62deg)',opacity:1,offset:.6},{transform:'rotateX(100deg)',opacity:0}],{duration:360,delay:420+(L.length-1-i)*150,easing:'cubic-bezier(.5,0,.8,.6)',fill:'both'}).finished.then(()=>t.remove(),()=>t.remove())})}
 
 /* 3. Các đối tượng lần lượt vào khi cuộn tới. */
-const veNet=o=>$$('.loai-sk svg *,.dau-hay svg *,.khi svg *',o).forEach(p=>p.setAttribute('pathLength',1));
+const veNet=o=>$$('.loai-sk svg *,.khi svg *',o).forEach(p=>p.setAttribute('pathLength',1));
 function vaoDD(moi){ioDD?.disconnect();const t=ten(),lap=trangCu==t;trangCu=t;if(!MANDD.includes(t)&&!VAO[t]||!coDong())return;
  if(t=='cho-dd'&&CD.id!=docCu&&!moi)$$('.hc-dd .doc .trong>*,.hc-dd .ys>div>*').forEach((e,i)=>nhichVao(e,i*35));docCu=CD.id;
  if(!moi||lap)return;veNet(man);const bay=laCap()&&document.documentElement.classList.contains('dang-doi');
@@ -36,8 +36,8 @@ function vaoDD(moi){ioDD?.disconnect();const t=ten(),lap=trangCu==t;trangCu=t;if
 const nhichVao=(e,tre=0)=>coDong()&&e?.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:tre,easing:EM,fill:'backwards'});
 const moiVao=e=>coDong()&&e?.animate([{opacity:0,transform:'translateY(18px) scale(.96)'},{opacity:1,transform:'none'}],{duration:480,easing:EM});
 const sangLen=e=>coDong()&&e?.animate([{backgroundColor:'#f6e9df',boxShadow:'0 0 0 12px #f6e9df',borderRadius:'4px',offset:0},{backgroundColor:'#f6e9df',boxShadow:'0 0 0 12px #f6e9df',borderRadius:'4px',offset:.5},{backgroundColor:'transparent',boxShadow:'0 0 0 12px transparent',borderRadius:'4px'}],{duration:1500,easing:'ease-out'});
-/* Bình luận trượt tới chỗ mới; câu được chọn hay nhất trượt lên đầu và nét dấu tích được vẽ ra. */
-const doiBL=(sau,id)=>chuyenCanh(()=>{veBLdd();if(coDong()){veNet($('#ds-bl'));$('#ds-bl .la-hay')?.classList.add(id==layBD().hay?'cd-net':'x')}sau?.()},()=>$$('#ds-bl>article[id]').map(e=>[e,'v'+e.id]),'doi-ds');
+/* Bình luận trượt tới chỗ mới. */
+const doiBL=sau=>chuyenCanh(()=>{veBLdd();sau?.()},()=>$$('#ds-bl>article[id]').map(e=>[e,'v'+e.id]),'doi-ds');
 /* Đổi tháng: các ô ngày vào từ phía tháng vừa chọn. */
 const doiThang=k=>{if(coDong()){const o=$('#thang .o-ngay');o.style.setProperty('--huong',k>0?1:-1);o.classList.add('cd-doith')}};
 const noiHang=id=>{const h=$(`[data-qsua="${id}"]`)?.closest('li');if(!h)return;h.scrollIntoView({block:'nearest'});sangLen(h)};
