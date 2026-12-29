@@ -4,7 +4,7 @@
    số và thanh chạy tới đúng giá trị; chữ trong thân bài đứng yên để đọc. Mỗi hiệu ứng chạy một lần, tắt khi thiết bị yêu cầu giảm chuyển động. */
 /* 1. Thứ tự vào trang: [đối tượng, kiểu, trễ]. Kiểu: bia (mở khung ảnh bìa), nay (nảy lên); trai, khoi và để trống đều đi lên. vaoDD ở cd.js đọc bảng này. */
 const BIA_DS=[':is(.dsb,.tg-bai) .ds-hinh>li','bia',.16];
-const VAO={'trang-chu':[['.muc>h2,.vd-tren>*,.vd-duoi dl>div,.vd-duoi>.nut,.lt-tren>*,.lt-duoi>*'],['.nhantin>*,.nhantin .w>*']],
+const VAO={'trang-chu':[['.vd-tren>*,.vd-duoi dl>div,.vd-duoi>.nut,.lt-tren>*,.lt-duoi>*'],['.nhantin>*,.nhantin .w>*']],
  'bai-viet':[['.baidau>:not(h1)','',.06],['.ba>aside:first-child .dinh','trai',.16],['.phai-bai .ml','',.2],['.ba .than>figure,.ba .than>table','bia'],['.phai-bai .cung li,.cung.ngang li','',.24],['.bl>:is(h2,details,form),#dsbl>*']],
  studio:[['.bct>.hang>*'],['.tk-bai>button','nay',.06],['.loc-bai','',.2],['.kq-loc,.hangbai','',.26]],
  'hang-cho':[['.hc .ds li','trai'],['.hc .doc .trong>*','',.14],['.hc .ys>div>*','',.24]],

@@ -1,0 +1,16 @@
+/* 29/12/2026, chỉ ở bản Titan đồng (An Yênnn yêu cầu): phông nền thay nền trơn, tiêu đề các phần ở trang chủ in hoa.
+   Ba phông là đề xuất chờ An Yênnn chọn: cong (đường cong hàm số), oly (giấy kẻ ô ly), anh (ánh đồng). Đổi bằng thuộc tính data-phong ở thẻ html. */
+[data-sac=dong]{
+ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--nen);background-repeat:no-repeat}
+ &[data-phong=cong] body::before{background-image:url(assets/nen/cong.svg),radial-gradient(60vw 60vh at 92% 4%,#f3dcca,#f3dcca00),radial-gradient(55vw 60vh at 4% 98%,#e2dbd0,#e2dbd000);background-size:cover,auto,auto;background-position:center}
+ &[data-phong=anh] body::before{background-image:radial-gradient(62vw 74vh at 96% 0,#efcdb3,#efcdb300),radial-gradient(56vw 70vh at 0 100%,#dcd2c4,#dcd2c400),radial-gradient(40vw 46vh at 30% 20%,#faf6f1,#faf6f100)}
+ &[data-phong=oly] body::before{background-image:radial-gradient(80vw 80vh at 50% 48%,#efeeeb99 10%,#efeeeb00),linear-gradient(#99532a2e 1px,#0000 1px),linear-gradient(90deg,#99532a2e 1px,#0000 1px),linear-gradient(#99532a17 1px,#0000 1px),linear-gradient(90deg,#99532a17 1px,#0000 1px);background-size:auto,112px 112px,112px 112px,28px 28px,28px 28px;background-repeat:no-repeat,repeat,repeat,repeat,repeat}
+ /* Trang nhiều chữ và số liệu: phông nhạt hơn để đọc không bị rối. */
+ body:has(.ba,.bd,.hc,.ql,.giay,.dkx,.bai-dd)::before{opacity:.5}
+ .qt,.qt>*{background:none}
+ .dau{background:none}.dau::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--nen) 84%,transparent);backdrop-filter:blur(14px)}.dau:has(.chonmon,.otim.mo)::before{background:var(--nen)}
+ /* Tiêu đề in hoa. Chữ Việt in hoa có dấu cao nên dòng phải thoáng. */
+ .td-hoa{text-transform:uppercase;letter-spacing:.01em;line-height:1.24;font-size:clamp(24px,2.7vw,34px)}.chuoi-moi .td-hoa{font-size:clamp(20px,2vw,25px)}
+ .td-cho{visibility:hidden}.td-hoa .tu{display:inline-block;white-space:nowrap}.td-hoa .tu i{display:inline-block;font-style:normal}
+}
+@media print{[data-sac=dong] body::before{display:none}}
