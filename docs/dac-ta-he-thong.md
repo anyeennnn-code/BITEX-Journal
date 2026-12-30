@@ -1463,7 +1463,7 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 - **Bộ màu "Xanh navy"** (An Yênnn chọn 29/12/2026 làm bản chính, thay Titan đồng): mở mặc định. Bố cục, font, chuyển động như Titan đồng. Các tông phụ và cách phân màu là **[Đề xuất]**. Sáu màu môn giữ nguyên: `#264B85` của Toán gần màu chính, nhưng các màu cam, nâu thử thay đều khó phân biệt với Sinh học khi bị mù màu.
 - **Phông nền:** trơn. An Yênnn đã chọn rồi bỏ phông "Ánh đồng" trong ngày 29/12/2026.
 - **Tiêu đề các phần ở trang chủ** (An Yênnn yêu cầu 29/12/2026): dùng font của thanh menu (Plus Jakarta Sans), viết in hoa, từng chữ cái hiện ra khi cuộn tới, chạy một lần. In hoa bằng cách hiển thị, nội dung lưu vẫn là chữ thường để trình đọc màn hình đọc đúng. Màu và nhịp của hiệu ứng là **[Đề xuất]**.
-- **Bảy thay đổi giao diện, chuyển động** (An Yênnn chọn 30/12/2026 sau khi xem kho mẫu codexrui.com; chi tiết hiệu ứng là **[Đề xuất]**, chờ An Yênnn xem trên mockup; mã ở `nk.js`, `nk.css`, viết riêng vì giấy phép của kho đó không cho chia sẻ mã):
+- **Bảy thay đổi giao diện, chuyển động** (**[Chốt]** An Yênnn chọn và duyệt 30/12/2026, sau khi xem kho mẫu codexrui.com và bản làm trên mockup; mã ở `nk.js`, `nk.css`, viết riêng vì giấy phép của kho đó không cho chia sẻ mã):
   1. Tổng quan (Admin): số tác giả, người đăng ký, lượt đọc theo tháng dùng chung một biểu đồ lớn. Ba ô giữ tổng của từng số liệu; bấm ô nào thì đường uốn sang số liệu đó, trục đổi theo và luôn bắt đầu từ 0. Biên tập viên chỉ xem lượt đọc nên giữ một biểu đồ.
   2. Ô số liệu ở Tổng quan và ô trạng thái ở Bài của tôi: màu loang ra từ điểm bấm.
   3. Thanh menu: mục đang trỏ lớn nhẹ, vệt vàng chạy theo; cuộn xuống thì thanh thấp lại, nội dung không nhảy.
