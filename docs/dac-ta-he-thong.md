@@ -1463,6 +1463,14 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 - **Bộ màu "Xanh navy"** (An Yênnn chọn 29/12/2026 làm bản chính, thay Titan đồng): mở mặc định. Bố cục, font, chuyển động như Titan đồng. Các tông phụ và cách phân màu là **[Đề xuất]**. Sáu màu môn giữ nguyên: `#264B85` của Toán gần màu chính, nhưng các màu cam, nâu thử thay đều khó phân biệt với Sinh học khi bị mù màu.
 - **Phông nền:** trơn. An Yênnn đã chọn rồi bỏ phông "Ánh đồng" trong ngày 29/12/2026.
 - **Tiêu đề các phần ở trang chủ** (An Yênnn yêu cầu 29/12/2026): dùng font của thanh menu (Plus Jakarta Sans), viết in hoa, từng chữ cái hiện ra khi cuộn tới, chạy một lần. In hoa bằng cách hiển thị, nội dung lưu vẫn là chữ thường để trình đọc màn hình đọc đúng. Màu và nhịp của hiệu ứng là **[Đề xuất]**.
+- **Bảy thay đổi giao diện, chuyển động** (An Yênnn chọn 30/12/2026 sau khi xem kho mẫu codexrui.com; chi tiết hiệu ứng là **[Đề xuất]**, chờ An Yênnn xem trên mockup; mã ở `nk.js`, `nk.css`, viết riêng vì giấy phép của kho đó không cho chia sẻ mã):
+  1. Tổng quan (Admin): số tác giả, người đăng ký, lượt đọc theo tháng dùng chung một biểu đồ lớn. Ba ô giữ tổng của từng số liệu; bấm ô nào thì đường uốn sang số liệu đó, trục đổi theo và luôn bắt đầu từ 0. Biên tập viên chỉ xem lượt đọc nên giữ một biểu đồ.
+  2. Ô số liệu ở Tổng quan và ô trạng thái ở Bài của tôi: màu loang ra từ điểm bấm.
+  3. Thanh menu: mục đang trỏ lớn nhẹ, vệt vàng chạy theo; cuộn xuống thì thanh thấp lại, nội dung không nhảy.
+  4. Chuỗi bài ở trang chủ: các thẻ xếp lớp, đổi bằng nút Bài trước, Bài tiếp hoặc vuốt; chỉ thẻ trên cùng mở được. Ảnh trên thẻ là ảnh bìa tĩnh của bài.
+  5. Nút tải ảnh (ảnh tác giả, ảnh bài Diễn đàn, ảnh trong Studio): đầy dần theo tiến độ, xong thì thu thành "Đã tải lên". Đang tải thì chưa lưu hay gửi được ở hồ sơ và bài Diễn đàn.
+  6. Biểu tượng Thích, Lưu bài và chuông chuyển động một lần; chuông lắc khi trỏ vào hoặc khi có thông báo mới.
+  7. Trang sự kiện: thẻ đeo dây ghi loại, ngày, giờ, nơi tổ chức. Đây là hình trang trí, không phải thẻ đăng ký; sự kiện đã qua hoặc đã huỷ thì thẻ đứng yên.
 - **Chuyển động đồng nhất** (An Yênnn yêu cầu 29/12/2026): đổi mục, bộ lọc, mốc thời gian hay vai đều dùng một kiểu, nội dung mới đi lên lần lượt, không phụ thuộc vai hay dữ liệu. Dòng chỉ trượt khi chính nó đổi chỗ (duyệt xong, sắp lại thứ tự, bình luận mới). Ngoại lệ duy nhất chạy lặp lại: sáu hình môn ở trang đăng nhập chuyển động liên tục, không có nút dừng (An Yênnn yêu cầu 29/12/2026).
 - **Đại sứ Lan tỏa** (An Yênnn yêu cầu 29/12/2026, cách trình bày là **[Đề xuất]**): khu vinh danh 5 người ở trang chủ, bảng xếp hạng và cách tính điểm ở trang Cộng đồng, điểm và công tắc hiện tên ở mục Hoạt động.
 - **Lịch và Diễn đàn** (T1.13, thêm 28/12/2026 ở bản Titan đồng): **chưa được duyệt, chờ An Yênnn (T1.14)**. Quy tắc ở mục 6.9, 6.10 giữ nguyên trạng thái chốt hay đề xuất; cách trình bày dưới đây là **[Đề xuất]**.

@@ -20,6 +20,7 @@ function khoi(b,thu){switch(b.t){
  case'nho':return `<div class="nho-hop"><b>Ghi nhớ</b>${b.v}</div>`;
  case'hinh':return `<figure class="hinh">${HINH.baiparabol()}<figcaption>${b.c}</figcaption></figure>`;
  case'bang':return `<table><tr><th><i class="m">x</i></th><td>0</td><td>1</td><td class="dinhp">2</td><td>3</td><td>4</td></tr><tr><th><i class="m">f</i>(<i class="m">x</i>)</th><td>3</td><td>0</td><td class="dinhp">−1</td><td>0</td><td>3</td></tr></table>`;
+ case'anh':return `<figure class="anh-bai"><img src="${b.src}" alt="Ảnh trong bài"></figure>`;
  case'casio':return casio(b,thu)}}
 
 /* ---- Cổng đọc ---- */
@@ -130,7 +131,7 @@ function xongBai(c){const h=HC.ds.find(q=>q.id==HC.id);HC.ds=HC.ds.filter(q=>q!=
 const MANH={'trang-chu':()=>laCam()?trangChuMoi():trangChu(),'bai-viet':trangBai,studio,'hang-cho':hangCho,'tong-quan':tongQuan,'danh-sach':trangMuc,'tai-khoan':()=>laDong()&&PHIEN=='nhantin'?tkNhanTin():taiKhoan(),'dang-ky':dangKy,'dang-nhap':dangNhap,'tac-gia':tacGiaTrang,'cong-dong':congDong,'thong-bao':thongBao,'da-luu':baiLuu,lich:trangLich,'su-kien':trangSK,'dien-dan':dienDan,'bai-dd':trangBD,'dang-dd':dangBD,'cho-dd':choDD,'ql-lich':qlLich,'chuyen-muc':qlCM,'hoat-dong':qlHD};
 let ht='';const ten=()=>{const h=location.hash.slice(1);return MANH[h]&&(laDong()||!MANTV.includes(h))?h:'trang-chu'};
 function ve(){const t=ten();vaoVai(t);const giu=ht==t?['.doc','.ds','.giay','.bd'].map(s=>[s,$(s,man)?.scrollTop]):[];man.innerHTML=MANH[t]();giu.forEach(([s,v])=>{if(v&&$(s,man))$(s,man).scrollTop=v});
- $$('.mk a').forEach(a=>a.getAttribute('href')=='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const doi=ht!=t;if(doi){scrollTo(0,0);ht=t}if(t=='bai-viet')songBai();else dungTua();chuyenDong(doi);vaoDD(doi);songMon();tieuDeHoa(doi);vaoTrang(doi);chayChao();chayTQ(doi)}
+ $$('.mk a').forEach(a=>a.getAttribute('href')=='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const doi=ht!=t;if(doi){scrollTo(0,0);ht=t}if(t=='bai-viet')songBai();else dungTua();chuyenDong(doi);vaoDD(doi);songMon();tieuDeHoa(doi);vaoTrang(doi);chayChao();chayTQ(doi);nangCap(doi)}
 addEventListener('hashchange',()=>{$$('dialog[open]').forEach(d=>d.close());doiTrang()});
 // Quy tắc nghiệp vụ, bảo mật chưa chốt dù giao diện Titan đồng đã chốt 27/12/2026 (đặc tả 10.8)
 const CHODUYET=/Mật khẩu ít nhất|Sai 5 lần|ai đạt trước xếp trên|tạm khóa nút/;
@@ -166,7 +167,7 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let t;
  if(t=c('[data-tl2]')){$('#hop').close();const k=t.dataset.tl2;ST={...ST,man:'soan',mau:0,gui:false,tl:k,td:'',sp:'',cde:[],cde2:[],bia:'',may:'580',kho:{},log:[],tu:0,ph:++soPh,tab:k=='casio'?'may':'tin',b:THELOAI[k][2].flatMap(h=>[kh({t:'h',v:h}),kh({t:'p',v:'',goi:/bước/.test(h)&&k=='casio'?'Mô tả ngắn, rồi bấm Máy tính để chèn khối CASIO':'Viết nội dung phần này'})])};lcdCuoi=0;ST.tro=ST.b[1].id;ve();$('#std').focus();return}
  if(t=c('[data-tab]')){ST.tab=t.dataset.tab;$$('.tab button').forEach(b=>b.setAttribute('aria-selected',b==t));return veBen()}
  if(t=c('[data-xoa]')){ST.b=ST.b.filter(b=>b.id!=t.dataset.xoa);veKhoi();veBen();luu();return}
- if(t=c('[data-them]')){const k=t.dataset.them;if(k=='may'){ST.tab='may';$$('.tab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab=='may'));veBen()}else if(k=='anh'||k=='video')bao('Khung chèn '+(k=='anh'?'ảnh':'video')+' chưa có trong mockup.');else them(k=='ct'?{...BAI.find(b=>b.t=='ct')}:k=='hinh'?{...BAI[2]}:{t:k,v:''});return}
+ if(t=c('[data-them]')){const k=t.dataset.them;if(k=='may'){ST.tab='may';$$('.tab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab=='may'));veBen()}else if(k=='anh'&&laDong())chonAnhST(t);else if(k=='anh'||k=='video')bao('Khung chèn '+(k=='anh'?'ảnh':'video')+' chưa có trong mockup.');else them(k=='ct'?{...BAI.find(b=>b.t=='ct')}:k=='hinh'?{...BAI[2]}:{t:k,v:''});return}
  if(t=c('[data-chen]')){const k=t.dataset.chen,m=mauLcd(),phim=k!='man';const n=them({t:'casio',may:mayST().id,k:phim?ST.log.slice(ST.tu):[],truoc:phim?ST.log.slice(0,ST.tu):[],ph:phim?ST.ph:0,l:k=='log'?null:m,c:laMau(ST.log,mayST())&&phim?'Bảng dừng ở x = 2, f(x) = −1.':''});if(phim){ST.tu=ST.log.length;veBen()}return bao(n.so?`Đã chèn bước ${n.so}.`:'Đã chèn vào vị trí con trỏ.')}
  if(t=c('[data-bia]')){ST.bia=t.dataset.bia;luu();return veBen()}
  if(t=c('[data-toi]')){$('#hop').close();const s=t.dataset.toi;if(s[0]=='#')$(s).focus();else{ST.tab='tin';$$('.tab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab=='tin'));veBen();const n=$('#'+s);n.scrollIntoView({block:'center'});n.focus()}return}

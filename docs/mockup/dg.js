@@ -41,8 +41,8 @@ function truotNen(i,r,mau){const g=$$(NHOMNUT)[i],n=g&&$(DCHON,g);if(!n)return;c
 /* 4. Phản hồi khi bấm: lưu, thích, đánh dấu đã đọc, ô nhập còn sai, khối vừa chèn. */
 const nayLen=e=>coDong()&&e?.animate([{transform:'scale(1)'},{transform:'scale(.7)',offset:.25},{transform:'scale(1.28)',offset:.6},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
 document.addEventListener('click',e=>{if(!coDong())return;const c=s=>e.target.closest?.(s);let t;
- if(t=c('[data-luu]')){const k=t.dataset.luu;setTimeout(()=>nayLen($('svg',$$('[data-luu]').find(b=>b.dataset.luu==k))))}
- else if(t=c('[data-a=luu],[data-a=thich]')){const s=$('span',t);setTimeout(()=>{nayLen($('svg',t));if(t.dataset.a=='thich')s.animate([{transform:`translateY(${t.getAttribute('aria-pressed')=='true'?10:-10}px)`,opacity:0},{transform:'none',opacity:1}],{duration:300,easing:EM})})}
+ if(t=c('[data-luu]')){const k=t.dataset.luu;setTimeout(()=>luuRoi($$('[data-luu]').find(b=>b.dataset.luu==k)))}
+ else if(t=c('[data-a=luu],[data-a=thich]')){const s=$('span',t);setTimeout(()=>{(t.dataset.a=='thich'?timDap:luuRoi)(t);if(t.dataset.a=='thich')s.animate([{transform:`translateY(${t.getAttribute('aria-pressed')=='true'?10:-10}px)`,opacity:0},{transform:'none',opacity:1}],{duration:300,easing:EM})})}
  else if(c('[data-tv=dochet]')){const L=$$('.tbg li').map((l,i)=>l.classList.contains('moi')?i:-1);setTimeout(()=>$$('.tbg li').forEach((l,i)=>{if(L[i]>=0)l.animate([{backgroundColor:mauNhat()},{backgroundColor:getComputedStyle(l).backgroundColor}],{duration:500,delay:L[i]*70,fill:'backwards'})}))}
  else if(c('[data-chen],[data-them]')){const cu=new Set($$('[data-k]').map(x=>x.dataset.k));setTimeout(()=>$$('[data-k]').filter(x=>!cu.has(x.dataset.k)).forEach(x=>moiVao(x)))}},true);
 document.addEventListener('submit',()=>{if(coDong())setTimeout(()=>$$('.o-dk.sai').forEach(o=>o.animate([0,-6,5,-3,2,0].map(x=>({transform:`translateX(${x}px)`})),{duration:360,easing:'ease-out'})))});
