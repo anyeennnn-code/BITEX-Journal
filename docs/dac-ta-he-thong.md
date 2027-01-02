@@ -6,7 +6,7 @@ Tài liệu này đặc tả **hệ thống phải làm gì**: chức năng, lu�
 
 **Căn cứ.** Đặc tả chỉ tổng hợp lại các tài liệu đã có trong repo, không thêm quyết định mới:
 - `docs/de-xuat-tong-quan.html`: **nguồn sự thật**. Nếu tài liệu này khác tài liệu đề xuất thì theo tài liệu đề xuất.
-- `docs/mockup/`, bản "Titan đồng": giao diện An Yênnn chốt 27/12/2026. Bố cục, cách trình bày và thao tác xem ở mockup; quy tắc nghiệp vụ theo đặc tả này (mục 10.8).
+- `docs/mockup/`, bản "Xanh navy" (An Yênnn chọn 29/12/2026): bố cục và giao diện chốt 27/12/2026 trên bản Titan đồng, đổi sang bộ màu mới. Bố cục, cách trình bày và thao tác xem ở mockup; quy tắc nghiệp vụ theo đặc tả này (mục 10.8).
 - `docs/intent.md`: ý định sản phẩm (rà soát 21/12/2026).
 - `docs/phan-tich-frontend.md` (15/12/2026), `docs/phan-tich-backend.md` (16/12/2026).
 - `docs/dieu-khoan-dang-ky-v1.md`: bản nháp điều khoản.
@@ -110,7 +110,7 @@ Ra mắt **cuối tháng 5/2027**, đủ **11 phân hệ**: 9 phân hệ ban đ�
 | QT-06 | Kênh thông báo: trong web và email. Không SMS, Zalo, thông báo đẩy. |
 | QT-07 | Không chặn sao chép bằng kỹ thuật. Chân trang có dòng "Bài đã xuất bản thuộc BITEX." Vẫn cho In/PDF, sao chép công thức. Không có nút tải keylog và tải ảnh màn hình ở mọi nơi, kể cả Studio (chốt 27/12/2026). |
 | QT-08 | Ngày làm việc không tính thứ Bảy, Chủ nhật và ngày nghỉ lễ do Admin khai báo. |
-| QT-09 | Nhận diện: tên BITEXEDU JOURNAL, logo BITEX EDU (không chỉnh logo), bộ màu "Titan đồng", font theo mục 10.6. Ra mắt chỉ có giao diện sáng. |
+| QT-09 | Nhận diện: tên BITEXEDU JOURNAL, logo BITEX EDU (không chỉnh logo), bộ màu "Xanh navy", font theo mục 10.6. Ra mắt chỉ có giao diện sáng. |
 | QT-10 | Tạp chí không sửa trực tiếp mã máy tính giả lập. |
 
 ---
@@ -143,6 +143,7 @@ Ra mắt **cuối tháng 5/2027**, đủ **11 phân hệ**: 9 phân hệ ban đ�
 | Nhận thông báo sự kiện mới trong tài khoản | | ✓ | ✓ | | |
 | Đăng bài, bình luận trên Diễn đàn | | ✓ | ✓ | ✓ | ✓ |
 | Nhận email tóm tắt bài mới mỗi tuần | | ✓ | ✓ nếu chọn môn, lớp | Nếu tự chọn | Nếu tự chọn |
+| Có ID tài khoản, đường dẫn chia sẻ mang ID, xem hoạt động của mình (TK-12) | | ✓ | ✓ | | |
 | Viết bài, gửi duyệt, sửa bài của mình | | | ✓ (gửi duyệt cần quyền viết bài Đã duyệt) | ✓ | ✓ |
 | Có trang tác giả | | | ✓ | ✓ | ✓ |
 | Có tên trên bảng xếp hạng, tính vào số tác giả và giáo viên hoạt động | | | ✓ | | |
@@ -168,7 +169,7 @@ Ra mắt **cuối tháng 5/2027**, đủ **11 phân hệ**: 9 phân hệ ban đ�
 | QT-11 | Giáo viên chỉ xem, sửa, gửi duyệt, rút bài **của mình**. |
 | QT-12 | Giáo viên chỉ ẩn tạm bình luận trên **bài của mình**. |
 | QT-13 | Ảnh giáo viên tự tải lên chỉ chèn được vào **đúng bài** đã tải ảnh, cho đến khi Admin đưa ảnh vào kho chung. |
-| QT-28 | Người đăng bài Diễn đàn chỉ sửa, xoá **bài Diễn đàn của mình**, và chỉ ẩn tạm bình luận, chọn câu trả lời hay nhất trên bài đó. |
+| QT-28 | Người đăng bài Diễn đàn chỉ sửa, xoá **bài Diễn đàn của mình**, và chỉ ẩn tạm bình luận trên bài đó. |
 | QT-14 | Mọi kiểm tra quyền thực hiện ở máy chủ, không chỉ ở giao diện. **[Đề xuất]** Không dựa vào lớp dựng trang (Next.js) để kiểm tra quyền. |
 
 ### 2.4 Ảnh hưởng của trạng thái tài khoản lên quyền
@@ -195,9 +196,9 @@ Tách hai trường: **trạng thái tài khoản** và **trạng thái quyền 
 | QT-15 | Múi giờ | **[Đề xuất]** Mọi mốc ngày, tháng, năm học tính theo giờ Việt Nam (Asia/Ho_Chi_Minh). Nếu tính theo giờ UTC, lượt đọc từ 0 giờ đến 7 giờ sáng sẽ rơi sang ngày hôm trước. |
 | QT-16 | Ngày làm việc | Thứ Hai đến thứ Sáu, trừ ngày nghỉ lễ Admin khai báo. |
 | QT-17 | Bài quá hạn duyệt | Bài Chờ duyệt quá **N ngày làm việc** kể từ lúc gửi. N mặc định 3, Admin chỉnh được. Hạn tính và lưu lúc gửi; Admin đổi N hay khai báo thêm ngày nghỉ lễ về sau đều không tính lại (chốt 23/12/2026, M29). |
-| QT-18 | Năm học (trang Cộng đồng) | 01/8 đến 31/7 năm sau. |
+| QT-18 | Năm học (trang Cộng đồng) | 01/8 đến 31/7 năm sau. **Không còn dùng** từ 28/12/2026: An Yênnn bỏ mốc "Năm học này". |
 | QT-19 | Giai đoạn đầu | Tháng 7–12/2027. "Tháng 1–3" là 7–9/2027; "tháng 4–6" là 10–12/2027. |
-| QT-20 | Lượt đọc | Lượt mở trang bài. Không tính tác giả bài và nhân viên BITEX. Mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày. |
+| QT-20 | Lượt đọc | Lượt mở trang bài, kể cả mở từ đường dẫn chia sẻ. Không tính tác giả bài và nhân viên BITEX. Mỗi thiết bị tính 1 lượt cho mỗi bài trong một ngày. |
 | QT-21 | Bài mới xuất bản | Bài được duyệt xuất bản **lần đầu**. Bản sửa của bài cũ không tính là bài mới. |
 | QT-22 | Đếm ký tự | **[Đề xuất]** Đếm theo ký tự người đọc nhìn thấy, sau khi chuẩn hoá Unicode NFC. Giao diện và máy chủ đếm giống nhau. |
 | QT-23 | Chuẩn hoá chữ | **[Đề xuất]** Mọi chữ lưu vào hệ thống được chuẩn hoá NFC (chữ dán từ Word có thể ở dạng tổ hợp, làm sai tìm kiếm, đếm ký tự, kiểm tra trùng). |
@@ -205,6 +206,8 @@ Tách hai trường: **trạng thái tài khoản** và **trạng thái quyền 
 | QT-25 | Mã thiết bị | **[Đề xuất]** Mã ngẫu nhiên trình duyệt tự tạo và lưu lại. Dùng để đếm thích, lượt đọc, giới hạn tần suất, chặn thiết bị. Mã này giả mạo được (xoá dữ liệu trình duyệt là có mã mới). |
 | QT-26 | Nhân viên BITEX | Tài khoản vai trò BTV hoặc Admin. Không tính vào 15.000 tài khoản giáo viên, không tính vào lượt đọc. |
 | QT-27 | Nhật ký đổi trạng thái | Mọi lần đổi trạng thái tài khoản, bài, bình luận đều ghi: người thao tác, thời điểm, nhận xét. **[Đề xuất]** Đổi trạng thái, ghi nhật ký và xếp thông báo nằm trong cùng một giao dịch. |
+| QT-29 | ID tài khoản | Mã riêng của mỗi tài khoản giáo viên, cấp ngay khi đăng ký (An Yênnn yêu cầu 29/12/2026). **[Đề xuất]** `GV` và 6 ký tự ngẫu nhiên, bỏ các ký tự dễ nhầm (0, O, 1, I, L); không suy ra được số điện thoại hay thứ tự đăng ký; không đổi, không cấp lại cho người khác; không dùng để đăng nhập. |
+| QT-30 | Người truy cập từ đường dẫn | Số người mở trang từ đường dẫn có ID của người chia sẻ (An Yênnn yêu cầu 29/12/2026). **[Đề xuất]** Mỗi thiết bị tính một lần cho mỗi đường dẫn; không tính chính người chia sẻ và nhân viên BITEX. Đây là số thiết bị, không phải số người đã xác minh. |
 
 ---
 
@@ -222,6 +225,7 @@ Mục này mô tả **dữ liệu nghiệp vụ** hệ thống phải lưu. Tên
 | Email | Bắt buộc; không xác minh | **Không bao giờ** | Dùng nhận thông báo, lấy lại mật khẩu. **[Đề xuất]** Nhập hai lần khi đăng ký |
 | Mật khẩu | Lưu bản băm (**[Đề xuất]** Argon2id) | – | |
 | Họ tên | Bắt buộc | Có (với tác giả) | |
+| ID tài khoản | Duy nhất, do hệ thống cấp, không đổi (QT-29) | Có trong đường dẫn chia sẻ, không hiện kèm tên ở trang công khai **[Đề xuất]** | TK-12 |
 | Vai trò | Giáo viên, BTV, Admin | – | |
 | Trạng thái tài khoản | Hoạt động, Tạm khóa, Đã xoá | – | Mục 5.1 |
 | Trạng thái quyền viết bài | Chưa xin, Chờ duyệt, Đã duyệt, Từ chối | – | Mục 5.1 |
@@ -350,6 +354,9 @@ Nội dung lưu dạng dữ liệu có cấu trúc (**[Đề xuất]** JSON theo
 | Thích | Bài, mã thiết bị. Mỗi thiết bị một lượt |
 | Bài đã lưu | Tài khoản, bài. Khách: chỉ lưu trên trình duyệt |
 | Lượt đọc | Bài, mã thiết bị, ngày. Duy nhất theo (bài, thiết bị, ngày) |
+| Đường dẫn đã chia sẻ | Tài khoản, loại (bài viết, sự kiện Lịch), bài hoặc sự kiện, thời điểm chia sẻ lần đầu. Duy nhất theo (tài khoản, bài hoặc sự kiện) **[Đề xuất]** |
+| Điểm Đại sứ | Tài khoản, tháng, bốn thành phần điểm, tổng điểm; lựa chọn hiện tên lưu ở tài khoản **[Đề xuất]** |
+| Người truy cập từ đường dẫn | Đường dẫn đã chia sẻ, mã thiết bị, thời điểm. Duy nhất theo (đường dẫn, thiết bị) **[Đề xuất]** |
 | Sự kiện người đọc | Thời gian đọc, lượt bấm "Bấm thử" |
 
 ### 4.7 Thông báo, nhật ký, cài đặt
@@ -371,6 +378,7 @@ Nội dung lưu dạng dữ liệu có cấu trúc (**[Đề xuất]** JSON theo
 | Tệp không còn bài nào dùng | Tệp thuộc bài đã từng xuất bản (**[Đề xuất]**, vì phiên bản cũ còn trỏ tới) | **[Đề xuất]** Việc nền dọn sau 30 ngày |
 | IP của người bình luận | **[Đề xuất]** Bản băm có khóa | **[Đề xuất]** Không giữ IP gốc lâu dài |
 | Xoá tài khoản có bài, bình luận Diễn đàn đã hiện | Bài và bình luận đã hiện; tên người đăng kèm dòng "Thành viên không còn hoạt động" (chốt 28/12/2026) | **[Đề xuất]** Bài Diễn đàn đang chờ duyệt hoặc bị từ chối |
+| Số liệu hoạt động khi xoá tài khoản **[Đề xuất]** | ID được giữ riêng để không cấp lại | Đường dẫn đã chia sẻ và số người truy cập. Đường dẫn cũ vẫn mở được trang, chỉ không đếm nữa |
 
 ### 4.9 Lịch và Diễn đàn
 
@@ -379,7 +387,7 @@ Nội dung lưu dạng dữ liệu có cấu trúc (**[Đề xuất]** JSON theo
 | Sự kiện | Tên, thời gian, đường dẫn đăng ký, đường dẫn tham gia (nếu có); loại (Thi, Tập huấn, Sự kiện), mô tả ngắn, địa điểm nếu tổ chức trực tiếp; trạng thái (Bình thường, Đã huỷ); người tạo, thời điểm tạo và sửa. **[Đề xuất]** Thời gian kết thúc không bắt buộc. "Đã diễn ra" tính từ thời gian, không lưu thành trạng thái |
 | Thông báo sự kiện đã gửi | Sự kiện, tài khoản đã nhận. Dùng để báo lại đúng người khi đổi thời gian hoặc huỷ |
 | Chuyên mục Diễn đàn | Tên, loại (theo môn hoặc chung), môn (với chuyên mục theo môn), thứ tự, ẩn hay hiện. Có sẵn 6 chuyên mục theo 6 môn |
-| Bài Diễn đàn | Người đăng, chuyên mục, trạng thái (mục 5.6), bản đang hiển thị, bản đang chờ duyệt, câu trả lời hay nhất (một bình luận), thời điểm |
+| Bài Diễn đàn | Người đăng, chuyên mục, trạng thái (mục 5.6), bản đang hiển thị, bản đang chờ duyệt, thời điểm |
 | Phiên bản bài Diễn đàn | Tiêu đề, nội dung (chữ, ảnh, công thức; không có khối CASIO), thời điểm gửi, hạn duyệt (tính và lưu lúc gửi), kết quả, người duyệt, lý do từ chối. **[Đề xuất]** Tiêu đề ≤ 150 ký tự, nội dung ≤ 10.000 ký tự, tối đa 5 ảnh |
 | Bình luận Diễn đàn | **[Đề xuất]** Dùng chung dữ liệu bình luận ở mục 4.6, gắn với bài Diễn đàn thay cho bài tạp chí. Luôn có tài khoản, vì khách không bình luận trên Diễn đàn |
 
@@ -520,7 +528,7 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
   - Bài mới nhất.
   - **Thư viện bài viết** (chốt 27/12/2026): sáu thẻ môn lật 3D. Mặt trước: hình minh họa và số bài. Mặt sau: số bài theo lớp và các chủ đề tiêu biểu.
   - Đọc nhiều tuần này. **[Đề xuất]** Tính theo lượt đọc (QT-20) của 7 ngày gần nhất.
-  - Cộng đồng: số tác giả, số bài đã đăng, số giáo viên đã đăng ký; top 5 tác giả; nút "Xem toàn bộ" mở CD-07.
+  - Cộng đồng: số tác giả, số bài viết tạp chí, số bài trao đổi Diễn đàn (thêm 02/01/2027), số giáo viên đã đăng ký (nhãn hiển thị "giáo viên tham gia cộng đồng", An Yênnn yêu cầu 28/12/2026); top 5 tác giả; nút "Xem toàn bộ" mở CD-07. Khu này dùng cho tác giả có nhiều bài nhất (An Yênnn yêu cầu 28/12/2026). **[Đề xuất]** Tiêu đề khu "Tác giả đóng góp nhiều nhất". Người đứng đầu có khung lớn (ảnh, trường, tỉnh, môn, số bài, bài mới nhất), hạng 2–5 là danh sách, bốn con số nằm một hàng bên dưới; mở sẵn toàn thời gian; cùng cách xếp hạng với CD-07. Hai mốc: Toàn thời gian và Tháng này (An Yênnn yêu cầu 28/12/2026).
   - Chuỗi chuyên đề.
   - **Nhận tin tức bài viết** (chốt 27/12/2026): chọn môn, lớp bằng danh sách sổ xuống, nhập số điện thoại và email. Bấm Đăng ký thì sang trang đăng ký (TK-01), giữ nội dung đã nhập để bổ sung họ tên và mật khẩu.
   - Chân trang: thông tin liên hệ, ba kênh Facebook, YouTube, TikTok, các đường dẫn phụ, dòng "Bài đã xuất bản thuộc BITEX." Chỉ hiện ở trang bạn đọc.
@@ -574,15 +582,16 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 
 **CD-07 Cộng đồng tác giả**
 - **Ai:** mọi người.
-- **Ba con số:**
+- **Bốn con số** (An Yênnn yêu cầu tách số bài viết và số bài Diễn đàn 02/01/2027):
   - Số tác giả: giáo viên có quyền viết bài Đã duyệt và đang Hoạt động. Tạm khóa, Đã xoá, BTV, Admin không tính (chốt 22/12/2026).
-  - Số bài đã đăng: bài Đã xuất bản (không gồm Nháp, Chờ duyệt, Từ chối, Đã gỡ). Bài của tác giả tạm khóa hoặc đã xoá, và bài của BTV, Admin, vẫn tính. Bài sửa và duyệt lại vẫn là một bài.
+  - Số bài viết tạp chí (trước đây là "bài đã đăng"): bài Đã xuất bản (không gồm Nháp, Chờ duyệt, Từ chối, Đã gỡ). Bài của tác giả tạm khóa hoặc đã xoá, và bài của BTV, Admin, vẫn tính. Bài sửa và duyệt lại vẫn là một bài.
+  - Số bài trao đổi Diễn đàn: **[Đề xuất]** chỉ tính bài đang hiện; bài chờ duyệt, bị từ chối, đã gỡ không tính.
   - Số giáo viên đã đăng ký: gồm nhận tin và tác giả, không tính nhân viên BITEX. Chỉ tính tài khoản chưa xoá (Hoạt động, Tạm khóa) (chốt 23/12/2026, M28).
 - **Bảng xếp hạng:**
   - Chỉ gồm giáo viên tác giả đang Hoạt động; không có BTV, Admin.
   - Xếp theo số bài đã xuất bản, cao xuống thấp. **[Đề xuất]** Bằng số bài thì ai đạt số đó sớm hơn đứng trước.
   - Mỗi dòng: thứ hạng, họ tên, trường, tỉnh, môn, số bài. Bấm tên mở trang tác giả.
-- **Bộ lọc:** tháng này; năm học này (01/8–31/7); toàn thời gian; theo môn, cấp học, tỉnh thành.
+- **Bộ lọc:** toàn thời gian; tháng này (An Yênnn bỏ mốc "năm học này" 28/12/2026); theo môn, cấp học, tỉnh thành.
 - **Kết quả:** cập nhật ngay khi một bài được duyệt xuất bản.
 
 **CD-08 In/PDF**
@@ -592,6 +601,8 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 **CD-09 Chia sẻ đường dẫn**
 - **Ai:** mọi người. Không cần đăng nhập.
 - **Kết quả:** bấm Chia sẻ thì hiện đường dẫn bài để sao chép (chốt 27/12/2026). Đây là cách dùng lại bài **duy nhất** được phép.
+- **Gắn ID** (An Yênnn yêu cầu 29/12/2026): giáo viên đã đăng nhập thì đường dẫn có ID của giáo viên để đếm số người truy cập (TK-12). **[Đề xuất]** Dạng `?gt=<ID>`. Khách thì đường dẫn không có ID, kèm lời mời đăng nhập.
+- **[Đề xuất]** Mở trang xong thì bỏ phần `gt` trên thanh địa chỉ, để người xem chép lại không mang ID của người khác. Đường dẫn chuẩn cho máy tìm kiếm không có `gt`.
 
 **CD-10 Cài như ứng dụng (PWA)**
 - **Ai:** mọi người dùng điện thoại.
@@ -690,6 +701,38 @@ Mỗi chức năng ghi: **Ai** (tác nhân), **Điều kiện** (trước khi l�
 - **Người nhận:** giáo viên tác giả (người đã đồng ý điều khoản). Giáo viên nhận tin không áp dụng điều khoản.
 - **Kết quả:** thông báo trong web và qua email. Tiếp tục dùng là đồng ý. **[Đề xuất]** Ghi thời điểm gửi thông báo cho từng người.
 - Đăng ký mới sau ngày đổi phiên bản thì đồng ý phiên bản mới.
+
+**TK-12 ID tài khoản và hoạt động tham gia** (An Yênnn yêu cầu 29/12/2026)
+- **Ai:** mọi tài khoản giáo viên, cả nhận tin và tác giả.
+- **Cấp ID:** tự động khi đăng ký xong (TK-01, TK-02), hiện ở màn hình đăng ký xong và trang tài khoản. Nâng từ nhận tin lên tác giả (TK-03) thì giữ nguyên ID.
+- **ID ghi nhận năm số:**
+  1. Bài trên Diễn đàn. **[Đề xuất]** Chỉ tính bài đang hiện; bài chờ duyệt, bị từ chối, đã gỡ không tính.
+  2. Bình luận, trả lời ở mục Hỏi đáp của bài viết và ở Diễn đàn, viết khi đã đăng nhập. **[Đề xuất]** Bình luận bị ẩn không tính.
+  3. Bài viết đã chia sẻ.
+  4. Sự kiện Lịch đã chia sẻ.
+  5. Người truy cập từ đường dẫn của người chia sẻ (QT-30), có số riêng cho từng đường dẫn.
+- **[Đề xuất]** Mục "Hoạt động" trong tài khoản: ID, năm số trên và danh sách đường dẫn đã chia sẻ. Giáo viên chỉ thấy số của mình.
+- **[Đề xuất]** Một lần chia sẻ là một lần bấm Sao chép. Chép lại cùng một đường dẫn không tính thêm.
+- **[Đề xuất]** Tài khoản nhân viên BITEX không có ID; đường dẫn của họ không gắn gì thêm.
+- **Giới hạn:** hệ thống biết đường dẫn đã được sao chép, không biết đã gửi đi đâu. Đường dẫn chép từ thanh địa chỉ của trình duyệt không có ID nên không tính. Cùng một người mở trên hai thiết bị được tính hai.
+- **Chưa chốt:** giáo viên nhận tin được báo thế nào (M34).
+
+**TK-13 Đại sứ Lan tỏa** (An Yênnn chốt 29/12/2026: có tính điểm, có xếp hạng, trang chủ vinh danh 5 người dẫn đầu, tên "Đại sứ Lan tỏa"; **cách tính điểm trong bảng dưới đây An Yênnn duyệt 29/12/2026**; các điểm sau bảng là **[Đề xuất]**, chờ duyệt ở M33)
+
+| Hoạt động | Điểm | Giới hạn |
+|---|---|---|
+| Bài Diễn đàn | 10 | Tính khi bài được duyệt; bài bị gỡ thì trừ lại |
+| Bình luận, trả lời | 2 | Tối đa 5 bình luận mỗi ngày; bình luận bị ẩn thì trừ lại |
+| Chia sẻ bài viết hoặc sự kiện Lịch | 3 | Tính ngay khi bấm nút Chia sẻ, không cần có người mở đường dẫn (**An Yênnn chốt 29/12/2026**); không giới hạn số lượt chia sẻ được tính điểm mỗi ngày (**An Yênnn chốt 29/12/2026**); mỗi bài, mỗi sự kiện một lần |
+| Người truy cập từ đường dẫn | 1 | Không giới hạn số người (**An Yênnn chốt 02/01/2027**, bỏ mức tối đa 100 người mỗi tháng); mỗi người một lần cho mỗi đường dẫn theo QT-30 |
+
+- **Lý do chọn mức điểm:** người truy cập là kết quả của việc lan tỏa nên chiếm phần lớn điểm; bài Diễn đàn tốn công nhất nên mỗi bài được nhiều điểm nhất. Giới hạn bình luận để không tăng điểm được bằng cách bình luận dồn. Từ 02/01/2027, việc chống tự mở một đường dẫn nhiều lần chỉ còn dựa vào cách đếm ở QT-30. Admin chỉnh được các mức; đổi mức không tính lại tháng đã qua.
+- **Hai mốc:** Tháng này (tính lại từ ngày 1) và Toàn thời gian (cộng điểm các tháng). Trang chủ mở sẵn Tháng này. Đầu tháng chưa đủ 5 người có điểm thì hiện kết quả tháng trước, ghi rõ tên tháng.
+- **Bằng điểm:** ai có nhiều người truy cập hơn xếp trên; vẫn bằng thì ai đạt trước xếp trên.
+- **Ai có tên:** tài khoản giáo viên Hoạt động, cả tác giả và nhận tin. Không gồm nhân viên BITEX, tài khoản tạm khóa hoặc đã xoá.
+- **Hiện tên công khai:** tác giả hiện sẵn, tắt được trong mục Hoạt động. Giáo viên nhận tin **chỉ hiện khi tự bật**, vì chưa đồng ý công khai họ tên; bảng chỉ hiện họ tên và dòng "Thành viên cộng đồng". Người tắt tên vẫn có điểm, người dưới được đẩy lên.
+- **Không tính bài viết đăng trên tạp chí**, vì đã có bảng xếp hạng tác giả (CD-07).
+- **Vị trí:** trang chủ, sau khu Tác giả đóng góp nhiều nhất; trang Cộng đồng có hai bảng Tác giả và Đại sứ Lan tỏa, kèm cách tính điểm; mục Hoạt động hiện điểm và hạng của mình.
 
 ### 6.3 Studio soạn bài
 
@@ -1051,7 +1094,7 @@ Mọi bài phải qua duyệt mới được xuất bản. BTV duyệt chung m�
 
 **AD-01 Trang tổng quan**
 - **Ai:** Admin; BTV xem một phần.
-- **Nội dung:** việc cần xử lý đứng đầu (số bài chờ duyệt, tài khoản chờ, bình luận bị báo cáo), lượt xem tháng; số thực so với mục tiêu; biểu đồ bài theo tháng, môn, tỉnh; giáo viên hoạt động.
+- **Nội dung:** việc cần xử lý đứng đầu (số bài chờ duyệt, tài khoản chờ, bài Diễn đàn chờ duyệt, bình luận bị báo cáo), lượt xem tháng; số thực so với mục tiêu; biểu đồ bài theo tháng, môn, tỉnh; giáo viên hoạt động.
 - **Theo từng tháng** (chốt 27/12/2026): số tác giả, số người đăng ký, số lượt đọc, cùng trục tháng. BTV chỉ thấy lượt đọc, vì không xem báo cáo Giáo viên (mục 8.3).
 
 **AD-02 Hàng chờ tài khoản**
@@ -1129,6 +1172,11 @@ Mọi bài phải qua duyệt mới được xuất bản. BTV duyệt chung m�
 - **[Đề xuất]** Không xoá được chuyên mục đang có bài, chỉ ẩn (như AD-04).
 - **Kết quả:** mọi thay đổi ghi nhật ký.
 
+**AD-15 Hoạt động tài khoản** (An Yênnn yêu cầu ghi nhận 29/12/2026; màn hình là **[Đề xuất]**)
+- **Ai:** Admin. BTV không xem, như báo cáo Giáo viên (8.3).
+- **Nội dung:** mỗi dòng một tài khoản giáo viên với ID, họ tên, nhóm năm số ở TK-12 và điểm ở TK-13; tìm theo ID hoặc họ tên, lọc theo nhóm, bấm tên cột để xếp.
+- **Kết quả:** xem và xuất Excel, font Arial. Không hiện công khai.
+
 ---
 
 ### 6.9 Lịch
@@ -1154,6 +1202,7 @@ Thêm ngày 28/12/2026. Ý định ở `docs/intent.md` mục 7.10.
 
 **LC-03 Trang một sự kiện [Đề xuất]**
 - Mỗi sự kiện có đường dẫn riêng và thẻ chia sẻ như CD-09, để gửi qua Facebook, Zalo.
+- Giáo viên đã đăng nhập chia sẻ thì đường dẫn có ID như CD-09 (An Yênnn yêu cầu 29/12/2026).
 
 **LC-04 Thông báo sự kiện**
 - **Sự kiện mới:** mọi tài khoản giáo viên (nhận tin và tác giả) đang Hoạt động nhận thông báo **trong tài khoản**. **Không gửi email**, kể cả trong email tuần (chốt 28/12/2026).
@@ -1168,9 +1217,9 @@ Thêm ngày 28/12/2026. Ý định ở `docs/intent.md` mục 7.11. Tên "Diễn
 
 **DD-01 Xem Diễn đàn**
 - **Ai:** mọi người. Khách, kể cả học sinh, chỉ đọc.
-- **Nội dung:** danh sách bài đang Hiển thị theo chuyên mục; trang bài gồm bài, bình luận và câu trả lời hay nhất.
-  - **[Đề xuất]** Danh sách xếp bài mới nhất trước; câu trả lời hay nhất hiện ngay dưới bài.
-  - **[Đề xuất]** Lọc "Chưa có câu trả lời hay nhất".
+- **Nội dung:** danh sách bài đang Hiển thị theo chuyên mục; trang bài gồm bài và bình luận. Mỗi bài hiện **số lượng bình luận** (An Yênnn yêu cầu 29/12/2026).
+  - **[Đề xuất]** Danh sách xếp bài mới nhất trước. Số bình luận gồm cả câu trả lời, không tính bình luận đang ẩn; hiện ở danh sách, ở "Bài của tôi" và cạnh tên người đăng trên trang bài, bấm vào thì tới phần bình luận. Bình luận xếp theo thứ tự gửi.
+  - Chuyên mục là bộ lọc phía trên danh sách, không liệt kê thành cột (An Yênnn yêu cầu 28/12/2026). **[Đề xuất]** Một nút mở bảng chọn hai nhóm Theo môn, Chung kèm số bài; nút "Bỏ lọc" chỉ hiện khi đang lọc.
 - **Khách** không thấy ô đăng bài, ô bình luận; thấy nút **"Đăng ký nhận tin"** (mở trang đăng ký giáo viên nhận tin, TK-01) và nút Đăng nhập (chốt 28/12/2026).
 
 **DD-02 Đăng bài**
@@ -1209,10 +1258,7 @@ Thêm ngày 28/12/2026. Ý định ở `docs/intent.md` mục 7.11. Tên "Diễn
 - **Người đăng bài ẩn tạm** được bình luận trên bài của mình, như TT-03. Bình luận chuyển lên hàng chờ bình luận của BTV.
 - **[Đề xuất]** Bình luận chỉ có chữ, như bình luận bài tạp chí.
 
-**DD-07 Câu trả lời hay nhất**
-- **Ai:** người đăng bài (QT-28).
-- Đánh dấu **một** bình luận là câu trả lời hay nhất. **[Đề xuất]** Đổi hoặc bỏ đánh dấu được; chỉ chọn bình luận gốc, không chọn câu trả lời của bình luận.
-- **[Đề xuất]** Bình luận bị ẩn hoặc xoá thì mất đánh dấu.
+**DD-07 Câu trả lời hay nhất: đã bỏ** theo yêu cầu của An Yênnn ngày 29/12/2026. Mã DD-07 để trống, không dùng lại.
 
 **DD-08 Tài khoản bị khoá hoặc xoá**
 - Bài và bình luận đã hiện trên Diễn đàn được giữ.
@@ -1304,7 +1350,8 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Người đọc | Lượt xem, bài đọc nhiều, thời gian đọc, lượt thích, lượt lưu, lượt "Bấm thử" |
 | Bình luận | Số bình luận, số bị báo cáo, số bị ẩn theo mã quy tắc, thiết bị bị chặn |
 | Khối CASIO | **[Đề xuất]** Phím 880 chưa có trong `KEYMAP` (CA-08) |
-| Lịch và Diễn đàn | Số sự kiện; số bài, số bình luận Diễn đàn (chốt 28/12/2026). **[Đề xuất]** Chia theo tháng, loại sự kiện, chuyên mục; tỉ lệ bài Diễn đàn có kết quả trong 1 ngày làm việc; số bài có câu trả lời hay nhất |
+| Lịch và Diễn đàn | Số sự kiện; số bài, số bình luận Diễn đàn (chốt 28/12/2026). **Số bài Diễn đàn theo tháng**, trình bày như số bài xuất bản theo tháng; **Lịch theo hoạt động**: Thi, Tập huấn, Sự kiện (An Yênnn yêu cầu 29/12/2026). **[Đề xuất]** Bài Diễn đàn tính vào tháng bài hiện công khai lần đầu, chia theo 6 môn và một nhóm chuyên mục chung, bài về sau bị gỡ không trừ (như báo cáo bài xuất bản); mỗi loại hoạt động chia đã diễn ra, sắp tới, đã huỷ; bài theo chuyên mục; tỉ lệ bài Diễn đàn có kết quả trong 1 ngày làm việc |
+| Hoạt động tài khoản | Theo từng ID: bài Diễn đàn, bình luận, bài viết đã chia sẻ, sự kiện đã chia sẻ, người truy cập từ đường dẫn và điểm Đại sứ (An Yênnn yêu cầu 29/12/2026). Không tính vào năm chỉ số thành công **[Đề xuất]** |
 
 ### 8.3 Phần Biên tập viên được xem (chốt 22/12/2026)
 
@@ -1314,6 +1361,7 @@ Không có: SMS, Zalo, thông báo đẩy. Khách bình luận không nhận ema
 | Báo cáo Mục tiêu giai đoạn đầu | Xem |
 | Báo cáo Giáo viên (số theo tỉnh, theo trường, tác giả tích cực, đăng ký mới) | Không |
 | Báo cáo Lịch và Diễn đàn | **[Đề xuất]** Xem, xuất Excel |
+| Báo cáo Hoạt động tài khoản | **[Đề xuất]** Không, như báo cáo Giáo viên |
 | Lịch sử phiên bản của bài | Xem |
 | Nhật ký của bài và bình luận | Xem |
 | Nhật ký quản trị (tài khoản, vai trò, danh mục, cài đặt) | Không |
@@ -1380,18 +1428,18 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 
 | Hạng mục | Giá trị |
 |---|---|
-| Font tiêu đề | **Bricolage Grotesque** 700–800. Tên bài: 56px trên máy tính, 34px trên điện thoại, giãn dòng 1,08; tiêu đề phần trong bài 31px |
-| Font thân bài | **Be Vietnam Pro** 400, 17px, giãn dòng 1,85, cột 640px |
-| Font giao diện, nhãn | **Be Vietnam Pro**; nhãn chuyên mục 12px, đậm 700, chữ thường, có chấm tròn màu môn đứng trước |
+| Font tiêu đề | **Noto Serif Display** 700 (An Yênnn chốt lại 29/12/2026, thay Bricolage Grotesque). Tên bài: 56px trên máy tính, 34px trên điện thoại, giãn dòng 1,08; tiêu đề phần trong bài 31px |
+| Font thân bài | **Merriweather** 400, 17px, giãn dòng 1,85, cột 640px (An Yênnn chốt lại 29/12/2026) |
+| Font giao diện, nhãn | **Plus Jakarta Sans** (An Yênnn chốt lại 29/12/2026); nhãn chuyên mục 12px, đậm 700, chữ thường, có chấm tròn màu môn đứng trước. **[Đề xuất]** Con số thống kê cũng dùng font này vì Noto Serif Display quá mảnh ở cỡ nhỏ |
 | Căn cứ font | Chốt cùng giao diện 27/12/2026, thay Noto Serif Display, Merriweather, Plus Jakarta Sans. Cả hai font có giấy phép OFL-1.1 và bộ chữ tiếng Việt (kiểm tra gói Fontsource 27/12/2026) |
 | Tệp xuất docx, xlsx, pptx | Arial |
-| Bộ màu | "Titan đồng" (An Yênnn chốt 26/12/2026, thay "Đỏ son tạp chí") |
-| Màu nhấn | Đồng `#99532A`; nền nhấn nhạt `#F6E9DF`. Chế độ tối làm sau, **[Đề xuất]** `#ECBF9D` |
-| Nền | Trắng `#FFFFFF`, xám titan ấm `#EFEEEB`; mảng đậm nâu sâu `#4A3226` |
-| Màu chữ | `#2E2C2A` |
+| Bộ màu | "Xanh navy" (An Yênnn cung cấp mã màu và chọn 29/12/2026, thay "Titan đồng" chọn 26/12/2026) |
+| Màu nhấn | Xanh `#174A8B` cho nút, đường dẫn, số liệu cần chú ý; vàng `#D6AD60` cho mảng, đường nét và chữ trên nền navy, không dùng cho chữ trên nền sáng (1,96:1). **[Đề xuất]** Nền nhấn nhạt `#F8EFDD`; chế độ tối làm sau, nhấn `#D6AD60` |
+| Nền | `#F5F7FA` cho mọi trang; bề mặt `#FFFFFF` cho thanh đầu trang, ô nhập, hộp thoại; mảng đậm navy `#102A50`; mảng phụ `#E9EEF5` **[Đề xuất]** |
+| Màu chữ | `#263445`; chữ phụ `#526178` **[Đề xuất]** |
 | Logo | Đỏ `#EE2E24`, xanh `#0068B3`; đỏ logo không dùng cho chữ cỡ thường |
 | Màu môn (chốt 27/12/2026) | Toán `#264B85`, Vật lý `#715AAF`, Hóa học `#AE4677`, Sinh học `#4D6715`, KHTN `#007781`, Khác `#544C44`. Chỉ dùng cho nhãn môn, khung ảnh trong kho, biểu đồ. Đều đạt AA cho chữ trên nền trắng (thấp nhất 5,31:1) và nền titan (thấp nhất 4,58:1). Luôn kèm tên môn bằng chữ, không phân biệt môn chỉ bằng màu: Sinh học và KHTN khá gần nhau trên biểu đồ |
-| Chuyển động | Chạy một lần rồi dừng; tắt khi thiết bị yêu cầu giảm chuyển động |
+| Chuyển động | Chạy một lần rồi dừng; tắt khi thiết bị yêu cầu giảm chuyển động. An Yênnn yêu cầu 29/12/2026: có ở tất cả các trang, sinh động nhưng khoa học, chuyên nghiệp. **[Đề xuất]** Năm quy tắc: (1) đối tượng vào theo thứ tự đọc; (2) thứ đang có thì trượt tới chỗ mới; (3) bấm là thấy phản hồi; (4) số và thanh chạy tới đúng giá trị; (5) chữ trong thân bài đứng yên để đọc |
 
 - **[Đề xuất]** Khai báo mọi màu thành biến, kể cả bộ màu tối.
 - **[Đề xuất]** Công thức hiển thị kèm MathML để trình đọc màn hình đọc được.
@@ -1406,12 +1454,33 @@ Giới hạn ký tự tiêu đề (120) và sa-pô (300), dung lượng video (2
 
 ### 10.8 Giao diện đã chốt (27/12/2026)
 
-An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang chủ, danh sách bài, trang bài, Studio, hàng chờ duyệt, Tổng quan, đăng ký, đăng nhập, trang tác giả, Cộng đồng, thông báo, bài đã lưu, tài khoản. Bốn bản màu còn lại chỉ để so sánh.
+An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang chủ, danh sách bài, trang bài, Studio, hàng chờ duyệt, Tổng quan, đăng ký, đăng nhập, trang tác giả, Cộng đồng, thông báo, bài đã lưu, tài khoản. Ngày 29/12/2026 đổi bộ màu sang "Xanh navy", bố cục giữ nguyên. Năm bản màu còn lại chỉ để so sánh.
 
 - **Chốt giao diện không gồm** các quy tắc mockup chưa thể hiện được hoặc mới là đề xuất về nghiệp vụ, bảo mật. Các điểm này vẫn là **[Đề xuất]**: mật khẩu tối thiểu 8 ký tự; giới hạn 5 lần sai trong 15 phút và đường dẫn hết hạn sau 30 phút (TK-04, TK-06); bằng số bài thì ai đạt trước xếp trên (CD-07); tạm khóa nút quyết định khi bài đang có người khác xem (DB-02).
 - **Chưa có trong mockup**, cần thiết kế thêm theo cùng phong cách: kết quả tìm kiếm, Giới thiệu, lưu trữ theo tháng, hướng dẫn cài trên điện thoại, hàng chờ tài khoản, hàng chờ bình luận, các trang quản trị khác, khung ảnh, hình minh họa, video trong Studio.
-- **Hai máy giả lập mới** (An Yênnn yêu cầu 28/12/2026): bản Titan đồng dùng hình máy, tên phím và ảnh màn hình lấy từ hai kho `580vnx`, `880btgplus`, có cả fx-880BTG PLUS trong Studio, trang bài, Bấm thử và bài nổi bật. Đây là ảnh chụp sẵn theo một chuỗi mẫu cho mỗi máy, không phải giả lập đang chạy. **[Đề xuất]** Trong Studio, mỗi máy giữ chuỗi phím và màn hình riêng, đánh số bước riêng.
-- Tên, số liệu, chân dung trong mockup là ví dụ.
+- **Hai máy giả lập mới** (An Yênnn yêu cầu 28/12/2026): bản Xanh navy và Titan đồng dùng hình máy, tên phím và ảnh màn hình lấy từ hai kho `580vnx`, `880btgplus`, có cả fx-880BTG PLUS trong Studio, trang bài, Bấm thử và bài nổi bật. Đây là ảnh chụp sẵn theo một chuỗi mẫu cho mỗi máy, không phải giả lập đang chạy. **[Đề xuất]** Trong Studio, mỗi máy giữ chuỗi phím và màn hình riêng, đánh số bước riêng.
+- **ID tài khoản và Hoạt động** (An Yênnn yêu cầu 29/12/2026, cách trình bày là **[Đề xuất]**): ID ở màn hình đăng ký xong, mục Hoạt động trong tài khoản, dòng giải thích ở khung Chia sẻ của bài viết và sự kiện, trang Hoạt động tài khoản cho Admin.
+- **Nền và hình khối** (An Yênnn yêu cầu 29/12/2026: bớt nền trắng, bớt ô chữ nhật và ô vuông; cách làm là **[Đề xuất]**): hình tròn cho ngày, số đếm, môn; mép cong cho dải lớn, riêng chân trang giữ hình chữ nhật (An Yênnn yêu cầu 29/12/2026); hình lá cho ảnh bìa và khối nhấn; viên tròn dài cho nút, ô nhập; danh sách và thống kê không có ô nền.
+- **Bộ màu "Xanh navy"** (An Yênnn chọn 29/12/2026 làm bản chính, thay Titan đồng): mở mặc định. Bố cục, font, chuyển động như Titan đồng. Các tông phụ và cách phân màu là **[Đề xuất]**. Sáu màu môn giữ nguyên: `#264B85` của Toán gần màu chính, nhưng các màu cam, nâu thử thay đều khó phân biệt với Sinh học khi bị mù màu.
+- **Phông nền:** trơn. An Yênnn đã chọn rồi bỏ phông "Ánh đồng" trong ngày 29/12/2026.
+- **Tiêu đề các phần ở trang chủ** (An Yênnn yêu cầu 29/12/2026): dùng font của thanh menu (Plus Jakarta Sans), viết in hoa, từng chữ cái hiện ra khi cuộn tới, chạy một lần. In hoa bằng cách hiển thị, nội dung lưu vẫn là chữ thường để trình đọc màn hình đọc đúng. Màu và nhịp của hiệu ứng là **[Đề xuất]**.
+- **Bảy thay đổi giao diện, chuyển động** (**[Chốt]** An Yênnn chọn và duyệt 30/12/2026, sau khi xem kho mẫu codexrui.com và bản làm trên mockup; mã ở `nk.js`, `nk.css`, viết riêng vì giấy phép của kho đó không cho chia sẻ mã):
+  1. Tổng quan (Admin): số tác giả, người đăng ký, lượt đọc theo tháng dùng chung một biểu đồ lớn. Ba ô giữ tổng của từng số liệu; bấm ô nào thì đường uốn sang số liệu đó, trục đổi theo và luôn bắt đầu từ 0. Biên tập viên chỉ xem lượt đọc nên giữ một biểu đồ.
+  2. Ô số liệu ở Tổng quan và ô trạng thái ở Bài của tôi: màu loang ra từ điểm bấm.
+  3. Thanh menu: mục đang trỏ lớn nhẹ, vệt vàng chạy theo; cuộn xuống thì thanh thấp lại, nội dung không nhảy.
+  4. Chuỗi bài ở trang chủ: các thẻ xếp lớp, đổi bằng nút Bài trước, Bài tiếp hoặc vuốt; chỉ thẻ trên cùng mở được. Ảnh trên thẻ là ảnh bìa tĩnh của bài.
+  5. Nút tải ảnh (ảnh tác giả, ảnh bài Diễn đàn, ảnh trong Studio): đầy dần theo tiến độ, xong thì thu thành "Đã tải lên". Đang tải thì chưa lưu hay gửi được ở hồ sơ và bài Diễn đàn.
+  6. Biểu tượng Thích, Lưu bài và chuông chuyển động một lần; chuông lắc khi trỏ vào hoặc khi có thông báo mới.
+  7. Trang sự kiện: thẻ đeo dây ghi loại, ngày, giờ, nơi tổ chức. Đây là hình trang trí, không phải thẻ đăng ký; sự kiện đã qua hoặc đã huỷ thì thẻ đứng yên.
+- **Chuyển động đồng nhất** (An Yênnn yêu cầu 29/12/2026): đổi mục, bộ lọc, mốc thời gian hay vai đều dùng một kiểu, nội dung mới đi lên lần lượt, không phụ thuộc vai hay dữ liệu. Dòng chỉ trượt khi chính nó đổi chỗ (duyệt xong, sắp lại thứ tự, bình luận mới). Ngoại lệ duy nhất chạy lặp lại: sáu hình môn ở trang đăng nhập chuyển động liên tục, không có nút dừng (An Yênnn yêu cầu 29/12/2026).
+- **Đại sứ Lan tỏa** (An Yênnn yêu cầu 29/12/2026, cách trình bày là **[Đề xuất]**): khu vinh danh 5 người ở trang chủ, bảng xếp hạng và cách tính điểm ở trang Cộng đồng, điểm và công tắc hiện tên ở mục Hoạt động.
+- **Lịch và Diễn đàn** (T1.13, thêm 28/12/2026 ở bản Titan đồng): **chưa được duyệt, chờ An Yênnn (T1.14)**. Quy tắc ở mục 6.9, 6.10 giữ nguyên trạng thái chốt hay đề xuất; cách trình bày dưới đây là **[Đề xuất]**.
+  - Màn hình: trang Lịch, trang một sự kiện, Diễn đàn (danh sách, trang bài, khung đăng và sửa bài, Bài của tôi), hàng chờ bài Diễn đàn, quản lý Lịch, chuyên mục Diễn đàn; thẻ và số liệu trên Tổng quan; thông báo TB-12 đến TB-15.
+  - Lịch và Diễn đàn đứng sau mục Lớp trên thanh đầu trang. Màn hình từ 1180px trở xuống: hai nút đứng đầu khung "Chủ đề".
+  - Sự kiện gần nhất nằm ở mảng lớn đầu trang Lịch, không lặp lại trong danh sách "Sắp tới". Có ô lịch tháng, bấm một ngày thì tới sự kiện của ngày đó. Sự kiện đổi giờ ghi cả giờ cũ.
+  - Hàng chờ bài tạp chí và hàng chờ bài Diễn đàn đổi qua lại bằng hai nút trên thanh đầu trang.
+  - Chuyển động (thêm 28/12/2026 theo góp ý của An Yênnn): các đối tượng lần lượt vào khi cuộn tới; ô ngày của sự kiện gần nhất bóc từng tờ lịch tới đúng ngày; tên và ô ngày bay từ danh sách sang trang riêng. Mỗi hiệu ứng chạy một lần rồi dừng, tắt khi thiết bị yêu cầu giảm chuyển động.
+- Tên, số liệu, chân dung, sự kiện trong mockup là ví dụ.
 
 ---
 
@@ -1443,6 +1512,11 @@ An Yênnn chốt giao diện bản "Titan đồng" của `docs/mockup/`: trang c
 | M27 | Hai máy giả lập đặt ở địa chỉ nào, và BITEX xác nhận quyền dùng mã nền thuộc `bitexedu`? Câu cũ (ngày người giữ mã đưa lệnh mới lên) hết hiệu lực từ 28/12/2026, khi An Yênnn chốt dùng hai kho giả lập riêng của An Yênnn | CA-01, CA-05, CA-07 |
 | Câu 9 (intent) | **Đã chốt** 28/12/2026: thêm Lịch và Diễn đàn; thêm 2 người lập trình từ 04/01/2027; ra mắt cuối tháng 5/2027 | 1.2, 6.9, 6.10 |
 | M30 | Email tóm tắt buổi sáng của BTV, Admin có kể số bài Diễn đàn chờ duyệt không? **Đã chốt** 28/12/2026: có. "Chỉ thông báo trong tài khoản" nói về người đăng bài | TB-06, TB-15 |
+| M31 | Giáo viên nhận tin đăng bài, bình luận trên Diễn đàn thì hiện tên nào: họ tên tài khoản hay tên hiển thị sửa được như bình luận bài tạp chí (M22)? Các quyết định 28/12/2026 chưa nói; giáo viên nhận tin chưa đồng ý công khai họ tên. **[Đề xuất]** Như M22: điền sẵn họ tên, sửa được, nhãn do hệ thống gắn. Mockup đang hiện họ tên tài khoản | DD-02, DD-06 |
+| M32 | Điều khoản có áp dụng khi giáo viên nhận tin đăng bài Diễn đàn không? Bản nháp điều khoản chỉ áp dụng cho người đăng ký viết bài và chưa nhắc tới Diễn đàn (nội dung và ảnh đăng lên, gỡ bài, giữ bài khi xoá tài khoản). **[Đề xuất]** Hiện nội quy Q1–Q5 và một câu đồng ý ngay ở khung đăng bài lần đầu, không bắt đồng ý điều khoản tác giả | DD-02, DD-08, Điều khoản |
+| M33 | Số liệu hoạt động theo ID có dùng để tính điểm, xếp hạng không? **Đã chốt** 29/12/2026: có, tên "Đại sứ Lan tỏa", trang chủ vinh danh 5 người; không giới hạn số lượt chia sẻ được tính điểm mỗi ngày. Mức điểm 10, 2, 3, 1 và các giới hạn (5 bình luận mỗi ngày, mỗi bài hay sự kiện tính một lần) đã duyệt 29/12/2026; ngày 02/01/2027 An Yênnn bỏ giới hạn 100 người truy cập mỗi tháng cho một đường dẫn. **Còn chờ duyệt:** quy tắc hiện tên, không tính bài đăng trên tạp chí (TK-13); có quà hoặc giấy chứng nhận không | TK-12, TK-13, AD-15 |
+| M34 | Báo cho giáo viên biết việc ghi nhận hoạt động theo ID bằng cách nào? Giáo viên nhận tin không đồng ý điều khoản, và bản nháp điều khoản chưa nhắc tới ID. **[Đề xuất]** Một câu ở màn hình đăng ký xong và mục Hoạt động (mockup đã có), thêm vào điều khoản cho tác giả một khoản về ID và một ý ở Điều 4 (bảng Đại sứ Lan tỏa hiện họ tên, ảnh, trường, tỉnh, điểm). Trả lời cùng M32 | TK-12, Điều khoản |
+| M35 | Chọn phông nền nào? **Đã chốt** 29/12/2026: nền trơn, bỏ phông "Ánh đồng"; từ khi chọn Xanh navy nền là `#F5F7FA`. | |
 
 ### 12.2 Câu hỏi mới phát hiện khi viết đặc tả
 
@@ -1662,6 +1736,15 @@ Mỗi dòng là một tình huống phải đạt trước khi ra mắt. Mã tro
 42. Giáo viên nhận tin đăng bài Diễn đàn: bài không hiện công khai cho tới khi BTV duyệt. BTV từ chối mà không nhập lý do: không lưu được (DD-02, DD-04).
 43. Sửa bài Diễn đàn đã duyệt: người đọc thấy bản cũ cho tới khi bản sửa được duyệt (DD-03, DD-05).
 44. Bài Diễn đàn gửi chiều thứ Sáu: chưa quá hạn vào thứ Bảy, Chủ nhật; quá hạn khi hết thứ Hai (DD-04, QT-16).
-45. Người đăng đánh dấu một bình luận là câu trả lời hay nhất: chỉ một bình luận có dấu. Người khác không đánh dấu được, kể cả khi gọi thẳng API (DD-07, QT-28).
+45. Thêm một bình luận và một câu trả lời trên bài Diễn đàn: số bình luận tăng 2 ở danh sách và ở trang bài. Người đăng ẩn tạm một bình luận: số giảm theo; người khác không ẩn được, kể cả khi gọi thẳng API (DD-01, DD-06, QT-28).
 46. Xoá tài khoản có bài Diễn đàn đã hiện: bài còn, tên người đăng kèm dòng "Thành viên không còn hoạt động" (DD-08, 4.8).
 47. Thêm bài và bình luận trên Diễn đàn, tạo sự kiện: năm chỉ số thành công không đổi (8.1).
+
+**ID tài khoản và hoạt động (thêm 29/12/2026)**
+48. Đăng ký hai tài khoản: mỗi tài khoản có một ID khác nhau, hiện ngay khi đăng ký xong. Nâng tài khoản nhận tin lên tác giả: ID không đổi (TK-12).
+49. Đã đăng nhập, bấm Chia sẻ ở bài viết và ở sự kiện: đường dẫn có ID. Khách bấm Chia sẻ: đường dẫn không có ID (CD-09, LC-03).
+50. Một thiết bị mở đường dẫn có ID ba lần: tính một người. Người chia sẻ tự mở, nhân viên BITEX mở: không tính. Đường dẫn có ID sai hoặc của tài khoản đã xoá: trang vẫn mở bình thường (QT-30).
+51. Đăng một bình luận khi đã đăng nhập: số bình luận tăng 1. Bài Diễn đàn chỉ được tính sau khi duyệt. Giáo viên không xem được số của người khác, BTV không xem được báo cáo này, kể cả khi gọi thẳng API (TK-12, AD-15).
+52. Tính điểm theo TK-13: bấm Chia sẻ một bài được cộng 3 điểm ngay dù chưa ai mở đường dẫn, bấm lại cùng bài không cộng thêm; chia sẻ sáu bài khác nhau trong một ngày được đủ 18 điểm; bình luận thứ sáu trong ngày không có điểm; một đường dẫn có 126 người truy cập trong tháng được đủ 126 điểm.
+53. Trang chủ hiện đúng 5 người có điểm tháng cao nhất. Người thứ hai tắt hiện tên: người thứ ba lên hạng 2, người thứ sáu vào bảng.
+54. Giáo viên nhận tin chưa bật hiện tên: không có trong HTML và JSON công khai dù đủ điểm. Tài khoản bị tạm khóa: rời bảng.

@@ -115,7 +115,7 @@ Phần dưới đây là đánh giá ban đầu ngày 16/12/2026, giữ lại l�
 | Đổi trạng thái bài kèm ghi nhật ký, gửi thông báo | Một giao dịch cơ sở dữ liệu | Phải xử lý lệch giữa các dịch vụ |
 | Mở rộng sau này | Mô-đun đã tách ranh giới, có thể tách ra khi cần | Sẵn |
 
-Bộ công nghệ mới vẫn giữ được cách này: **một chương trình Go** chia mô-đun theo 9 phân hệ, chạy ở hai chế độ (API và việc nền) từ cùng một mã nguồn.
+Bộ công nghệ mới vẫn giữ được cách này: **một chương trình Go** chia mô-đun theo 11 phân hệ (thêm Lịch, Diễn đàn ngày 28/12/2026), chạy ở hai chế độ (API và việc nền) từ cùng một mã nguồn.
 
 ### 3.3 Đánh giá từng thành phần
 
@@ -206,7 +206,7 @@ Cloudflare (chặn tấn công, đệm trang công khai)
 Nginx (cổng duy nhất)
   ├─ /            → Next.js: Cổng đọc (dựng sẵn HTML)
   ├─ /studio, /admin → React: Studio, Biên tập, Admin
-  ├─ /api, /e     → Go + Gin: API, đường dẫn trong email; chia mô-đun theo 9 phân hệ
+  ├─ /api, /e     → Go + Gin: API, đường dẫn trong email; chia mô-đun theo 11 phân hệ
   └─ /tep         → Lưu trữ tệp (SeaweedFS, chuẩn S3)
                          │
    Go (chế độ việc nền, Asynq) ◄── Valkey ◄── bảng outbox
@@ -301,6 +301,9 @@ Tên bảng, tên cột là **[Đề xuất]**. Trường nào do nghiệp vụ 
 | | `device_blocks` | Thiết bị hoặc IP bị chặn, thời hạn |
 | | `article_likes`, `saved_articles` | Thích theo thiết bị; lưu bài cho tài khoản |
 | Số liệu | `article_views`, `reader_events` | Lượt đọc theo thiết bị và ngày, lượt "Bấm thử", thời gian đọc |
+| | `share_links` **[Đề xuất]** 29/12/2026 | Tài khoản, loại, bài hoặc sự kiện, lúc chia sẻ lần đầu; duy nhất theo (tài khoản, bài hoặc sự kiện). Cột `public_id` (duy nhất) thêm vào `users` |
+| | `share_visits` **[Đề xuất]** 29/12/2026 | Người truy cập từ đường dẫn: duy nhất theo (`share_link_id`, mã thiết bị), bỏ qua người chia sẻ và nhân viên |
+| | `ambassador_scores` **[Đề xuất]** 29/12/2026 | Điểm theo (tài khoản, tháng): bốn thành phần và tổng. Việc nền tính lại tháng hiện tại mỗi giờ từ dữ liệu gốc, nên bài bị gỡ, bình luận bị ẩn tự trừ điểm; tháng đã qua thì khóa. Trang chủ đọc bảng này, không tính lúc mở trang |
 | Thông báo | `notifications`, `outbox` | Thông báo trong web; hộp thư đi của mọi việc nền (mục 3.4b) |
 | | `email_messages` | Mỗi email đã xếp gửi: người nhận, mẫu thư, trạng thái, số lần thử, lỗi trả về |
 | | `digest_runs`, `digest_deliveries`, `digest_clicks` | Email tuần: mỗi đợt gửi (mốc "bài mới" từ lần gửi trước), mỗi người nhận trong đợt, mỗi lượt bấm vào bài (mục 5.4) |
@@ -633,7 +636,7 @@ Như vậy người gõ "vat li" chỉ tìm được bài qua phần gợi ý g�
 
 ### 9.1 Định nghĩa đã duyệt [Chốt] và cách tính [Đề xuất]
 
-Định nghĩa và mức mục tiêu ở đặc tả mục 8.1. Mức mục tiêu tính cho tháng 7–12/2027 **[Chốt]**; tháng 5–6/2027 (sau ra mắt cuối tháng 4) chỉ ghi số thực.
+Định nghĩa và mức mục tiêu ở đặc tả mục 8.1. Mức mục tiêu tính cho tháng 7–12/2027 **[Chốt]**; tháng 6/2027 (sau ra mắt cuối tháng 5) chỉ ghi số thực.
 
 | Chỉ số | Định nghĩa đã duyệt | Cách máy chủ tính |
 |---|---|---|
@@ -655,19 +658,21 @@ Như vậy người gõ "vat li" chỉ tìm được bài qua phần gợi ý g�
 - **Không tính tác giả và nhân viên:** máy chủ bỏ qua lượt đọc khi người xem đang đăng nhập là tác giả bài, Biên tập viên hoặc Admin.
   - **Giới hạn cần biết:** nhân viên BITEX đọc bài khi **chưa đăng nhập** thì máy chủ không phân biệt được. Có thể giảm sai số bằng cách khi nhân viên đăng nhập trên một thiết bị, đánh dấu mã thiết bị đó là "nội bộ" và bỏ qua cả về sau.
 - Cùng tín hiệu đó ghi thêm thời gian đọc (gửi lúc rời trang) và lượt bấm "Bấm thử", phục vụ nhóm chỉ số Người đọc ở mục 12.
+- **Người truy cập từ đường dẫn chia sẻ [Đề xuất]** (đặc tả TK-12, QT-30): trang đọc `gt` trên địa chỉ rồi gửi kèm tín hiệu này; trang sự kiện Lịch gửi tín hiệu riêng. Máy chủ kiểm tra ID có thật trước khi ghi. Cloudflare và Nginx **bỏ `gt` khỏi khóa đệm**, nếu không mỗi người chia sẻ sẽ tạo một bản đệm riêng cho cùng một trang.
 
 ### 9.3 Trang Cộng đồng tác giả
 
-**Ba con số** **[Chốt]** 21–22/12/2026 (CD-07):
+**Bốn con số** (CD-07; ba số đầu **[Chốt]** 21–22/12/2026, số bài Diễn đàn An Yênnn yêu cầu 02/01/2027):
 - Số tác giả: `author_status` Đã duyệt, `account_status` Hoạt động, vai trò Giáo viên.
-- Số bài đã đăng: bài Đã xuất bản (không gồm Đã gỡ), kể cả bài của tác giả tạm khóa, đã xoá và bài của nhân viên.
+- Số bài viết tạp chí: bài Đã xuất bản (không gồm Đã gỡ), kể cả bài của tác giả tạm khóa, đã xoá và bài của nhân viên.
 - Số giáo viên đã đăng ký: nhận tin và tác giả, không tính nhân viên, chỉ tính tài khoản chưa xoá (Hoạt động, Tạm khóa) **[Chốt]** 23/12/2026.
+- Số bài trao đổi Diễn đàn: bài đang hiện, không gồm chờ duyệt, từ chối, đã gỡ **[Đề xuất]**.
 
 Bảng xếp hạng chỉ có tác giả, vài chục người, nên tính trực tiếp bằng truy vấn và lưu đệm ngắn, xoá đệm khi có bài được duyệt hoặc gỡ. Con số tổng giáo viên đăng ký (tới 15.000 dòng) đếm bằng một truy vấn `count` có chỉ mục, vẫn nhanh. Cách này đáp ứng "cập nhật ngay khi một bài được duyệt xuất bản" **[Chốt]**.
 
 Xếp hạng khi bằng số bài: "ai đạt số đó sớm hơn đứng trước" (còn ở mức **đề xuất** trong tài liệu gốc). Máy chủ tính được bằng thời điểm xuất bản của bài thứ N của mỗi người.
 
-Bộ lọc "năm học này" tính từ 01/8 đến 31/7 **[Chốt]** 16/12/2026, theo giờ Việt Nam. Bộ lọc cấp học dùng cấp học tính từ khối dạy (mục 5.1). Bảng xếp hạng chỉ gồm giáo viên tác giả đang hoạt động; tạm khóa, đã xoá, BTV, Admin không có mặt **[Chốt]** 22/12/2026.
+Bộ lọc thời gian có hai mốc: toàn thời gian và tháng này, theo giờ Việt Nam **[Chốt]** 28/12/2026 (bỏ mốc "năm học này" đã chốt 16/12/2026). Bộ lọc cấp học dùng cấp học tính từ khối dạy (mục 5.1). Bảng xếp hạng chỉ gồm giáo viên tác giả đang hoạt động; tạm khóa, đã xoá, BTV, Admin không có mặt **[Chốt]** 22/12/2026.
 
 ---
 
@@ -775,7 +780,7 @@ Tôi tách riêng các điểm nguồn chưa nói hoặc nói chưa thống nh�
 | 3 | Giáo viên có được rút bài đang Chờ duyệt về Nháp không? | Được, khi chưa có Biên tập viên mở xem bài |
 | 4 | Biên tập viên, Admin có tự duyệt bài của mình được không? | Được tự duyệt, vẫn ghi nhật ký. (Tôi từng đề xuất "không"; An Yênnn chọn cho phép) |
 | 5 | Bao lâu thì bài tính là quá hạn duyệt? | Chờ quá 3 ngày làm việc (không tính thứ Bảy, Chủ nhật); Admin chỉnh được |
-| 6 | "Năm học này" ở trang Cộng đồng tính từ ngày nào? | 01/8 đến 31/7 |
+| 6 | "Năm học này" ở trang Cộng đồng tính từ ngày nào? | 01/8 đến 31/7. Từ 28/12/2026 không còn mốc này |
 | 7 | Tài khoản Tạm khóa, Từ chối xử lý thế nào? | Tạm khóa: bài đã xuất bản giữ nguyên, giáo viên rời bảng xếp hạng và không tính vào số giáo viên. Từ chối: vẫn soạn nháp được như tài khoản chờ duyệt |
 | 8 | Lý, Hóa, Sinh "mặc định gắn THPT" nghĩa là gì? | **Chỉ** THPT. Bài THCS về các nội dung này chọn môn KHTN |
 | 9 | Biên tập viên, Admin có nhận thông báo việc mới không? | Trong web ngay khi có việc; email tóm tắt việc còn tồn mỗi sáng ngày làm việc |
@@ -799,7 +804,7 @@ Các câu chốt sau ngày 16/12/2026 (giáo viên nhận tin, M9–M26, K1–K9
 
 ## 14. Thứ tự xây dựng
 
-Ra mắt cuối tháng 4/2027 (26–29/4), đủ 9 phân hệ **[Chốt]** 22/12/2026. Đội lập trình 2–3 người toàn thời gian **[Chốt]**. Thứ tự, task, mốc kiểm tra theo `docs/Plan.md` (An Yênnn duyệt 23/12/2026); mục này không giữ thứ tự riêng nữa, để hai nơi không lệch nhau.
+Ra mắt cuối tháng 5/2027 (25–28/5), đủ 11 phân hệ **[Chốt]** 28/12/2026 (trước đó: cuối tháng 4/2027, 9 phân hệ). Đội lập trình 4–5 người, thêm 2 người từ 04/01/2027 **[Chốt]** 28/12/2026. Bản phân tích này viết trước khi có Lịch và Diễn đàn: bảng, API và quyền của hai phân hệ xem ở `ARCHITECTURE.md` và `docs/dac-ta-he-thong.md` mục 6.9, 6.10. Thứ tự, task, mốc kiểm tra theo `docs/Plan.md` (An Yênnn duyệt 23/12/2026); mục này không giữ thứ tự riêng nữa, để hai nơi không lệch nhau.
 
 Các task máy chủ chính, theo kế hoạch:
 
@@ -808,7 +813,7 @@ Các task máy chủ chính, theo kế hoạch:
 | G2 Nền tảng và tài khoản | T2.01 khung mã, T2.03 cơ sở dữ liệu và outbox, T2.04 quy tắc chung (NFC, số điện thoại, giờ Việt Nam, ngày làm việc), T2.05–T2.09 tài khoản, T2.08 việc nền, T2.10 nạp cây chuyên đề và 34 tỉnh, T2.13 xác thực tên miền gửi thư | 3.4, 4.1, 4.4, 5.1, 5.4, 11 |
 | G3 Studio và khối CASIO | T3.01 lược đồ khối, T3.02 bài và phiên bản, T3.03 tệp, T3.11 ràng buộc phân loại | 4.2, 4.3, 7, 10 |
 | G4 Duyệt bài và Cổng đọc | T4.01–T4.05 máy trạng thái bài, T4.06 API đọc công khai, T4.09 Cộng đồng, T4.10 tìm kiếm, T4.11 thông báo | 5.2, 6, 8, 9.3 |
-| G5 Tương tác, thông báo, Admin | T5.03–T5.04 bình luận, T5.05–T5.06 hai loại email tóm tắt, T5.07 lượt đọc, T5.08 xoá tài khoản, T5.11 báo cáo | 5.3, 5.4, 9 |
+| G5 Tương tác, thông báo, Admin | T5.03–T5.04 bình luận, T5.05–T5.06 hai loại email tóm tắt, T5.07 lượt đọc, T5.08 xoá tài khoản, T5.11 báo cáo, T5.14–T5.20 Lịch và Diễn đàn (đặc tả 6.9, 6.10) | 5.3, 5.4, 9 |
 | G6 Nghiệm thu | T6.02 bảo mật, T6.03 thử tải 15.000 tài khoản và email tuần, T6.04 sao lưu và giám sát | 11, 12 |
 
 Ba điểm kế hoạch đổi so với thứ tự cũ của mục này (kế hoạch mục 5.3): bộ bổ sung giả lập làm đầu tiên; hàng chờ tài khoản làm cùng phân hệ Tài khoản; thử nghiệm trình soạn thảo và bản in trước G3.

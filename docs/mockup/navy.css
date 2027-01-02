@@ -1,0 +1,25 @@
+/* Bản "Xanh navy", bản chính từ 29/12/2026 (An Yênnn chọn), mở mặc định. Sáu mã màu do An Yênnn cung cấp: chính #174A8B, đậm #102A50, vàng #D6AD60, nền #F5F7FA, bề mặt #FFFFFF, chữ #263445.
+   Bố cục, font, chuyển động lấy nguyên từ Titan đồng (data-sac=dong), ở đây chỉ đổi màu. Các tông phụ dưới đây do Claude pha từ sáu màu trên.
+   Vàng #D6AD60 trên nền sáng chỉ đạt 1,96:1 nên không dùng cho chữ ở đó; chỉ làm mảng, đường nét, và làm chữ trên nền navy (6,81:1). */
+:root[data-bo=navy]{
+ --nen:#f5f7fa;--sang:#fff;--chu:#263445;--nhan:#174a8b;--nhan-chu:#174a8b;--khoi:#102a50;--nhan-sang:#d6ad60;--vang:#d6ad60;--hv-bot:#d6ad60;
+ --chu-2:#3a4a5e;--phu:#526178;--nhan-dam:#12396c;--nhan-nhat:#f8efdd;--tin:#12396c;--tin-nen:#e4ecf7;
+ --nen-phu:#ecf0f6;--ti:#e9eef5;--ti-dam:#cfd9e6;--vien:#d5dde8;--ray:#d9e1ec;--dam:#102a50;--noi:#102a50;--may-nen:#102a50;--may-vien:#3b5479;--vien-o:#73839a}
+[data-bo=navy]{
+ .dau{background:var(--sang)}.dau.dau{border-bottom:1px solid var(--vien)}.dau::after{background:#102a5073}
+ dialog,dialog .nd,.chonmon,.cm-chan,.cm-ds{background:var(--sang)}
+ :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea),.hai-o details>summary,.khung-soan{border-color:var(--vien-o)}
+ .soan-dd:empty::before{color:var(--phu)}
+ .cm-ds{box-shadow:0 0 0 1px var(--vien),0 24px 50px -12px #102a5040}
+ .chuoi-moi li+li a,.vd-bai{border-top-color:#102a5029}
+ .mon-dn>img{filter:drop-shadow(10px 14px 12px #102a5038)}.mon-dn .may-dn{filter:drop-shadow(16px 22px 18px #102a5055)}
+ .bia-nb{box-shadow:0 26px 50px -18px #102a5059}
+ .sk-gan .nut.chinh,.sk-gan .nut.chinh:hover:not(:disabled){color:var(--khoi)!important}.sk-gan .nut.chinh:hover:not(:disabled){background:#e6c98d}
+ .sk-toi{--s:var(--vang)}.sk-huy{--s:#9aa7b8}
+ .vd-anh .chan-dung{background:var(--ti)}
+ .tua p{color:#dfe6f0}.tua .chay{color:var(--khoi)}.ba .casio .dang i{box-shadow:0 0 0 3px var(--may-nen),0 0 0 5px var(--vang)}
+ .tq-viec .chinh em{color:#7a2a0c}
+ .cong-dong .bxh i,.vd.cong-dong .bxh li:first-child i{--tr:#c49a4c}
+ .casio .nut.chinh{border-color:transparent}.casio .nut.chinh,.casio .nut.chinh:hover:not(:disabled){background:var(--vang);color:var(--khoi)}.casio .nut.chinh:hover:not(:disabled){background:#e6c98d}
+ .tk-bai .tt5{--o:#dde3ec}
+}

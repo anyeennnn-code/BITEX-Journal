@@ -1,0 +1,30 @@
+/* Chuyển động của Lịch và Diễn đàn (28/12/2026), chỉ dùng ở bản Titan đồng. Mã ở cd.js. */
+.ngay-lon{position:relative;perspective:700px}.to-lich{position:absolute;inset:0;display:inherit;align-content:inherit;justify-content:inherit;justify-items:inherit;align-items:inherit;grid-auto-flow:inherit;gap:inherit;padding:inherit;border-radius:inherit;background:inherit;transform-origin:50% 0;box-shadow:0 1px 0 var(--vien);backface-visibility:hidden}.sk-gan .to-lich{background:#fff}.khung-sk .to-lich{background:var(--ti)}
+.o-ngay .co,.ngay-sk{transition:background .2s,transform .3s cubic-bezier(.2,.9,.3,1.35),color .2s}.o-ngay .co.tro{transform:scale(1.16)}.ngay-sk.tro{background:var(--nhan-nhat);transform:translateY(-3px)}
+.dem-bl{transition:transform .3s cubic-bezier(.2,.9,.3,1.35)}.ds-dd>li:hover .dem-bl{transform:translateY(-3px)}
+.cm-ds button i{transition:transform .25s cubic-bezier(.2,.9,.3,1.35)}.cm-ds button:hover i{transform:scale(1.5)}
+@media(prefers-reduced-motion:no-preference){
+ .cd-cho{opacity:0}
+ .cd-vao{animation:cd-len .7s var(--d,0s) cubic-bezier(.16,.9,.25,1) backwards}
+ .cd-trai.cd-vao{animation-name:cd-trai;animation-duration:.55s}
+ .cd-khoi.cd-vao{animation:cd-khoi .9s var(--d,0s) cubic-bezier(.16,.9,.25,1) backwards}
+ .cd-khoi.cd-vao>div:last-child>*{animation:cd-len .7s cubic-bezier(.16,.9,.25,1) backwards}
+ .cd-khoi.cd-vao>div:last-child>:nth-child(1){animation-delay:.3s}.cd-khoi.cd-vao>div:last-child>:nth-child(2){animation-delay:.38s}.cd-khoi.cd-vao>div:last-child>:nth-child(3){animation-delay:.46s}.cd-khoi.cd-vao>div:last-child>:nth-child(4){animation-delay:.54s}.cd-khoi.cd-vao>div:last-child>:nth-child(n+5){animation-delay:.62s}
+ .cd-vao .ngay-sk{animation:cd-lat .7s calc(var(--d,0s) + .12s) cubic-bezier(.2,.9,.3,1.2) backwards;transform-origin:50% 0}
+ .cd-vao .dem-bl{animation:cd-nay .6s calc(var(--d,0s) + .12s) cubic-bezier(.2,.9,.3,1.4) backwards}
+ .cd-vao>.chan-dung{animation:cd-nay .6s calc(var(--d,0s) + .1s) cubic-bezier(.2,.9,.3,1.4) backwards}
+ .cd-vao :is(.loai-sk,.khi) svg *{animation:cd-net .9s calc(var(--d,0s) + .35s) cubic-bezier(.5,0,.2,1) backwards}
+ .cd-thang.cd-vao .o-ngay>*{animation:cd-o .4s backwards ease-out}.cd-thang.cd-vao .o-ngay>.co{animation:cd-nay .5s cubic-bezier(.2,.9,.3,1.5) backwards}
+ .cd-doith>*{animation:cd-ngang .32s backwards ease-out}.cd-doith>.co{animation:cd-nay .5s cubic-bezier(.2,.9,.3,1.5) backwards}
+ .o-ngay{--c:0s}.o-ngay>:nth-child(7n+2){--c:.04s}.o-ngay>:nth-child(7n+3){--c:.08s}.o-ngay>:nth-child(7n+4){--c:.12s}.o-ngay>:nth-child(7n+5){--c:.16s}.o-ngay>:nth-child(7n+6){--c:.2s}.o-ngay>:nth-child(7n){--c:.24s}
+ .cd-thang.cd-vao .o-ngay>*{animation-delay:calc(var(--d,0s) + .1s + var(--c))}.cd-thang.cd-vao .o-ngay>.co{animation-delay:calc(var(--d,0s) + .5s + var(--c))}.cd-doith>.co{animation-delay:calc(.1s + var(--c))}
+}
+@keyframes cd-len{from{opacity:0;transform:translateY(34px)}}
+@keyframes cd-trai{from{opacity:0;transform:translateX(-26px)}}
+@keyframes cd-khoi{from{opacity:0;transform:perspective(1400px) translateY(60px) rotateX(-16deg) scale(.96)}}
+@keyframes cd-lat{from{opacity:0;transform:perspective(400px) rotateX(-88deg)}}
+@keyframes cd-nay{from{opacity:0;transform:scale(.4)}}
+@keyframes cd-net{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}12%{opacity:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes cd-o{from{opacity:0;transform:translateY(-10px)}}
+@keyframes cd-ngang{from{opacity:0;transform:translateX(calc(var(--huong,1)*26px))}}
+@media print{.cd-cho{opacity:1!important}}

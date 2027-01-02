@@ -47,3 +47,63 @@
 [data-sac=dong] .mk>button{position:sticky;right:0;background:var(--dam);box-shadow:-14px 0 12px var(--dam)}
 .tkn h1{margin-bottom:18px}
 @media(max-width:480px){.ky{flex-wrap:nowrap}.ky button{padding-inline:11px;font-size:14px}}
+
+/* Khu Cộng đồng tác giả ở trang chủ, chỉ có ở bản Titan đồng (lớp .vd) */
+.vd.cong-dong .w{display:block}
+.vd-tren{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 32px;margin-bottom:32px}
+.vd.cong-dong h2{margin:0 0 8px}
+.vd-tren p{color:#ffffffd9}
+.vd .ky{background:#ffffff1a}
+.vd .ky button{color:#fff}
+.vd .ky button:hover{background:#ffffff1f}
+.vd .ky [aria-pressed=true],.vd .ky [aria-pressed=true]:hover{background:#fff;color:var(--khoi)}
+.vd-than{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:52px;align-items:stretch}
+.vd-dau{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:0 28px;padding:28px;border-radius:28px;background:var(--nhan-nhat);color:var(--chu)}
+.vd-anh{grid-row:1/3}
+.vd-anh .chan-dung{display:block;width:200px;height:230px;border-radius:22px;overflow:hidden}
+.vd-anh .chan-dung{display:flex;align-items:end;background:#dfe6e2}
+.vd-anh .chan-dung img{display:block;width:100%;height:100%;object-fit:cover}
+.vd-anh .chan-dung svg{display:block;width:100%;height:auto}
+.vd-nhan{font-weight:700;color:var(--nhan-chu)}
+.vd-dau h3{font-size:clamp(28px,2.9vw,38px);line-height:1.1;margin:6px 0 10px}
+.vd-dau h3 a:hover{color:var(--nhan-chu)}
+.vd-mon{margin-top:10px}
+.vd-n{align-self:end;font-weight:600;font-size:18px}
+.vd-n b{font:800 clamp(72px,7vw,96px)/.9 var(--tieu-de);letter-spacing:-.03em;color:var(--nhan);font-variant-numeric:tabular-nums}
+.vd-bai{grid-column:1/-1;margin-top:24px;padding-top:18px;border-top:1px solid #4a322629}
+.vd-bai span{display:block;font-size:14px;color:var(--phu)}
+.vd-bai a{font-weight:700;font-size:17px}
+.vd-bai a:hover{text-decoration:underline;text-underline-offset:4px}
+.vd-ds{display:grid;align-content:space-between}
+.vd .vd-ds li{display:grid;grid-template-columns:26px 48px minmax(0,1fr);gap:16px;align-items:center;padding-block:12px}
+.vd-hg{font:800 24px/1 var(--tieu-de);color:var(--nhan-sang);text-align:center}
+.vd-ds .chan-dung{width:48px;height:48px;border-radius:50%;overflow:hidden}
+.vd-ds .chan-dung :is(img,svg){display:block;width:100%;height:100%}
+.vd-ds .so{white-space:nowrap;flex:none}
+.vd-ds .so small{display:inline;font:500 14px/1 var(--ui)}
+[data-sac=dong] .vd.cong-dong .bxh li:first-child i{--tr:color-mix(in srgb,var(--nhan-sang),var(--nhan) 42%)}
+.vd .bxh i{height:24px}
+.vd-duoi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px 32px;margin-top:36px;padding-top:28px;border-top:1px solid #ffffff2e}
+.vd.cong-dong .vd-duoi dl{display:flex;flex-wrap:wrap;gap:14px 44px;margin:0}
+.vd.cong-dong .vd-duoi dl div{flex-direction:row-reverse;align-items:baseline;gap:10px}
+.vd.cong-dong .vd-duoi dd,.vd.cong-dong .vd-duoi dl div:first-child dd{font-size:30px;color:#fff}
+.vd.cong-dong dt{margin:0}
+@media(max-width:1100px){.vd-than{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:600px){
+ .vd-dau{grid-template-columns:104px minmax(0,1fr);gap:0 18px;padding:20px;border-radius:24px}
+ .vd-anh{grid-row:auto}
+ .vd-anh .chan-dung{width:104px;height:124px;border-radius:18px}
+ .vd-dau h3{font-size:25px}
+ .vd-n{grid-column:1/-1;margin-top:16px}
+ .vd-n b{font-size:68px}
+ .vd-bai{margin-top:16px;padding-top:14px}
+ .vd .vd-ds li{grid-template-columns:20px 42px minmax(0,1fr);gap:12px}
+ .vd-ds .chan-dung{width:42px;height:42px}
+ .vd .ky{width:100%}
+ .vd .ky button{flex:1 1 0;text-align:center;justify-content:center;padding-inline:6px;font-size:14px;white-space:nowrap}
+ .vd-duoi .nut{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:no-preference){
+ .vd-than.da-hien .bxh i::before{animation:keo .8s .25s cubic-bezier(.16,.9,.25,1) both}
+ .vd-than.cho .bxh i::before{width:0;min-width:0}
+}

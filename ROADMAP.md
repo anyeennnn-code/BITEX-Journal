@@ -1,6 +1,6 @@
 # BITEXEDU JOURNAL – Bảng việc (Roadmap)
 
-Cập nhật lần cuối: **28/12/2026** · Theo `docs/Plan.md` **phiên bản 2** (28/12/2026, chờ An Yênnn duyệt: ra mắt cuối tháng 5/2027, 11 phân hệ, 97 task). Phiên bản 1 (88 task) An Yênnn duyệt 23/12/2026
+Cập nhật lần cuối: **29/12/2026** · Theo `docs/Plan.md` **phiên bản 2** (28/12/2026, chờ An Yênnn duyệt: ra mắt cuối tháng 5/2027, 11 phân hệ, 97 task). Phiên bản 1 (88 task) An Yênnn duyệt 23/12/2026
 
 | Ô | Trạng thái | Nghĩa |
 |---|---|---|
@@ -18,7 +18,7 @@ Cập nhật lần cuối: **28/12/2026** · Theo `docs/Plan.md` **phiên bản 
 |---|---|
 | 🟨 **Claude đang làm** | T1.01: phần còn lại của bộ biến màu |
 | ⏭️ **Claude làm tiếp được ngay** | T1.09 mô-đun `casio-bridge` và trang thử nghiệm · chuẩn bị lô "tài khoản" cho T0.02 |
-| 🙋 **Đang chờ An Yênnn** | Duyệt kế hoạch phiên bản 2 (`docs/Plan.md` mục 11) · T0.01, T0.02, T0.04, T0.06, T0.07 |
+| 🙋 **Đang chờ An Yênnn** | Duyệt kế hoạch phiên bản 2 (`docs/Plan.md` mục 11) · T1.14 duyệt mockup Lịch và Diễn đàn · T0.01, T0.02, T0.04, T0.06, T0.07 |
 | 🏁 **Mốc gần nhất** | 08/01/2027: kết thúc G0 (cần T0.01, T0.03, T0.04 và lô "tài khoản" của T0.02) |
 
 ### Tiến độ
@@ -26,14 +26,14 @@ Cập nhật lần cuối: **28/12/2026** · Theo `docs/Plan.md` **phiên bản 
 | Giai đoạn | Thời gian | ⬜ | 🟨 | 🟩 | 🟪 | 🟥 | Xong / Tổng |
 |---|---|---|---|---|---|---|---|
 | [G0. Chốt điều kiện](#g0) | 23/12/2026 – 08/01/2027 | 1 | 0 | 1 | 6 | 0 | 1 / 8 |
-| [G1. Mockup, bộ bổ sung giả lập, thử phần rủi ro](#g1) | 28/12/2026 – 22/01/2027 | 6 | 1 | 7 | 0 | 0 | 7 / 14 |
+| [G1. Mockup, bộ bổ sung giả lập, thử phần rủi ro](#g1) | 28/12/2026 – 22/01/2027 | 5 | 1 | 8 | 0 | 0 | 8 / 14 |
 | [G2. Nền tảng và tài khoản](#g2) | 04/01 – 29/01/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
 | [G3. Studio và khối CASIO](#g3) | 25/01 – 19/03/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
 | [G4. Duyệt bài và Cổng đọc](#g4) | 01/03 – 09/04/2027 | 13 | 0 | 0 | 0 | 0 | 0 / 13 |
 | [G5. Tương tác, thông báo, Admin, Lịch, Diễn đàn](#g5) | 15/03 – 29/04/2027 | 20 | 0 | 0 | 0 | 0 | 0 / 20 |
 | [G6. Nghiệm thu và thí điểm](#g6) | 04/05 – 21/05/2027 | 11 | 0 | 0 | 0 | 0 | 0 / 11 |
 | [G7. Ra mắt và theo dõi](#g7) | 25/05 – 31/12/2027 | 5 | 0 | 0 | 0 | 0 | 0 / 5 |
-| **Cộng** | | **82** | **1** | **8** | **6** | **0** | **8 / 97** |
+| **Cộng** | | **81** | **1** | **9** | **6** | **0** | **9 / 97** |
 
 ---
 
@@ -79,11 +79,11 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
-| 🟨 Đang làm | T1.01 | Biến màu (kể cả bộ tối), 2 font tự lưu, nút, ô nhập, thẻ bài, bảng | Claude | – | Bắt đầu 24/12/2026. Màu, màu môn, font chốt 27/12/2026. Còn: bộ màu tối, đưa nốt các mã màu viết thẳng trong mockup thành biến |
+| 🟨 Đang làm | T1.01 | Biến màu (kể cả bộ tối), 3 font tự lưu, nút, ô nhập, thẻ bài, bảng | Claude | – | Bắt đầu 24/12/2026. Màu, màu môn, font chốt 27/12/2026. Còn: bộ màu tối, đưa nốt các mã màu viết thẳng trong mockup thành biến |
 | 🟩 Xong | T1.02 | Mockup tương tác trang chủ và trang bài | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
 | 🟩 Xong | T1.03 | Mockup Studio có khối CASIO | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
 | 🟩 Xong | T1.04 | Mockup hàng chờ duyệt và Dashboard | Claude | T1.01 | Xong 27/12/2026, [PR 18](https://github.com/anyeennnn-code/BITEX-Journal/pull/18) |
-| 🟩 Xong | T1.05 | An Yênnn duyệt mockup | An Yênnn | T1.02, T1.03, T1.04 | 27/12/2026: chốt giao diện bản Titan đồng (đặc tả 10.8) |
+| 🟩 Xong | T1.05 | An Yênnn duyệt mockup | An Yênnn | T1.02, T1.03, T1.04 | 27/12/2026: chốt giao diện bản Titan đồng; 29/12/2026 đổi bộ màu sang Xanh navy (đặc tả 10.8) |
 | 🟩 Xong | T1.06 | Đặc tả thay đổi, ghi ngay trong hai kho giả lập | Claude | – | 28/12/2026. [580vnx](https://github.com/anyeennnn-code/580vnx/tree/main), [880btgplus](https://github.com/anyeennnn-code/880btgplus/tree/main) |
 | 🟩 Xong | T1.07 | Viết lệnh `keylog`, sự kiện `keylog-changed` cho cả hai máy | Claude | T1.06 | 28/12/2026. [580vnx](https://github.com/anyeennnn-code/580vnx/tree/main), [880btgplus](https://github.com/anyeennnn-code/880btgplus/tree/main) |
 | 🟩 Xong | T1.08 | Viết lệnh `screenshot` cho cả hai máy | Claude | T1.06 | 28/12/2026. Đối chiếu trên Chromium; chưa thử Safari, Firefox, điện thoại thật |
@@ -91,8 +91,8 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T1.10 | An Yênnn gộp hai kho giả lập, chốt địa chỉ đặt hai máy và quyền dùng mã nền (M27) | An Yênnn | T1.09 | Đã gộp cả hai kho vào `main` 28/12/2026. Còn địa chỉ và quyền dùng mã nền |
 | ⬜ Chưa làm | T1.11 | Thử nghiệm trình soạn thảo: mã khối và góp ý theo khối | – | – |  |
 | ⬜ Chưa làm | T1.12 | Thử nghiệm in: công thức trong hình minh họa, chuỗi phím | – | – |  |
-| ⬜ Chưa làm | T1.13 | Mockup Lịch và Diễn đàn, theo bản Titan đồng | – | T1.05 | Thêm 28/12/2026 (kế hoạch phiên bản 2) |
-| ⬜ Chưa làm | T1.14 | An Yênnn duyệt mockup Lịch và Diễn đàn | An Yênnn | T1.13 | Thêm 28/12/2026 |
+| 🟩 Xong | T1.13 | Mockup Lịch và Diễn đàn, theo bản Titan đồng | Claude | T1.05 | Xong 28/12/2026, [PR 18](https://github.com/anyeennnn-code/bitex-journal/pull/18). Có thêm quản lý Lịch, chuyên mục Diễn đàn, thông báo |
+| ⬜ Chưa làm | T1.14 | An Yênnn duyệt mockup Lịch và Diễn đàn | An Yênnn | T1.13 | Mockup đã sẵn sàng để xem từ 28/12/2026 |
 
 <a id="g2"></a>
 
@@ -106,7 +106,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T2.02 | Máy thử: Nginx, Cloudflare, HTTPS | – | T0.03, T0.04, T2.01 |  |
 | ⬜ Chưa làm | T2.03 | Cơ sở dữ liệu và migration: tài khoản, danh mục, cài đặt, nhật ký, hộp thư đi (outbox) | – | T2.01 |  |
 | ⬜ Chưa làm | T2.04 | Thư viện quy tắc chung: NFC, đếm ký tự, số điện thoại, giờ Việt Nam, ngày làm việc, năm học | – | T2.01 |  |
-| ⬜ Chưa làm | T2.05 | Đăng ký nhận tin, đăng ký tác giả, đăng nhập, đăng xuất | – | T2.03, T2.04, T2.10 |  |
+| ⬜ Chưa làm | T2.05 | Đăng ký nhận tin, đăng ký tác giả, đăng nhập, đăng xuất | – | T2.03, T2.04, T2.10 | 29/12/2026: thêm cấp ID tài khoản |
 | ⬜ Chưa làm | T2.06 | Phân quyền theo vai trò và theo đối tượng; nhật ký | – | T2.05 |  |
 | ⬜ Chưa làm | T2.07 | Hồ sơ, nâng lên tác giả, gửi duyệt lại, đổi môn và lớp quan tâm | – | T2.06, T2.11 |  |
 | ⬜ Chưa làm | T2.08 | Việc nền: outbox, Asynq, Valkey, gửi email qua SMTP | – | T2.03 |  |
@@ -174,7 +174,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T5.04 | Báo cáo, tác giả ẩn tạm, kiểm duyệt, chặn | – | T5.03 |  |
 | ⬜ Chưa làm | T5.05 | Email tóm tắt buổi sáng | – | T5.02, T5.04 |  |
 | ⬜ Chưa làm | T5.06 | Email tóm tắt bài mới hằng tuần | – | T2.07, T2.13, T4.03, T5.02 |  |
-| ⬜ Chưa làm | T5.07 | Lượt đọc, thời gian đọc, lượt bấm thử | – | T4.07, T4.12 |  |
+| ⬜ Chưa làm | T5.07 | Lượt đọc, thời gian đọc, lượt bấm thử | – | T4.07, T4.12 | 29/12/2026: thêm đếm người truy cập từ đường dẫn có ID |
 | ⬜ Chưa làm | T5.08 | Xoá tài khoản | – | T2.12, T4.09, T5.16 | 28/12/2026: thêm phần bài Diễn đàn |
 | ⬜ Chưa làm | T5.09 | Quản lý danh mục | – | T2.11, T3.11 |  |
 | ⬜ Chưa làm | T5.10 | Phiên bản điều khoản | – | T2.05, T4.11 |  |
@@ -185,9 +185,9 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 | ⬜ Chưa làm | T5.15 | Thông báo sự kiện mới, đổi thời gian, huỷ, chỉ trong tài khoản | – | T5.14, T4.11 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.16 | Diễn đàn: chuyên mục; đăng, sửa, xoá bài; danh sách và trang bài | – | T2.06, T3.03, T3.05, T3.06, T1.14 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.17 | Hàng chờ và duyệt bài Diễn đàn, hạn 1 ngày làm việc | – | T5.16, T5.02 | Thêm 28/12/2026 |
-| ⬜ Chưa làm | T5.18 | Bình luận Diễn đàn, người đăng ẩn tạm, câu trả lời hay nhất | – | T5.04, T5.16 | Thêm 28/12/2026 |
+| ⬜ Chưa làm | T5.18 | Bình luận Diễn đàn, người đăng ẩn tạm, số bình luận | – | T5.04, T5.16 | Thêm 28/12/2026 |
 | ⬜ Chưa làm | T5.19 | Thông báo Diễn đàn trong tài khoản | – | T5.17, T5.18, T4.11 | Thêm 28/12/2026. Bài Diễn đàn chờ duyệt có trong email buổi sáng (M30 chốt 28/12/2026) |
-| ⬜ Chưa làm | T5.20 | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | – | T5.11, T5.14, T5.17 | Thêm 28/12/2026 |
+| ⬜ Chưa làm | T5.20 | Chuyên mục Diễn đàn, hàng chờ Diễn đàn trên trang tổng quan, báo cáo Lịch và Diễn đàn | – | T5.11, T5.14, T5.17 | Thêm 28/12/2026; 29/12/2026 thêm trang Hoạt động tài khoản và Đại sứ Lan tỏa |
 
 <a id="g6"></a>
 
@@ -197,7 +197,7 @@ Cột **Ai** ghi "–" khi chưa phân công (chờ T0.01). Cột **Sau** là c�
 
 | Trạng thái | Mã | Việc | Ai | Sau | Ghi chú |
 |---|---|---|---|---|---|
-| ⬜ Chưa làm | T6.01 | Chạy lại đủ 47 kiểm thử chấp nhận | – | T2.09, T3.05, T5.05, T5.06, T5.08, T5.09, T5.10, T5.11, T5.12, T5.13, T5.15, T5.19, T5.20, T4.05, T4.13 |  |
+| ⬜ Chưa làm | T6.01 | Chạy lại đủ 54 kiểm thử chấp nhận | – | T2.09, T3.05, T5.05, T5.06, T5.08, T5.09, T5.10, T5.11, T5.12, T5.13, T5.15, T5.19, T5.20, T4.05, T4.13 |  |
 | ⬜ Chưa làm | T6.02 | Rà soát bảo mật | – | T6.01 |  |
 | ⬜ Chưa làm | T6.03 | Thử tải với 15.000 tài khoản, một đợt email tuần và một đợt thông báo sự kiện | – | T6.01 |  |
 | ⬜ Chưa làm | T6.04 | Máy thật, sao lưu, giám sát | – | T0.03, T2.02 |  |

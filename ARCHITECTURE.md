@@ -146,7 +146,7 @@ Backend có 11 module nghiệp vụ, đúng theo 11 phân hệ **[Chốt]** (L�
 | **8. Admin** | Tổng quan, báo cáo, xuất Excel (font Arial), nhật ký, cài đặt, ngày nghỉ lễ, từ cấm, điều khoản | Không ghi thẳng vào dữ liệu của module khác. Muốn khóa tài khoản thì gọi module Tài khoản |
 | **9. Thông báo** | Thông báo trong web, email kết quả, email tóm tắt buổi sáng, email tuần; tạo thông báo theo lô cho 15.000 tài khoản | Không SMS, Zalo, thông báo đẩy. Không quyết định khi nào có sự kiện, chỉ gửi khi được báo. Không gửi email cho Lịch và Diễn đàn |
 | **10. Lịch** | Sự kiện (tạo, sửa, huỷ, xoá), trang Lịch công khai, phần "Đã diễn ra", danh sách ai đã nhận thông báo | Không qua duyệt. Không gửi email. Không giữ danh sách người đăng ký tham gia sự kiện (đường dẫn đăng ký trỏ ra ngoài) |
-| **11. Diễn đàn** | Chuyên mục, bài và phiên bản bài, hàng chờ duyệt với hạn 1 ngày làm việc, câu trả lời hay nhất | Không có khối CASIO. Không tự làm bình luận: gọi module Tương tác. Không tính vào chỉ số thành công |
+| **11. Diễn đàn** | Chuyên mục, bài và phiên bản bài, hàng chờ duyệt với hạn 1 ngày làm việc, số bình luận mỗi bài | Không có khối CASIO. Không tự làm bình luận: gọi module Tương tác. Không tính vào chỉ số thành công |
 | **Nền tảng chung** | Kết nối database, outbox, kho tệp, giờ Việt Nam, ngày làm việc, chuẩn hoá chữ và số điện thoại, giới hạn tần suất | Không chứa luật nghiệp vụ của riêng module nào |
 
 Phần giao diện cũng có giới hạn rõ:
@@ -189,13 +189,13 @@ Các lời gọi chính giữa module:
 
 ### 2.3 Database gồm những bảng nào
 
-Có 55 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chốt A3]** và 6 bảng của Lịch, Diễn đàn (thêm 28/12/2026). Tên của 47 bảng đầu và 6 bảng mới là **[Đề xuất]**. Chi tiết cột ở `docs/phan-tich-backend.md` mục 4.
+Có 58 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chốt A3]**, 6 bảng của Lịch, Diễn đàn (thêm 28/12/2026) và 3 bảng đường dẫn chia sẻ và điểm Đại sứ (thêm 29/12/2026). Tên của 47 bảng đầu và 9 bảng mới là **[Đề xuất]**. Chi tiết cột ở `docs/phan-tich-backend.md` mục 4.
 
 **Tài khoản: 13 bảng** (module chủ: Tài khoản)
 
 | Bảng | Lưu gì |
 |---|---|
-| `users` | Số điện thoại, email, mật khẩu đã băm, họ tên, vai trò, trạng thái tài khoản, quyền viết bài |
+| `users` | ID tài khoản (`public_id`), số điện thoại, email, mật khẩu đã băm, họ tên, vai trò, trạng thái tài khoản, quyền viết bài |
 | `author_profiles` | Trường, tỉnh, khối dạy, môn của tác giả |
 | `user_interests` | Môn và lớp quan tâm để nhận email tuần |
 | `email_preferences` | Có nhận email tuần không |
@@ -235,7 +235,7 @@ Có 55 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chố
 | `cover_library` | Kho ảnh bìa chung |
 | `illustrations`, `illustration_variants` | Hình minh họa và các kiểu nét, màu |
 
-**Tương tác và số liệu: 8 bảng** (Tương tác)
+**Tương tác và số liệu: 11 bảng** (Tương tác)
 
 | Bảng | Lưu gì |
 |---|---|
@@ -244,6 +244,9 @@ Có 55 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chố
 | `article_likes`, `saved_articles` | Lượt thích theo thiết bị, bài đã lưu theo tài khoản |
 | `article_views` | Lượt đọc, không trùng theo (bài, thiết bị, ngày) |
 | `reader_events` | Thời gian đọc, lượt "Bấm thử" |
+| `share_links` **[Đề xuất]** | Bài hoặc sự kiện mỗi tài khoản đã chia sẻ |
+| `share_visits` **[Đề xuất]** | Người truy cập từ đường dẫn, không trùng theo (đường dẫn, thiết bị) |
+| `ambassador_scores` **[Đề xuất]** | Điểm Đại sứ Lan tỏa theo (tài khoản, tháng) |
 
 **Thông báo: 6 bảng** (Thông báo; riêng `outbox` thuộc Nền tảng chung, module nào cũng ghi được)
 
@@ -266,7 +269,7 @@ Có 55 bảng: 47 bảng từ bản phân tích backend, 2 bảng thêm **[Chố
 | Bảng | Lưu gì |
 |---|---|
 | `forum_categories` | 6 chuyên mục theo môn và các chuyên mục chung do Admin tạo |
-| `forum_posts` | Mỗi bài một dòng: người đăng, chuyên mục, trạng thái, bản đang hiển thị, bản chờ duyệt, câu trả lời hay nhất |
+| `forum_posts` | Mỗi bài một dòng: người đăng, chuyên mục, trạng thái, bản đang hiển thị, bản chờ duyệt, ngày hiện lần đầu, số bình luận |
 | `forum_revisions` | Tiêu đề, nội dung (chữ, ảnh, công thức), thời điểm gửi, hạn duyệt tính lúc gửi |
 | `forum_reviews` | Kết quả duyệt từng phiên bản, người duyệt, lý do từ chối hoặc gỡ |
 
@@ -310,7 +313,7 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | GET | `/public/events?loai=&da-dien-ra=` | Lịch: sự kiện sắp tới hoặc đã diễn ra |
 | GET | `/public/events/{id}` | Một sự kiện |
 | GET | `/public/forum?category=` | Danh sách bài Diễn đàn đang hiển thị |
-| GET | `/public/forum/{id}` | Một bài Diễn đàn, kèm bình luận và câu trả lời hay nhất |
+| GET | `/public/forum/{id}` | Một bài Diễn đàn, kèm bình luận và số bình luận |
 
 **Tài khoản**
 
@@ -326,6 +329,7 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | DELETE | `/me/delete-request` | Huỷ đề nghị xoá |
 | GET, POST, DELETE | `/me/saved` | Bài đã lưu |
 | POST | `/me/saved/merge` | Gộp bài đã lưu trên trình duyệt |
+| GET, POST | `/me/activity`, `/me/shares` **[Đề xuất]** | Xem hoạt động của mình; ghi một lần chia sẻ |
 | GET | `/notifications` | Danh sách thông báo |
 | POST | `/notifications/read` | Đánh dấu đã đọc |
 
@@ -373,7 +377,6 @@ Tiền tố chung là `/api/v1`, trừ nhóm `/e`. Danh sách là **[Đề xuấ
 | POST | `/forum` | Đăng bài |
 | PUT, DELETE | `/forum/{id}` | Sửa bài (bản sửa chờ duyệt), xoá bài của mình |
 | POST | `/forum/{id}/comments` | Bình luận, trả lời |
-| POST | `/forum/{id}/best-answer` | Đánh dấu, đổi hoặc bỏ câu trả lời hay nhất |
 | POST | `/forum/comments/{id}/owner-hide` | Người đăng ẩn tạm bình luận trên bài của mình |
 
 Đường dẫn `/events` ở trên là sự kiện người đọc, có sẵn từ trước. Để khỏi nhầm, sự kiện của Lịch dùng `/public/events` và `/admin/calendar` **[Đề xuất]**.
@@ -411,7 +414,7 @@ Backend kiểm tra theo **bốn lớp**, thiếu một lớp là từ chối:
 1. **Đăng nhập chưa?** Phiên lưu ở database, trình duyệt giữ cookie. Nhờ vậy khóa tài khoản có hiệu lực ngay **[Đề xuất]**.
 2. **Vai trò có quyền không?** Theo bảng dưới.
 3. **Trạng thái có cho phép không?** Theo hai trường trạng thái của tài khoản.
-4. **Có phải của mình không?** Tác giả chỉ sửa bài của mình, chỉ ẩn tạm bình luận trên bài của mình. Ảnh tự tải lên chỉ chèn được vào đúng bài đó. Người đăng bài Diễn đàn chỉ sửa bài, ẩn tạm bình luận và chọn câu trả lời hay nhất trên bài của mình.
+4. **Có phải của mình không?** Tác giả chỉ sửa bài của mình, chỉ ẩn tạm bình luận trên bài của mình. Ảnh tự tải lên chỉ chèn được vào đúng bài đó. Người đăng bài Diễn đàn chỉ sửa bài và ẩn tạm bình luận trên bài của mình.
 
 **Quyền theo vai trò [Chốt]**
 

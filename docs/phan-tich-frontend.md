@@ -26,7 +26,7 @@ Repo hiện **chưa có mã frontend**. Mọi nội dung về cách cài đặt 
 - Thêm nhóm giáo viên nhận tin và tài khoản có hai trạng thái (mục 2, 4.8).
 - Thêm các quyết định giao diện ngày 22/12/2026 (M9–M26): bài nổi bật, trả lời bình luận một tầng, nhãn bình luận, gộp bài đã lưu, xoá tài khoản, chép bài bị từ chối, bài Đã gỡ (mục 2, 4.6, 4.8, 4.9).
 - Kiến trúc (mục 5): Next.js cho Cổng đọc, React cho Studio, Biên tập và Admin, PWA. Nay là [Chốt], không còn chờ duyệt.
-- Ra mắt cuối tháng 4/2027 (trước ghi tháng 6/2027). Thêm lịch việc frontend theo kế hoạch (mục 8).
+- Ra mắt cuối tháng 5/2027 (chốt 28/12/2026; trước đó ghi tháng 6/2027, rồi cuối tháng 4/2027). Lịch và Diễn đàn thêm ngày 28/12/2026 xem ở `docs/dac-ta-he-thong.md` mục 6.9, 6.10, 10.8 và mockup. Thêm lịch việc frontend theo kế hoạch (mục 8).
 
 ---
 
@@ -69,15 +69,15 @@ So với bản cũ, các màn hình thêm đều xuất phát từ chức năng 
 
 ## 3. Hệ thống thiết kế
 
-**[Chốt]** 27/12/2026: giao diện theo bản "Titan đồng" của `docs/mockup/`. Danh sách màn hình đã chốt, màn hình còn thiếu và các quy tắc vẫn là đề xuất ở đặc tả mục 10.8. Khi lập trình, lấy cỡ chữ, khoảng cách, góc bo và chuyển động từ mockup.
+**[Chốt]** Giao diện theo bản "Xanh navy" của `docs/mockup/` (bố cục chốt 27/12/2026, bộ màu chốt 29/12/2026). Danh sách màn hình đã chốt, màn hình còn thiếu và các quy tắc vẫn là đề xuất ở đặc tả mục 10.8. Khi lập trình, lấy cỡ chữ, khoảng cách, góc bo và chuyển động từ mockup.
 
 ### 3.1 Font [Chốt]
 
 | Vai trò | Font | Cỡ chữ |
 |---|---|---|
-| Tiêu đề | Bricolage Grotesque 700–800 | Tên bài 56px (điện thoại 34px), giãn dòng 1,08; tiêu đề phần 31px |
-| Thân bài | Be Vietnam Pro 400 | 17px, giãn dòng 1,85, cột 640px |
-| Giao diện, nhãn | Be Vietnam Pro | Nhãn chuyên mục 12px, đậm 700, chữ thường, chấm tròn màu môn đứng trước |
+| Tiêu đề | Noto Serif Display 700 | Tên bài 56px (điện thoại 34px), giãn dòng 1,08; tiêu đề phần 31px |
+| Thân bài | Merriweather 400 | 17px, giãn dòng 1,85, cột 640px |
+| Giao diện, nhãn | Plus Jakarta Sans | Nhãn chuyên mục 12px, đậm 700, chữ thường, chấm tròn màu môn đứng trước |
 
 Hai font này thay Noto Serif Display, Merriweather, Plus Jakarta Sans từ 27/12/2026, khi An Yênnn chốt giao diện.
 
@@ -88,12 +88,12 @@ Bản In/PDF giữ nguyên các font này. Tệp xuất docx, xlsx, pptx (ví d�
 
 ### 3.2 Màu [Chốt]
 
-- Bộ màu "Titan đồng" (chốt 26/12/2026, thay "Đỏ son tạp chí"): nhấn `#99532A`, chữ `#2E2C2A`, nền titan `#EFEEEB`, mảng đậm `#4A3226`.
+- Bộ màu "Xanh navy" (chốt 29/12/2026, thay "Titan đồng"): chính `#174A8B`, mảng đậm `#102A50`, vàng `#D6AD60` (không dùng cho chữ trên nền sáng), nền mọi trang `#F5F7FA`, bề mặt `#FFFFFF`, chữ `#263445`.
 - Đỏ logo `#EE2E24` không dùng cho chữ cỡ thường (chỉ đạt 4,16:1 trên nền trắng).
 - Màu môn (chốt 27/12/2026): Toán `#264B85`, Vật lý `#715AAF`, Hóa học `#AE4677`, Sinh học `#4D6715`, KHTN `#007781`, Khác `#544C44`. Chỉ dùng cho nhãn môn, khung ảnh trong kho và biểu đồ báo cáo. Đều đạt AA trên nền trắng và nền titan. **Luôn kèm tên môn bằng chữ**: Sinh học và KHTN khá gần nhau trên biểu đồ.
 - **Chế độ tối làm sau khi ra mắt.** Khi ra mắt chỉ có giao diện sáng.
 
-**[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn đề xuất `#ECBF9D`, chưa chốt). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Đặc tả 10.6 và kế hoạch T1.01 đã nhận đề xuất này. Chế độ tối vẫn cần bản logo cho nền tối (M3), An Yênnn sẽ gửi sau.
+**[Đề xuất]** Khai báo toàn bộ màu thành biến CSS ngay từ đầu, kể cả bộ màu tối (nhấn đề xuất `#D6AD60`, chưa chốt). Khi làm chế độ tối chỉ cần thêm giá trị, không phải sửa từng trang. Đặc tả 10.6 và kế hoạch T1.01 đã nhận đề xuất này. Chế độ tối vẫn cần bản logo cho nền tối (M3), An Yênnn sẽ gửi sau.
 
 ### 3.3 Bố cục trang bài
 
@@ -274,6 +274,7 @@ máy → trang: { bitex: 'keylog-changed', count }
 - Bình luận hiện ngay; tối đa 3 bình luận trong 5 phút trên mỗi thiết bị, tối đa 2.000 ký tự. Nội quy Q1–Q5 hiện ở đầu khung bình luận.
 - Bẫy chống máy gửi tự động bằng trường ẩn; mã kiểm tra khi gửi dồn dập.
 - Thích tính theo thiết bị.
+- Đường dẫn chia sẻ mang ID của người đang đăng nhập (An Yênnn yêu cầu 29/12/2026). **[Đề xuất]** Dạng `?gt=<ID>`; trang đọc xong thì bỏ `gt` khỏi thanh địa chỉ (đặc tả CD-09, TK-12).
 - Chốt 22/12/2026:
   - **Trả lời bình luận một tầng**, nằm dưới bình luận gốc, cùng giới hạn như bình luận gốc.
   - **Nhãn do hệ thống gắn**, người dùng không sửa được: Tác giả (của chính bài đó), Biên tập viên (cả BTV và Admin), Giáo viên (giáo viên đã đăng nhập khác).
@@ -420,21 +421,23 @@ máy → trang: { bitex: 'keylog-changed', count }
 
 ## 8. Việc frontend trong kế hoạch
 
-Trích từ `docs/Plan.md`, chỉ gồm task có phần giao diện. Ngày theo giai đoạn của kế hoạch.
+Trích từ `docs/Plan.md`, chỉ gồm task có phần giao diện. Ngày theo kế hoạch phiên bản 2 (28/12/2026).
 
 | Giai đoạn | Task | Nội dung |
 |---|---|---|
-| G1 (28/12/2026 – 15/01/2027) | T1.01 | Biến màu, 2 font tự lưu, các thành phần cơ bản |
+| G1 (28/12/2026 – 22/01/2027) | T1.01 | Biến màu, 2 font tự lưu, các thành phần cơ bản |
 | | T1.02, T1.03, T1.04, T1.05 | Mockup trang chủ và trang bài; Studio có khối CASIO; hàng chờ duyệt và Dashboard; An Yênnn duyệt |
 | | T1.07, T1.08, T1.09 | Lệnh `keylog`, `screenshot` cho hai máy; `casio-bridge` và trang thử nghiệm |
 | | T1.11, T1.12 | Thử nghiệm mã khối và góp ý theo khối; thử nghiệm in |
+| | T1.13, T1.14 | Mockup Lịch và Diễn đàn; An Yênnn duyệt |
 | G2 (04/01 – 29/01/2027) | T2.07, T2.11 | Hồ sơ, nâng lên tác giả, đổi môn và lớp quan tâm; bộ chọn cây dùng chung |
-| G3 (25/01 – 05/03/2027) | T3.01, T3.04 đến T3.12 | Lược đồ nội dung, trình soạn thảo, công thức, gói hiển thị khối, khối CASIO, hình minh họa, ảnh bìa, bảng thông tin bài, Bài của tôi |
-| G4 (22/02 – 26/03/2027) | T4.01, T4.07 đến T4.13 | Gửi duyệt và rút bài; trang bài, trang chủ, tác giả, Cộng đồng, tìm kiếm, thông báo, Bấm thử, In/PDF |
-| G5 (08/03 – 09/04/2027) | T5.01, T5.03, T5.04, T5.11, T5.13 | Thích, lưu, bình luận, kiểm duyệt, báo cáo, PWA |
-| G6 (05/04 – 23/04/2027) | T6.05 | Trên tên miền thật, cả hai máy nhúng được, chèn được khối và bấm thử được |
+| G3 (25/01 – 19/03/2027) | T3.01, T3.04 đến T3.12 | Lược đồ nội dung, trình soạn thảo, công thức, gói hiển thị khối, khối CASIO, hình minh họa, ảnh bìa, bảng thông tin bài, Bài của tôi |
+| G4 (01/03 – 09/04/2027) | T4.01, T4.07 đến T4.13 | Gửi duyệt và rút bài; trang bài, trang chủ, tác giả, Cộng đồng, tìm kiếm, thông báo, Bấm thử, In/PDF |
+| G5 (15/03 – 29/04/2027) | T5.01, T5.03, T5.04, T5.11, T5.13 | Thích, lưu, bình luận, kiểm duyệt, báo cáo, PWA |
+| | T5.14 đến T5.20 | Lịch, Diễn đàn, hàng chờ bài Diễn đàn, thông báo trong tài khoản, phần Admin |
+| G6 (04/05 – 21/05/2027) | T6.05 | Trên tên miền thật, cả hai máy nhúng được, chèn được khối và bấm thử được |
 
 **Ghi chú**
-- Kế hoạch ghi mốc này **rất gấp** với 2–3 người. Nếu chỉ có 2 người, người làm giao diện đảm nhận luôn luồng giả lập, nên T1.06–T1.09 phải xong trước G3 (kế hoạch mục 5).
+- Phiên bản 1 của kế hoạch ghi mốc này **rất gấp** với 2–3 người; phiên bản 2 tính cho 4–5 người. Nếu chỉ có 2 người, người làm giao diện đảm nhận luôn luồng giả lập, nên T1.06–T1.09 phải xong trước G3 (kế hoạch mục 5).
 - Danh sách có thể hoãn sau ra mắt có hai điểm frontend: tô phần chữ thay đổi khi so sánh (DB-04), nút "Sao chép LaTeX" (CD-03). Việc hoãn cần An Yênnn đồng ý.
 - Rủi ro R2: từ 28/12/2026 tạp chí tự giữ hai bản giả lập nên không còn chờ người ngoài phát hành. Rủi ro còn lại: chưa có địa chỉ thật, chưa thử trên Safari, Firefox và điện thoại, và phải tự chép bản sửa lỗi từ bản gốc.

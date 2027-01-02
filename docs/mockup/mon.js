@@ -7,7 +7,7 @@ const laDe=c=>c.startsWith('de:'),tenCD=c=>laDe(c)?(c=='de:Khác'?'Đề khác':
 const locBai=(m,l,c)=>BAIMAU.filter(b=>(!m||b[1]==m)&&(!l||b[2]==l)&&(!c||(laDe(c)?(b[5]||[]).includes(c.slice(3)):b[3]==c))),tenChon=(m,l)=>[m&&MON[m],l&&(m?'lớp ':'Lớp ')+l].filter(Boolean).join(' ');
 function ndMon(){const {mon,lop}=CM,L=LOPMON(mon),M=MONLOP(lop),nhom=mon&&lop&&CAY[mon]?.[lop],nutCD=(g,t)=>{const n=locBai(mon,lop,g).length;return `<li><button type="button" data-cm-cd="${esc(g)}">${t}${n?`<small>${n} bài</small>`:''}</button></li>`};
  const chon=(k,n,ds,v,moi)=>`<div><label for="cm-${k}">${n}</label><select id="cm-${k}" data-cm="${k}"><option value="">${moi}</option>${ds.map(([g,t])=>`<option value="${g}" ${g==v?'selected':''}>${t}</option>`).join('')}</select></div>`;
- return `<div class="cm-cuon"><div class="cm-w cm"><div class="cm-chon">${chon('mon','Môn',M.map(k=>[k,MON[k]]),mon,'Chọn môn')}${chon('lop','Lớp',L.map(l=>[l,'Lớp '+l]),lop,'Chọn lớp')}</div>
+ return `<div class="cm-cuon">${laDong()?menuDD():''}<div class="cm-w cm"><div class="cm-chon">${chon('mon','Môn',M.map(k=>[k,MON[k]]),mon,'Chọn môn')}${chon('lop','Lớp',L.map(l=>[l,'Lớp '+l]),lop,'Chọn lớp')}</div>
  <div aria-live="polite">${mon&&lop?`<section class="cm-cd"><h2>Chuyên đề ${MON[mon]} lớp ${lop}</h2>${nhom?nhom.map(([g,c])=>`<h3>${g}</h3><ul>${c.map(t=>nutCD(t,t)).join('')}</ul>`).join(''):'<p class="phu">Môn Khác không theo chương trình. Admin tạo chuyên đề khi cần.</p>'}</section><section class="cm-cd cm-de"><h2>Đề và lời giải</h2><ul>${deTheo([lop]).map(t=>nutCD('de:'+t,t)).join('')}</ul></section>`:''}</div></div></div>
  <div class="cm-chan"><div class="cm-w"><button type="button" class="nut chinh" data-cm-xem ${mon||lop?'':'disabled'}>${mon||lop?`Xem bài ${tenChon(mon,lop).replace(/^Lớp/,'lớp')}`:'Xem bài'}</button></div></div>`}
 const nutMon=()=>$('.dau .menu'),dangMo=()=>$('.chonmon');
@@ -43,7 +43,7 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let t;
  if(dangMo()&&!c('.chonmon')&&t!==undefined&&document.contains(e.target))dongMon()});
 document.addEventListener('change',e=>{const k=e.target.dataset?.cm;if(k){CM[k]=e.target.value;veMon('#cm-'+k)}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&dangMo())dongMon(true)});
-addEventListener('resize',()=>{const d=$('.dau');if(dangMo())d.style.setProperty('--duoi',Math.round(d.getBoundingClientRect().bottom)+'px')});
+addEventListener('load',()=>addEventListener('resize',()=>{const d=$('.dau');if(dangMo())d.style.setProperty('--duoi',Math.round(d.getBoundingClientRect().bottom)+'px')}));
 // Danh sách sổ xuống chọn được nhiều mục, dùng ở phần nhận tin.
 const chuSo=(k,t)=>!t.length?(k=='mon'?'Chọn môn':'Chọn lớp'):k=='mon'||k=='day'?t.join(', '):'Lớp '+t.map(x=>x.replace('Lớp ','')).join(', ');
 const soNhieu=(k,n,ds,co)=>`<div class="so-xuong" data-so="${k}"><span class="nhan-o" id="so-${k}">${n}</span><details><summary aria-labelledby="so-${k} so-${k}-gt"><span id="so-${k}-gt">${chuSo(k,ds.filter(d=>co.includes(d[0])).map(d=>d[1]))}</span></summary><div class="so-ds" role="group" aria-labelledby="so-${k}">${ds.map(([g,t])=>`<label><input type="checkbox" name="${k}" value="${g}" ${co.includes(g)?'checked':''}>${t}</label>`).join('')}</div></details></div>`;
