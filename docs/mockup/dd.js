@@ -152,6 +152,8 @@ const theDD=()=>{const L=choDuyet(),q=L.filter(quaHan).length;return `<a class="
 /* ---- Số liệu Lịch và Diễn đàn trên Tổng quan. DDTH: số bài đã hiện mỗi tháng theo thứ tự CMUC ban đầu, chưa gồm các bài mẫu trong BD (cộng vào tháng 10). ---- */
 const DDTH=[[3,1,1,0,1,0,3,1,2],[4,2,1,1,1,0,4,1,3],[3,2,2,0,1,1,3,2,3],[2,1,1,1,1,0,4,2,2],[6,3,2,1,2,1,6,2,4],[9,4,3,2,3,1,8,3,5],[6,3,2,1,1,1,5,1,3]],DDCM=CMUC.map(c=>c.id),DDBL=412;
 let DDM='';
+/* Số bài Diễn đàn đang hiện, dùng ở trang chủ và trang Cộng đồng. Bài bị gỡ không tính. */
+const soBaiDD=()=>DDTH.flat().reduce((a,b)=>a+b,0)+BD.filter(b=>b.tt=='hien').length;
 const baiHien=()=>BD.filter(b=>b.tt=='hien'||b.tt=='go'),bdThang=i=>{const v=[...DDTH[i]];if(i==DDTH.length-1)baiHien().forEach(b=>{const j=DDCM.indexOf(b.cm);v[j<0?8:j]++});return [...v.slice(0,6),v[6]+v[7]+v[8]]};
 const NHOMDD=[...Object.entries(MON),['nhan','Chuyên mục chung']],tongDD=v=>v.reduce((a,b)=>a+b,0),soDD=v=>DDM?v[NHOMDD.findIndex(n=>n[0]==DDM)]:tongDD(v);
 const dinhDD=()=>{const x=Math.max(...DDTH.map((_,i)=>soDD(bdThang(i))));return Math.max(3,Math.ceil(x*1.08/3))*3},trucDD=()=>[3,2,1,0].map(i=>`<span style="bottom:${i/3*100}%">${dinhDD()/3*i}</span>`).join(''),khucDD=(v,j)=>!DDM||NHOMDD[j][0]==DDM?v[j]/dinhDD()*CAOCOT:0;

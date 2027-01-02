@@ -662,10 +662,11 @@ Như vậy người gõ "vat li" chỉ tìm được bài qua phần gợi ý g�
 
 ### 9.3 Trang Cộng đồng tác giả
 
-**Ba con số** **[Chốt]** 21–22/12/2026 (CD-07):
+**Bốn con số** (CD-07; ba số đầu **[Chốt]** 21–22/12/2026, số bài Diễn đàn An Yênnn yêu cầu 02/01/2027):
 - Số tác giả: `author_status` Đã duyệt, `account_status` Hoạt động, vai trò Giáo viên.
-- Số bài đã đăng: bài Đã xuất bản (không gồm Đã gỡ), kể cả bài của tác giả tạm khóa, đã xoá và bài của nhân viên.
+- Số bài viết tạp chí: bài Đã xuất bản (không gồm Đã gỡ), kể cả bài của tác giả tạm khóa, đã xoá và bài của nhân viên.
 - Số giáo viên đã đăng ký: nhận tin và tác giả, không tính nhân viên, chỉ tính tài khoản chưa xoá (Hoạt động, Tạm khóa) **[Chốt]** 23/12/2026.
+- Số bài trao đổi Diễn đàn: bài đang hiện, không gồm chờ duyệt, từ chối, đã gỡ **[Đề xuất]**.
 
 Bảng xếp hạng chỉ có tác giả, vài chục người, nên tính trực tiếp bằng truy vấn và lưu đệm ngắn, xoá đệm khi có bài được duyệt hoặc gỡ. Con số tổng giáo viên đăng ký (tới 15.000 dòng) đếm bằng một truy vấn `count` có chỉ mục, vẫn nhanh. Cách này đáp ứng "cập nhật ngay khi một bài được duyệt xuất bản" **[Chốt]**.
 
